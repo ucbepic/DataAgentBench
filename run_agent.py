@@ -7,6 +7,8 @@ from common_scaffold.DataAgent import DataAgent
 import logging_config
 from datetime import datetime
 
+import utils.transport
+import utils.session
 DATASET_LIST = [
     "bookreview",
     "crmarenapro",
