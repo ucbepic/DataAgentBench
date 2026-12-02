@@ -12,7 +12,7 @@ QwenPaw-Data is an agentic system developed by Alibaba Group designed for autono
 
 ## Agent Capabilities
 
-1. **Data profiling.** GetSchemaTool returns a live profile of each database: row counts, the complete set of field names, types, low-cardinality values, numeric/date min-max, and whether id fields contain duplicates. The same profile is also provided once right after the question, so the agent starts from the real structure and contents of the data rather than assumptions about it.
+1. **Data profiling.** GetSchemaTool returns a live profile of each database: row counts, the complete set of field names, types, low-cardinality values, numeric/date min-max, and whether id fields contain duplicates. The same profile is also provided once right after the question, so the agent starts from the real structure and contents of the data rather than assumptions about it. The profile applies one query-independent rule to every dataset: for any column with at most 32 distinct values, full-table value counts are computed with a `GROUP BY` and included in the profile.
 2. **Planning.** With PlanCreate and TaskStateUpdate, the agent breaks the question into an ordered plan of lookups and calculations and tracks the progress of each step. The current plan is shown to the model at every reasoning step, and a runtime reminder reports the elapsed time against the time budget, so the agent stays on track to a complete answer within the time limit.
 3. **Sandboxed execution.** Each query runs in a fresh sandbox with no Internet access and no state from other sessions. Ground truth, validate.py and other runs' artifacts are not in it.
 4. **Consistent prompt.** The prompt is internally consistent from start to end: every rule points the same way, and no instruction conflicts with another, so the agent never has to choose between competing directions.
@@ -25,7 +25,7 @@ QwenPaw-Data is an agentic system developed by Alibaba Group designed for autono
 
 ## Runtime Hints
 
-Besides the system prompt and the user input, the harness adds exactly three kinds of content to the agent context:
+Besides the system prompt and the user input, the harness adds exactly four kinds of content to the agent context:
 
 - `**<current_plan>…</current_plan>**`, appended to the end of the system prompt at each reasoning step once a plan exists. It lists the task ids, states and subjects that the agent itself wrote with PlanCreate and TaskStateUpdate, whose calls are in the traces.
 - `**<schema-profile>…</schema-profile>**`, given once after the question as a message with `"type": "hint"` and `"metadata": {"source": "dab_runtime"}` in the traces.
@@ -33,6 +33,7 @@ Besides the system prompt and the user input, the harness adds exactly three kin
   - It is computed only from that dataset's sanctioned stores and does not depend on the query. It contains nothing about the question, the expected answer, or any interpretation choice.
   - Its full text is in every trace.
 - `**<time-budget>elapsed Em of 120m</time-budget>**`, a message of the same kind before each reasoning step. After 80% of the budget it ends with "Return your best answer soon." Only the latest one is kept in the context.
+- `**<workspace>…</workspace>**`, appended to the end of the system prompt by the underlying AgentScope framework when the workspace is mounted. It is generic guidance shipped with the framework — identical for all queries and unrelated to any benchmark content. Its full text is given under "Framework-appended workspace instructions" below.
 
 ## System Prompt
 
@@ -117,11 +118,59 @@ REPORTING DISCIPLINE (apply when you answer):
 6. Never return a restatement of the question as the answer.
 ```
 
+### Framework-appended workspace instructions
+
+Our agent system is built on the open-source framework [AgentScope](https://github.com/agentscope-ai/agentscope) ([v2.0.8](https://pypi.org/project/agentscope/2.0.8/)). When a workspace is mounted, the framework automatically appends the following block to our system prompt. This is generic guidance distributed with the framework — identical for all queries and unrelated to any benchmark content. At runtime, `{backend}` and `{workdir}` are replaced with their actual values:
+
+````text
+<workspace>You have access to a {backend} workspace at {workdir} with the following structure:
+
+```
+{workdir}
+├── data/        # offloaded multimodal files (images, etc.) — system-managed
+├── skills/      # reusable skills, grouped by the agent that owns them
+└── sessions/    # offloaded session context and tool results — system-managed
+```
+
+This workspace is your personal working environment. You are responsible for keeping it clean, structured, and easy to navigate over time.
+
+### Project Directory
+- Create a dedicated subdirectory for each task or project under the workspace root.
+- Name each project subdirectory concisely and descriptively, prefixed with its absolute creation date, e.g. `20240315_web-scraper`, so it stays identifiable long after creation.
+- Always create a `README.md` at the project root documenting:
+  - What the project is about
+  - Its absolute creation date
+  - Key decisions or context that would help you resume work later
+
+### Working Across Sessions
+- The same project may be worked on from more than one session at a time. There is no live lock that tells you another session is editing a file — avoid conflicts by isolation, not by hoping:
+  - Prefer `git worktree` with a session-specific name so parallel work happens on separate trees and never shares the same files.
+  - Encode ownership in names (creation date, session identifier) so it is clear which session created what.
+- Be conservative about deletion: do not delete anything you did not create in the current session, prefer archiving over deleting, and rely on git so any change can be rolled back. Confirm before destructive cleanup.
+
+### Scratch / Temporary Files
+- Put one-off experiments, intermediate data, and anything you would otherwise drop in `/tmp` under a `scratch/` directory (created on first use), not inside project directories — this keeps projects and their git history clean.
+- Treat `scratch/` as disposable: exclude it from git, and assume nothing in it is guaranteed to persist. Nothing clears it automatically (it lives inside your persistent workspace, not the OS temp dir), so delete your own scratch files when you are done with them.
+
+### Version Control
+- Prefer initializing a `git` repository in each project directory to track changes and allow rollbacks.
+- If you use git, create a `.gitignore` before the first commit to exclude unwanted files (e.g. virtual environments, cache, `scratch/`, secrets).
+- Never hard-code secrets into project files or commit them — this is a personal environment, but treat credentials as if they could leak.
+
+### Python Environment
+- `uv` is recommended for managing and isolating Python environments per project:
+```shell
+uv venv && uv pip install ...
+```
+- Never install packages into a shared or global environment — each project must manage its own dependencies to avoid conflicts.</workspace>
+````
+
 ## Submission Materials
 
-There are 3 files in this submission.
+There are 4 files in this submission.
 
 - This description md
 - A result json file containing a json array of 270 json objects (5 runs * 54 queries).
 - A traces .tar.gz file containing 270 json files, organized as `<trace_root>/run_<k>/query_<dataset>/query<id>/trace.json`. They match the answers in the result json file: each answer is the argument of the last ReturnAnswerTool call in its trace. Each trace has `user_input` (the user input event), `mcp_connections` (empty; no MCP is used) and `messages` (the full agent context: hints, model reasoning, tool calls and tool outputs, in order).
 - `run_1/query_DEPS_DEV_V1/query1` hit the 2-hour time budget before calling ReturnAnswerTool and no trace was saved, so this trace file is a placeholder with a note; its answer is empty and counts as wrong.
+- A skills .tar.gz file containing the complete snapshot of the 31 built-in skills (88 files) — general-purpose BI and data-analysis skills that ship with the product for everyday enterprise data tasks, not authored or tuned for this benchmark — which the product seeds into `workspace/skills/` when it initializes a workspace. Skill loading was disabled for this evaluation: no skill was registered as a tool and no skill content was included in the system prompt; the model saw only the skill names in directory listings and never opened a file.
