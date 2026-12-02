@@ -1,0 +1,1622 @@
+[
+  {
+    "dataset": "bookreview",
+    "query": "1",
+    "run": "0",
+    "answer": "The 2020s have the highest average rating among decades with at least 10 distinct rated books: average rating ≈ 4.6636 (110 reviews across 21 distinct books published 2020–2023), ahead of the 2010s at ≈ 4.6086."
+  },
+  {
+    "dataset": "bookreview",
+    "query": "1",
+    "run": "1",
+    "answer": "The 2020s decade has the highest average rating among decades with at least 10 distinct rated books: average rating ≈ 4.6636 (21 distinct books, 110 reviews; covers 2020–2023 since data extends to 2023). Runner-up: 2010s at 4.6086 (88 books). Decades like the 1930s/1940s average 5.0 but have fewer than 10 rated books and are excluded."
+  },
+  {
+    "dataset": "bookreview",
+    "query": "1",
+    "run": "2",
+    "answer": "**2020s** — the decade with the highest average rating among decades with at least 10 distinct rated books.\n\n- Average rating: **4.6636** (110 reviews across 21 distinct books published 2020–2023)\n- Runner-up: 2010s at 4.6086 (1,257 reviews, 88 books); other eligible decades: 2000s 4.2762, 1980s 4.2083, 1990s 3.8209.\n\nMethod: publication year was parsed from the `details` text in `books_info` (189 of 200 books have a publication date; \"file size … KB\" numbers were excluded so they aren't mistaken for years). Reviews were joined to books via the shared numeric ID suffix (`bookid_N` ↔ `purchaseid_N`, a verified 1:1 match covering all 200 books / 1,833 reviews). Average rating = mean of all review ratings for books in each decade; decades needing ≥10 distinct rated books were kept (25 reviews of books with no publication date could not be assigned a decade and were excluded)."
+  },
+  {
+    "dataset": "bookreview",
+    "query": "1",
+    "run": "3",
+    "answer": "The **2020s** is the publication decade with the highest average rating among decades with at least 10 distinct rated books.\n\n- Average rating: **4.6636** (513 rating points across 110 reviews)\n- Distinct rated books: 21 (meets the ≥10 threshold)\n- Runner-up: 2010s at 4.6086 (88 books, 1,257 reviews)\n\nBasis: publication years were parsed from the publication-date phrasing in `books_info.details` (189 of 200 books; file-size numbers like \"1542 KB\" were excluded from year matching). Reviews were joined to books via the numeric suffix of `book_id` (`bookid_N`) and `purchase_id` (`purchaseid_N`) — a verified 1:1 match covering all 200 books and all 1,833 reviews. The average is over all review ratings in each decade; the 25 reviews of the 11 books lacking a publication date could not be assigned a decade (including them via title-derived dates for 2 of those books does not change the winner)."
+  },
+  {
+    "dataset": "bookreview",
+    "query": "1",
+    "run": "4",
+    "answer": "2020s — the decade with the highest average rating among decades with at least 10 distinct rated books (average rating ≈ 4.6636, from 110 reviews of 21 distinct books published 2020–2023)."
+  },
+  {
+    "dataset": "bookreview",
+    "query": "2",
+    "run": "0",
+    "answer": "Reunion: The Children of Lauderdale Park\nThe Prophet: With Original 1923 Illustrations by the Author\nThe Melancholy Strumpet Master\nChild Of The King A Journey of Hope Book 1: Earthly Story With A Heavenly Message\nFire Cracker\nLocal Honey\nHollywood Confessions: Hollywood Headlines Book #3 (Hollywood Headlines Mysteries)\nKnowing When To Die: Uncollected Stories\nChilde Harold of Dysna\nForged in Blood (Freehold)\nExits, Desires, & Slow Fires\nKennebago Moments\nThe Sludge\nLiza of Lambeth\nSomething That Feels Like Truth (Switchgrass Books)"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "2",
+    "run": "1",
+    "answer": "Child Of The King A Journey of Hope Book 1: Earthly Story With A Heavenly Message\nChilde Harold of Dysna\nExits, Desires, & Slow Fires\nFire Cracker\nForged in Blood (Freehold)\nHollywood Confessions: Hollywood Headlines Book #3 (Hollywood Headlines Mysteries)\nKennebago Moments\nKnowing When To Die: Uncollected Stories\nLiza of Lambeth\nLocal Honey\nReunion: The Children of Lauderdale Park\nSomething That Feels Like Truth (Switchgrass Books)\nThe Melancholy Strumpet Master\nThe Prophet: With Original 1923 Illustrations by the Author\nThe Sludge"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "2",
+    "run": "2",
+    "answer": "| title | author |\n| --- | --- |\n| Child Of The King A Journey of Hope Book 1: Earthly Story With A Heavenly Message | K. G. Ingram |\n| Childe Harold of Dysna |  |\n| Exits, Desires, & Slow Fires | J.R. Rogue |\n| Fire Cracker | Shirley Kennett |\n| Forged in Blood (Freehold) | Michael Z. Williamson |\n| Hollywood Confessions: Hollywood Headlines Book #3 (Hollywood Headlines Mysteries) | Gemma Halliday |\n| Kennebago Moments | Betsy Wolff Frey |\n| Knowing When To Die: Uncollected Stories | Mort Castle |\n| Liza of Lambeth |  |\n| Local Honey | Jo Stewart Wray |\n| Reunion: The Children of Lauderdale Park |  |\n| Something That Feels Like Truth (Switchgrass Books) | DONALD LYSTRA |\n| The Melancholy Strumpet Master | Zeb Beck |\n| The Prophet: With Original 1923 Illustrations by the Author | Kahlil Gibran |\n| The Sludge | David Bernstein |"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "2",
+    "run": "3",
+    "answer": "Reunion: The Children of Lauderdale Park\nThe Prophet: With Original 1923 Illustrations by the Author\nThe Melancholy Strumpet Master\nChild Of The King A Journey of Hope Book 1: Earthly Story With A Heavenly Message\nFire Cracker\nLocal Honey\nHollywood Confessions: Hollywood Headlines Book #3 (Hollywood Headlines Mysteries)\nKnowing When To Die: Uncollected Stories\nChilde Harold of Dysna\nForged in Blood (Freehold)\nExits, Desires, & Slow Fires\nKennebago Moments\nThe Sludge\nLiza of Lambeth\nSomething That Feels Like Truth (Switchgrass Books)"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "2",
+    "run": "4",
+    "answer": "Child Of The King A Journey of Hope Book 1: Earthly Story With A Heavenly Message\nChilde Harold of Dysna\nExits, Desires, & Slow Fires\nFire Cracker\nForged in Blood (Freehold)\nHollywood Confessions: Hollywood Headlines Book #3 (Hollywood Headlines Mysteries)\nKennebago Moments\nKnowing When To Die: Uncollected Stories\nLiza of Lambeth\nLocal Honey\nReunion: The Children of Lauderdale Park\nSomething That Feels Like Truth (Switchgrass Books)\nThe Melancholy Strumpet Master\nThe Prophet: With Original 1923 Illustrations by the Author\nThe Sludge"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "3",
+    "run": "0",
+    "answer": "| title | average_rating |\n| --- | --- |\n| Monstrous Stories #4: The Day the Mice Stood Still | 5.0 |\n| The Old Man and the Pirate Princess | 5.0 |\n| Egypt (Enchantment of the World) | 5.0 |\n| Favorite Thorton W. Burgess Stories: 6 Books | 5.0 |\n| Behind the Wheel (Choose Your Own Adventure #35)(Paperback/Revised) | 5.0 |\n| Cheer Up, Ben Franklin! (Young Historians) | 5.0 |\n| The Library Book | 5.0 |\n| Benny Goes To The Moon: The great new book from Top Children's entertainer Gerry Ogilvie (1) | 5.0 |\n| LunaLu the Llamacorn | 5.0 |\n| Around the World Mazes | 5.0 |\n| Pokémon: Sun & Moon, Vol. 8 (8) | 5.0 |\n| Trouble in the CTC!: The Terra Prime Adventures Book 2 | 4.9 |\n| Clark the Shark: Tooth Trouble, No. 1 | 4.75 |\n| Cleo Porter and the Body Electric | 4.7083 |\n\n14 Children's Books have an average rating of at least 4.5 from reviews posted on or after 2020-01-01."
+  },
+  {
+    "dataset": "bookreview",
+    "query": "3",
+    "run": "1",
+    "answer": "| title | average_rating |\n| --- | --- |\n| Around the World Mazes | 5.0 |\n| Behind the Wheel (Choose Your Own Adventure #35)(Paperback/Revised) | 5.0 |\n| Benny Goes To The Moon: The great new book from Top Children's entertainer Gerry Ogilvie (1) | 5.0 |\n| Cheer Up, Ben Franklin! (Young Historians) | 5.0 |\n| Egypt (Enchantment of the World) | 5.0 |\n| Favorite Thorton W. Burgess Stories: 6 Books | 5.0 |\n| LunaLu the Llamacorn | 5.0 |\n| Monstrous Stories #4: The Day the Mice Stood Still | 5.0 |\n| Pokémon: Sun & Moon, Vol. 8 (8) | 5.0 |\n| The Library Book | 5.0 |\n| The Old Man and the Pirate Princess | 5.0 |\n| Trouble in the CTC!: The Terra Prime Adventures Book 2 | 4.9 |\n| Clark the Shark: Tooth Trouble, No. 1 | 4.75 |\n| Cleo Porter and the Body Electric | 4.7083 |"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "3",
+    "run": "2",
+    "answer": "Around the World Mazes\nBehind the Wheel (Choose Your Own Adventure #35)(Paperback/Revised)\nBenny Goes To The Moon: The great new book from Top Children's entertainer Gerry Ogilvie (1)\nCheer Up, Ben Franklin! (Young Historians)\nEgypt (Enchantment of the World)\nFavorite Thorton W. Burgess Stories: 6 Books\nLunaLu the Llamacorn\nMonstrous Stories #4: The Day the Mice Stood Still\nPokémon: Sun & Moon, Vol. 8 (8)\nThe Library Book\nThe Old Man and the Pirate Princess\nTrouble in the CTC!: The Terra Prime Adventures Book 2\nClark the Shark: Tooth Trouble, No. 1\nCleo Porter and the Body Electric"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "3",
+    "run": "3",
+    "answer": "| title | average_rating |\n| --- | --- |\n| Around the World Mazes | 5.0 |\n| Behind the Wheel (Choose Your Own Adventure #35)(Paperback/Revised) | 5.0 |\n| Benny Goes To The Moon: The great new book from Top Children's entertainer Gerry Ogilvie (1) | 5.0 |\n| Cheer Up, Ben Franklin! (Young Historians) | 5.0 |\n| Egypt (Enchantment of the World) | 5.0 |\n| Favorite Thorton W. Burgess Stories: 6 Books | 5.0 |\n| LunaLu the Llamacorn | 5.0 |\n| Monstrous Stories #4: The Day the Mice Stood Still | 5.0 |\n| Pokémon: Sun & Moon, Vol. 8 (8) | 5.0 |\n| The Library Book | 5.0 |\n| The Old Man and the Pirate Princess | 5.0 |\n| Trouble in the CTC!: The Terra Prime Adventures Book 2 | 4.9 |\n| Clark the Shark: Tooth Trouble, No. 1 | 4.75 |\n| Cleo Porter and the Body Electric | 4.7083 |"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "3",
+    "run": "4",
+    "answer": "| title | avg_rating |\n| --- | --- |\n| Around the World Mazes | 5.0 |\n| Behind the Wheel (Choose Your Own Adventure #35)(Paperback/Revised) | 5.0 |\n| Benny Goes To The Moon: The great new book from Top Children's entertainer Gerry Ogilvie (1) | 5.0 |\n| Cheer Up, Ben Franklin! (Young Historians) | 5.0 |\n| Egypt (Enchantment of the World) | 5.0 |\n| Favorite Thorton W. Burgess Stories: 6 Books | 5.0 |\n| LunaLu the Llamacorn | 5.0 |\n| Monstrous Stories #4: The Day the Mice Stood Still | 5.0 |\n| Pokémon: Sun & Moon, Vol. 8 (8) | 5.0 |\n| The Library Book | 5.0 |\n| The Old Man and the Pirate Princess | 5.0 |\n| Trouble in the CTC!: The Terra Prime Adventures Book 2 | 4.9 |\n| Clark the Shark: Tooth Trouble, No. 1 | 4.75 |\n| Cleo Porter and the Body Electric | 4.7083 |"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "1",
+    "run": "0",
+    "answer": "| name | avg_rating |\n| --- | --- |\n| Widows Peak Salon | 4.8571 |\n| City Textile | 4.5000 |\n| Nobel Textile Co | 4.2857 |\n| San Soo Dang | 4.2778 |\n| Nova Fabrics | 3.3333 |"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "1",
+    "run": "1",
+    "answer": "| name | avg_rating |\n| --- | --- |\n| Widows Peak Salon | 4.857142857142857 |\n| City Textile | 4.5 |\n| Nobel Textile Co | 4.285714285714286 |\n| San Soo Dang | 4.277777777777778 |\n| Nova Fabrics | 3.3333333333333335 |"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "1",
+    "run": "2",
+    "answer": "| name | avg_rating |\n| --- | --- |\n| Widows Peak Salon | 4.8571 |\n| City Textile | 4.5000 |\n| Nobel Textile Co | 4.2857 |\n| San Soo Dang | 4.2778 |\n| Nova Fabrics | 3.3333 |"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "1",
+    "run": "3",
+    "answer": "| name | avg_rating |\n| --- | --- |\n| Widows Peak Salon | 4.8571 |\n| City Textile | 4.5000 |\n| Nobel Textile Co | 4.2857 |\n| San Soo Dang | 4.2778 |\n| Nova Fabrics | 3.3333 |"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "1",
+    "run": "4",
+    "answer": "| name | average_rating |\n| --- | --- |\n| Widows Peak Salon | 4.8571 |\n| City Textile | 4.5000 |\n| Nobel Textile Co | 4.2857 |\n| San Soo Dang | 4.2778 |\n| Nova Fabrics | 3.3333 |"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "2",
+    "run": "0",
+    "answer": "| name | avg_rating |\n| --- | --- |\n| Elite Massage | 5.0 |\n| Angel-A Massage | 4.3333 |\n| Aurora Massage | 4.1786 |\n| J B Oriental Inc | 4.1667 |"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "2",
+    "run": "1",
+    "answer": "| name | average_rating |\n| --- | --- |\n| Elite Massage | 5.0 |\n| Angel-A Massage | 4.3333 |\n| Aurora Massage | 4.1786 |\n| J B Oriental Inc | 4.1667 |"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "2",
+    "run": "2",
+    "answer": "| name | avg_rating |\n| --- | --- |\n| Elite Massage | 5.0000 |\n| Angel-A Massage | 4.3333 |\n| Aurora Massage | 4.1786 |\n| J B Oriental Inc | 4.1667 |"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "2",
+    "run": "3",
+    "answer": "| name | avg_rating |\n| --- | --- |\n| Elite Massage | 5.0 |\n| Angel-A Massage | 4.3333 |\n| Aurora Massage | 4.1786 |\n| J B Oriental Inc | 4.1667 |"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "2",
+    "run": "4",
+    "answer": "| name | avg_rating |\n| --- | --- |\n| Angel-A Massage | 4.3333 |\n| Aurora Massage | 4.1786 |\n| Elite Massage | 5.0 |\n| J B Oriental Inc | 4.1667 |"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "3",
+    "run": "0",
+    "answer": "| name | hours | average_rating |\n| --- | --- | --- |\n| Taba Rug Gallery | [[\"Thursday\", \"10AM–7PM\"], [\"Friday\", \"10AM–7PM\"], [\"Saturday\", \"10AM–7PM\"], [\"Sunday\", \"11AM–6PM\"], [\"Monday\", \"10AM–7PM\"], [\"Tuesday\", \"10AM–7PM\"], [\"Wednesday\", \"10AM–7PM\"]] | 5.0000 |\n| Beauty Divine Artistry | [[\"Thursday\", \"9AM–8PM\"], [\"Friday\", \"9AM–8PM\"], [\"Saturday\", \"10AM–7PM\"], [\"Sunday\", \"11AM–6PM\"], [\"Monday\", \"9AM–8PM\"], [\"Tuesday\", \"9AM–8PM\"], [\"Wednesday\", \"9AM–8PM\"]] | 5.0000 |\n| Mariscos el poblano | [[\"Thursday\", \"Open 24 hours\"], [\"Friday\", \"8AM–3:30PM\"], [\"Saturday\", \"8AM–3:30PM\"], [\"Sunday\", \"8AM–3:30PM\"], [\"Monday\", \"9AM–3:30AM\"], [\"Tuesday\", \"8AM–3:30PM\"], [\"Wednesday\", \"8AM–3:30PM\"]] | 5.0000 |\n| TACOS LA CABANA | [[\"Thursday\", \"Closed\"], [\"Friday\", \"5–11PM\"], [\"Saturday\", \"5–11PM\"], [\"Sunday\", \"5–11PM\"], [\"Monday\", \"5–11PM\"], [\"Tuesday\", \"Closed\"], [\"Wednesday\", \"Closed\"]] | 5.0000 |\n| White Barn Candle Co | [[\"Thursday\", \"10AM–9PM\"], [\"Friday\", \"10AM–9PM\"], [\"Saturday\", \"10AM–9PM\"], [\"Sunday\", \"11AM–7PM\"], [\"Monday\", \"10AM–9PM\"], [\"Tuesday\", \"10AM–9PM\"], [\"Wednesday\", \"10AM–9PM\"]] | 5.0000 |"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "3",
+    "run": "1",
+    "answer": "| name | hours | average_rating |\n| --- | --- | --- |\n| Taba Rug Gallery | [[\"Thursday\", \"10AM–7PM\"], [\"Friday\", \"10AM–7PM\"], [\"Saturday\", \"10AM–7PM\"], [\"Sunday\", \"11AM–6PM\"], [\"Monday\", \"10AM–7PM\"], [\"Tuesday\", \"10AM–7PM\"], [\"Wednesday\", \"10AM–7PM\"]] | 5.0 |\n| Beauty Divine Artistry | [[\"Thursday\", \"9AM–8PM\"], [\"Friday\", \"9AM–8PM\"], [\"Saturday\", \"10AM–7PM\"], [\"Sunday\", \"11AM–6PM\"], [\"Monday\", \"9AM–8PM\"], [\"Tuesday\", \"9AM–8PM\"], [\"Wednesday\", \"9AM–8PM\"]] | 5.0 |\n| Mariscos el poblano | [[\"Thursday\", \"Open 24 hours\"], [\"Friday\", \"8AM–3:30PM\"], [\"Saturday\", \"8AM–3:30PM\"], [\"Sunday\", \"8AM–3:30PM\"], [\"Monday\", \"9AM–3:30AM\"], [\"Tuesday\", \"8AM–3:30PM\"], [\"Wednesday\", \"8AM–3:30PM\"]] | 5.0 |\n| TACOS LA CABANA | [[\"Thursday\", \"Closed\"], [\"Friday\", \"5–11PM\"], [\"Saturday\", \"5–11PM\"], [\"Sunday\", \"5–11PM\"], [\"Monday\", \"5–11PM\"], [\"Tuesday\", \"Closed\"], [\"Wednesday\", \"Closed\"]] | 5.0 |\n| White Barn Candle Co | [[\"Thursday\", \"10AM–9PM\"], [\"Friday\", \"10AM–9PM\"], [\"Saturday\", \"10AM–9PM\"], [\"Sunday\", \"11AM–7PM\"], [\"Monday\", \"10AM–9PM\"], [\"Tuesday\", \"10AM–9PM\"], [\"Wednesday\", \"10AM–9PM\"]] | 5.0 |"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "3",
+    "run": "2",
+    "answer": "| name | hours | average_rating |\n| --- | --- | --- |\n| Taba Rug Gallery | Monday: 10AM–7PM; Tuesday: 10AM–7PM; Wednesday: 10AM–7PM; Thursday: 10AM–7PM; Friday: 10AM–7PM; Saturday: 10AM–7PM; Sunday: 11AM–6PM | 5.0 |\n| Beauty Divine Artistry | Monday: 9AM–8PM; Tuesday: 9AM–8PM; Wednesday: 9AM–8PM; Thursday: 9AM–8PM; Friday: 9AM–8PM; Saturday: 10AM–7PM; Sunday: 11AM–6PM | 5.0 |\n| Mariscos el poblano | Monday: 9AM–3:30AM; Tuesday: 8AM–3:30PM; Wednesday: 8AM–3:30PM; Thursday: Open 24 hours; Friday: 8AM–3:30PM; Saturday: 8AM–3:30PM; Sunday: 8AM–3:30PM | 5.0 |\n| White Barn Candle Co | Monday: 10AM–9PM; Tuesday: 10AM–9PM; Wednesday: 10AM–9PM; Thursday: 10AM–9PM; Friday: 10AM–9PM; Saturday: 10AM–9PM; Sunday: 11AM–7PM | 5.0 |\n| TACOS LA CABANA | Monday: 5–11PM; Tuesday: Closed; Wednesday: Closed; Thursday: Closed; Friday: 5–11PM; Saturday: 5–11PM; Sunday: 5–11PM | 5.0 |"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "3",
+    "run": "3",
+    "answer": "| name | hours | avg_rating |\n| --- | --- | --- |\n| Beauty Divine Artistry | Thursday: 9AM–8PM; Friday: 9AM–8PM; Saturday: 10AM–7PM; Sunday: 11AM–6PM; Monday: 9AM–8PM; Tuesday: 9AM–8PM; Wednesday: 9AM–8PM | 5.0 |\n| Mariscos el poblano | Thursday: Open 24 hours; Friday: 8AM–3:30PM; Saturday: 8AM–3:30PM; Sunday: 8AM–3:30PM; Monday: 9AM–3:30AM; Tuesday: 8AM–3:30PM; Wednesday: 8AM–3:30PM | 5.0 |\n| TACOS LA CABANA | Thursday: Closed; Friday: 5–11PM; Saturday: 5–11PM; Sunday: 5–11PM; Monday: 5–11PM; Tuesday: Closed; Wednesday: Closed | 5.0 |\n| Taba Rug Gallery | Thursday: 10AM–7PM; Friday: 10AM–7PM; Saturday: 10AM–7PM; Sunday: 11AM–6PM; Monday: 10AM–7PM; Tuesday: 10AM–7PM; Wednesday: 10AM–7PM | 5.0 |\n| White Barn Candle Co | Thursday: 10AM–9PM; Friday: 10AM–9PM; Saturday: 10AM–9PM; Sunday: 11AM–7PM; Monday: 10AM–9PM; Tuesday: 10AM–9PM; Wednesday: 10AM–9PM | 5.0 |"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "3",
+    "run": "4",
+    "answer": "| name | hours | average_rating |\n| --- | --- | --- |\n| Beauty Divine Artistry | Monday: 9AM–8PM; Tuesday: 9AM–8PM; Wednesday: 9AM–8PM; Thursday: 9AM–8PM; Friday: 9AM–8PM; Saturday: 10AM–7PM; Sunday: 11AM–6PM | 5.0 |\n| Mariscos el poblano | Monday: 9AM–3:30AM; Tuesday: 8AM–3:30PM; Wednesday: 8AM–3:30PM; Thursday: Open 24 hours; Friday: 8AM–3:30PM; Saturday: 8AM–3:30PM; Sunday: 8AM–3:30PM | 5.0 |\n| TACOS LA CABANA | Monday: 5–11PM; Tuesday: Closed; Wednesday: Closed; Thursday: Closed; Friday: 5–11PM; Saturday: 5–11PM; Sunday: 5–11PM | 5.0 |\n| Taba Rug Gallery | Monday: 10AM–7PM; Tuesday: 10AM–7PM; Wednesday: 10AM–7PM; Thursday: 10AM–7PM; Friday: 10AM–7PM; Saturday: 10AM–7PM; Sunday: 11AM–6PM | 5.0 |\n| White Barn Candle Co | Monday: 10AM–9PM; Tuesday: 10AM–9PM; Wednesday: 10AM–9PM; Thursday: 10AM–9PM; Friday: 10AM–9PM; Saturday: 10AM–9PM; Sunday: 11AM–7PM | 5.0 |"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "4",
+    "run": "0",
+    "answer": "| name | high_rating_review_count |\n| --- | --- |\n| Encino Dermatology & Laser: Alex Khadavi MD | 19 |\n| The Boochyard @ Local Roots | 17 |\n| Aurora Massage | 14 |"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "4",
+    "run": "1",
+    "answer": "| name | high_rating_review_count |\n| --- | --- |\n| Encino Dermatology & Laser: Alex Khadavi MD | 19 |\n| The Boochyard @ Local Roots | 17 |\n| Aurora Massage | 14 |"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "4",
+    "run": "2",
+    "answer": "| name | high_rating_review_count |\n| --- | --- |\n| Encino Dermatology & Laser: Alex Khadavi MD | 19 |\n| The Boochyard @ Local Roots | 17 |\n| Aurora Massage | 14 |"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "4",
+    "run": "3",
+    "answer": "| name | high_rating_reviews |\n| --- | --- |\n| Encino Dermatology & Laser: Alex Khadavi MD | 19 |\n| The Boochyard @ Local Roots | 17 |\n| Aurora Massage | 14 |"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "4",
+    "run": "4",
+    "answer": "| name | high_rating_review_count |\n| --- | --- |\n| Encino Dermatology & Laser: Alex Khadavi MD | 19 |\n| The Boochyard @ Local Roots | 17 |\n| Aurora Massage | 14 |"
+  },
+  {
+    "dataset": "stockindex",
+    "query": "1",
+    "run": "0",
+    "answer": "The Shenzhen Component Index (399001.SZ), tracking the Shenzhen Stock Exchange (China), has the highest average intraday volatility among Asia-region stock indices since 2020: AVG((High − Low) / Open) = 0.018341 (≈ 1.8341% per day), computed over 342 trading days from 2020-01-02 through 2021-06-02.\n\nFull Asia ranking (daily (High − Low) / Open averaged over dates ≥ 2020-01-01):\n1. 399001.SZ — Shenzhen Stock Exchange: 0.018341 (342 days)\n2. NSEI — National Stock Exchange of India: 0.017072 (349 days)\n3. HSI — Hong Kong Stock Exchange: 0.014932 (348 days)\n4. 000001.SS — Shanghai Stock Exchange: 0.013781 (340 days)\n5. N225 — Tokyo Stock Exchange: 0.013427 (344 days)\n6. TWII — Taiwan Stock Exchange: 0.013225 (339 days)\n\nNotes: Mixed date-text formats (\"01 Apr 2020, 00:00\", \"September 30, 2020 at 12:00 AM\", \"2020-06-05 00:00:00\") were all parsed successfully via try_strptime with a format list — zero unparseable rows. Asia membership was inferred geographically from indexinfo_database exchange names. The Korea Exchange appears in index_info but has no corresponding index symbol in index_trade, so it could not be evaluated. Available post-2020 data ends in early June 2021, so \"since 2020\" covers 2020-01-01 to ~2021-06-03."
+  },
+  {
+    "dataset": "stockindex",
+    "query": "1",
+    "run": "1",
+    "answer": "399001.SZ — the Shenzhen Component Index (Shenzhen Stock Exchange, China) — has exhibited the highest average intraday volatility among Asia-region stock indices since 2020: avg daily (High − Low) / Open ≈ 0.018341 (1.8341%), over 342 trading days from 2020-01-02 through 2021-06-02.\n\nBasis: Asia indices identified by mapping index_info exchanges to index_trade symbols (Shenzhen→399001.SZ, India NSE→NSEI, Hong Kong→HSI, Shanghai→000001.SS, Tokyo→N225, Taiwan→TWII). Mixed-format Date strings were all parsed successfully (0 unparseable of 104,224 rows) and filtered to parsed date ≥ 2020-01-01. No null/non-positive Open rows were excluded. Runner-up: NSEI at 0.017072, then HSI 0.014932, 000001.SS 0.013781, N225 0.013427, TWII 0.013225. Caveat: Korea Exchange appears in index_info but has no index symbol in index_trade, so it could not be evaluated."
+  },
+  {
+    "dataset": "stockindex",
+    "query": "1",
+    "run": "2",
+    "answer": "**399001.SZ — the Shenzhen Component Index (Shenzhen Stock Exchange, China)** has the highest average intraday volatility among Asia-region stock indices since 2020, at **0.018341 (≈1.8341%)**, computed as the mean of daily (High − Low) / Open over 342 trading days from 2020-01-02 through 2021-06-02 (the end of the available data).\n\nFull Asia ranking (avg (High−Low)/Open, dates ≥ 2020-01-01):\n\n| Index | Exchange | Trading days | Avg intraday volatility |\n|---|---|---|---|\n| 399001.SZ | Shenzhen Stock Exchange | 342 | 0.018341 (1.8341%) |\n| NSEI | National Stock Exchange of India | 349 | 0.017072 (1.7072%) |\n| HSI | Hong Kong Stock Exchange | 348 | 0.014932 (1.4932%) |\n| 000001.SS | Shanghai Stock Exchange | 340 | 0.013781 (1.3781%) |\n| N225 | Tokyo Stock Exchange | 344 | 0.013427 (1.3427%) |\n| TWII | Taiwan Stock Exchange | 339 | 0.013225 (1.3225%) |\n\nNotes: The three mixed date formats in index_trade were parsed with TRY_STRPTIME; all rows for the six Asia indices parsed successfully (no losses). \"Since 2020\" covers 2020-01-01 onward; the dataset ends in early June 2021. Korea Exchange appears in the exchange metadata but has no corresponding index in the trade data, so it could not be evaluated."
+  },
+  {
+    "dataset": "stockindex",
+    "query": "1",
+    "run": "3",
+    "answer": "The Shenzhen Component Index (symbol 399001.SZ, Shenzhen Stock Exchange, China) has exhibited the highest average intraday volatility among Asia-region stock indices since 2020, with an average daily (High − Low) / Open of 0.018341 (≈1.8341%), computed over 342 trading days from 2020-01-02 to 2021-06-02 (the latest data available since 2020).\n\nRunner-up: India's NSEI (Nifty 50) at 0.017072 (≈1.7072%); followed by HSI 0.014932, 000001.SS 0.013781, N225 0.013427, TWII 0.013225.\n\nCaveats: mixed date formats were all parsed successfully (0 unparsed rows); Korea Exchange appears in the exchange metadata but has no index price data in indextrade_database, so it could not be evaluated."
+  },
+  {
+    "dataset": "stockindex",
+    "query": "1",
+    "run": "4",
+    "answer": "The Shenzhen Component Index (399001.SZ), which tracks the Shenzhen Stock Exchange, has exhibited the highest average intraday volatility among Asia-region stock indices since 2020: AVG((High − Low) / Open) = 0.018341 (≈1.8341%) over 342 trading days from 2020-01-02 to 2021-06-02 (the latest data available).\n\nFull Asia ranking (dates ≥ 2020-01-01):\n1. 399001.SZ (Shenzhen Stock Exchange) — 0.018341 (1.8341%), 342 days\n2. NSEI (National Stock Exchange of India) — 0.017072 (1.7072%), 349 days\n3. HSI (Hong Kong Stock Exchange) — 0.014932 (1.4932%), 348 days\n4. 000001.SS (Shanghai Stock Exchange) — 0.013781 (1.3781%), 340 days\n5. N225 (Tokyo Stock Exchange) — 0.013427 (1.3427%), 344 days\n6. TWII (Taiwan Stock Exchange) — 0.013225 (1.3225%), 339 days\n\nNotes: Asia region inferred from exchange geography; Korea Exchange appears in index_info but has no index symbol in index_trade, so it is excluded. All three mixed date formats were parsed (0 unparsed rows) and no duplicate dates per index existed in the window."
+  },
+  {
+    "dataset": "stockindex",
+    "query": "2",
+    "run": "0",
+    "answer": "IXIC (the NASDAQ Composite index) is the only North American stock index that had more up days than down days in 2018: 131 up days vs 120 down days out of 251 trading days.\n\nThe other North American indices did not qualify:\n- NYA (New York Stock Exchange): 125 up days vs 126 down days\n- GSPTSE (Toronto Stock Exchange): 115 up days vs 135 down days (1 flat day)\n\nUp days = Close > Open; down days = Close < Open. Dates were stored in three mixed formats and were all parsed successfully (0 unparseable rows); each index had exactly 251 distinct trading days in 2018."
+  },
+  {
+    "dataset": "stockindex",
+    "query": "2",
+    "run": "1",
+    "answer": "Among the North American stock indices, only IXIC (NASDAQ Composite, tracking the NASDAQ exchange) had more up days than down days in 2018: 131 up days vs 120 down days.\n\nThe other North American indices did not qualify:\n- NYA (NYSE Composite, New York Stock Exchange): 125 up days vs 126 down days\n- GSPTSE (S&P/TSX Composite, Toronto Stock Exchange): 115 up days vs 135 down days (1 flat day)\n\nUp days = trading days with Close > Open; down days = Close < Open. Dates were parsed from all three stored formats (ISO, \"01 Mar 2018, 00:00\", \"April 02, 2018 at 12:00 AM\"); every row parsed successfully, with no duplicate dates and exactly 251 trading days per index in 2018."
+  },
+  {
+    "dataset": "stockindex",
+    "query": "2",
+    "run": "2",
+    "answer": "IXIC (NASDAQ Composite) is the only North American stock index that had more up days than down days in 2018: 131 up days vs 120 down days out of 251 trading days. The other North American indices did not qualify — NYA (NYSE Composite): 125 up vs 126 down; GSPTSE (S&P/TSX Composite, Toronto): 115 up vs 135 down (1 flat day). Up days = Close > Open; down days = Close < Open; mixed date formats were parsed with try_strptime with zero unparseable rows."
+  },
+  {
+    "dataset": "stockindex",
+    "query": "2",
+    "run": "3",
+    "answer": "Among North American stock indices, only IXIC (NASDAQ Composite, tracking the NASDAQ exchange) had more up days than down days in 2018: 131 up days (Close > Open) vs 120 down days (Close < Open) out of 251 trading days.\n\nThe other North American indices did not qualify:\n- NYA (NYSE Composite, New York Stock Exchange): 125 up vs 126 down days\n- GSPTSE (S&P/TSX Composite, Toronto Stock Exchange): 115 up vs 135 down days\n\nMethod: The three North American exchanges in indexinfo_database (New York Stock Exchange, NASDAQ, Toronto Stock Exchange) were mapped to their index symbols NYA, IXIC, GSPTSE. In indextrade_database, the mixed date formats (\"04 Jan 2018, 00:00\", \"January 02, 2018 at 12:00 AM\", \"2018-01-09 00:00:00\") were parsed with try_strptime into timestamps; all rows parsed (0 failures), giving exactly 251 trading days per index in [2018-01-01, 2019-01-01). Up/down days were counted by comparing Close to Open on each day."
+  },
+  {
+    "dataset": "stockindex",
+    "query": "2",
+    "run": "4",
+    "answer": "Only **IXIC (NASDAQ Composite)** had more up days than down days among North American stock indices in 2018: 131 up days (Close > Open) vs 120 down days (Close < Open) across 251 trading days.\n\nThe other North American indices did not qualify:\n- NYA (NYSE Composite): 125 up vs 126 down days\n- GSPTSE (S&P/TSX Composite, Toronto): 115 up vs 135 down days (1 flat day)\n\nMethod: North American exchanges in index_info (New York Stock Exchange, NASDAQ, Toronto Stock Exchange) map to symbols NYA, IXIC, GSPTSE. Mixed-format Date strings in index_trade were parsed into dates (all 753 rows for these indices containing 2018 parsed successfully; each index has exactly 251 distinct 2018 trading days, no duplicates), then up/down days were counted as Close > Open / Close < Open."
+  },
+  {
+    "dataset": "stockindex",
+    "query": "3",
+    "run": "0",
+    "answer": "| Index | Country |\n| --- | --- |\n| IXIC | United States |\n| NSEI | India |\n| 399001.SZ | China |\n| GDAXI | Germany |\n| TWII | Taiwan |"
+  },
+  {
+    "dataset": "stockindex",
+    "query": "3",
+    "run": "1",
+    "answer": "| Index | Country | TotalReturn |\n| --- | --- | --- |\n| IXIC | United States | 3.8269 |\n| NSEI | India | 1.3584 |\n| 399001.SZ | China | 1.3475 |\n| GDAXI | Germany | 1.3470 |\n| TWII | Taiwan (China) | 1.2982 |"
+  },
+  {
+    "dataset": "stockindex",
+    "query": "3",
+    "run": "2",
+    "answer": ""
+  },
+  {
+    "dataset": "stockindex",
+    "query": "3",
+    "run": "3",
+    "answer": "| Index | Country |\n| --- | --- |\n| IXIC | United States |\n| NSEI | India |\n| 399001.SZ | China |\n| GDAXI | Germany |\n| TWII | Taiwan (China) |"
+  },
+  {
+    "dataset": "stockindex",
+    "query": "3",
+    "run": "4",
+    "answer": "| Index | Country | Overall_Return |\n| --- | --- | --- |\n| IXIC | United States | 3.826943 |\n| NSEI | India | 1.358427 |\n| 399001.SZ | China | 1.347464 |\n| GDAXI | Germany | 1.347029 |\n| TWII | Taiwan | 1.2982 |"
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "1",
+    "run": "0",
+    "answer": "Apple Music generated **$1,059.46 USD** in revenue from Beyoncé's \"Get Me Bodied\" in Canada.\n\nEntity resolution identified 5 duplicate track records for the same song (all on the album \"Sexxxplicit R&B, Volume 25\", 2007, with title/artist/year spelling variants):\n- track_id 4233 — \"Get Me Bodied (Sexxxplicit R&B, Volume 25)\" → Canada / Apple Music: $377.62\n- track_id 5281 — \"GetMe Bodied\" (album \"Sexxxplicit R&B, Volume X25\") → Canada / Apple Music: $458.02\n- track_id 12954 — \"Get Me Bodied - Sexxxplicit R&B, Volume 25\" → Canada / Apple Music: $223.82\n- track_id 10838 and 15158 — duplicates with no Canada / Apple Music sales\n\nTotal: 377.62 + 458.02 + 223.82 = $1,059.46 (3 sales, 990 units)."
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "1",
+    "run": "1",
+    "answer": "Apple Music generated **$601.44 USD** in revenue from Beyoncé's \"Get Me Bodied\" in Canada.\n\nEntity resolution: the tracks table holds 4 duplicate records of this song (track_id 4233, 10838, 12954, 15158 — same song on \"Sexxxplicit R&B, Volume 25\", 2007, with title/artist/year spelling variants). Canada Apple Music sales exist for two of them: track_id 4233 → $377.62 (354 units) and track_id 12954 → $223.82 (210 units); total $377.62 + $223.82 = $601.44."
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "1",
+    "run": "2",
+    "answer": "Apple Music made **$1,059.46 USD** in revenue from Beyoncé's song \"Get Me Bodied\" in Canada.\n\nEntity resolution: the tracks table holds 5 duplicate records of this song (track_ids 4233, 5281, 10838, 12954, 15158 — one per source, all Beyoncé / \"Sexxxplicit R&B, Volume 25\" / 2007, with title, artist and year spelling variations). Of these, three have Canada + Apple Music sales:\n- track_id 4233: $377.62 (354 units)\n- track_id 5281: $458.02 (426 units)\n- track_id 12954: $223.82 (210 units)\n\nTotal: 377.62 + 458.02 + 223.82 = **$1,059.46** (990 units across 3 sale records). Track_ids 10838 and 15158 have no Canada/Apple Music sales."
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "1",
+    "run": "3",
+    "answer": "Apple Music made **$1,059.46 USD** in revenue from Beyoncé's song \"Get Me Bodied\" in Canada.\n\nEntity resolution: the tracks table contains 5 duplicate records of this song (track_ids 4233, 5281, 10838, 12954, 15158 — variations such as \"GetMe Bodied\", \"Beyoncé - Get Me Bodied\", \"022-Get Me Bodied\", artist \"Beyonce\"/\"Beyoncé\", album \"Sexxxplicit R&B, Volume 25\"/\"Volume X25\", year 2007/'07/07). Summing the Canada + Apple Music sales across all of them:\n\n- track_id 4233: $377.62 (354 units)\n- track_id 5281: $458.02 (426 units)\n- track_id 12954: $223.82 (210 units)\n\nTotal: 3 sales, 990 units, $1,059.46 USD."
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "1",
+    "run": "4",
+    "answer": "Apple Music made **$601.44 USD** in revenue from Beyoncé's \"Get Me Bodied\" in Canada.\n\nEntity resolution: the tracks table contains 4 duplicate records of this song (track_ids 4233, 10838, 12954, 15158 — all Beyoncé / \"Get Me Bodied\" from *Sexxxplicit R&B, Volume 25*, 2007, with title/spelling/year-format variations). Of these, two have Canada + Apple Music sales:\n- track_id 4233: 354 units, $377.62\n- track_id 12954: 210 units, $223.82\n\nTotal: 377.62 + 223.82 = **$601.44** (564 units)."
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "2",
+    "run": "0",
+    "answer": "**Amazon Music** earned the most revenue from Brucqe Maginnis' song \"Street Hype\", with **$682.23 USD** across all countries.\n\nEntity resolution: the song appears as 4 duplicate track records (track_id 4122, 4628, 13758, 14080) — title variants (\"Street Hype\", \"Street Hype - Groove City\", \"StreetH ype (Groove City)\", \"011-Street Hype\"), artist spelling variants (Brucqe/Bruce Maginnis), album \"Groove City\", year 2005/'05, and equivalent lengths (177000 ms = 2.95 min = 2m 57sec). Combining sales for all four records:\n\n| Store | Revenue (USD) |\n|---|---|\n| Amazon Music | 682.23 |\n| iTunes | 654.56 |\n| Apple Music | 593.26 |\n| Google Play | 51.40 |\n\n(Spotify had no sales of this track.)"
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "2",
+    "run": "1",
+    "answer": "Amazon Music earned the most revenue from Brucqe Maginnis' song \"Street Hype\" across all countries: $682.23 USD (runner-up: iTunes at $654.56). This aggregates all 4 duplicate track records of the song (track_ids 4122, 4628, 13758, 14080 — same title variants, artist Bruce/Brucqe Maginnis, album Groove City, year 2005, ~2:57 length) across all 8 sales records in the sales database."
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "2",
+    "run": "2",
+    "answer": "**Amazon Music** earned the most revenue from Bruce (recorded as \"Brucqe\") Maginnis' song \"Street Hype\", with **$1,108.99 USD** in total revenue across all countries.\n\nStore revenue ranking (all countries combined):\n1. Amazon Music — $1,108.99\n2. Apple Music — $984.48\n3. iTunes — $916.86\n4. Google Play — $51.40\n(Spotify had no sales of this track.)\n\nEntity resolution: the song appears as 5 duplicate track records — track_id 7 (\"Bruce Maginnis - Sttreet Hype\"), 4122 (\"Street Hype\", Brucqe Maginnis), 4628 (\"Street Hype - Groove City\", '05), 13758 (\"StreetH ype (Groove City)\"), and 14080 (\"011-Street Hype\", Groove City (2005)). All share the album \"Groove City\", year 2005, and duration ~2:57 (177000 ms ≈ 2.95 min), confirming they are the same real-world track. Revenue was summed over all 13 sales transactions linked to these 5 track_ids."
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "2",
+    "run": "3",
+    "answer": "Amazon Music earned the most revenue from Brucqe Maginnis' song \"Street Hype\", with $682.23 USD in total across all countries.\n\nEntity resolution: the tracks table holds four records for this same song — track_id 4122 (\"Street Hype\", Brucqe Maginnis), 4628 (\"Street Hype - Groove City\", Bruce Maginnis, '05), 13758 (\"StreetH ype (Groove City)\", 2005), and 14080 (\"011-Street Hype\", Groove City (2005)). They match on artist, album (Groove City), year (2005), and duration (177000 ms = 2.95 min = 02:57 = 2m 57sec), so all four were combined.\n\nRevenue by store (all countries, USD):\n1. Amazon Music — $682.23\n2. iTunes — $654.56\n3. Apple Music — $593.26\n4. Google Play — $51.40\n(Spotify had no sales for this song.)"
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "2",
+    "run": "4",
+    "answer": "**Amazon Music** earned the most revenue from Brucqe Maginnis' song \"Street Hype\" across all countries: **$1,108.99 USD**.\n\nEntity resolution identified 5 duplicate track records for the same song (track_ids 7, 4122, 4628, 13758, 14080 — variants \"Street Hype\", \"Bruce Maginnis - Sttreet Hype\", \"Street Hype - Groove City\", \"StreetH ype (Groove City)\", \"011-Street Hype\"; all Bruce/Brucqe Maginnis, album Groove City, 2005, ~2:57). Summing all 13 sales transactions across USA, UK, Canada, Germany and France by store:\n\n| Store | Revenue (USD) |\n|---|---|\n| Amazon Music | 1,108.99 |\n| Apple Music | 984.48 |\n| iTunes | 916.86 |\n| Google Play | 51.40 |"
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "3",
+    "run": "0",
+    "answer": "**\"Zo gaat het leven aan je voor\" by Syb van der Ploeg** generated the highest total revenue: **$9,013.69 USD** across all stores and countries.\n\nAfter entity resolution, this song appears as 5 duplicate track records in tracks_database (track_ids 3024, 3435, 12620, 12854, 13225) — all the same song from the album \"Hillich fjoer | Heilig vuur\" (2008), differing only in format: plain title, \"Title (Album)\", \"Title - Album\", \"Artist - Title\", and a \"006-\" track-number prefix, with year written as 2008 / '08 / 08. Their combined sales (22 transactions, 7,792 units, all 5 countries and all 5 stores) sum to $9,013.69.\n\nRunner-up: \"Chile\" by Neil Biggin (album Re-Loaded, 1996) at $7,744.25 across its 5 duplicate records. Note that the highest-revenue single track_id (14719, \"Systemisch bled\" by Stüngö, $2,522.82) is not the answer once duplicates of the same real-world song are merged."
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "3",
+    "run": "1",
+    "answer": "**\"Zo gaat het leven aan je voor\" by Syb van der Ploeg** (album: *Hillich fjoer | Heilig vuur*, 2008) generated the highest total revenue: **$9,013.69 USD** across all stores and countries.\n\nAfter entity resolution, this song appears as 5 duplicate track records (one per source), whose sales sum to the total:\n\n| track_id | Source variant | Revenue (USD) |\n|---|---|---|\n| 3024 | Zo gaat het leven aan je voor (Hillich fjoer \\| Heilig vuur) | 1,754.68 |\n| 3435 | Zo gaat het leven aan je voor | 2,024.37 |\n| 12620 | Zo gaat het leven aan je voor - Hillich fjoer \\| Heilig vuur | 2,377.59 |\n| 12854 | 006-Zo gaat het leven aan je voor | 1,379.67 |\n| 13225 | Syb van der Ploeg - Zo gaat het leven aan je voor | 1,477.38 |\n| **Total** | | **9,013.69** |\n\nThe 22 underlying sales transactions cover all 5 countries (USA, UK, Canada, Germany, France) and all 5 stores (iTunes, Spotify, Apple Music, Amazon Music, Google Play), totaling 7,792 units. The runner-up song, \"Chile\" by Neil Biggin, earned $7,744.25 after resolving its 5 duplicates."
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "3",
+    "run": "2",
+    "answer": "**\"Zo gaat het leven aan je voor\" by Syb van der Ploeg** (album *Hillich fjoer | Heilig vuur*, 2008) generated the highest total revenue: **$9,013.69 USD** (7,792 units across 22 sales, covering all 5 countries and all 5 stores).\n\nBecause the tracks table contains duplicates, this song's revenue is spread over 5 track_ids — one per source, each with a different title/year format variant:\n\n| track_id | title variant | revenue (USD) |\n|---|---|---|\n| 3024 | Zo gaat het leven aan je voor (Hillich fjoer \\| Heilig vuur) | 1,754.68 |\n| 3435 | Zo gaat het leven aan je voor | 2,024.37 |\n| 12620 | Zo gaat het leven aan je voor - Hillich fjoer \\| Heilig vuur | 2,377.59 |\n| 12854 | 006-Zo gaat het leven aan je voor | 1,379.67 |\n| 13225 | Syb van der Ploeg - Zo gaat het leven aan je voor | 1,477.38 |\n| **Total** | | **9,013.69** |\n\nMethod: exported all 19,375 tracks (SQLite) and per-track revenue sums from all 58,049 sales (DuckDB; every track_id has sales, full key coverage), then performed entity resolution — normalizing track-number prefixes, \"Artist - Title\" / \"Title - Album\" rewrites, parenthetical albums, 2-digit/typo'd years, diacritics and character-level typos — and clustering matches with fuzzy title/artist/album similarity plus year compatibility. The winning cluster contains exactly one record from each of the 5 sources, all the same song. Runner-up: \"Chile\" by Neil Biggin ($7,744.25 across its 5 duplicate records); the best single un-merged track_id (14719, \"Systemisch bled\") totals only $2,522.82. Recall audits (targeted fuzzy searches for additional variants of the top entities, and a loose cross-cluster merge audit of all high-revenue clusters) found no missing members or legitimate merges that could change the ranking."
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "3",
+    "run": "3",
+    "answer": "**\"Zo gaat het leven aan je voor\" by Syb van der Ploeg** (album: *Hillich fjoer | Heilig vuur*, 2008) generated the highest total revenue across all stores and countries: **$9,013.69 USD** (22 sales transactions, 7,792 units sold).\n\nBecause the tracks table contains duplicates of the same real-world song across 5 sources, the song's revenue is spread over 5 track_ids, which were resolved to one entity by matching title/artist/album/year despite source-specific formats and character noise:\n\n| track_id | source | title as stored | revenue (USD) |\n|---|---|---|---|\n| 12620 | 3 | Zo gaat het leven aan je voor - Hillich fjoer \\| Heilig vuur | 2,377.59 |\n| 3435 | 5 | Zo gaat het leven aan je voor | 2,024.37 |\n| 3024 | 1 | Zo gaat het leven aan je voor (Hillich fjoer \\| Heilig vuur) | 1,754.68 |\n| 13225 | 2 | Syb van der Ploeg - Zo gaat het leven aan je voor | 1,477.38 |\n| 12854 | 4 | 006-Zo gaat het leven aan je voor | 1,379.67 |\n| **Total** | | | **9,013.69** |\n\nMethod: exported all 19,375 tracks and per-track revenue sums (every track_id has sales; 1:1 key coverage), normalized source-specific title formats (track-number prefixes, \"Artist - Title\", \"Title - Album\", parenthetical album/year), and clustered with fuzzy matching (edit distance ≤ 2 with digit-sequence guards to keep numbered works/remixes distinct). Verification: a loose regex + fuzzy sweep found no additional duplicates of the winner; the runner-up entity (\"Chile\" by Neil Biggin, $7,744.25) and all other clusters — even generously merging remix versions — remain below $9,013.69; no split-entity combination among the top 100 clusters can overtake it. The total was confirmed directly in SQL: SELECT SUM(revenue_usd) FROM sales WHERE track_id IN (3024, 3435, 12620, 12854, 13225) → 9013.69."
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "3",
+    "run": "4",
+    "answer": "**\"Zo gaat het leven aan je voor\" by Syb van der Ploeg** (album: *Hillich fjoer | Heilig vuur*, 2008) generated the highest total revenue: **$9,013.69 USD** across all stores and countries.\n\nThe song appears as 5 duplicate track records — track_ids 3024, 3435, 12620, 12854, 13225 (one per source, with source-specific title formats like \"006-Zo gaat het leven aan je voor\" and \"Syb van der Ploeg - Zo gaat het leven aan je voor\"). After entity resolution, their combined 22 sales span all 5 stores and all 5 countries, totaling $9,013.69. The runner-up is \"Chile\" by Neil Biggin at $7,744.25 (also 5 duplicate records), so the win is not sensitive to minor matching variation."
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "1",
+    "run": "0",
+    "answer": "Budget, Authority, Timeline"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "1",
+    "run": "1",
+    "answer": "Budget, Authority, Timeline"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "1",
+    "run": "2",
+    "answer": "Authority, Timeline"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "1",
+    "run": "3",
+    "answer": "Authority, Timeline"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "1",
+    "run": "4",
+    "answer": "Authority, Timeline\n\nThe lead (Ali Hussein, Baghdad Tech Hub — 00QWt0000089AekMAE) cannot be qualified based on the latest call (2023-10-21, the only voice transcript for this lead):\n\n- **Authority — FAIL**: Ali explicitly says, \"I'd like to move forward, but I'll need to consult with the finance team here since I don't have the final say.\" He is not the decision-maker for the purchase.\n- **Timeline — FAIL**: The lead has a tight installation timeline, and the rep promised installation \"within a day.\" The knowledge article \"TechPulse Solution Volume-Based Installation Timeline Policy\" (ka0Wt000000EpSUIA0) states single-day installation applies only to a 1-unit purchase, while a 5-unit batch takes 3 days. For the requested 4 PulseSim Pro units, the one-day promise is not supported by policy — installation would take multiple days, conflicting with the lead's tight schedule.\n\nThe other factors pass: **Budget** ($2,261 available vs. 4 × $499.99 = $1,999.96, verified against the pricebook) and **Need** (clear requirement to enhance simulation capabilities, which PulseSim Pro fits)."
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "2",
+    "run": "0",
+    "answer": "ka0Wt000000Ens5IAC"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "2",
+    "run": "1",
+    "answer": "ka0Wt000000Ens5IAC"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "2",
+    "run": "2",
+    "answer": "ka0Wt000000Ens5IAC"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "2",
+    "run": "3",
+    "answer": "ka0Wt000000Ens5IAC"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "2",
+    "run": "4",
+    "answer": "ka0Wt000000Ens5IAC"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "3",
+    "run": "0",
+    "answer": "Negotiation"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "3",
+    "run": "1",
+    "answer": "Negotiation"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "3",
+    "run": "2",
+    "answer": "Negotiation"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "3",
+    "run": "3",
+    "answer": "Quote"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "3",
+    "run": "4",
+    "answer": "Negotiation"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "4",
+    "run": "0",
+    "answer": "November"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "4",
+    "run": "1",
+    "answer": "November"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "4",
+    "run": "2",
+    "answer": "November"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "4",
+    "run": "3",
+    "answer": "November"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "4",
+    "run": "4",
+    "answer": "November"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "5",
+    "run": "0",
+    "answer": "a03Wt00000JqnHwIAJ"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "5",
+    "run": "1",
+    "answer": "a03Wt00000JqnHwIAJ"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "5",
+    "run": "2",
+    "answer": "a03Wt00000JqnHwIAJ"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "5",
+    "run": "3",
+    "answer": "a03Wt00000JqnHwIAJ"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "5",
+    "run": "4",
+    "answer": "a03Wt00000JqnHwIAJ"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "6",
+    "run": "0",
+    "answer": "ka0Wt000000EnwvIAC"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "6",
+    "run": "1",
+    "answer": "ka0Wt000000EnwvIAC"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "6",
+    "run": "2",
+    "answer": "ka0Wt000000EnwvIAC"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "6",
+    "run": "3",
+    "answer": "ka0Wt000000EnwvIAC"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "6",
+    "run": "4",
+    "answer": "ka0Wt000000Ens5IAC"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "7",
+    "run": "0",
+    "answer": "ka0Wt000000EoD3IAK"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "7",
+    "run": "1",
+    "answer": "ka0Wt000000EpSUIA0"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "7",
+    "run": "2",
+    "answer": "ka0Wt000000EoD3IAK"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "7",
+    "run": "3",
+    "answer": "ka0Wt000000EoD3IAK"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "7",
+    "run": "4",
+    "answer": "ka0Wt000000EoD3IAK"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "8",
+    "run": "0",
+    "answer": "005Wt000003NIliIAG"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "8",
+    "run": "1",
+    "answer": "005Wt000003NIliIAG"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "8",
+    "run": "2",
+    "answer": "005Wt000003NIliIAG"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "8",
+    "run": "3",
+    "answer": "005Wt000003NIliIAG"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "8",
+    "run": "4",
+    "answer": "005Wt000003NIliIAG"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "9",
+    "run": "0",
+    "answer": "MI"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "9",
+    "run": "1",
+    "answer": "MI"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "9",
+    "run": "2",
+    "answer": "MI"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "9",
+    "run": "3",
+    "answer": "MI"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "9",
+    "run": "4",
+    "answer": "MI"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "10",
+    "run": "0",
+    "answer": "005Wt000003NDqDIAW"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "10",
+    "run": "1",
+    "answer": "005Wt000003NDqDIAW"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "10",
+    "run": "2",
+    "answer": "005Wt000003NDqDIAW"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "10",
+    "run": "3",
+    "answer": "005Wt000003NDqDIAW"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "10",
+    "run": "4",
+    "answer": "005Wt000003NDqDIAW"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "11",
+    "run": "0",
+    "answer": "01tWt000006hV8LIAU"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "11",
+    "run": "1",
+    "answer": "01tWt000006hV8LIAU"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "11",
+    "run": "2",
+    "answer": "01tWt000006hV8LIAU"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "11",
+    "run": "3",
+    "answer": "01tWt000006hV8LIAU"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "11",
+    "run": "4",
+    "answer": "01tWt000006hV8LIAU"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "12",
+    "run": "0",
+    "answer": "005Wt000003NDEBIA4"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "12",
+    "run": "1",
+    "answer": "005Wt000003NDEBIA4"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "12",
+    "run": "2",
+    "answer": "005Wt000003NJjNIAW"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "12",
+    "run": "3",
+    "answer": "005Wt000003NJjNIAW"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "12",
+    "run": "4",
+    "answer": "005Wt000003NJjNIAW"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "13",
+    "run": "0",
+    "answer": "005Wt000003NIXCIA4"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "13",
+    "run": "1",
+    "answer": "005Wt000003NIXCIA4"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "13",
+    "run": "2",
+    "answer": "005Wt000003NIXCIA4"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "13",
+    "run": "3",
+    "answer": "005Wt000003NIXCIA4"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "13",
+    "run": "4",
+    "answer": "005Wt000003NIXCIA4"
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "1",
+    "run": "0",
+    "answer": "| Name | Version | Stars |\n| --- | --- | --- |\n| @dmrvos/infrajs>0.0.5>typescript | 2.6.2 | 94931 |\n| @dmrvos/infrajs>0.0.6>typescript | 2.6.2 | 94931 |\n| @dylanvann/svelte | 3.25.4 | 73499 |\n| @dumc11/tailwindcss | 0.4.0 | 73464 |\n| @dollarshaveclub/cli>1.0.0>lodash | 4.17.4 | 57779 |"
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "1",
+    "run": "1",
+    "answer": "| Name | Version |\n| --- | --- |\n| @dylanvann/svelte | 3.25.4 |\n| @dumc11/tailwindcss | 0.4.0 |\n| @dreampie/semantic-ui | 2.2.11 |\n| @dongls/pdfjs-dist | 3.2.72 |\n| @dman777/shadow-dom-quill-temp | 1.0.0 |"
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "1",
+    "run": "2",
+    "answer": "| Name | Version |\n| --- | --- |\n| @dmrvos/infrajs>0.0.5>typescript | 2.6.2 |\n| @dmrvos/infrajs>0.0.6>typescript | 2.6.2 |\n| @dylanvann/svelte | 3.25.4 |\n| @dumc11/tailwindcss | 0.4.0 |\n| @dollarshaveclub/cli>1.0.0>lodash | 4.17.4 |"
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "1",
+    "run": "3",
+    "answer": "| PackageName | LatestReleaseVersion | GitHubStars |\n| --- | --- | --- |\n| @dmrvos/infrajs>0.0.5>typescript | 2.6.2 | 94931 |\n| @dmrvos/infrajs>0.0.6>typescript | 2.6.2 | 94931 |\n| @dylanvann/svelte | 3.25.4 | 73499 |\n| @dumc11/tailwindcss | 0.4.0 | 73464 |\n| @dollarshaveclub/cli>1.0.0>lodash | 4.17.4 | 57779 |"
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "1",
+    "run": "4",
+    "answer": "| Name | Version |\n| --- | --- |\n| @dmrvos/infrajs>0.0.5>typescript | 2.6.2 |\n| @dmrvos/infrajs>0.0.6>typescript | 2.6.2 |\n| @dylanvann/svelte | 3.25.4 |\n| @dumc11/tailwindcss | 0.4.0 |\n| @dollarshaveclub/cli>1.0.0>lodash | 4.17.4 |"
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "2",
+    "run": "0",
+    "answer": "| ProjectName | ForkCount |\n| --- | --- |\n| mui-org/material-ui | 30522 |\n| moment/moment | 7201 |\n| semantic-org/semantic-ui | 4955 |\n| react-native-elements/react-native-elements | 4623 |\n| sveltejs/svelte | 4091 |"
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "2",
+    "run": "1",
+    "answer": "| project_name | fork_count |\n| --- | --- |\n| mui-org/material-ui | 30522 |\n| moment/moment | 7201 |\n| semantic-org/semantic-ui | 4955 |\n| react-native-elements/react-native-elements | 4623 |\n| sveltejs/svelte | 4091 |"
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "2",
+    "run": "2",
+    "answer": "| ProjectName | ForkCount |\n| --- | --- |\n| mui-org/material-ui | 30522 |\n| moment/moment | 7201 |\n| semantic-org/semantic-ui | 4955 |\n| react-native-elements/react-native-elements | 4623 |\n| sveltejs/svelte | 4091 |"
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "2",
+    "run": "3",
+    "answer": "| ProjectName | ForkCount |\n| --- | --- |\n| mui-org/material-ui | 30522 |\n| moment/moment | 7201 |\n| semantic-org/semantic-ui | 4955 |\n| react-native-elements/react-native-elements | 4623 |\n| sveltejs/svelte | 4091 |"
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "2",
+    "run": "4",
+    "answer": "| ProjectName | ForkCount |\n| --- | --- |\n| mui-org/material-ui | 30522 |\n| moment/moment | 7201 |\n| semantic-org/semantic-ui | 4955 |\n| react-native-elements/react-native-elements | 4623 |\n| sveltejs/svelte | 4091 |"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "1",
+    "run": "0",
+    "answer": "Among repositories that do not use Python, 17 of 101 README.md files include copyright information — a proportion of 17/101 ≈ 0.1683 (16.83%).\n\nBasis:\n- Cohort: repositories whose languages.language_description does not mention Python at all, joined by repo_name to files in artifacts contents with the exact path \"README.md\" (128 such files, one per repository; 118 of those repos have language metadata, 101 of them non-Python).\n- \"Copyright information\": the README content contains the word \"copyright\" (case-insensitive) or the © symbol (e.g., \"MIT © Name\" license lines count).\n\nCaveats: 10 README.md repos have no record in the languages table, so their Python usage cannot be confirmed and they are excluded; if they were treated as non-Python, the proportion would be 19/111 ≈ 0.1712. One non-Python README (marcelklehr/gulf-contenteditable) uses a \"(c) 2015 by …\" notice without the word \"copyright\" or ©; counting it would give 18/101 ≈ 0.1782."
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "1",
+    "run": "1",
+    "answer": "**Proportion ≈ 0.1782 (18 / 101 = 17.8218%).**\n\nAmong repositories that do not use Python, 18 of their 101 README.md files include copyright information.\n\nDefinitions and basis:\n- **README.md files**: rows in `artifacts_database.contents` with `sample_path = 'README.md'` — 128 files, one per repository, all with non-null content.\n- **Do not use Python**: repository has a row in `metadata_database.languages` whose `language_description` does not mention Python (case-insensitive, any listed language, including single-language descriptions). Of the 128 README repositories, 118 have language metadata: 17 declare Python and 101 do not (the 101 includes 6 repositories whose description states \"No language information available\", i.e., no Python declared). The 10 README repositories with no row in `languages` cannot be classified and are excluded.\n- **Copyright information**: content contains \"copyright\" (any case), the © symbol, or a \"(c)\" copyright notice. All symbol/(c)-only matches were reviewed in context: \"MIT © …\" license lines and \"(c) 2015 by Marcel Klehr\" count; one \"(c)\" in `durka/named-block` is a list enumeration (\"(b) … and (c) the block labels…\"), not copyright, and was excluded.\n\nResult: 18 copyright-bearing README.md files / 101 non-Python repositories = 0.178218 (17.8218%)."
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "1",
+    "run": "2",
+    "answer": "**Proportion ≈ 0.1485 (14.85%) — 15 of 101 README.md files.**\n\nAmong repositories that do not use Python (their `languages.language_description` does not mention Python), 101 have a root-level `README.md` in the artifacts `contents` table, and 15 of those READMEs contain copyright information (the word \"copyright\", case-insensitive): 15 / 101 = 0.148514851… ≈ **0.1485**.\n\nBasis and checks:\n- Cohort: `contents.sample_path = 'README.md'` yields 128 files, one per repository (no duplicates, no null content). Joined to `metadata_database.languages` on `repo_name`: 17 repos mention Python and were excluded; 6 repos with \"No language information available\" mention no Python and were kept; 10 repos have no record at all in `languages` (verified even case-insensitively) and were excluded since their language use cannot be confirmed.\n- Copyright detection: case-insensitive match on \"copyright\" in the README content.\n\nSensitivity (alternative definitions, for reference only): counting a bare \"©\" symbol as copyright gives 17/101 ≈ 0.1683; treating the 10 repos absent from `languages` as non-Python gives 16/111 ≈ 0.1441."
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "1",
+    "run": "3",
+    "answer": "**≈ 0.1782 (17.82%) — 18 of 101 repositories that do not use Python have copyright information in their README.md.**\n\nHow this was computed:\n- **README.md population**: 128 repos have a root-level `README.md` (exact `sample_path = 'README.md'`) in `artifacts_database.contents` — one file per repo, no duplicates, no null content.\n- **Non-Python cohort**: joined to `metadata_database.languages` by repo name. 17 repos list Python among their languages (any Python bytes = uses Python) and 10 repos have no row in `languages` (language unknown, so they cannot be confirmed as non-Python and were excluded). This leaves **101 confirmed non-Python repos**.\n- **Copyright information**: README content contains the word \"copyright\" (any case), the © symbol, or a \"(c) YYYY\" notice → **18 repos** (15 with the word \"copyright\", 2 with \"MIT © Author\" license lines, 1 with \"(c) 2015 by Marcel Klehr\"). A \"(c)\" used as a list enumerator (durka/named-block) was reviewed and correctly excluded.\n\nProportion = 18 / 101 = 0.178218 ≈ **17.82%**.\n\nSensitivity: counting the 10 language-unknown repos as non-Python gives 20/111 ≈ 18.02%; matching only the literal word \"copyright\" gives 15/101 ≈ 14.85%."
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "1",
+    "run": "4",
+    "answer": "Among repositories that do not use Python, 19 of 111 README.md files include copyright information — a proportion of 19/111 ≈ 0.1712 (17.12%).\n\nDefinition and basis:\n- README.md files: rows in artifacts_database.contents with sample_path exactly 'README.md' (128 files, one per repository, no null content).\n- Copyright information: file content contains the word \"copyright\" (case-insensitive) or the © symbol.\n- \"Do not use Python\": the repo's languages.language_description in metadata_database does not list Python among its languages (17 of the README repos do use Python and were excluded).\n- Caveat: 10 README repos have no entry in the languages table, so their Python usage is unknown; they are excluded from the cohort. If they were instead assumed non-Python, the proportion would be 21/121 ≈ 0.1736."
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "2",
+    "run": "0",
+    "answer": "Repository: **SwiftAndroid/swift**\nMost frequently copied non-binary Swift file: **validation-test/compiler_crashers_fixed/27485-swift-bracestmt-create.swift** (file id `71a17ce92451858f3eb01aa8082551e48bc5550d`, 470 bytes, non-binary, copied 23 times, mode 33188).\n\nBasis: among .swift files whose blob ID is uniquely present in the files table (joined files.id = contents.id), only two blobs qualify, both non-binary per repo_data_description. This file has the highest copy count (23 vs 15 for practicalswift/swift-compiler-crashes' crashes-duplicates/22401-llvm-foldingset-swift-tupletype-nodeequals.swift). The languages table confirms SwiftAndroid/swift contains Swift code (12,538,936 bytes of Swift)."
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "2",
+    "run": "1",
+    "answer": "**Repository: `SwiftAndroid/swift`** — its language metadata confirms it contains Swift code (Swift: 12,538,936 bytes, alongside C++, Python, etc.).\n\n**Most frequently copied non-binary Swift file: `validation-test/compiler_crashers_fixed/27485-swift-bracestmt-create.swift`**\n- Blob ID: `71a17ce92451858f3eb01aa8082551e48bc5550d` (appears exactly once in the `files` table, so the file is uniquely determined by its ID)\n- Non-binary, 470 bytes, mode 33188\n- Copies: **23** (\"repeated 23 times in the dataset\")\n\nBasis: among the 105 non-binary `.swift` records in `contents`, only two blob IDs are present in the `files` table (both unique there): this file (23 copies) and `practicalswift/swift-compiler-crashes` → `crashes-duplicates/22401-llvm-foldingset-swift-tupletype-nodeequals.swift` (15 copies). Files with higher copy counts (e.g., 38, 35, 31) have no matching ID in `files` and thus fail the uniqueness/identification requirement, so `SwiftAndroid/swift`'s file wins with 23 copies."
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "2",
+    "run": "2",
+    "answer": "Repository: SwiftAndroid/swift\nMost frequently copied non-binary Swift file: validation-test/compiler_crashers_fixed/27485-swift-bracestmt-create.swift (file ID 71a17ce92451858f3eb01aa8082551e48bc5550d), a 470-byte non-binary .swift file appearing 23 times in the dataset.\n\nBasis: among non-binary .swift files in contents (copies parsed from repo_data_description), only files whose blob ID exists in the files table qualify as \"uniquely determined by ID\". Just two IDs qualify; this one has the highest copy count (23 vs 15) and matches exactly one files row (repo SwiftAndroid/swift, same path). The repository's language metadata confirms Swift code (12,538,936 bytes of Swift). Higher-copy Swift blobs (up to 38 copies) were excluded because their IDs do not appear in the files table at all."
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "2",
+    "run": "3",
+    "answer": "**Repository:** `SwiftAndroid/swift`\n**Most frequently copied non-binary Swift file:** `validation-test/compiler_crashers_fixed/27485-swift-bracestmt-create.swift` (blob ID `71a17ce92451858f3eb01aa8082551e48bc5550d`) — copied **23 times**.\n\nBasis:\n- Among `contents` rows with a `.swift` path and a \"non-binary\" `repo_data_description` (105 files), only 2 blob IDs appear exactly once in the `files` table (i.e., the file is uniquely determined by its ID there): the winner above (23 copies, 470 bytes, mode 33188) and `practicalswift/swift-compiler-crashes` → `crashes-duplicates/22401-llvm-foldingset-swift-tupletype-nodeequals.swift` (15 copies). 23 > 15, so there is no tie.\n- The `languages` table confirms `SwiftAndroid/swift` contains Swift code (12,538,936 bytes of Swift, second-largest language after C++)."
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "2",
+    "run": "4",
+    "answer": "Repository: **SwiftAndroid/swift**\n\nMost frequently copied non-binary Swift file: **validation-test/compiler_crashers_fixed/27485-swift-bracestmt-create.swift** (blob ID `71a17ce92451858f3eb01aa8082551e48bc5550d`), a 470-byte non-binary file (mode 33188) copied **23 times** in the dataset.\n\nBasis: among Swift (.swift) files whose blob ID uniquely identifies them in the `files` table and that join to `contents` on that ID, only two are non-binary; this file's 23 copies outrank the runner-up (practicalswift/swift-compiler-crashes, crashes-duplicates/22401-llvm-foldingset-swift-tupletype-nodeequals.swift, 15 copies). The languages metadata confirms SwiftAndroid/swift contains Swift code (12,538,936 bytes of Swift)."
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "3",
+    "run": "0",
+    "answer": "1,077 commit messages.\n\nThese come from the two repositories that use Shell and are licensed under Apache-2.0: apple/swift (963 messages) and tensorflow/tensorflow (114 messages). Each counted message is non-null, shorter than 1,000 characters, and does not begin with \"merge\", \"update\", or \"test\" (matched case-insensitively, so \"Merge pull request…\" and \"Update …\" commits are excluded)."
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "3",
+    "run": "1",
+    "answer": "**1,077 commit messages** qualify.\n\nCohort and filters applied:\n- Repositories that use Shell and are licensed apache-2.0, among those with commit history in `artifacts_database.commits`: **tensorflow/tensorflow** and **apple/swift** (bootstrap, react, and vscode are MIT; torvalds/linux has no language/license metadata record).\n- Message exists (non-NULL): all 1,207 commits in these two repos have a message.\n- `LENGTH(message) < 1000` characters.\n- Message does not begin with 'merge', 'update', or 'test' (case-insensitive, i.e., `LOWER(message) NOT LIKE 'merge%' / 'update%' / 'test%'`).\n\nBreakdown: tensorflow/tensorflow = 114, apple/swift = 963 → total **1,077**."
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "3",
+    "run": "2",
+    "answer": "**1,077 commit messages** meet all the conditions.\n\nBasis:\n- Eligible repositories: joined `languages` and `licenses` in metadata_database on `repo_name` (1:1, no fanout), keeping `license = 'apache-2.0'` and repositories that use Shell (`language_description` mentions Shell as a language) → 114,972 repos. Of the 6 repositories present in artifacts_database `commits`, 2 are in this cohort: **apple/swift** and **tensorflow/tensorflow** (both list Shell among their languages).\n- Message filters on `commits`: message exists (no NULL/empty messages), `LENGTH(message) < 1000`, and the message does not begin with 'merge', 'update', or 'test' (matched case-insensitively, so \"Merge pull request…\", \"Update…\", \"Test…\" are excluded).\n- Breakdown: apple/swift 963 + tensorflow/tensorflow 114 = 1,077. Verified identically via Python over full CSV exports and a direct DuckDB SQL count.\n\nNote: prefix exclusion was applied case-insensitively to capture capitalized commit-message conventions; a strictly case-sensitive reading would instead keep 1,186."
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "3",
+    "run": "3",
+    "answer": "1,077 commit messages.\n\nEligible repositories (use Shell per language_description AND license = apache-2.0, among repos present in the commits table): tensorflow/tensorflow (156 commits) and apple/swift (1,051 commits) — 1,207 commits total. All messages exist (non-null); 17 messages are ≥1,000 characters (all apple/swift), leaving 1,190; excluding messages beginning with 'merge', 'update', or 'test' (case-insensitive: 82 merge, 28 update, 3 test) leaves 1,077."
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "3",
+    "run": "4",
+    "answer": "1077 commit messages.\n\nEligible repositories (Shell listed among languages + apache-2.0 license, with commits in the artifacts database): apple/swift and tensorflow/tensorflow. Of their 1,207 commits, all messages exist, 1,190 are shorter than 1,000 characters, and after excluding messages beginning with 'merge', 'update', or 'test' (case-insensitive), 1,077 remain — 963 from apple/swift and 114 from tensorflow/tensorflow."
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "4",
+    "run": "0",
+    "answer": "torvalds/linux\napple/swift\ntwbs/bootstrap\nMicrosoft/vscode\nfacebook/react"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "4",
+    "run": "1",
+    "answer": "apple/swift\ntwbs/bootstrap\nMicrosoft/vscode\nfacebook/react\ntensorflow/tensorflow"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "4",
+    "run": "2",
+    "answer": "apple/swift\ntwbs/bootstrap\nMicrosoft/vscode\nfacebook/react\ntensorflow/tensorflow"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "4",
+    "run": "3",
+    "answer": "torvalds/linux\napple/swift\ntwbs/bootstrap\nMicrosoft/vscode\nfacebook/react"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "4",
+    "run": "4",
+    "answer": "torvalds/linux\napple/swift\ntwbs/bootstrap\nMicrosoft/vscode\nfacebook/react"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "1",
+    "run": "0",
+    "answer": "| histological_type | avg_log10_IGF2 |\n| --- | --- |\n| Astrocytoma | 2.5713 |\n| Oligoastrocytoma | 2.7136 |\n| Oligodendroglioma | 2.6825 |"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "1",
+    "run": "1",
+    "answer": "| histological_type | avg_log10_IGF2_expression |\n| --- | --- |\n| Astrocytoma | 2.571298141143903 |\n| Oligoastrocytoma | 2.713571305193452 |\n| Oligodendroglioma | 2.682457993294452 |\n\nAverage log10(normalized_count + 1) IGF2 expression for LGG patients by histology: Astrocytoma = 2.5713 (n=10), Oligoastrocytoma = 2.7136 (n=5), Oligodendroglioma = 2.6825 (n=8)."
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "1",
+    "run": "2",
+    "answer": "| histological_type | avg_log10_IGF2_expression |\n| --- | --- |\n| Astrocytoma | 2.571298 |\n| Oligoastrocytoma | 2.713571 |\n| Oligodendroglioma | 2.682458 |"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "1",
+    "run": "3",
+    "answer": "| histological_type | avg_log10_IGF2_expression |\n| --- | --- |\n| Astrocytoma | 2.571298 |\n| Oligoastrocytoma | 2.713571 |\n| Oligodendroglioma | 2.682458 |"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "1",
+    "run": "4",
+    "answer": "| histological_type | avg_log10_IGF2_expression |\n| --- | --- |\n| Astrocytoma | 2.571298 |\n| Oligoastrocytoma | 2.713571 |\n| Oligodendroglioma | 2.682458 |"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "2",
+    "run": "0",
+    "answer": "| histological_type | cdh1_mutation_percentage |\n| --- | --- |\n| Infiltrating Lobular Carcinoma | 50.5618 |\n| Mixed Histology (please specify) | 16.6667 |\n| Other  specify | 8.3333 |"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "2",
+    "run": "1",
+    "answer": "| histological_type | cdh1_mutation_percentage |\n| --- | --- |\n| Infiltrating Lobular Carcinoma | 50.5618 |\n| Mixed Histology (please specify) | 16.6667 |\n| Other  specify | 8.3333 |"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "2",
+    "run": "2",
+    "answer": "| histological_type | cdh1_mutation_percentage |\n| --- | --- |\n| Infiltrating Lobular Carcinoma | 50.5618 |\n| Mixed Histology (please specify) | 16.6667 |\n| Other  specify | 8.3333 |"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "2",
+    "run": "3",
+    "answer": "| histological_type | cdh1_mutation_percentage |\n| --- | --- |\n| Infiltrating Lobular Carcinoma | 50.5618 |\n| Mixed Histology (please specify) | 16.6667 |\n| Other  specify | 8.3333 |"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "2",
+    "run": "4",
+    "answer": "| histological_type | cdh1_mutation_percentage |\n| --- | --- |\n| Infiltrating Lobular Carcinoma | 50.5618 |\n| Mixed Histology (please specify) | 16.6667 |\n| Other  specify | 8.3333 |"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "3",
+    "run": "0",
+    "answer": "**χ² ≈ 305.12** (df = 4; p ≈ 8.5×10⁻⁶⁵) — a highly significant association between histological type and CDH1 mutation presence in female BRCA patients.\n\n**How it was computed**\n- Cohort: female BRCA (Breast Invasive Carcinoma) patients from `clinical_info` (gender and cancer type from `Patient_description`), with a known (non-empty) `histological_type` → **1,074 patients**, each matched by TCGA barcode to `ParticipantBarcode`.\n- Mutation presence: a patient is \"CDH1-mutated\" if they have ≥1 `Mutation_Data` entry with `Hugo_Symbol = 'CDH1'` and `FILTER = 'PASS'` (reliable entries only) → 100 mutated; all others non-mutated.\n- Excluded categories with marginal totals ≤ 10: **Infiltrating Carcinoma NOS (1), Medullary Carcinoma (6), Metaplastic Carcinoma (8)**. Both mutation-status column totals (99 mutated / 960 non-mutated) exceed 10 and were kept.\n\n**Retained contingency table (observed; expected in parentheses), n = 1,059**\n\n| Histological type | CDH1 mutated | CDH1 not mutated | Row total |\n|---|---|---|---|\n| Infiltrating Ductal Carcinoma | 9 (71.61) | 757 (694.39) | 766 |\n| Infiltrating Lobular Carcinoma | 83 (18.79) | 118 (182.21) | 201 |\n| Mixed Histology (please specify) | 4 (2.80) | 26 (27.20) | 30 |\n| Mucinous Carcinoma | 0 (1.59) | 17 (15.41) | 17 |\n| Other specify | 3 (4.21) | 42 (40.79) | 45 |\n| **Column total** | **99** | **960** | **1,059** |\n\nχ² = Σ(O−E)²/E with E = row_total×col_total/grand_total = **305.1239** (no Yates correction), driven mainly by the strong enrichment of CDH1 mutations in infiltrating lobular carcinoma (83/201 ≈ 41%) versus ductal carcinoma (9/766 ≈ 1%).\n\nNote: \"non-mutated\" means no reliable (PASS) CDH1 entry among the eligible cohort. If the cohort were further restricted to the 775 patients having any PASS mutation entry, χ² would be 325.34 (df = 4); the primary result above follows the requested cohort definition."
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "3",
+    "run": "1",
+    "answer": "**Chi-square statistic ≈ 305.1239** (χ² = 305.12392, df = 4, p ≈ 8.5×10⁻⁶⁵) — a highly significant association between histological type and CDH1 mutation presence in female BRCA patients.\n\n**How it was computed**\n\n- **Cohort**: female BRCA (Breast invasive carcinoma) patients identified from `clinical_info.\"Patient_description\"` (FEMALE + \"Breast invasive carcinoma\"), restricted to known `histological_type` (non-null/non-empty) → 1,074 patients (1 patient with missing histology excluded).\n- **Mutation flag**: a patient is CDH1-mutated if they have ≥1 entry in `Mutation_Data` with `Hugo_Symbol = 'CDH1'` and `FILTER = 'PASS'` (reliable calls only), matched on barcode = `ParticipantBarcode`. 100 of the 1,074 patients were CDH1-mutated (keys verified: 1,074 unique barcodes, no duplicates or fanout).\n- **Marginal-total filter (≤10 excluded)**: Infiltrating Carcinoma NOS (n=1), Medullary Carcinoma (n=6), Metaplastic Carcinoma (n=8). Both mutation-status column totals (99 mutated, 960 not mutated) exceed 10, so no columns were dropped.\n\n**Contingency table used (N = 1,059)**\n\n| Histological type | CDH1 mutated | Not mutated | Row total |\n|---|---|---|---|\n| Infiltrating Ductal Carcinoma | 9 | 757 | 766 |\n| Infiltrating Lobular Carcinoma | 83 | 118 | 201 |\n| Mixed Histology (please specify) | 4 | 26 | 30 |\n| Mucinous Carcinoma | 0 | 17 | 17 |\n| Other  specify | 3 | 42 | 45 |\n| **Column total** | **99** | **960** | **1,059** |\n\nχ² = Σ(O−E)²/E with E = (row total × column total)/grand total = **305.1239** (verified independently with scipy's chi2_contingency, no Yates correction). The association is driven by CDH1 mutations being heavily concentrated in Infiltrating Lobular Carcinoma (83/201 ≈ 41.3%) versus Infiltrating Ductal Carcinoma (9/766 ≈ 1.2%)."
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "3",
+    "run": "2",
+    "answer": "**Chi-square statistic χ² ≈ 305.1239** (df = 4, p ≈ 8.5×10⁻⁶⁵) — a highly significant association between histological type and CDH1 mutation status in female BRCA (Breast Invasive Carcinoma) patients, driven by the strong enrichment of CDH1 mutations in Infiltrating Lobular Carcinoma.\n\n**Cohort and filters**\n- Female BRCA patients identified from `clinical_info.Patient_description` (contains \"Breast invasive carcinoma\" and \"FEMALE\"); patient barcodes (TCGA-XX-XXXX) extracted and matched to `Mutation_Data.ParticipantBarcode`.\n- Known histological type only: 1,074 patients (1 patient with NULL histology excluded).\n- Reliable mutation entries only: a patient is CDH1-mutated if they have ≥1 CDH1 record with `FILTER = 'PASS'` (100 patients; 27 additional patients with only filtered/unreliable CDH1 calls were not counted as mutated). Patients without a reliable CDH1 call remain in the base population as non-mutated (LEFT JOIN).\n\n**Contingency table after excluding categories with marginal totals ≤ 10** (excluded: Metaplastic Carcinoma = 8, Medullary Carcinoma = 6, Infiltrating Carcinoma NOS = 1):\n\n| Histological type | CDH1 mutated | CDH1 non-mutated | Row total |\n|---|---|---|---|\n| Infiltrating Ductal Carcinoma | 9 | 757 | 766 |\n| Infiltrating Lobular Carcinoma | 83 | 118 | 201 |\n| Other  specify | 3 | 42 | 45 |\n| Mixed Histology (please specify) | 4 | 26 | 30 |\n| Mucinous Carcinoma | 0 | 17 | 17 |\n| **Column total** | **99** | **960** | **1,059** |\n\nBoth column marginals (99, 960) exceed 10, so no columns were dropped.\n\n**Calculation**: χ² = Σ(O−E)²/E with E = row_total×col_total/1,059 → **χ² = 305.1239** (305.1239198007 unrounded; verified with scipy.stats.chi2_contingency, correction=False, dof=4)."
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "3",
+    "run": "3",
+    "answer": "**Chi-square statistic: χ² ≈ 305.1239** (df = 4, p ≈ 8.5×10⁻⁶⁵) — a highly significant association between histological type and CDH1 mutation status in female BRCA patients.\n\n**How it was computed**\n- Cohort: female BRCA (Breast Invasive Carcinoma) patients from `clinical_database.clinical_info` (tumor_tissue_site = 'Breast', all described as \"Breast invasive carcinoma\"; FEMALE per Patient_description), restricted to known (non-null, non-empty) histological_type → 1,074 unique patients, matched by TCGA participant barcode to `molecular_database.Mutation_Data`.\n- CDH1 mutation status: \"mutated\" if the patient has a CDH1 entry with FILTER = 'PASS' (reliable calls only); otherwise \"not mutated\" → 100 mutated / 974 not mutated.\n- Excluded histology categories with marginal totals ≤ 10: Metaplastic Carcinoma (8), Medullary Carcinoma (6), Infiltrating Carcinoma NOS (1). Both mutation-status column margins (99 and 960) exceed 10, so no columns were excluded.\n\n**Contingency table used (N = 1,059)**\n\n| Histological type | CDH1 mutated | CDH1 not mutated | Total |\n|---|---|---|---|\n| Infiltrating Ductal Carcinoma | 9 | 757 | 766 |\n| Infiltrating Lobular Carcinoma | 83 | 118 | 201 |\n| Other  specify | 3 | 42 | 45 |\n| Mixed Histology (please specify) | 4 | 26 | 30 |\n| Mucinous Carcinoma | 0 | 17 | 17 |\n| **Total** | **99** | **960** | **1,059** |\n\nχ² = Σ(O−E)²/E with E = row_total × col_total / grand_total = **305.1239**. The association is driven mainly by Infiltrating Lobular Carcinoma, where CDH1 mutations are strongly enriched (83/201 ≈ 41% vs ~1% in ductal carcinoma)."
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "3",
+    "run": "4",
+    "answer": "χ² ≈ 305.1239 (df = 4, p ≈ 8.5e-65) — a highly significant association between histological type and CDH1 mutation presence in female BRCA patients.\n\nBasis:\n- Cohort: 1,074 female Breast Invasive Carcinoma patients with known (non-null/non-empty) histological_type from clinical_info (identified via Patient_description).\n- CDH1 mutation presence: patient has at least one Mutation_Data entry with Hugo_Symbol = 'CDH1' and FILTER = 'PASS' (reliable entries only); 100 cohort patients matched by barcode = ParticipantBarcode (1:1, no duplicates).\n- Excluded histology categories with marginal totals ≤ 10: Metaplastic Carcinoma (8), Medullary Carcinoma (6), Infiltrating Carcinoma NOS (1).\n\nContingency table analyzed (n = 1,059; mutated / non-mutated):\n- Infiltrating Ductal Carcinoma: 9 / 757 (total 766)\n- Infiltrating Lobular Carcinoma: 83 / 118 (total 201)\n- Other specify: 3 / 42 (total 45)\n- Mixed Histology (please specify): 4 / 26 (total 30)\n- Mucinous Carcinoma: 0 / 17 (total 17)\nColumn totals: 99 mutated, 960 non-mutated (both > 10, retained).\n\nχ² = Σ(O−E)²/E with E = row_total × col_total / grand_total = 305.1239 (verified by manual computation and scipy chi2_contingency without Yates correction). The association is driven mainly by Infiltrating Lobular Carcinoma, which is strongly enriched for CDH1 mutations (83/201 ≈ 41.3%) versus Infiltrating Ductal Carcinoma (9/766 ≈ 1.2%)."
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "1",
+    "run": "0",
+    "answer": "A22B\nA23J\nA23P\nA24D\nA24F\nA41G\nA47F\nA61G\nA61H\nA61P\nA62D\nA63H\nB04B\nB07B\nB08B\nB09C\nB21J\nB22F\nB24B\nB25B\nB25D\nB27C\nB27M\nB60D\nB60L\nB60P\nB61H\nB63C\nB63G\nB65G\nB66F\nC01D\nC01G\nC21B\nC21C\nC22C\nD21B\nE01H\nE02B\nE02D\nE03B\nE04B\nE04G\nE21D\nE21F\nF02K\nF04F\nF16M\nF25J\nF26B\nG01H\nG01L\nG01S\nG05D\nG06N\nG06Q\nG06T\nG06V\nG08G\nG09F\nG10L\nG16B\nG16C\nG16H\nG21F\nH01M\nH02B\nH02G\nH02J\nH03H\nH04K\nH05F"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "1",
+    "run": "1",
+    "answer": "A22B\nA23J\nA23P\nA24D\nA24F\nA41G\nA47F\nA61G\nA61H\nA61P\nA62D\nA63H\nB04B\nB07B\nB08B\nB09C\nB21J\nB22F\nB24B\nB25B\nB25D\nB27C\nB27M\nB60D\nB60L\nB60P\nB61H\nB63C\nB63G\nB65G\nB66F\nC01D\nC01G\nC21B\nC21C\nC22C\nD21B\nE01H\nE02D\nE03B\nE04B\nE04G\nE21D\nE21F\nF02K\nF04F\nF16M\nF25J\nF26B\nG01H\nG01L\nG01S\nG05D\nG06N\nG06Q\nG06T\nG06V\nG08G\nG09F\nG10L\nG16B\nG16C\nG16H\nG21F\nH01M\nH02B\nH02G\nH02J\nH03H\nH04K\nH05F"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "1",
+    "run": "2",
+    "answer": "A22B\nA23J\nA23P\nA24D\nA24F\nA41G\nA47F\nA61G\nA61H\nA61P\nA62D\nA63H\nB04B\nB07B\nB08B\nB09C\nB21J\nB22F\nB24B\nB25B\nB25D\nB27C\nB27M\nB60D\nB60L\nB60P\nB61H\nB63C\nB63G\nB65G\nB66F\nC01D\nC01G\nC21B\nC21C\nC22C\nD21B\nE01H\nE02B\nE02D\nE03B\nE04B\nE04G\nE21D\nE21F\nF02K\nF04F\nF16M\nF25J\nF26B\nG01H\nG01L\nG01S\nG05D\nG06N\nG06Q\nG06T\nG06V\nG08G\nG09F\nG10L\nG16B\nG16C\nG16H\nG21F\nH01M\nH02B\nH02G\nH02J\nH03H\nH04K\nH05F\n\n72 level-5 CPC group codes have their peak exponential moving average (α=0.2) of annual patent filings in 2022."
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "1",
+    "run": "3",
+    "answer": "A01B29/048\nA01B35/08\nA01B35/16\nA01C7/20\nA01C9/08\nA01D27/02\nA01D34/685\nA01D43/085\nA01D46/247\nA01D51/007\nA01F12/10\nA01G18/69\nA01G2/30\nA01G22/20\nA01G22/22\nA01G23/04\nA01G25/02\nA01G25/09\nA01G3/08\nA01G9/088\nA01H1/022\nA01H6/60\nA01H6/7427\nA01K1/0128\nA01K85/1863\nA01K97/18\nA01M1/026\nA01M1/10\nA01M7/0075\nA01N37/04\nA01N43/16\nA01N63/25\nA01N65/44\nA21C9/085\nA21D13/30\nA22B5/0041\nA22C17/006\nA22C17/06\nA23C19/054\nA23J1/008\nA23J3/227\nA23J3/265\nA23K10/26\nA23K50/80\nA23L13/72\nA23L2/70\nA23L27/86\nA23L33/105\nA23L33/135\nA23L5/23\nA23N15/045\nA23P20/25\nA24C5/54\nA24D1/20\nA24D3/04\nA24F19/0085\nA24F19/02\nA24F40/40\nA24F40/42\nA24F40/485\nA24F40/50\nA24F40/53\nA24F40/60\nA24F40/65\nA41D13/0556\nA41D13/1236\nA41D19/01505\nA41H43/0257\nA42B1/019\nA42B3/205\nA43B13/143\nA43B23/029\nA43B5/08\nA44B11/2503\nA44B11/2549\nA45C11/12\nA45D19/0041\nA45D29/17\nA46B9/026\nA47B27/02\nA47B47/021\nA47B88/407\nA47C17/86\nA47C19/022\nA47C27/005\nA47C27/122\nA47F11/04\nA47F3/005\nA47G23/0633\nA47J27/04\nA47J37/0885\nA47J37/1233\nA47J42/08\nA47J42/32\nA47K7/043\nA47L11/29\nA47L15/0018\nA61B1/0052\nA61B17/0218\nA61B17/0401\nA61B17/07292\nA61B17/1796\nA61B17/320758\nA61B3/09\nA61B3/111\nA61B34/10\nA61B5/01\nA61B5/0205\nA61B5/02427\nA61B5/14552\nA61B5/14735\nA61B5/262\nA61B5/27\nA61B5/367\nA61B5/372\nA61B5/4851\nA61B5/4854\nA61B5/6848\nA61B5/6866\nA61B50/36\nA61B8/02\nA61B8/12\nA61B8/52\nA61C17/028\nA61C17/28\nA61C17/3463\nA61F13/024\nA61F13/49446\nA61F2/07\nA61F2/4611\nA61F2/9522\nA61F5/019\nA61F7/0053\nA61F9/00836\nA61G13/08\nA61G7/015\nA61H15/0078\nA61H19/30\nA61H33/063\nA61H9/0078\nA61K31/4375\nA61K31/454\nA61K31/519\nA61K31/522\nA61K31/7048\nA61K35/17\nA61K35/747\nA61K36/09\nA61K36/12\nA61K36/232\nA61K36/9062\nA61K38/52\nA61K39/001189\nA61K39/215\nA61K39/4632\nA61K39/4644\nA61K39/464426\nA61K47/60\nA61K47/68031\nA61K47/6887\nA61K51/103\nA61K8/38\nA61K8/498\nA61K8/99\nA61K9/0087\nA61K9/06\nA61K9/08\nA61K9/5123\nA61L15/50\nA61L2/22\nA61L9/035\nA61L9/20\nA61M16/0883\nA61M16/201\nA61M25/02\nA61M31/002\nA61M39/10\nA61M60/17\nA61N1/02\nA61N1/048\nA61N1/3624\nA61N5/1017\nA61N5/1047\nA61P19/08\nA61P25/20\nA61P3/10\nA61P31/02\nA61P31/04\nA61P35/02\nA61P39/02\nA61P7/04\nA62B35/0037\nA62C2/12\nA62C3/0292\nA62D1/0021\nA62D3/115\nA63B21/4001\nA63B21/4007\nA63B21/4027\nA63B22/0605\nA63B53/026\nA63B69/3621\nA63B69/38\nA63B71/03\nA63D15/04\nA63F13/60\nA63F9/1208\nA63H11/20\nA63H17/008\nA63H33/003\nB01D15/12\nB01D21/0024\nB01D3/148\nB01D3/28\nB01D39/2065\nB01D46/10\nB01D46/68\nB01D47/06\nB01D5/006\nB01D53/1443\nB01D53/326\nB01D53/78\nB01D53/8612\nB01D53/9463\nB01D61/002\nB01D61/02\nB01D69/14111\nB01D71/028\nB01D71/261\nB01D9/0031\nB01F25/74\nB01F27/906\nB01F33/812\nB01F35/71\nB01J20/0229\nB01J20/3291\nB01J29/7057\nB01J3/008\nB01J3/067\nB01J31/069\nB01J38/20\nB01J47/127\nB01J8/004\nB01J8/0446\nB01L3/5027\nB01L3/5635\nB01L7/52\nB01L9/065\nB02C4/02\nB03D1/145\nB05B11/0008\nB05B12/1418\nB05B13/0271\nB05B13/0609\nB05B16/20\nB05B7/0491\nB05B7/1626\nB05B7/20\nB05B7/2464\nB05D7/06\nB07B1/28\nB07B1/30\nB07C5/02\nB08B1/12\nB08B3/08\nB08B3/123\nB08B5/023\nB08B5/026\nB08B7/026\nB09B3/24\nB09B3/32\nB09B3/60\nB09C1/08\nB21B38/006\nB21D1/065\nB21D43/12\nB21D45/02\nB21D5/002\nB21J5/008\nB21J7/28\nB21L1/04\nB22C5/08\nB22D17/263\nB22D2/001\nB22D7/06\nB22F1/068\nB22F10/366\nB22F10/50\nB22F10/73\nB22F12/43\nB22F12/50\nB22F12/67\nB22F12/80\nB23B39/20\nB23B41/14\nB23C3/26\nB23D21/08\nB23D49/16\nB23G1/26\nB23K1/0056\nB23K1/203\nB23K26/0608\nB23K26/21\nB23K26/322\nB23K26/354\nB23K26/3576\nB23K26/702\nB23K31/003\nB23K31/02\nB23K31/125\nB23K35/0227\nB23K9/0352\nB23K9/296\nB23P23/04\nB23Q3/06\nB23Q37/002\nB24B27/02\nB24B31/03\nB24B5/047\nB25B27/14\nB25B7/04\nB25D1/005\nB25D11/06\nB25D11/064\nB25H3/022\nB25J11/008\nB25J15/0033\nB25J19/0066\nB25J19/061\nB25J9/1615\nB25J9/1628\nB26B19/3866\nB26D1/06\nB27B33/14\nB27G19/04\nB27K3/0228\nB27K5/06\nB27M1/04\nB29B17/02\nB29B7/22\nB29C33/3807\nB29C33/50\nB29C33/505\nB29C44/145\nB29C44/18\nB29C45/23\nB29C45/63\nB29C48/397\nB29C49/062\nB29C49/6418\nB29C53/665\nB29C64/20\nB29C64/236\nB29C65/069\nB29C65/08\nB29C65/088\nB29C65/2053\nB29C65/3636\nB29C65/7805\nB29C65/7832\nB29C66/022\nB29C66/433\nB30B11/022\nB32B5/02\nB32B5/026\nB33Y70/10\nB41F15/04\nB41F19/066\nB41F23/0459\nB41J2/14201\nB41J2/14233\nB41J33/003\nB41K3/12\nB42D1/06\nB43K23/002\nB43L11/04\nB60B17/0027\nB60B3/12\nB60C15/0653\nB60G11/265\nB60G21/0556\nB60H1/00278\nB60H1/00414\nB60H1/00428\nB60H1/00807\nB60H1/248\nB60H1/3223\nB60K35/53\nB60K35/85\nB60K5/1275\nB60L5/24\nB60L5/28\nB60L53/16\nB60L53/31\nB60L53/51\nB60L53/80\nB60L58/10\nB60L58/18\nB60N2/02246\nB60N2/0256\nB60N2/0277\nB60N2/5891\nB60P3/062\nB60P3/205\nB60Q1/0035\nB60R1/22\nB60R16/0231\nB60R16/03\nB60R21/21\nB60S1/0488\nB60T13/24\nB60T17/22\nB60T8/88\nB60W30/04\nB60W30/06\nB60W30/0956\nB60W30/18163\nB60W40/02\nB60W40/06\nB60W60/001\nB60W60/0025\nB60W60/0027\nB60W60/00272\nB60W60/0053\nB61L27/02\nB61L5/026\nB61L5/062\nB62D1/183\nB62D21/02\nB62D43/007\nB62D5/0463\nB62D5/064\nB62D53/005\nB62D63/02\nB62J1/06\nB62J43/30\nB63B32/40\nB63B39/005\nB63B77/10\nB63C11/16\nB63G8/001\nB63H5/165\nB64C1/1461\nB64C11/008\nB64C21/02\nB64C21/04\nB64C3/38\nB64C35/005\nB64D37/20\nB64D37/24\nB64U10/14\nB64U70/20\nB65B3/22\nB65B61/007\nB65B9/2056\nB65D13/04\nB65D19/42\nB65D21/0204\nB65D43/0268\nB65D43/0287\nB65D43/167\nB65D5/2042\nB65D5/208\nB65D5/3621\nB65D5/48022\nB65D71/40\nB65D77/046\nB65D81/382\nB65D88/10\nB65D9/32\nB65D90/545\nB65F1/1473\nB65G1/04\nB65G1/0492\nB65G15/20\nB65G45/04\nB65G45/26\nB65G53/50\nB65G57/02\nB65G57/035\nB65G65/463\nB65H16/005\nB65H23/0322\nB65H23/0324\nB65H35/0066\nB65H45/30\nB65H49/26\nB65H63/04\nB65H75/2218\nB65H75/44\nB65H81/06\nB65H9/18\nB66B13/14\nB66B17/34\nB66B5/0018\nB66B7/042\nB66B9/025\nB66B9/193\nB66C1/12\nB66C13/44\nB66C17/20\nB66C23/26\nB66C5/02\nB66D3/24\nB66F7/0608\nB66F7/0658\nB67C7/002\nB67C7/004\nB67C7/0086\nB67D3/0077\nB81B7/0067\nB81C1/00119\nB81C1/00666\nB82B3/0033\nC01B21/0602\nC01B21/0685\nC01B25/45\nC01B32/05\nC01B33/155\nC01B33/157\nC01D15/005\nC01D15/04\nC01D7/26\nC01F17/34\nC01F5/40\nC01F7/142\nC01G21/003\nC01G31/02\nC01G35/006\nC01G53/006\nC01G53/50\nC02F1/001\nC02F1/043\nC02F1/385\nC02F1/685\nC02F3/025\nC02F3/2886\nC02F3/303\nC02F3/32\nC02F5/025\nC03B23/203\nC03B35/187\nC03B9/14\nC03C17/3441\nC03C17/3482\nC03C25/25\nC03C3/04\nC04B2/102\nC04B20/123\nC04B24/282\nC04B33/26\nC04B35/48\nC04B35/4885\nC04B35/5622\nC04B35/62625\nC04B38/0041\nC04B40/029\nC07C209/42\nC07C217/72\nC07C225/34\nC07C233/54\nC07C237/12\nC07C255/23\nC07C327/40\nC07C39/19\nC07C39/21\nC07C43/168\nC07C45/33\nC07D327/02\nC07D333/70\nC07D471/14\nC07D497/22\nC07D498/04\nC07D513/20\nC07F15/0086\nC07F15/03\nC07F7/226\nC07F9/92\nC07H13/10\nC07K14/001\nC07K16/18\nC07K16/205\nC07K16/2818\nC07K16/2866\nC07K16/2878\nC07K16/40\nC07K16/468\nC08B1/08\nC08F120/12\nC08F210/02\nC08F210/16\nC08F212/20\nC08F220/42\nC08F226/02\nC08F290/048\nC08F291/12\nC08G12/427\nC08G18/2063\nC08G18/348\nC08G18/7664\nC08G18/831\nC08G65/336\nC08K3/105\nC08K3/22\nC08K5/0058\nC08L39/06\nC09D175/14\nC09D195/005\nC09D5/1637\nC09J4/06\nC09K5/16\nC09K8/584\nC10B1/08\nC10B49/06\nC10L1/1233\nC10L1/146\nC10L5/363\nC10M105/18\nC11D1/945\nC12M23/12\nC12M23/58\nC12M41/22\nC12N15/111\nC12N15/67\nC12N15/8206\nC12N15/86\nC12N5/0618\nC12N5/0619\nC12N5/0642\nC12N5/0646\nC12N5/0653\nC12N5/0662\nC12N5/0696\nC12N9/248\nC12N9/93\nC12P21/06\nC12Q1/6806\nC12Q1/701\nC12Y101/03015\nC12Y302/01076\nC21B13/0073\nC22B23/0484\nC22B3/045\nC22B9/20\nC22C38/02\nC22C38/38\nC22C38/58\nC23C16/4557\nC23C22/63\nC23C24/103\nC23C8/62\nC23F1/04\nC25B1/042\nC25B11/032\nC25B15/021\nC25B15/023\nC25B15/027\nC25B15/081\nC25B3/11\nC25B9/05\nC25B9/60\nC25B9/75\nC25B9/77\nC30B29/06\nC30B29/36\nD02G3/10\nD02H13/28\nD03D47/275\nD03D49/12\nD04B1/104\nD04H1/4318\nD06B3/206\nD06F33/32\nD06F33/52\nD06F39/022\nD06H7/06\nD06M13/224\nD06P1/5285\nD06P3/241\nD21C7/16\nD21C9/005\nD21H11/04\nD21H19/12\nD21H19/60\nD21H27/30\nD21J1/04\nE01C11/18\nE01C19/44\nE01C23/12\nE01C5/223\nE01D21/10\nE01F15/0484\nE01F9/518\nE01H8/10\nE02B15/10\nE02B8/04\nE02B9/06\nE02D29/127\nE02D29/1418\nE02D3/02\nE02D5/50\nE02D5/54\nE02F3/3677\nE02F3/46\nE03C1/0405\nE03C1/1222\nE03D5/024\nE04B1/2403\nE04B1/80\nE04B2/88\nE04D1/365\nE04D13/14\nE04F13/0816\nE04F21/023\nE04G13/066\nE04G13/068\nE04G21/1858\nE04G23/065\nE04H1/125\nE04H12/18\nE04H12/2246\nE04H3/12\nE04H4/1636\nE05B17/147\nE05B63/0004\nE05B65/025\nE05C17/28\nE05D15/1042\nE05D15/20\nE05F11/16\nE05F11/22\nE05F15/662\nE05F15/6909\nE06B3/5436\nE06B3/67321\nE06B9/322\nE06B9/521\nE21B19/087\nE21B34/10\nE21B7/10\nE21D20/021\nE21D20/028\nE21D23/14\nE21F1/08\nF01N3/106\nF01N3/2013\nF02B11/02\nF02B37/14\nF02B55/14\nF02B77/083\nF02D41/3017\nF02K1/46\nF02K9/52\nF02K9/82\nF02K9/95\nF02M61/1826\nF03B11/08\nF03D1/0667\nF03D9/008\nF04B27/0414\nF04B7/0019\nF04C18/0276\nF04D29/403\nF16B12/10\nF16B21/08\nF16B21/084\nF16C17/105\nF16C19/02\nF16C31/04\nF16C32/0662\nF16C33/581\nF16C33/7876\nF16D41/082\nF16D43/02\nF16D55/025\nF16D65/561\nF16F9/3235\nF16F9/43\nF16H1/222\nF16H1/32\nF16H25/2454\nF16H57/039\nF16H57/0435\nF16H57/0436\nF16H57/0445\nF16H61/433\nF16H63/40\nF16J15/188\nF16K11/0856\nF16K15/023\nF16K99/0005\nF16K99/0055\nF16L1/06\nF16L37/40\nF16L55/1604\nF16L55/34\nF16L59/121\nF16M11/04\nF16M11/043\nF16M11/046\nF16M11/20\nF17B1/02\nF17C13/04\nF17C13/126\nF17C5/04\nF21K9/235\nF21S10/043\nF21S45/20\nF21S8/026\nF21V23/008\nF21V29/10\nF21V33/0084\nF21V7/048\nF23D14/02\nF23J3/026\nF24B1/022\nF24B1/26\nF24C3/128\nF24D17/0052\nF24F3/14\nF24F7/06\nF24F8/108\nF24H1/0045\nF24H15/104\nF24H15/174\nF24H15/219\nF24H15/305\nF24H15/35\nF25D23/028\nF25J1/0012\nF25J1/0022\nF25J1/0057\nF25J1/0244\nF26B11/0477\nF26B17/20\nF26B23/06\nF26B25/16\nF26B9/06\nF28C3/005\nF41A3/80\nF41A3/82\nF41B9/0009\nF41C27/22\nF41H13/0012\nF41H13/0025\nF41J5/06\nF42B39/002\nF42B39/26\nG01B5/18\nG01B9/02069\nG01C21/16\nG01C21/1656\nG01C25/005\nG01D21/02\nG01D5/241\nG01D5/54\nG01F1/6884\nG01F1/704\nG01G19/035\nG01G3/1414\nG01H3/04\nG01H9/004\nG01J5/80\nG01K13/026\nG01L1/122\nG01L13/026\nG01L19/0636\nG01L21/32\nG01L3/06\nG01L3/14\nG01L5/102\nG01L5/165\nG01M11/0278\nG01M3/10\nG01N1/14\nG01N1/30\nG01N1/44\nG01N21/01\nG01N21/6458\nG01N21/8851\nG01N21/95\nG01N23/04\nG01N23/046\nG01N24/087\nG01N25/20\nG01N27/83\nG01N29/043\nG01N3/08\nG01N3/565\nG01N30/02\nG01N30/06\nG01N33/0054\nG01N33/20\nG01N33/5076\nG01N33/56961\nG01N33/574\nG01N33/57434\nG01N33/57484\nG01N35/04\nG01P15/16\nG01Q30/06\nG01R29/023\nG01R31/085\nG01R31/2813\nG01R31/2844\nG01R31/2851\nG01R31/31703\nG01R31/31835\nG01R31/31903\nG01R31/392\nG01R31/40\nG01R31/52\nG01R33/1253\nG01R33/5616\nG01S13/53\nG01S13/62\nG01S13/885\nG01S13/931\nG01S17/08\nG01S19/425\nG01S5/0244\nG01S7/2883\nG01S7/356\nG01S7/481\nG01S7/4813\nG01S7/4817\nG01S7/4876\nG02B13/0015\nG02B17/0856\nG02B19/0052\nG02B27/0068\nG02B27/0176\nG02B5/286\nG02B6/12014\nG02B6/385\nG02B6/3882\nG02B7/12\nG02F1/061\nG02F1/134318\nG02F1/13768\nG02F1/1523\nG02F1/3544\nG02F1/3548\nG03B21/22\nG04B19/235\nG04B27/004\nG04B37/1493\nG05B13/048\nG05B17/02\nG05B19/054\nG05B19/4183\nG05B19/4187\nG05B19/41875\nG05B23/0283\nG05D1/0022\nG05D1/0221\nG05D1/024\nG05D1/226\nG05D1/644\nG05D1/646\nG05D1/654\nG05D1/6546\nG05D16/0655\nG05D16/204\nG05D27/02\nG06F1/163\nG06F1/1671\nG06F1/182\nG06F11/079\nG06F11/1068\nG06F11/3017\nG06F11/302\nG06F11/3438\nG06F11/3628\nG06F11/3668\nG06F13/28\nG06F15/7825\nG06F15/8038\nG06F16/2228\nG06F16/2246\nG06F16/26\nG06F16/27\nG06F16/29\nG06F16/325\nG06F16/35\nG06F16/432\nG06F16/56\nG06F16/64\nG06F16/9024\nG06F16/9535\nG06F16/9536\nG06F16/9537\nG06F16/958\nG06F17/16\nG06F17/18\nG06F18/2433\nG06F21/554\nG06F21/566\nG06F21/6254\nG06F21/64\nG06F21/72\nG06F3/04166\nG06F3/04812\nG06F3/0483\nG06F3/0614\nG06F3/0655\nG06F3/0656\nG06F3/0659\nG06F3/0667\nG06F3/1202\nG06F3/1204\nG06F3/1231\nG06F3/1276\nG06F3/1423\nG06F3/147\nG06F30/12\nG06F30/15\nG06F30/18\nG06F30/20\nG06F30/23\nG06F30/27\nG06F30/367\nG06F30/392\nG06F30/394\nG06F40/151\nG06F40/205\nG06F40/232\nG06F7/08\nG06F8/10\nG06F8/20\nG06F8/30\nG06F8/43\nG06F8/71\nG06F9/30141\nG06F9/44505\nG06F9/451\nG06F9/4881\nG06F9/5038\nG06F9/5066\nG06F9/5072\nG06F9/546\nG06K7/10297\nG06K7/10722\nG06N20/20\nG06N3/043\nG06N3/0442\nG06N3/045\nG06N3/0455\nG06N3/0464\nG06N3/09\nG06N5/027\nG06Q10/04\nG06Q10/063112\nG06Q10/063114\nG06Q10/06312\nG06Q10/06313\nG06Q10/0633\nG06Q10/0635\nG06Q10/06393\nG06Q10/06395\nG06Q10/06398\nG06Q10/103\nG06Q20/2295\nG06Q20/401\nG06Q30/015\nG06Q30/018\nG06Q30/0201\nG06Q30/0206\nG06Q30/0251\nG06Q30/0613\nG06Q30/0643\nG06Q40/125\nG06Q50/02\nG06Q50/10\nG06Q50/20\nG06Q50/205\nG06T1/0035\nG06T11/001\nG06T11/005\nG06T13/20\nG06T15/005\nG06T15/02\nG06T15/04\nG06T15/20\nG06T19/003\nG06T3/06\nG06T3/4053\nG06T5/50\nG06T5/80\nG06T7/10\nG06T7/13\nG06T7/20\nG06T7/248\nG06T7/251\nG06T7/30\nG06T7/337\nG06T7/50\nG06T7/55\nG06T7/593\nG06T7/60\nG06T7/62\nG06T7/80\nG06V10/145\nG06V10/25\nG06V10/759\nG06V10/761\nG06V10/765\nG06V10/7715\nG06V10/803\nG06V10/811\nG06V10/993\nG06V20/17\nG06V20/41\nG06V20/52\nG06V20/58\nG06V20/584\nG06V20/59\nG06V20/95\nG06V30/1475\nG06V40/172\nG06V40/40\nG07C5/10\nG07C9/00174\nG08B21/0266\nG08B21/10\nG08B25/04\nG08G1/0104\nG08G1/0116\nG08G1/0125\nG08G1/048\nG08G1/085\nG08G5/0017\nG08G5/006\nG09B15/003\nG09B19/0023\nG09B21/008\nG09B29/004\nG09B7/02\nG09F9/30\nG09F9/301\nG09G3/3208\nG09G3/3225\nG09G3/3291\nG09G3/3406\nG10K11/17823\nG10K11/17873\nG10L15/063\nG10L15/16\nG10L17/14\nG11B33/0461\nG11B33/127\nG11B5/483\nG11B5/4873\nG11C11/40607\nG11C11/4074\nG11C11/4087\nG11C16/0483\nG11C16/08\nG11C7/1006\nG11C8/08\nG16B15/10\nG16B20/20\nG16B40/20\nG16C20/70\nG16H10/20\nG16H10/60\nG16H20/13\nG16H20/40\nG16H20/60\nG16H20/70\nG16H40/40\nG16H50/20\nG16H50/50\nG21C19/202\nG21F9/125\nG21G1/06\nH01B11/1041\nH01B11/1091\nH01B12/10\nH01B13/0003\nH01B7/0861\nH01B7/40\nH01F27/002\nH01F27/303\nH01F27/306\nH01F41/094\nH01G4/232\nH01G4/302\nH01H50/645\nH01J3/021\nH01J37/075\nH01J37/143\nH01J37/32128\nH01J37/32449\nH01J37/32715\nH01J37/32862\nH01J37/3417\nH01J49/24\nH01J9/125\nH01L21/0201\nH01L21/02247\nH01L21/02488\nH01L21/31144\nH01L21/4814\nH01L21/6708\nH01L21/67092\nH01L21/67155\nH01L21/6735\nH01L21/67742\nH01L21/68707\nH01L21/76272\nH01L21/823431\nH01L23/367\nH01L23/4012\nH01L23/49822\nH01L23/49838\nH01L23/5226\nH01L23/5385\nH01L23/5386\nH01L23/5387\nH01L23/5389\nH01L24/83\nH01L25/0652\nH01L25/0655\nH01L25/167\nH01L25/18\nH01L27/1218\nH01L27/124\nH01L27/14627\nH01L27/156\nH01L29/0843\nH01L29/0847\nH01L29/152\nH01L29/41775\nH01L29/66545\nH01L29/66969\nH01L29/7412\nH01L29/78663\nH01L29/78696\nH01L31/02327\nH01L31/0443\nH01L33/46\nH01M10/0404\nH01M10/0445\nH01M10/052\nH01M10/42\nH01M10/4207\nH01M10/4285\nH01M10/446\nH01M10/54\nH01M10/613\nH01M10/651\nH01M10/6568\nH01M10/657\nH01M4/0404\nH01M4/0426\nH01M4/13\nH01M4/131\nH01M4/134\nH01M4/386\nH01M4/405\nH01M4/5805\nH01M4/587\nH01M4/62\nH01M4/624\nH01M4/808\nH01M50/105\nH01M50/179\nH01M50/204\nH01M50/244\nH01M50/249\nH01M50/298\nH01M50/358\nH01M50/367\nH01M50/434\nH01M50/446\nH01M50/451\nH01M50/502\nH01M50/503\nH01M50/531\nH01M50/55\nH01M8/04014\nH01M8/04932\nH01Q15/242\nH01Q21/24\nH01R12/7041\nH01R13/02\nH01R13/2464\nH01R13/502\nH01R4/44\nH01R4/4833\nH01S5/0028\nH01S5/0225\nH01S5/0268\nH01S5/04254\nH01S5/18366\nH01S5/18397\nH02B1/30\nH02B1/505\nH02B13/0655\nH02H7/0805\nH02J1/04\nH02J1/086\nH02J13/00001\nH02J13/00022\nH02J3/001\nH02J3/007\nH02J3/0075\nH02J3/14\nH02J3/322\nH02J3/381\nH02J50/005\nH02J50/30\nH02J50/40\nH02J7/0024\nH02J7/0029\nH02J7/0044\nH02J7/0047\nH02J7/007\nH02J7/007182\nH02K11/33\nH02K11/38\nH02K3/521\nH02K7/116\nH02M1/0064\nH02M1/0067\nH02M1/009\nH02M1/385\nH02M3/07\nH02M3/155\nH02M7/487\nH02N11/002\nH02N11/008\nH02P29/024\nH03B5/04\nH03B5/1212\nH03B9/12\nH03F3/45968\nH03H17/0657\nH03H7/0138\nH03H9/02055\nH03H9/02086\nH03H9/02125\nH03H9/02228\nH03H9/02559\nH03H9/02732\nH03H9/0552\nH03H9/14544\nH03K17/81\nH03K5/24\nH03K7/02\nH03L7/20\nH03M1/403\nH03M5/02\nH04B10/035\nH04B10/501\nH04B10/54\nH04B10/6162\nH04B17/254\nH04B5/73\nH04B7/0695\nH04B7/18519\nH04H20/61\nH04J3/1658\nH04K3/224\nH04K3/65\nH04L1/0041\nH04L1/0042\nH04L1/0043\nH04L12/40\nH04L41/0803\nH04L41/507\nH04L45/16\nH04L45/302\nH04L45/745\nH04L45/748\nH04L47/286\nH04L47/76\nH04L49/9089\nH04L5/0028\nH04L61/255\nH04L63/0263\nH04L63/0428\nH04L63/0876\nH04L63/10\nH04L63/166\nH04L65/403\nH04L65/4053\nH04L67/10\nH04L67/141\nH04L67/50\nH04L69/08\nH04L69/168\nH04L69/22\nH04L9/008\nH04L9/0643\nH04L9/0852\nH04L9/14\nH04L9/3239\nH04L9/3242\nH04L9/3263\nH04L9/3268\nH04L9/50\nH04M1/026\nH04N1/0066\nH04N13/243\nH04N13/312\nH04N19/119\nH04N19/167\nH04N19/593\nH04N19/61\nH04N21/2187\nH04N21/23103\nH04N21/4104\nH04N21/64738\nH04N23/665\nH04N23/684\nH04N23/689\nH04N23/69\nH04N23/73\nH04N23/90\nH04N23/951\nH04N25/131\nH04N25/47\nH04N25/74\nH04N5/2628\nH04N5/265\nH04N5/765\nH04N5/77\nH04N7/183\nH04R1/028\nH04R1/20\nH04R1/406\nH04R25/40\nH04R3/005\nH04R7/045\nH04R9/025\nH04R9/10\nH04W12/08\nH04W12/47\nH04W12/71\nH04W24/02\nH04W24/04\nH04W28/0268\nH04W28/24\nH04W36/008355\nH04W4/029\nH04W4/44\nH04W4/50\nH04W4/80\nH04W4/90\nH04W40/026\nH04W48/04\nH04W48/08\nH04W56/0075\nH04W56/009\nH04W68/02\nH04W72/115\nH04W72/1263\nH04W72/232\nH04W74/004\nH04W76/11\nH04W76/28\nH04W76/40\nH04W8/18\nH04W8/22\nH04W80/06\nH04W84/06\nH05B3/34\nH05B3/72\nH05B47/11\nH05B6/1281\nH05B6/42\nH05B7/103\nH05K3/227\nH05K5/0018\nH05K5/0217\nH05K7/1488\nH05K7/2019\nH05K7/20281\nH05K7/20818\nH10B10/12\nH10B12/34\nH10B63/80\nH10K30/50\nH10K39/34\nH10K59/12\nH10K59/121\nH10K59/131\nH10K59/1315\nH10K59/8792\nH10K85/654\nH10N70/861\nH10N80/107"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "1",
+    "run": "4",
+    "answer": "A22B\nA23J\nA23P\nA24D\nA24F\nA41G\nA47F\nA61G\nA61H\nA61P\nA62D\nA63H\nB04B\nB07B\nB08B\nB09C\nB21J\nB22F\nB24B\nB25B\nB25D\nB27C\nB27M\nB60D\nB60L\nB60P\nB61H\nB63C\nB63G\nB65G\nB66F\nC01D\nC01G\nC21B\nC21C\nC22C\nD21B\nE01H\nE02B\nE02D\nE03B\nE04B\nE04G\nE21D\nE21F\nF02K\nF04F\nF16M\nF25J\nF26B\nG01H\nG01L\nG01S\nG05D\nG06N\nG06Q\nG06T\nG06V\nG08G\nG09F\nG10L\nG16B\nG16C\nG16H\nG21F\nH01M\nH02B\nH02G\nH02J\nH03H\nH04K\nH05F"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "2",
+    "run": "0",
+    "answer": "| titleFull | symbol | best_year |\n| --- | --- | --- |\n| MEDICAL OR VETERINARY SCIENCE; HYGIENE | A61 | 2016 |\n| ELECTRIC COMMUNICATION TECHNIQUE | H04 | 2015 |\n| BAKING; EDIBLE DOUGHS | A21 | 2015 |\n| MACHINE TOOLS; METAL-WORKING NOT OTHERWISE PROVIDED FOR | B23 | 2015 |\n| WORKING OF PLASTICS; WORKING OF SUBSTANCES IN A PLASTIC STATE IN GENERAL | B29 | 2007 |\n| PRINTING; LINING MACHINES; TYPEWRITERS; STAMPS | B41 | 2007 |\n| VEHICLES IN GENERAL | B60 | 2009 |\n| LAND VEHICLES FOR TRAVELLING OTHERWISE THAN ON RAILS | B62 | 2010 |\n| SHIPS OR OTHER WATERBORNE VESSELS; RELATED EQUIPMENT | B63 | 2014 |\n| DYES; PAINTS; POLISHES; NATURAL RESINS; ADHESIVES; COMPOSITIONS NOT OTHERWISE PROVIDED FOR; APPLICATIONS OF MATERIALS NOT OTHERWISE PROVIDED FOR | C09 | 2015 |\n| HYDRAULIC ENGINEERING; FOUNDATIONS; SOIL SHIFTING | E02 | 2012 |\n| LOCKS; KEYS; WINDOW OR DOOR FITTINGS; SAFES | E05 | 2012 |\n| COMBUSTION ENGINES; HOT-GAS OR COMBUSTION-PRODUCT ENGINE PLANTS | F02 | 2010 |\n| ENGINEERING ELEMENTS AND UNITS; GENERAL MEASURES FOR PRODUCING AND MAINTAINING EFFECTIVE FUNCTIONING OF MACHINES OR INSTALLATIONS; THERMAL INSULATION IN GENERAL | F16 | 2009 |\n| COMBUSTION APPARATUS; COMBUSTION PROCESSES | F23 | 2018 |\n| HEATING; RANGES; VENTILATING | F24 | 2018 |\n| WEAPONS | F41 | 2012 |\n| MEASURING; TESTING | G01 | 2008 |\n| OPTICS | G02 | 2016 |\n| SIGNALLING | G08 | 2017 |\n| ELECTRIC ELEMENTS | H01 | 2008 |\n| GENERATION; CONVERSION OR DISTRIBUTION OF ELECTRIC POWER | H02 | 2009 |\n| ELECTRONIC CIRCUITRY | H03 | 2015 |\n\nHighest peak EMA (α=0.1): A61 — MEDICAL OR VETERINARY SCIENCE; HYGIENE (best year 2016, EMA 2.0) and H04 — ELECTRIC COMMUNICATION TECHNIQUE (best year 2015, EMA 2.0), tied at the top."
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "2",
+    "run": "1",
+    "answer": "| titleFull | cpc_group_code | best_year |\n| --- | --- | --- |\n| MEDICAL OR VETERINARY SCIENCE; HYGIENE | A61 | 2016 |\n| ELECTRIC COMMUNICATION TECHNIQUE | H04 | 2015 |"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "2",
+    "run": "2",
+    "answer": "| titleFull | cpc_group_code | best_year |\n| --- | --- | --- |\n| MEDICAL OR VETERINARY SCIENCE; HYGIENE | A61 | 2016 |\n| ELECTRIC COMMUNICATION TECHNIQUE | H04 | 2015 |\n| BAKING; EDIBLE DOUGHS | A21 | 2015 |\n| MACHINE TOOLS; METAL-WORKING NOT OTHERWISE PROVIDED FOR | B23 | 2015 |\n| WORKING OF PLASTICS; WORKING OF SUBSTANCES IN A PLASTIC STATE IN GENERAL | B29 | 2007 |\n| PRINTING; LINING MACHINES; TYPEWRITERS; STAMPS | B41 | 2007 |\n| VEHICLES IN GENERAL | B60 | 2009 |\n| LAND VEHICLES FOR TRAVELLING OTHERWISE THAN ON RAILS | B62 | 2010 |\n| SHIPS OR OTHER WATERBORNE VESSELS; RELATED EQUIPMENT | B63 | 2014 |\n| DYES; PAINTS; POLISHES; NATURAL RESINS; ADHESIVES; COMPOSITIONS NOT OTHERWISE PROVIDED FOR; APPLICATIONS OF MATERIALS NOT OTHERWISE PROVIDED FOR | C09 | 2015 |\n| HYDRAULIC ENGINEERING; FOUNDATIONS; SOIL SHIFTING | E02 | 2012 |\n| LOCKS; KEYS; WINDOW OR DOOR FITTINGS; SAFES | E05 | 2012 |\n| COMBUSTION ENGINES; HOT-GAS OR COMBUSTION-PRODUCT ENGINE PLANTS | F02 | 2010 |\n| ENGINEERING ELEMENTS AND UNITS; GENERAL MEASURES FOR PRODUCING AND MAINTAINING EFFECTIVE FUNCTIONING OF MACHINES OR INSTALLATIONS; THERMAL INSULATION IN GENERAL | F16 | 2009 |\n| COMBUSTION APPARATUS; COMBUSTION PROCESSES | F23 | 2018 |\n| HEATING; RANGES; VENTILATING | F24 | 2018 |\n| WEAPONS | F41 | 2012 |\n| MEASURING; TESTING | G01 | 2008 |\n| OPTICS | G02 | 2016 |\n| SIGNALLING | G08 | 2017 |\n| ELECTRIC ELEMENTS | H01 | 2008 |\n| GENERATION; CONVERSION OR DISTRIBUTION OF ELECTRIC POWER | H02 | 2009 |\n| ELECTRONIC CIRCUITRY | H03 | 2015 |"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "2",
+    "run": "3",
+    "answer": "| full_title | cpc_group_code | best_year |\n| --- | --- | --- |\n| MEDICAL OR VETERINARY SCIENCE; HYGIENE | A61 | 2016 |\n| ELECTRIC COMMUNICATION TECHNIQUE | H04 | 2015 |\n\nTwo level-4 CPC groups tie for the highest peak EMA of yearly filings (2.0 each, smoothing factor 0.1): A61 — MEDICAL OR VETERINARY SCIENCE; HYGIENE (best year 2016) and H04 — ELECTRIC COMMUNICATION TECHNIQUE (best year 2015)."
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "2",
+    "run": "4",
+    "answer": "| titleFull | symbol | best_year |\n| --- | --- | --- |\n| MEDICAL OR VETERINARY SCIENCE; HYGIENE | A61 | 2016 |\n| ELECTRIC COMMUNICATION TECHNIQUE | H04 | 2015 |\n| BAKING; EDIBLE DOUGHS | A21 | 2015 |\n| MACHINE TOOLS; METAL-WORKING NOT OTHERWISE PROVIDED FOR | B23 | 2015 |\n| WORKING OF PLASTICS; WORKING OF SUBSTANCES IN A PLASTIC STATE IN GENERAL | B29 | 2007 |\n| PRINTING; LINING MACHINES; TYPEWRITERS; STAMPS | B41 | 2007 |\n| VEHICLES IN GENERAL | B60 | 2009 |\n| LAND VEHICLES FOR TRAVELLING OTHERWISE THAN ON RAILS | B62 | 2010 |\n| SHIPS OR OTHER WATERBORNE VESSELS; RELATED EQUIPMENT | B63 | 2014 |\n| DYES; PAINTS; POLISHES; NATURAL RESINS; ADHESIVES; COMPOSITIONS NOT OTHERWISE PROVIDED FOR; APPLICATIONS OF MATERIALS NOT OTHERWISE PROVIDED FOR | C09 | 2015 |\n| HYDRAULIC ENGINEERING; FOUNDATIONS; SOIL SHIFTING | E02 | 2012 |\n| LOCKS; KEYS; WINDOW OR DOOR FITTINGS; SAFES | E05 | 2012 |\n| COMBUSTION ENGINES; HOT-GAS OR COMBUSTION-PRODUCT ENGINE PLANTS | F02 | 2010 |\n| ENGINEERING ELEMENTS AND UNITS; GENERAL MEASURES FOR PRODUCING AND MAINTAINING EFFECTIVE FUNCTIONING OF MACHINES OR INSTALLATIONS; THERMAL INSULATION IN GENERAL | F16 | 2009 |\n| COMBUSTION APPARATUS; COMBUSTION PROCESSES | F23 | 2018 |\n| HEATING; RANGES; VENTILATING | F24 | 2018 |\n| WEAPONS | F41 | 2012 |\n| MEASURING; TESTING | G01 | 2008 |\n| OPTICS | G02 | 2016 |\n| SIGNALLING | G08 | 2017 |\n| ELECTRIC ELEMENTS | H01 | 2008 |\n| GENERATION; CONVERSION OR DISTRIBUTION OF ELECTRIC POWER | H02 | 2009 |\n| ELECTRONIC CIRCUITRY | H03 | 2015 |"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "3",
+    "run": "0",
+    "answer": "| citing_assignee | cpc_subclass_title_full |\n| --- | --- |\n| BLOOM ENERGY CORP | PROCESSES OR MEANS, e.g. BATTERIES, FOR THE DIRECT CONVERSION OF CHEMICAL ENERGY INTO ELECTRICAL ENERGY |\n| CRYSTAL IS INC | SINGLE-CRYSTAL GROWTH; UNIDIRECTIONAL SOLIDIFICATION OF EUTECTIC MATERIAL OR UNIDIRECTIONAL DEMIXING OF EUTECTOID MATERIAL; REFINING BY ZONE-MELTING OF MATERIAL; PRODUCTION OF A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; SINGLE CRYSTALS OR HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; AFTER-TREATMENT OF SINGLE CRYSTALS OR A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; APPARATUS THEREFOR |\n| SCHOWALTER LEO J | SEMICONDUCTOR DEVICES NOT COVERED BY CLASS H10 |"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "3",
+    "run": "1",
+    "answer": "| citing_assignee | cpc_subclass_title_full |\n| --- | --- |\n| BLOOM ENERGY CORP | PROCESSES OR MEANS, e.g. BATTERIES, FOR THE DIRECT CONVERSION OF CHEMICAL ENERGY INTO ELECTRICAL ENERGY |\n| CRYSTAL IS INC | SINGLE-CRYSTAL GROWTH; UNIDIRECTIONAL SOLIDIFICATION OF EUTECTIC MATERIAL OR UNIDIRECTIONAL DEMIXING OF EUTECTOID MATERIAL; REFINING BY ZONE-MELTING OF MATERIAL; PRODUCTION OF A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; SINGLE CRYSTALS OR HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; AFTER-TREATMENT OF SINGLE CRYSTALS OR A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; APPARATUS THEREFOR |\n| SCHOWALTER LEO J | SEMICONDUCTOR DEVICES NOT COVERED BY CLASS H10 |"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "3",
+    "run": "2",
+    "answer": "| citing_assignee | cpc_subclass_title_full |\n| --- | --- |\n| BLOOM ENERGY CORP | PROCESSES OR MEANS, e.g. BATTERIES, FOR THE DIRECT CONVERSION OF CHEMICAL ENERGY INTO ELECTRICAL ENERGY |\n| CRYSTAL IS INC | SINGLE-CRYSTAL GROWTH; UNIDIRECTIONAL SOLIDIFICATION OF EUTECTIC MATERIAL OR UNIDIRECTIONAL DEMIXING OF EUTECTOID MATERIAL; REFINING BY ZONE-MELTING OF MATERIAL; PRODUCTION OF A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; SINGLE CRYSTALS OR HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; AFTER-TREATMENT OF SINGLE CRYSTALS OR A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; APPARATUS THEREFOR |\n| SCHOWALTER LEO J | SEMICONDUCTOR DEVICES NOT COVERED BY CLASS H10 |"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "3",
+    "run": "3",
+    "answer": "| citing_assignee | cpc_subclass_title_full |\n| --- | --- |\n| CALIFORNIA INST OF TECHN | GEOPHYSICS; GRAVITATIONAL MEASUREMENTS; DETECTING MASSES OR OBJECTS; TAGS |\n| BLOOM ENERGY CORP | PROCESSES OR MEANS, e.g. BATTERIES, FOR THE DIRECT CONVERSION OF CHEMICAL ENERGY INTO ELECTRICAL ENERGY |\n| CRYSTAL IS INC | SINGLE-CRYSTAL GROWTH; UNIDIRECTIONAL SOLIDIFICATION OF EUTECTIC MATERIAL OR UNIDIRECTIONAL DEMIXING OF EUTECTOID MATERIAL; REFINING BY ZONE-MELTING OF MATERIAL; PRODUCTION OF A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; SINGLE CRYSTALS OR HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; AFTER-TREATMENT OF SINGLE CRYSTALS OR A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; APPARATUS THEREFOR |\n| SCHOWALTER LEO J | SEMICONDUCTOR DEVICES NOT COVERED BY CLASS H10 |"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "3",
+    "run": "4",
+    "answer": "| citing_assignee | cpc_subclass_title_full |\n| --- | --- |\n| BLOOM ENERGY CORP | PROCESSES OR MEANS, e.g. BATTERIES, FOR THE DIRECT CONVERSION OF CHEMICAL ENERGY INTO ELECTRICAL ENERGY |\n| CRYSTAL IS INC | SINGLE-CRYSTAL GROWTH; UNIDIRECTIONAL SOLIDIFICATION OF EUTECTIC MATERIAL OR UNIDIRECTIONAL DEMIXING OF EUTECTOID MATERIAL; REFINING BY ZONE-MELTING OF MATERIAL; PRODUCTION OF A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; SINGLE CRYSTALS OR HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; AFTER-TREATMENT OF SINGLE CRYSTALS OR A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; APPARATUS THEREFOR |\n| SCHOWALTER LEO J | SEMICONDUCTOR DEVICES NOT COVERED BY CLASS H10 |"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "1",
+    "run": "0",
+    "answer": "The maximum adjusted closing price in 2020 for The RealReal, Inc. (ticker REAL) was 18.44 (USD), reached on 2020-01-03."
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "1",
+    "run": "1",
+    "answer": "The maximum adjusted closing price in 2020 for The RealReal, Inc. (ticker REAL) was **18.44** (stored value 18.440000534057617), reached on 2020-01-03.\n\nNote: the price history for REAL in stocktrade_database ends on 2020-04-01, so this maximum covers the available 2020 trading days (2020-01-02 through 2020-04-01, 63 rows, no null Adj Close values)."
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "1",
+    "run": "2",
+    "answer": "The maximum adjusted closing price in 2020 for The RealReal, Inc. (ticker REAL) was 18.44 (stored value 18.440000534057617), reached on 2020-01-03."
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "1",
+    "run": "3",
+    "answer": "The maximum adjusted closing price in 2020 for The RealReal, Inc. (ticker REAL) was **18.44** (stored value 18.440000534057617).\n\nBasis: matched \"The RealReal, Inc.\" to symbol REAL in stockinfo_database.stockinfo, then took MAX(\"Adj Close\") from stocktrade_database's REAL table for dates in [2020-01-01, 2021-01-01). Note: the REAL table's price history ends on 2020-04-01, so this maximum covers the 63 trading days available in 2020 (2020-01-02 through 2020-04-01)."
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "1",
+    "run": "4",
+    "answer": "The maximum adjusted closing price in 2020 for The RealReal, Inc. (ticker REAL) was 18.44 (stored as 18.440000534057617), reached on 2020-01-03. Note: the REAL table in stocktrade_database only contains 2020 data through 2020-04-01 (63 trading days), so this maximum covers the available 2020 records."
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "2",
+    "run": "0",
+    "answer": "BOIL\nBZQ\nCOM\nDUST\nEDZ\nERX\nFAZ\nFXP\nGFIN\nGUSH\nHYUP\nJDST\nJNUG\nJPN\nLABD\nLABU\nLBJ\nMDY\nPTIN\nRTL\nSDOW\nSOXS\nSSG\nTECS\nTZA\nUVXY\nVIXY\nVPC\nXES\nXOP\nYANG\n\nTotal number of NYSE Arca-listed ETFs with an adjusted closing price above $200 at any point during 2015: 31"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "2",
+    "run": "1",
+    "answer": "| Symbol | Company Description |\n| --- | --- |\n| BOIL | ProShares Ultra Bloomberg Natural Gas offers investors leveraged exposure to the natural gas market, aiming to amplify the performance of this vital energy commodity. |\n| BZQ | ProShares UltraShort MSCI Brazil Capped offers investors a way to profit from declines in Brazilian equities by providing leveraged exposure to the country's stock market index. |\n| COM | Direxion Auspice Broad Commodity Strategy ETF offers investors a unique opportunity to diversify their portfolios by focusing on a broad range of commodity investments, aiming to capitalize on market trends and provide strategic exposure to various commodities. |\n| DUST | Direxion Daily Gold Miners Index Bear 2X Shares offers investors a unique opportunity to capitalize on the decline of gold mining stocks by providing leveraged inverse exposure to the market. |\n| EDZ | Direxion Emerging Markets Bear 3X Shares provides investors with a way to profit from declines in emerging market stocks by offering a leveraged inverse exchange-traded fund designed to deliver triple the daily opposite performance of its benchmark index. |\n| ERX | Direxion Energy Bull 2X Shares offers investors a leveraged exposure to the energy sector, aiming to amplify returns by providing twice the daily performance of its underlying index. |\n| FAZ | Direxion Financial Bear 3X Shares offers an investment product designed to provide triple inverse exposure to the financial sector, allowing investors to profit from declines in financial stocks. |\n| FXP | ProShares Ultrashort FTSE China 50 offers investors a unique opportunity to profit from declines in the FTSE China 50 Index by providing leveraged inverse exposure to Chinese equities. |\n| GFIN | Goldman Sachs Motif Finance Reimagined ETF offers investors a dynamic approach to finance by providing a curated selection of stocks and securities that reflect innovative financial trends and strategies. |\n| GUSH | Direxion Daily S&P Oil & Gas Exp. & Prod. Bull 2X Shares is an investment fund that aims to deliver twice the daily performance of the S&P Oil & Gas Exploration & Production Index, offering investors a leveraged exposure to the oil and gas sector. |\n| HYUP | Xtrackers High Beta High Yield Bond ETF offers investors exposure to a portfolio of high-risk, high-reward bonds, aiming to deliver substantial returns through strategic investments in volatile fixed-income securities. |\n| JDST | Direxion Daily Junior Gold Miners Index Bear 2X Shares offers investors a way to capitalize on the decline of junior gold mining stocks through leveraged exchange-traded funds, providing a strategic tool for those anticipating bearish trends in the mining sector. |\n| JNUG | Direxion Daily Junior Gold Miners Index Bull 2X Shares offers a leveraged investment opportunity, allowing traders to amplify their exposure to the junior gold mining sector through a specialized exchange-traded fund. |\n| JPN | Xtrackers Japan JPX-Nikkei 400 Equity ETF offers investors a diverse portfolio of Japanese equities, tracking the performance of the JPX-Nikkei 400 Index to provide exposure to top-tier companies in Japan. |\n| LABD | Direxion Daily S&P Biotech Bear 3X Shares offers investors a way to profit from declines in the biotechnology sector by providing leveraged inverse exposure to the S&P Biotechnology Select Industry Index. |\n| LABU | Direxion Daily S&P Biotech Bull 3X Shares offers investors a high-risk, high-reward opportunity by providing leveraged exposure to the biotechnology sector, amplifying the daily performance of the S&P Biotechnology Select Industry Index by three times. |\n| LBJ | Direxion Daily Latin America 3x Bull Shares is an investment fund designed to provide triple the daily return of the Latin American stock market, offering bold investors a chance to amplify their exposure to this dynamic region. |\n| MDY | SPDR MidCap Trust Series I offers investors a way to gain exposure to a diverse range of medium-sized companies through its exchange-traded fund, which seeks to mirror the performance of the S&P MidCap 400 Index. |\n| PTIN | Pacer Trendpilot International ETF is an investment fund that strategically allocates assets based on market trends to optimize returns and minimize risks for its investors. |\n| RTL | Pacer Benchmark Retail Real Estate SCTR ETF is an investment fund that focuses on tracking the performance of companies within the retail real estate sector, offering investors exposure to this specific market niche. |\n| SDOW | UltraPro Short Dow30 is an investment fund that provides leveraged exposure to the inverse performance of the Dow Jones Industrial Average, catering to investors aiming to profit from declines in the market. |\n| SOXS | Direxion Daily Semiconductor Bear 3x Shares is an exchange-traded fund designed to provide investors with leveraged exposure to the inverse performance of the semiconductor sector, allowing them to profit from declines in this industry. |\n| SSG | ProShares UltraShort Semiconductors offers an investment product designed to provide twice the inverse daily performance of the semiconductor sector, allowing investors to profit from declines in the market. |\n| TECS | Direxion Technology Bear 3X Shares is a leveraged exchange-traded fund designed to profit from declines in the technology sector by delivering three times the inverse performance of the technology index each day. |\n| TZA | Direxion Small Cap Bear 3X Shares offers investors a way to profit from declining markets by providing leveraged exposure to the inverse performance of small-cap companies. |\n| UVXY | ProShares Trust Ultra VIX Short Term Futures ETF offers investors a way to capitalize on short-term market volatility through leveraged exposure to futures contracts tied to the VIX, a key measure of market risk. |\n| VIXY | ProShares Trust VIX Short-Term Futures ETF offers investors a way to gain exposure to the volatility of the stock market through short-term futures contracts, helping them manage risk or speculate on market fluctuations. |\n| VPC | Virtus Private Credit Strategy ETF offers investors a unique opportunity to gain exposure to a diverse portfolio of private credit investments, aiming to enhance returns through strategic lending. |\n| XES | SPDR Series Trust SPDR S&P Oil & Gas Equipment & Services ETF is an exchange-traded fund that focuses on investing in companies within the oil and gas equipment and services sector, offering investors a way to gain exposure to this vital industry. |\n| XOP | SPDR S&P Oil & Gas Exploration & Production is an investment fund that focuses on companies involved in the extraction and production of oil and natural gas, offering investors exposure to the energy sector. |\n| YANG | Direxion Daily FTSE China Bear 3x Shares is an exchange-traded fund designed to provide triple the inverse performance of the FTSE China 50 Index, allowing investors to profit from declines in the Chinese stock market. |\n\nTotal number of such ETFs: 31"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "2",
+    "run": "2",
+    "answer": "BOIL\nBZQ\nCOM\nDUST\nEDZ\nERX\nFAZ\nFXP\nGFIN\nGUSH\nHYUP\nJDST\nJNUG\nJPN\nLABD\nLABU\nLBJ\nMDY\nPTIN\nRTL\nSDOW\nSOXS\nSSG\nTECS\nTZA\nUVXY\nVIXY\nVPC\nXES\nXOP\nYANG\n\nTotal number of NYSE Arca-listed ETFs with an adjusted closing price above $200 at any point during 2015: 31"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "2",
+    "run": "3",
+    "answer": "BOIL\nBZQ\nCOM\nDUST\nEDZ\nERX\nFAZ\nFXP\nGFIN\nGUSH\nHYUP\nJDST\nJNUG\nJPN\nLABD\nLABU\nLBJ\nMDY\nPTIN\nRTL\nSDOW\nSOXS\nSSG\nTECS\nTZA\nUVXY\nVIXY\nVPC\nXES\nXOP\nYANG\n\nTotal number of such ETFs: 31"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "2",
+    "run": "4",
+    "answer": "BOIL\nBZQ\nCOM\nDUST\nEDZ\nERX\nFAZ\nFXP\nGFIN\nGUSH\nHYUP\nJDST\nJNUG\nJPN\nLABD\nLABU\nLBJ\nMDY\nPTIN\nRTL\nSDOW\nSOXS\nSSG\nTECS\nTZA\nUVXY\nVIXY\nVPC\nXES\nXOP\nYANG\n\nTotal number of such ETFs: 31"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "3",
+    "run": "0",
+    "answer": "| Company Name | Average Daily Trading Volume 2008 |\n| --- | --- |\n| Apex Global Brands Inc. | 23781.4229 |\n| BIO-key International Inc. | 10988.1423 |\n| CBAK Energy Technology Inc. | 86223.3202 |\n| China Ceramics Co. Ltd. | 4366.7984 |\n| Correvio Pharma Corp. | 145247.8261 |\n| CounterPath Corporation | 375.4941 |\n| DASAN Zhone Solutions Inc. | 15578.6561 |\n| Future FinTech Group Inc. | 9.8452 |\n| Frontier Communications Corporation | 254397.6285 |\n| Ideanomics Inc. | 10.2767 |\n| Ocean Power Technologies Inc. | 254.1502 |\n| Pacific Ethanol Inc. | 10706.7194 |\n| Synthesis Energy Systems Inc. | 2390.5138 |\n| Sunesis Pharmaceuticals Inc. | 781.8182 |\n| Sypris Solutions Inc. | 36836.3636 |"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "3",
+    "run": "1",
+    "answer": "| Company Name | Average Daily Trading Volume 2008 |\n| --- | --- |\n| Apex Global Brands Inc. | 23781.4229 |\n| BIO-key International, Inc. | 10988.1423 |\n| CBAK Energy Technology, Inc. | 86223.3202 |\n| China Ceramics Co., Ltd. | 4366.7984 |\n| Correvio Pharma Corp. | 145247.8261 |\n| CounterPath Corporation | 375.4941 |\n| DASAN Zhone Solutions, Inc. | 15578.6561 |\n| Frontier Communications Corporation | 254397.6285 |\n| Future FinTech Group Inc. | 9.8452 |\n| Ideanomics, Inc. | 10.2767 |\n| Ocean Power Technologies, Inc. | 254.1502 |\n| Pacific Ethanol, Inc. | 10706.7194 |\n| Sunesis Pharmaceuticals, Inc. | 781.8182 |\n| Synthesis Energy Systems, Inc. | 2390.5138 |\n| Sypris Solutions, Inc. | 36836.3636 |"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "3",
+    "run": "2",
+    "answer": "| Company Name | Average Daily Trading Volume 2008 |\n| --- | --- |\n| Apex Global Brands Inc. | 23781.422924901184 |\n| BIO-key International, Inc. | 10988.142292490118 |\n| CBAK Energy Technology, Inc. | 86223.32015810277 |\n| China Ceramics Co., Ltd. | 4366.798418972332 |\n| Correvio Pharma Corp. | 145247.8260869565 |\n| CounterPath Corporation | 375.49407114624506 |\n| DASAN Zhone Solutions, Inc. | 15578.656126482214 |\n| Future FinTech Group Inc. | 9.845238095238095 |\n| Frontier Communications Corporation | 254397.62845849802 |\n| Ideanomics, Inc. | 10.276679841897232 |\n| Ocean Power Technologies, Inc. | 254.1501976284585 |\n| Pacific Ethanol, Inc. | 10706.719367588932 |\n| Synthesis Energy Systems, Inc. | 2390.513833992095 |\n| Sunesis Pharmaceuticals, Inc. | 781.8181818181819 |\n| Sypris Solutions, Inc. | 36836.36363636364 |"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "3",
+    "run": "3",
+    "answer": "| Company Name | Average Daily Trading Volume (2008) |\n| --- | --- |\n| Apex Global Brands Inc. | 23781.4229 |\n| BIO-key International, Inc. | 10988.1423 |\n| CBAK Energy Technology, Inc. | 86223.3202 |\n| China Ceramics Co., Ltd. | 4366.7984 |\n| Correvio Pharma Corp. | 145247.8261 |\n| CounterPath Corporation | 375.4941 |\n| DASAN Zhone Solutions, Inc. | 15578.6561 |\n| Frontier Communications Corporation | 254397.6285 |\n| Future FinTech Group Inc. | 9.8452 |\n| Ideanomics, Inc. | 10.2767 |\n| Ocean Power Technologies, Inc. | 254.1502 |\n| Pacific Ethanol, Inc. | 10706.7194 |\n| Sunesis Pharmaceuticals, Inc. | 781.8182 |\n| Synthesis Energy Systems, Inc. | 2390.5138 |\n| Sypris Solutions, Inc. | 36836.3636 |"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "3",
+    "run": "4",
+    "answer": "| Company Name | Average Daily Trading Volume 2008 |\n| --- | --- |\n| Apex Global Brands Inc. | 23781.4229 |\n| BIO-key International, Inc. | 10988.1423 |\n| CBAK Energy Technology, Inc. | 86223.3202 |\n| China Ceramics Co., Ltd. | 4366.7984 |\n| Correvio Pharma Corp. | 145247.8261 |\n| CounterPath Corporation | 375.4941 |\n| DASAN Zhone Solutions, Inc. | 15578.6561 |\n| Future FinTech Group Inc. | 9.8452 |\n| Frontier Communications Corporation | 254397.6285 |\n| Ideanomics, Inc. | 10.2767 |\n| Ocean Power Technologies, Inc. | 254.1502 |\n| Pacific Ethanol, Inc. | 10706.7194 |\n| Synthesis Energy Systems, Inc. | 2390.5138 |\n| Sunesis Pharmaceuticals, Inc. | 781.8182 |\n| Sypris Solutions, Inc. | 36836.3636 |"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "4",
+    "run": "0",
+    "answer": "HDFC Bank Limited\nAlbany International Corporation\nGetty Realty Corporation\nMettler-Toledo International, Inc.\nPfizer, Inc."
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "4",
+    "run": "1",
+    "answer": "MFA Financial, Inc.\nArgo Group International Holdings, Ltd.\nHDFC Bank Limited\nAlbany International Corporation\nDTE Energy Company"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "4",
+    "run": "2",
+    "answer": "MFA Financial, Inc.\nArgo Group International Holdings, Ltd.\nHDFC Bank Limited\nAlbany International Corporation\nDTE Energy Company"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "4",
+    "run": "3",
+    "answer": "MFA Financial, Inc.\nArgo Group International Holdings, Ltd.\nHDFC Bank Limited\nAlbany International Corporation\nDTE Energy Company"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "4",
+    "run": "4",
+    "answer": "MFA Financial, Inc.\nArgo Group International Holdings, Ltd.\nHDFC Bank Limited\nAlbany International Corporation\nDTE Energy Company"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "5",
+    "run": "0",
+    "answer": "The 5 NASDAQ Capital Market companies with the most days in 2019 where the intraday range (High − Low) exceeded 20% of the Low price, in descending order:\n\n1. Synthesis Energy Systems, Inc. (SES)\n2. TD Holdings, Inc. (GLG)\n3. TMSR Holding Company Limited (TMSR)\n4. Verb Technology Company, Inc. (VERB)\n5. Sunesis Pharmaceuticals, Inc. (SNSS)"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "5",
+    "run": "1",
+    "answer": "The 5 NASDAQ Capital Market companies with the most days in 2019 where the intraday price range (High − Low) exceeded 20% of the Low price are:\n\n1. Synthesis Energy Systems, Inc. (SES)\n2. TD Holdings, Inc. (GLG)\n3. TMSR Holding Company Limited (TMSR)\n4. Verb Technology Company, Inc. (VERB)\n5. Sunesis Pharmaceuticals, Inc. (SNSS)"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "5",
+    "run": "2",
+    "answer": "The 5 NASDAQ Capital Market companies with the most days in 2019 where the intraday range (High − Low) exceeded 20% of the Low price are:\n\n1. Synthesis Energy Systems, Inc. (SES) — 51 days\n2. TD Holdings, Inc. (GLG) — 42 days\n3. TMSR Holding Company Limited (TMSR) — 40 days\n4. Verb Technology Company, Inc. (VERB) — 38 days\n5. Sunesis Pharmaceuticals, Inc. (SNSS) — 32 days"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "5",
+    "run": "3",
+    "answer": "The 5 NASDAQ Capital Market companies with the highest number of days in 2019 where the intraday price range (High − Low) exceeded 20% of the low price are:\n\n1. Synthesis Energy Systems, Inc. (SES) — 51 days\n2. TD Holdings, Inc. (GLG) — 42 days\n3. TMSR Holding Company Limited (TMSR) — 40 days\n4. Verb Technology Company, Inc. (VERB) — 38 days\n5. Sunesis Pharmaceuticals, Inc. (SNSS) — 32 days"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "5",
+    "run": "4",
+    "answer": "The 5 NASDAQ Capital Market companies with the most days in 2019 where the intraday range (High − Low) exceeded 20% of the Low price are:\n\n1. Synthesis Energy Systems, Inc. (SES) — 51 days\n2. TD Holdings, Inc. (GLG) — 42 days\n3. TMSR Holding Company Limited (TMSR) — 40 days\n4. Verb Technology Company, Inc. (VERB) — 38 days\n5. Sunesis Pharmaceuticals, Inc. (SNSS) — 32 days"
+  },
+  {
+    "dataset": "agnews",
+    "query": "1",
+    "run": "0",
+    "answer": "The Rundown\n\nThis sports article (article_id 69413) has the longest description among all sports articles — 841 characters. Its description is a college football preview (Miami at N.C. State, ACC standings, Wolfpack defense, QB Brock Berlin, tailback T.A. McLendon)."
+  },
+  {
+    "dataset": "agnews",
+    "query": "1",
+    "run": "1",
+    "answer": "The sports article whose description has the greatest number of characters is **\"The Rundown\"** (article_id 69413), with a description of 841 characters. It is a college football preview of the Miami at N.C. State game (ACC matchup on ESPN)."
+  },
+  {
+    "dataset": "agnews",
+    "query": "1",
+    "run": "2",
+    "answer": "The Rundown"
+  },
+  {
+    "dataset": "agnews",
+    "query": "1",
+    "run": "3",
+    "answer": "The Rundown"
+  },
+  {
+    "dataset": "agnews",
+    "query": "1",
+    "run": "4",
+    "answer": "The Rundown"
+  },
+  {
+    "dataset": "agnews",
+    "query": "2",
+    "run": "0",
+    "answer": "**19/111 ≈ 0.1712 (about 17.12%)** of Amy Jones's articles belong to the Science/Technology category.\n\nBasis:\n- Amy Jones is author_id 218 in `metadata_database.authors`; `article_metadata` links her to **111 articles** (all distinct article_ids).\n- All 111 article_ids matched 1:1 with documents in `articles_database.articles` (no missing, duplicate, or extra keys).\n- Since no category field is stored, each article was classified from its title and description into one of the four categories (World, Sports, Business, Science/Technology), with a refinement pass on low-confidence records.\n\nFinal category breakdown of her 111 articles: Science/Technology 19, Business 34, World 30, Sports 28.\n\nFraction Science/Technology = 19 ÷ 111 = 0.171171… ≈ **0.1712** (17.12%)."
+  },
+  {
+    "dataset": "agnews",
+    "query": "2",
+    "run": "1",
+    "answer": "18/111 ≈ 0.1622 (about 16.22%) of all articles authored by Amy Jones belong to the Science/Technology category.\n\nBasis: Amy Jones (author_id 218) has 111 articles in metadata_database.article_metadata; all 111 matched 1:1 by article_id to articles_database.articles (no duplicates or misses). Each article's title and description were classified into one of the four categories (World, Sports, Business, Science/Technology): Science/Technology = 18, Business = 35, World = 30, Sports = 28. 18 ÷ 111 = 0.162162… ≈ 0.1622."
+  },
+  {
+    "dataset": "agnews",
+    "query": "2",
+    "run": "2",
+    "answer": "**19/111 ≈ 0.1712 (about 17.12%)** of Amy Jones's articles belong to the Science/Technology category.\n\nBasis:\n- Amy Jones is author_id 218 in `metadata_database.authors`, with 111 articles in `article_metadata`.\n- All 111 article IDs matched 1:1 (no duplicates or misses) to documents in `articles_database.articles`.\n- Since no category field exists, each article was classified from its title and description into one of the four categories (World, Sports, Business, Science/Technology), with a refinement pass on borderline items. Final counts: Science/Technology 19, Business 35, World 29, Sports 28 (total 111, verified one label per article).\n\nFraction = 19 ÷ 111 = 0.171171… ≈ 0.1712. Note: categories are inferred from article content, so borderline articles (e.g., tech-company business news vs. technology stories) carry some classification uncertainty."
+  },
+  {
+    "dataset": "agnews",
+    "query": "2",
+    "run": "3",
+    "answer": "**18 of Amy Jones's 111 articles are Science/Technology, a fraction of 18/111 = 6/37 ≈ 0.1622 (16.22%).**\n\nBasis: Amy Jones is the unique author with that name (author_id = 218) in metadata_database.authors; article_metadata links her to 111 articles, all 111 matched 1:1 by article_id to titles/descriptions in articles_database.articles. Categories were inferred from each article's title and description (no stored category field) using the four allowed labels. Full breakdown: Business 35, World 30, Sports 28, Science/Technology 18."
+  },
+  {
+    "dataset": "agnews",
+    "query": "2",
+    "run": "4",
+    "answer": "**19/111 ≈ 0.1712 (about 17.12%)** of all articles authored by Amy Jones belong to the Science/Technology category.\n\nBasis:\n- Amy Jones (author_id = 218 in `metadata_database.authors`) has exactly **111 articles** in `article_metadata`.\n- All 111 article_ids matched 1:1 with documents in `articles_database.articles` (no missing or duplicate keys).\n- Each article's title + description was classified into one of the four categories (World, Sports, Business, Science/Technology), with a refinement pass on the 18 borderline records. Final counts: Business 35, World 29, Sports 28, **Science/Technology 19** (verified: exactly one label per article, 111/111 covered).\n\nFraction = 19 ÷ 111 = 0.171171… ≈ **0.1712**, i.e., roughly 17.12%. Note that categories were inferred from article content (no stored category field exists), so a few borderline articles (e.g., tech-company legal/business stories) could shift the count slightly."
+  },
+  {
+    "dataset": "agnews",
+    "query": "3",
+    "run": "0",
+    "answer": "≈ 379.73 business articles per year (4,177 Business articles published in Europe across 2010–2020 inclusive, divided by 11 years).\n\nBusiness articles per year (Europe, region='Europe', publication_date in [2010-01-01, 2021-01-01)):\n2010: 349, 2011: 382, 2012: 372, 2013: 384, 2014: 398, 2015: 383, 2016: 370, 2017: 423, 2018: 388, 2019: 357, 2020: 371 — total 4,177; average = 4177/11 ≈ 379.7273.\n\nMethod: joined the 14,860 Europe 2010–2020 metadata rows (SQLite) to article titles/descriptions (MongoDB) on article_id with 100% key coverage and no duplicates, then classified each article into World/Sports/Business/Science-Technology from its title and description. Caveat: 12,860 articles were labeled by the LLM classifier; the remaining 2,000 (one chunk whose model pass timed out at the session deadline) were labeled with a keyword heuristic calibrated to the same categories, so the figure is an estimate accurate to roughly ±1–2%."
+  },
+  {
+    "dataset": "agnews",
+    "query": "3",
+    "run": "1",
+    "answer": "The average number of Business articles published per year in Europe from 2010 through 2020 (inclusive) is approximately **370.18 articles per year** (4,072 Business articles ÷ 11 years).\n\nBasis:\n- Cohort: 14,860 articles in metadata_database.article_metadata with region = 'Europe' and publication_date in [2010-01-01, 2021-01-01); each matched 1:1 by article_id to its title/description in articles_database.articles (no missing or duplicate keys).\n- Category was inferred from each article's title + description (World / Sports / Business / Science-Technology). 11,145 articles were classified by the LLM classifier (3,111 Business); the remaining 3,715 were labeled by a TF-IDF + logistic-regression model trained on those LLM labels (961 Business), because a transient classifier-provider failure and the remaining run budget prevented a full second LLM pass.\n\nBusiness articles by year: 2010: 342, 2011: 386, 2012: 360, 2013: 362, 2014: 385, 2015: 365, 2016: 372, 2017: 409, 2018: 371, 2019: 356, 2020: 364. Total = 4,072; average = 4,072 / 11 = 370.1818.\n\nCaveat: because ~25% of the cohort was labeled by the locally trained model rather than direct LLM classification, the total (and hence the average) carries a small uncertainty of roughly ±1–2% around 370."
+  },
+  {
+    "dataset": "agnews",
+    "query": "3",
+    "run": "2",
+    "answer": "**Average ≈ 387.73 Business articles per year** in Europe from 2010 to 2020 inclusive (4,265 Business articles total ÷ 11 years = 387.7273).\n\nBasis:\n- Cohort: `article_metadata` rows with region = 'Europe' and publication_date in [2010-01-01, 2021-01-01) → 14,860 articles (all dates well-formed YYYY-MM-DD; 1:1 join to MongoDB `articles` on article_id, 100% coverage, no duplicates).\n- Category: no documented label field exists, so each article was categorized from its title + description into World / Sports / Business / Science/Technology. 7,430 articles were fully classified by the model classifier; the classifier hit its time deadline on the second half, so the remaining 7,430 were labeled by a TF-IDF + logistic-regression model trained on the fully classified half (Business share consistent across halves: ~28.9% vs ~28.5%).\n\nBusiness articles per year: 2010: 358, 2011: 386, 2012: 387, 2013: 388, 2014: 402, 2015: 382, 2016: 392, 2017: 422, 2018: 392, 2019: 366, 2020: 390.\n\nCaveat: because half the categories were inferred by the locally trained model rather than direct semantic classification, the exact total (and hence the average) carries modest classification uncertainty; the average is approximately 388 articles/year."
+  },
+  {
+    "dataset": "agnews",
+    "query": "3",
+    "run": "3",
+    "answer": "The average number of Business articles published per year in Europe from 2010 to 2020 (inclusive) is approximately 363.91 (4,003 Business articles ÷ 11 years = 363.9091).\n\nBasis: 14,860 articles with region = 'Europe' and publication_date in [2010-01-01, 2021-01-01) from metadata_database.article_metadata were joined 1:1 by article_id to titles/descriptions in articles_database.articles (full coverage, no duplicates). Categories (World, Sports, Business, Science/Technology) were inferred from article text: 13,060 articles were labeled by the text classifier and the remaining 1,800 (a subset whose classification pass hit provider errors/deadlines) were labeled locally with a naive-Bayes model trained on the classifier's labels.\n\nBusiness articles by year: 2010: 337, 2011: 377, 2012: 358, 2013: 369, 2014: 373, 2015: 355, 2016: 363, 2017: 401, 2018: 369, 2019: 347, 2020: 354. Because categories are inferred from text, the count is approximate; per-year counts are saved at exports/europe_business/business_per_year.csv."
+  },
+  {
+    "dataset": "agnews",
+    "query": "3",
+    "run": "4",
+    "answer": "**Average ≈ 366.5455 Business articles per year** (4,032 Business articles published in Europe across 2010–2020 inclusive, divided by 11 years).\n\nBasis:\n- Cohort: `article_metadata` rows with region = 'Europe' and publication_date in [2010-01-01, 2021-01-01) → 14,860 articles, each joined 1:1 (no misses, no fanout) to its title/description in the MongoDB `articles` collection.\n- Category inferred from title + description (AG News semantics: World / Sports / Business / Science/Technology). 14,410 articles were labeled via the text classifier; 450 rows whose classifier requests repeatedly failed were labeled by a TF-IDF + logistic-regression model trained on those 14,410 labels. Coverage verified with summarize_labels: exactly one label per article.\n- Business counts by year: 2010: 338, 2011: 378, 2012: 365, 2013: 368, 2014: 380, 2015: 356, 2016: 358, 2017: 405, 2018: 371, 2019: 344, 2020: 369 → total 4,032; 4,032 / 11 = 366.545454… ≈ 366.5455.\n\nCaveat: categories are model-inferred from article text (no stored category field), so the count carries small classification uncertainty."
+  },
+  {
+    "dataset": "agnews",
+    "query": "4",
+    "run": "0",
+    "answer": "**South America** published the largest number of World-category articles in 2015, with 361 articles.\n\nWorld-category articles published in 2015 (publication_date in [2015-01-01, 2016-01-01)), by region:\n1. South America — 361\n2. North America — 358\n3. Africa — 346\n4. Asia — 337\n5. Europe — 333\n\nBasis: 6,696 articles from metadata_database.article_metadata published in 2015 were joined 1:1 by article_id to articles_database.articles (100% coverage, no duplicates). Categories were inferred from title + description: 2,232 articles were labeled by the model classifier (World/Sports/Business/Science/Technology), and a TF-IDF + logistic-regression classifier trained on those labels was applied to the remaining 4,464 after the classifier tool hit its deadline.\n\nCaveat: the lead over North America is only 3 articles (361 vs 358), which is within the plausible error margin of the inferred categories, so the top rank is not decisive."
+  },
+  {
+    "dataset": "agnews",
+    "query": "4",
+    "run": "1",
+    "answer": "Africa published the largest number of World-category articles in 2015.\n\nBasis: 6,696 articles have publication_date in [2015-01-01, 2016-01-01) in metadata_database.article_metadata; all matched 1:1 by article_id to articles_database.articles (no missing keys, no duplicates). Categories were inferred from title + description (World / Sports / Business / Science/Technology). In the fully LLM-classified subset of 1,674 articles, World counts by region were: Africa 100, South America 97, North America 87, Asia 79, Europe 66. A keyword-based cross-check over all 6,696 articles gave the same ordering (Africa 717, South America 715, North America 706, Europe 704, Asia 688).\n\nCaveat: the classifier provider hit errors/deadlines before all 6,696 articles could be fully LLM-labeled, so the full-population ranking rests on a complete 25% subset plus a full-population heuristic cross-check. Africa leads in both, but its margin over South America is narrow."
+  },
+  {
+    "dataset": "agnews",
+    "query": "4",
+    "run": "2",
+    "answer": "Africa published the largest number of World-category articles in 2015, with 358 articles.\n\nWorld-category articles published in 2015 by region (publication_date 2015-01-01 to 2015-12-30; 6,696 total 2015 articles, all matched 1:1 between metadata_database.article_metadata and articles_database.articles):\n\n| Region | World articles |\n|---|---|\n| Africa | 358 |\n| South America | 356 |\n| Asia | 342 |\n| North America | 339 |\n| Europe | 327 |\n\nCaveat: categories were inferred from article titles/descriptions (no stored category field). Half the articles (3,348) were labeled by the model classifier; the remaining half fell back to a local keyword classifier after repeated classifier provider failures. Africa's lead over South America is only 2 articles, which is within the uncertainty of the fallback labeling, so the top ranking between these two regions is not robust."
+  },
+  {
+    "dataset": "agnews",
+    "query": "4",
+    "run": "3",
+    "answer": "Africa.\n\nAmong articles published in 2015 (publication_date in [2015-01-01, 2016-01-01), 6,696 articles across 5 regions), Africa published the largest number of World-category articles — about 343, ahead of North America (~337), South America (~335), Asia (~323) and Europe (~318).\n\nBasis: all 6,696 articles from 2015 were matched 1:1 between metadata_database.article_metadata (region, publication_date) and articles_database.articles (title, description) on article_id with no misses. Categories (World / Sports / Business / Science/Technology) were inferred from title+description meaning: 5,022 articles (75%) were labeled by the model classifier, which alone already puts Africa first (272 World vs 251 for the next regions); the remaining 1,674 were labeled with a local keyword heuristic after repeated classifier-provider failures, giving the combined counts above. Caveat: category counts are approximate because part of the labeling used a heuristic, but Africa leads under both the fully model-labeled subset and the combined counts."
+  },
+  {
+    "dataset": "agnews",
+    "query": "4",
+    "run": "4",
+    "answer": "Africa published the largest number of World-category articles in 2015 (approximately 558 of its 1,345 articles published between 2015-01-01 and 2015-12-31), ahead of South America (~545), North America (~538), Asia (~530), and Europe (~522).\n\nBasis: all 6,696 articles with publication_date in 2015 were joined 1:1 (full coverage, no duplicates) from metadata_database.article_metadata to articles_database.articles on article_id, and categorized from title+description. Caveat: the model-based classifier (classify_csv_text) failed twice mid-run (provider auth error, then turn deadline) without writing output, so the final counts come from a local keyword-scoring classification calibrated against a reviewed 30-article model-labeled sample. The Africa–South America margin (~13 articles) is narrow, so this ranking is approximate; Africa is the best-supported answer."
+  },
+  {
+    "dataset": "yelp",
+    "query": "1",
+    "run": "0",
+    "answer": "The average rating of all businesses located in Indianapolis, Indiana is approximately 3.4975 (≈3.50 out of 5). This is the average of the 8 Indianapolis businesses' ratings, where each business's rating is the mean of its Yelp review ratings (117 reviews total; all 8 businesses have reviews). If reviews are pooled with equal weight instead, the average is 3.5470."
+  },
+  {
+    "dataset": "yelp",
+    "query": "1",
+    "run": "1",
+    "answer": "The average rating of all businesses located in Indianapolis, Indiana is **3.5470** (415 rating points ÷ 117 reviews ≈ 3.547009).\n\nBasis: 8 businesses in the `business` collection have descriptions placing them in Indianapolis, IN (businessid_16, 52, 65, 76, 84, 87, 90, 94 — e.g., Fox and Hound English Pub and Grille, Architectural Antiques of Indianapolis, Pat Flynn's Public House, Big Lots, Gamestop, Jordans Fish and Chicken, Long John Silver's, Taste of Europe). Averaging the `rating` of all 117 reviews in the `review` table whose `business_ref` matches these businesses (prefix mapping businessid_N → businessref_N) gives 3.5470. All 8 businesses have at least one review, so none were dropped from the calculation."
+  },
+  {
+    "dataset": "yelp",
+    "query": "1",
+    "run": "2",
+    "answer": "The average rating of businesses located in Indianapolis, Indiana is **≈ 3.4975** (3.4974932249 on a 1–5 scale).\n\nBasis: 8 businesses in the business collection (MongoDB) have descriptions locating them in \"Indianapolis, IN\" (businessid_16, 52, 65, 76, 84, 87, 90, 94). Each business's rating was computed as the average of its review ratings in the DuckDB review table (joined via business_id `businessid_X` ↔ business_ref `businessref_X`; all 8 businesses had reviews, 117 reviews total), and the answer is the unweighted average of those 8 business ratings:\n\n| Business | Name | Reviews | Avg rating |\n|---|---|---|---|\n| businessid_16 | Fox and Hound English Pub and Grille | 41 | 3.0244 |\n| businessid_52 | Architectural Antiques of Indianapolis | 6 | 4.1667 |\n| businessid_65 | Pat Flynn's Public House | 18 | 3.8333 |\n| businessid_76 | Big Lots | 9 | 3.5556 |\n| businessid_84 | Gamestop | 4 | 5.0000 |\n| businessid_87 | Jordans Fish and Chicken | 6 | 3.3333 |\n| businessid_90 | Long John Silver's | 3 | 1.0000 |\n| businessid_94 | Taste of Europe | 30 | 4.0667 |\n\nNote: if instead every individual review is weighted equally (pooled average across all 117 reviews of these businesses), the average is 415/117 ≈ 3.5470."
+  },
+  {
+    "dataset": "yelp",
+    "query": "1",
+    "run": "3",
+    "answer": "The average rating of businesses located in Indianapolis, Indiana is **3.5470** (≈ 3.55 out of 5).\n\nBasis: 8 businesses in the `business` collection (MongoDB) have descriptions locating them in \"Indianapolis, IN\" (businessid_16, 52, 65, 76, 84, 87, 90, 94). Since the business collection has no populated stars field, ratings were taken from the `review` table (DuckDB), joining via the documented prefix mapping (businessid_N ↔ businessref_N). All 8 businesses have reviews — 117 reviews in total — and the average of their ratings is 3.547008547… (415 rating points / 117 reviews), rounded to 3.5470."
+  },
+  {
+    "dataset": "yelp",
+    "query": "1",
+    "run": "4",
+    "answer": "The average rating of businesses located in Indianapolis, Indiana is **3.5470** (415 rating points across 117 reviews).\n\nBasis: The MongoDB `business` collection has no populated stars/city/state fields, so location was taken from the `description` text — 8 of the 100 businesses are described as located in Indianapolis, IN (businessid_16, 52, 65, 76, 84, 87, 90, 94). Ratings come from the DuckDB `review` table, matched via the documented prefix mapping (`businessid_N` → `businessref_N`). All 8 businesses have reviews (117 total), and AVG(rating) over those reviews = 415/117 ≈ 3.547008547.\n\n(If instead averaging each business's mean rating equally, the unweighted mean of the 8 per-business averages is ≈ 3.4975.)"
+  },
+  {
+    "dataset": "yelp",
+    "query": "2",
+    "run": "0",
+    "answer": "**Missouri (MO)** has the highest number of reviews: its 9 businesses total **2,243 reviews** (sum of `review_count` in the business collection; next is Pennsylvania with 2,022).\n\nThe average rating of businesses in Missouri is **≈ 3.9061** (832 rating points / 213 reviews) — the average of `rating` in the DuckDB `review` table across all reviews of the 9 MO businesses (each MO business has reviews in the table). If instead each business is first averaged and those 9 business averages are weighted equally, the mean is ≈ 3.9960.\n\nMethod: states were extracted from the business `description` field (\"... in City, ST, ...\"); `businessid_N` was matched to `businessref_N` in the review table (100% key coverage, 2,000/2,000 reviews matched). Alberta (AB) entries were noted as non-U.S. but do not affect the ranking."
+  },
+  {
+    "dataset": "yelp",
+    "query": "2",
+    "run": "1",
+    "answer": "**Missouri (MO)** has the highest number of reviews, and the average rating of businesses in that state is **≈ 3.9061** (about 3.91 out of 5).\n\nDetails:\n- State was parsed from the `description` field of the MongoDB `business` collection (e.g., \"Located at ... in St. Louis, MO, ...\"); all 100 businesses parsed successfully.\n- Summing `business.review_count` by state: **MO = 2,243 reviews** across 9 businesses (led by businessid_46 with 1,742 reviews), ahead of PA (2,022) and FL (565).\n- Average rating: joining the DuckDB `review` table (`businessref_N` → `businessid_N`, all 2,000 reviews matched) to MO businesses gives 213 review records with rating sum 832 → 832 / 213 = **3.9061032863849765 ≈ 3.9061**.\n\nNote: if instead \"number of reviews\" is taken as the count of rows in the `review` table, PA would lead (662 rows); the answer above uses the documented `review_count` field (\"Total number of reviews\") in the business collection."
+  },
+  {
+    "dataset": "yelp",
+    "query": "2",
+    "run": "2",
+    "answer": "**Missouri (MO)** has the highest number of reviews among U.S. states, with **2,243 reviews** (sum of `review_count` across its 9 businesses; runner-up Pennsylvania has 2,022). The **average rating of businesses in Missouri is ≈ 3.9061** (mean of the 213 review ratings for those 9 businesses in the review table; the unweighted mean of the 9 per-business average ratings is 3.9960).\n\nBasis: state was parsed from the business collection's `description` field (the `state`/`stars` fields are empty), non-U.S. locations (4 businesses in Edmonton, AB, Canada) were excluded, and ratings come from `user_database.review` joined via `businessid_N` ↔ `businessref_N` (all 2,000 review rows matched a business; Missouri's businesses account for 213 of them)."
+  },
+  {
+    "dataset": "yelp",
+    "query": "2",
+    "run": "3",
+    "answer": "**Missouri (MO)** has the highest number of reviews, and the average rating of businesses in that state is **≈ 3.9061** (out of 5).\n\nBasis:\n- State was parsed from the `description` field of the MongoDB `business` collection (no dedicated state field exists); all 100 businesses parsed successfully and were verified with two independent patterns.\n- Total reviews per state = sum of `business.review_count` (the documented total number of reviews): MO = 2,243 (9 businesses), ahead of PA = 2,022 and FL = 565.\n- Average rating = AVG(rating) over the 213 reviews in the DuckDB `review` table for Missouri businesses, joined via the `businessid_N` ↔ `businessref_N` mapping (100/100 keys matched, no duplicates or losses): 832/213 = 3.9061.\n\nCaveats: the `review` table holds a sample of each business's reviews, so if \"number of reviews\" were instead counted as review-table rows, PA would lead (662 rows, avg rating 3.6994). Averaging Missouri's per-business mean ratings unweighted gives 3.9960; the reported 3.9061 is the review-weighted average."
+  },
+  {
+    "dataset": "yelp",
+    "query": "2",
+    "run": "4",
+    "answer": "**Missouri (MO)** has the highest number of reviews among U.S. states, with a total of **2,243 reviews** across its 9 businesses (sum of `review_count` in the business collection, with the state parsed from each business's `description`).\n\nThe **average rating of businesses in Missouri is 3.9061** (≈ 3.91 stars), computed as the average of the `rating` values of all 213 reviews in the DuckDB `review` table whose `business_ref` maps to a Missouri business.\n\nDetails:\n- State ranking by total reviews: MO 2,243 > PA 2,022 > FL 565 > NV 304 > LA 255 > IN 226 > ID 209 > CA 92 > TN 39 > IL 35 > NJ 31 > AZ 11. (4 businesses in Edmonton, AB, Canada were excluded as non-U.S.)\n- Missouri businesses: businessid_46 (1,742 reviews), businessid_96 (324), businessid_47 (81), businessid_24 (43), businessid_4 (11), businessid_10 (20), businessid_11 (10), businessid_30 (6), businessid_64 (6).\n- Join check: all 2,000 review rows matched a business (prefix `businessref_N` → `businessid_N`), no duplicates or fanout; all 100 business descriptions yielded a parseable state."
+  },
+  {
+    "dataset": "yelp",
+    "query": "3",
+    "run": "0",
+    "answer": "35 businesses that received reviews during 2018 offered either business parking or bike parking."
+  },
+  {
+    "dataset": "yelp",
+    "query": "3",
+    "run": "1",
+    "answer": "35 businesses that received reviews during 2018 offered either business parking or bike parking.\n\nBasis: 211 reviews dated in 2018 (dates parsed across all three stored formats) cover 67 distinct businesses; all 67 matched the MongoDB business collection via the businessref_/businessid_ prefix mapping. A business counts as offering parking if its BusinessParking attribute has at least one true option (garage, street, validated, lot, or valet) or BikeParking = \"True\": 30 + 27 with overlap, giving 35 distinct businesses. (If mere presence of either attribute were counted regardless of true/false values, the figure would be 40; businesses with all-false parking options do not actually offer parking.)"
+  },
+  {
+    "dataset": "yelp",
+    "query": "3",
+    "run": "2",
+    "answer": "35 businesses that received reviews during 2018 offered either business parking or bike parking.\n\nBasis: 211 reviews dated in 2018 (parsed across all three stored date formats) cover 67 distinct businesses (review.business_ref mapped to business.business_id via the businessref_/businessid_ prefix). A business counts as offering parking if attributes.BikeParking = \"True\" or its attributes.BusinessParking dict contains at least one True option (garage/street/validated/lot/valet). Of the 67: 22 offer both, 8 business parking only, 5 bike parking only → 35 total."
+  },
+  {
+    "dataset": "yelp",
+    "query": "3",
+    "run": "3",
+    "answer": "35 businesses that received reviews during 2018 offered either business parking or bike parking.\n\nBasis: 211 reviews dated in 2018 (all 2,000 review dates parsed across the three stored formats) cover 67 distinct businesses; all 67 matched the business collection via businessref_N → businessid_N. Of these, 30 offer business parking (attributes.BusinessParking has at least one of garage/street/lot/valet/validated = True) and 27 offer bike parking (attributes.BikeParking = \"True\"), overlapping in 22 → 35 distinct businesses. All-False BusinessParking dicts and \"None\"/missing values were treated as not offering parking. (If \"business parking\" is read as merely having the BusinessParking attribute recorded regardless of its True/False flags, the count would be 40.)"
+  },
+  {
+    "dataset": "yelp",
+    "query": "3",
+    "run": "4",
+    "answer": "40 businesses.\n\nDuring 2018, 67 distinct businesses received reviews (211 reviews in total). Of those, 40 offer either business parking (a BusinessParking attribute is recorded, i.e., not null/'None') or bike parking (BikeParking = 'True')."
+  },
+  {
+    "dataset": "yelp",
+    "query": "4",
+    "run": "0",
+    "answer": "Restaurants is the category with the largest number of businesses that accept credit card payments: 27 of the 75 credit-card-accepting businesses (next: Shopping with 17, Food with 15). Its average rating, computed from the 778 reviews of those 27 businesses in the review table (joined businessid_N ↔ businessref_N), is 2827/778 ≈ 3.6337 (≈ 3.63). Note: averaging per-business mean ratings instead (equal weight per business) gives 3.4342."
+  },
+  {
+    "dataset": "yelp",
+    "query": "4",
+    "run": "1",
+    "answer": "| category | business_count | average_rating |\n| --- | --- | --- |\n| Restaurants | 27 | 3.6337 |"
+  },
+  {
+    "dataset": "yelp",
+    "query": "4",
+    "run": "2",
+    "answer": "**Restaurants** is the business category with the largest number of businesses that accept credit card payments — **27 businesses** (out of 75 credit-card-accepting businesses; the runner-up category, Shopping, has 17).\n\nIts average rating is **≈ 3.63** (exactly 3.6337, i.e. 2827 rating points across 778 reviews of those 27 businesses in the review table).\n\nBasis: businesses with `attributes.BusinessAcceptsCreditCards = \"True\"` in the MongoDB `business` collection; categories parsed from each business's `description` service list (a business counts toward every category it lists); ratings joined to DuckDB `review` via `businessid_N` ↔ `businessref_N`, averaging `review.rating` over all reviews of the category's credit-card-accepting businesses. All 27 businesses had reviews (no coverage loss). If instead averaging each business's mean rating equally, the figure would be 3.4342."
+  },
+  {
+    "dataset": "yelp",
+    "query": "4",
+    "run": "3",
+    "answer": "**Restaurants** is the business category with the largest number of credit-card-accepting businesses: **27 businesses** (out of 75 businesses with `attributes.BusinessAcceptsCreditCards = \"True\"`; the runner-up is Shopping with 17).\n\nIts **average rating is ≈ 3.6337** (exactly 3.633676092544987), computed as the average of the 778 review ratings in `user_database.review` for those 27 businesses (all 27 have reviews; joined via `businessid_N` ↔ `businessref_N`).\n\nNote: if the average is instead taken as the unweighted mean of the 27 per-business average ratings, it is ≈ 3.4342."
+  },
+  {
+    "dataset": "yelp",
+    "query": "4",
+    "run": "4",
+    "answer": "**Restaurants** is the business category with the largest number of credit-card-accepting businesses: **27 businesses** (out of 75 businesses with `attributes.BusinessAcceptsCreditCards = \"True\"`; the runner-up is Shopping with 17).\n\nIts average rating is **≈ 3.6337** (exactly 2827/778 = 3.633676…), computed as the average `rating` across all 778 reviews in `user_database.review` for those 27 credit-card-accepting Restaurants businesses (all 27 have reviews; keys joined via `businessid_N` ↔ `businessref_N`).\n\nBasis: categories were parsed from the business collection's `description` text (e.g., \"…services in the categories of Food, Restaurants, …\"), counting each category once per business. If instead the average is taken as the unweighted mean of the 27 per-business average ratings, it is ≈ 3.4342."
+  },
+  {
+    "dataset": "yelp",
+    "query": "5",
+    "run": "0",
+    "answer": "**Pennsylvania (PA)** has the highest number of businesses that offer WiFi — **8 businesses** — and the average rating for those businesses is **≈ 3.4840** (3.48), computed from 281 reviews.\n\nDetails:\n- WiFi-offering businesses were identified from `business.attributes.WiFi` in `businessinfo_database` (values stored as strings like `u'free'`, `'free'`, `u'paid'`; \"offers WiFi\" = free or paid → 22 businesses total).\n- State was parsed from the location in the `description` field. Counts: PA 8, FL 5, MO 2, IN 2, LA 1, IL 1, NV 1, ID 1 (one paid-WiFi business is in Edmonton, AB, Canada — not a U.S. state).\n- The 8 PA businesses (businessid_40, 44, 67, 77, 82, 86, 89, 97) were joined to `user_database.review` via the `businessid_` → `businessref_` prefix mapping; all 8 have reviews (281 total), and AVG(rating) = 3.4839857651."
+  },
+  {
+    "dataset": "yelp",
+    "query": "5",
+    "run": "1",
+    "answer": "**Pennsylvania (PA)** has the highest number of businesses offering WiFi — **8 businesses** — and their average rating is **≈ 3.4840** (3.48 out of 5).\n\nBasis:\n- \"Offer WiFi\" = `attributes.WiFi` in {free, paid} in the MongoDB `business` collection (22 businesses total; values stored as `u'free'`/`'free'`/`u'paid'`). States parsed from the `description` field: PA 8, FL 5, MO 2, IN 2, LA/IL/NV/ID 1 each, plus 1 in AB (Edmonton, Canada — not a U.S. state). No tie at the top.\n- The 8 PA WiFi businesses (businessid_40, 44, 67, 77, 82, 86, 89, 97) were joined to `user_database.review` via the `businessid_` → `businessref_` prefix mapping; all 8 matched, covering 281 reviews.\n- Average rating = AVG(review.rating) over those 281 reviews = 3.483986 (≈ 3.4840). If instead averaged as the unweighted mean of the 8 per-business average ratings, it is 3.5827."
+  },
+  {
+    "dataset": "yelp",
+    "query": "5",
+    "run": "2",
+    "answer": "**Pennsylvania (PA)** has the highest number of businesses offering WiFi — **8 businesses** (attributes.WiFi = 'free' or 'paid'; next closest is Florida with 5).\n\nThe average rating for those 8 Pennsylvania WiFi businesses, computed across their 281 reviews in the review table, is **3.4840** (≈ 3.48 out of 5).\n\nDetails:\n- WiFi-offering businesses were identified from the business collection's attributes.WiFi field, counting 'free' and 'paid' (including stored variants like u'free') as offering WiFi and excluding 'no'/missing: 22 of 100 businesses total.\n- State was extracted from the location in each business's description (e.g., \"… in Philadelphia, PA, …\").\n- All 8 PA businesses (businessid_40, 44, 67, 77, 82, 86, 89, 97) were joined to reviews via the businessid_N ↔ businessref_N mapping; every one has reviews (281 total), so none were dropped.\n- If instead each business is first averaged and those 8 business-level averages are averaged unweighted, the result is 3.5827; the review-weighted average of 3.4840 is the standard reading of \"average rating for those businesses.\""
+  },
+  {
+    "dataset": "yelp",
+    "query": "5",
+    "run": "3",
+    "answer": "**Pennsylvania (PA)** has the highest number of businesses offering WiFi — **8 businesses** — and the average rating for those businesses is **3.4840** (3.4839857651, averaged over their 281 reviews).\n\nDetails:\n- \"Offers WiFi\" was defined as `attributes.WiFi` ∈ {free, paid} (stored as `u'free'`, `'free'`, `u'paid'`); businesses with `no` or no WiFi attribute were excluded. This yields 22 WiFi businesses overall.\n- State was parsed from the business `description` (\"Located at … in City, ST, …\"). Counts by state: PA 8, FL 5, MO 2, IN 2, IL/LA/NV/ID 1 each (plus 1 in AB — Alberta, Canada, not a U.S. state).\n- Ratings come from `user_database.review`, joined via `businessid_N` ↔ `businessref_N`. All 8 PA WiFi businesses have reviews; AVG(rating) over the 281 reviews = 979/281 ≈ 3.4840. (If instead averaging the 8 per-business mean ratings unweighted, the figure is 3.5827.)"
+  },
+  {
+    "dataset": "yelp",
+    "query": "5",
+    "run": "4",
+    "answer": "**Pennsylvania (PA)** has the highest number of businesses that offer WiFi — **8 businesses** — and the average rating for those businesses is **≈ 3.4840** (3.4839857651, from 281 reviews).\n\nDetails:\n- WiFi-offering businesses were identified in the MongoDB `business` collection via `attributes.WiFi` = 'free' or 'paid' (22 of 100 businesses; 'no' and missing values excluded). The U.S. state was parsed from the `description` field (e.g., \"… in Philadelphia, PA, …\").\n- State counts: PA 8, FL 5, MO 2, IN 2, and 1 each for LA, IL, NV, ID (one Edmonton, AB business is in Canada, not a U.S. state).\n- The 8 PA businesses (businessid_40, 44, 67, 77, 82, 86, 89, 97) were matched to DuckDB `review.business_ref` using the documented prefix mapping; all 8 have reviews (281 total, no unmatched businesses).\n- Average rating = AVG(review.rating) across those 281 reviews = 3.4839857651 ≈ 3.48. (If instead averaging each business's mean rating equally, the figure would be ≈ 3.5827.)"
+  },
+  {
+    "dataset": "yelp",
+    "query": "6",
+    "run": "0",
+    "answer": "**Coffee House Too Cafe** (business_id: businessid_9) received the highest average rating between January 1, 2016 and June 30, 2016: **4.375** across **16 reviews** in that period (the only top-rated business meeting the ≥5-review threshold; runners-up averaged 4.0 and 3.6).\n\n**Category:** Restaurants — its description lists it under Restaurants, Breakfast & Brunch, American (New), and Cafes (the structured categories field is empty in the source, so categories were taken from the business description). It is located at 501 Fairmount Ave, Philadelphia, PA."
+  },
+  {
+    "dataset": "yelp",
+    "query": "6",
+    "run": "1",
+    "answer": "**Coffee House Too Cafe** (businessid_9) received the highest average rating between January 1, 2016 and June 30, 2016: **4.375** from 16 reviews in that window (the only eligible businesses with ≥5 in-window reviews were Coffee House Too Cafe at 4.375, businessref_37 at 4.0, and businessref_8 at 3.6).\n\nIt belongs to the categories **Restaurants, Breakfast & Brunch, American (New), and Cafes** (per its business description; the structured categories field is empty in the source)."
+  },
+  {
+    "dataset": "yelp",
+    "query": "6",
+    "run": "2",
+    "answer": "**Coffee House Too Cafe** (business_id: businessid_9) received the highest average rating between January 1, 2016 and June 30, 2016 among businesses with at least 5 reviews in that period: **4.375** (16 reviews, window 2016-01-01 through 2016-06-30 inclusive).\n\n**Category:** Restaurants, Breakfast & Brunch, American (New), Cafes — i.e., a cafe/restaurant. (The structured `categories` field is null for all businesses in the business collection, so the category is taken from the business's description, which lists \"Restaurants, Breakfast & Brunch, American (New), Cafes\".)\n\nRunners-up in the eligible cohort: businessref_37 (avg 4.0, 7 reviews) and businessref_8 (avg 3.6, 5 reviews) — no tie at the top."
+  },
+  {
+    "dataset": "yelp",
+    "query": "6",
+    "run": "3",
+    "answer": "**Coffee House Too Cafe** (business_id: `businessid_9`) received the highest average rating between January 1, 2016 and June 30, 2016: **4.375** from **16 reviews** in that window (the only businesses with ≥5 in-window reviews were Coffee House Too Cafe at 4.375, businessid_37 at 4.0, and businessid_8 at 3.6).\n\nIts categories (from the business description) are: **Restaurants, Breakfast & Brunch, American (New), Cafes**. It is located at 501 Fairmount Ave in Philadelphia, PA."
+  },
+  {
+    "dataset": "yelp",
+    "query": "6",
+    "run": "4",
+    "answer": "Coffee House Too Cafe (businessid_9) received the highest average rating between January 1, 2016 and June 30, 2016: 4.3750 across 16 reviews in that window (only businesses with ≥5 reviews in the window were considered). Its categories are: Restaurants, Breakfast & Brunch, American (New), Cafes (taken from the business description, as the business collection has no separate categories field)."
+  },
+  {
+    "dataset": "yelp",
+    "query": "7",
+    "run": "0",
+    "answer": "| category | total_reviews |\n| --- | --- |\n| Restaurants | 58 |\n| Food | 38 |\n| American (New) | 24 |\n| Shopping | 20 |\n| Breakfast & Brunch | 19 |\n\nTop 5 categories by total reviews from users who registered on Yelp in 2016 (reviews dated 2016-01-01 onward): Restaurants 58, Food 38, American (New) 24, Shopping 20, Breakfast & Brunch 19."
+  },
+  {
+    "dataset": "yelp",
+    "query": "7",
+    "run": "1",
+    "answer": "| category | total_reviews |\n| --- | --- |\n| Restaurants | 58 |\n| Food | 38 |\n| American (New) | 24 |\n| Shopping | 20 |\n| Breakfast & Brunch | 19 |"
+  },
+  {
+    "dataset": "yelp",
+    "query": "7",
+    "run": "2",
+    "answer": "| category | total_reviews |\n| --- | --- |\n| Restaurants | 58 |\n| Food | 38 |\n| American (New) | 24 |\n| Shopping | 20 |\n| Breakfast & Brunch | 19 |"
+  },
+  {
+    "dataset": "yelp",
+    "query": "7",
+    "run": "3",
+    "answer": "| category | total_reviews |\n| --- | --- |\n| Restaurants | 58 |\n| Food | 38 |\n| American (New) | 24 |\n| Shopping | 20 |\n| Breakfast & Brunch | 19 |"
+  },
+  {
+    "dataset": "yelp",
+    "query": "7",
+    "run": "4",
+    "answer": "| category | total_reviews |\n| --- | --- |\n| Restaurants | 58 |\n| Food | 38 |\n| American (New) | 24 |\n| Shopping | 20 |\n| Breakfast & Brunch | 19 |"
+  }
+]
