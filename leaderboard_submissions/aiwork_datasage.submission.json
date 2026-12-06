@@ -1,0 +1,1622 @@
+[
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "1",
+    "run": 0,
+    "answer": "Package\tVersion\tGitHub stars\n@dmrvos/infrajs>0.0.5>typescript\t2.6.2\t94931\n@dmrvos/infrajs>0.0.6>typescript\t2.6.2\t94931\n@dylanvann/svelte\t3.25.4\t73499\n@dumc11/tailwindcss\t0.4.0\t73464\n@dollarshaveclub/cli>1.0.0>lodash\t4.17.4\t57779"
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "1",
+    "run": 1,
+    "answer": "Package\tVersion\tGitHub stars\n@dmrvos/infrajs>0.0.5>typescript\t2.6.2\t94931\n@dmrvos/infrajs>0.0.6>typescript\t2.6.2\t94931\n@dylanvann/svelte\t3.25.4\t73499\n@dumc11/tailwindcss\t0.4.0\t73464\n@dollarshaveclub/cli>1.0.0>lodash\t4.17.4\t57779"
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "1",
+    "run": 2,
+    "answer": "Package\tVersion\tGitHub Stars\n@dmrvos/infrajs>0.0.5>typescript\t2.6.2\t94931\n@dmrvos/infrajs>0.0.6>typescript\t2.6.2\t94931\n@dylanvann/svelte\t3.25.4\t73499\n@dumc11/tailwindcss\t0.4.0\t73464\n@dollarshaveclub/cli>1.0.0>lodash\t4.17.4\t57779"
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "1",
+    "run": 3,
+    "answer": "Package\tVersion\tGitHub Stars\n@dmrvos/infrajs>0.0.5>typescript\t2.6.2\t94931\n@dmrvos/infrajs>0.0.6>typescript\t2.6.2\t94931\n@dylanvann/svelte\t3.25.4\t73499\n@dumc11/tailwindcss\t0.4.0\t73464\n@dollarshaveclub/cli>1.0.0>lodash\t4.17.4\t57779"
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "1",
+    "run": 4,
+    "answer": "Package\tVersion\tGitHub stars\n@dmrvos/infrajs>0.0.5>typescript\t2.6.2\t94931\n@dmrvos/infrajs>0.0.6>typescript\t2.6.2\t94931\n@dylanvann/svelte\t3.25.4\t73499\n@dumc11/tailwindcss\t0.4.0\t73464\n@dollarshaveclub/cli>1.0.0>lodash\t4.17.4\t57779"
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "2",
+    "run": 0,
+    "answer": "Project\tGitHub fork count\nmui-org/material-ui\t30522\nmoment/moment\t7201\nsemantic-org/semantic-ui\t4955\nreact-native-elements/react-native-elements\t4623\nsveltejs/svelte\t4091"
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "2",
+    "run": 1,
+    "answer": "Project\tGitHub forks\nmui-org/material-ui\t30522\nmoment/moment\t7201\nsemantic-org/semantic-ui\t4955\nreact-native-elements/react-native-elements\t4623\nsveltejs/svelte\t4091"
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "2",
+    "run": 2,
+    "answer": "Project\tGitHub forks\nmui-org/material-ui\t30522\nmoment/moment\t7201\nsemantic-org/semantic-ui\t4955\nreact-native-elements/react-native-elements\t4623\nsveltejs/svelte\t4091"
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "2",
+    "run": 3,
+    "answer": "ProjectName\tGitHub fork count\nmui-org/material-ui\t30522\nmoment/moment\t7201\nsemantic-org/semantic-ui\t4955\nreact-native-elements/react-native-elements\t4623\nsveltejs/svelte\t4091"
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "2",
+    "run": 4,
+    "answer": "ProjectName\tGitHub fork count\nmui-org/material-ui\t30522\nmoment/moment\t7201\nsemantic-org/semantic-ui\t4955\nreact-native-elements/react-native-elements\t4623\nsveltejs/svelte\t4091"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "1",
+    "run": 0,
+    "answer": "0.178218"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "1",
+    "run": 1,
+    "answer": "0.148515 (15/101 README.md files)."
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "1",
+    "run": 2,
+    "answer": "0.1782178218"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "1",
+    "run": 3,
+    "answer": "18/101 = 0.1782178218 (approximately 17.82%)."
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "1",
+    "run": 4,
+    "answer": "0.1485148514851485"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "2",
+    "run": 0,
+    "answer": "repository\tfile_path\tfile_id\tcopies\nSwiftAndroid/swift\tvalidation-test/compiler_crashers_fixed/27485-swift-bracestmt-create.swift\t71a17ce92451858f3eb01aa8082551e48bc5550d\t23"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "2",
+    "run": 1,
+    "answer": "repository\nSwiftAndroid/swift"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "2",
+    "run": 2,
+    "answer": "repository\tfile_path\tfile_id\tcopies\nSwiftAndroid/swift\tvalidation-test/compiler_crashers_fixed/27485-swift-bracestmt-create.swift\t71a17ce92451858f3eb01aa8082551e48bc5550d\t23"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "2",
+    "run": 3,
+    "answer": "repository\tfile_id\tfile_path\tcopies\nSwiftAndroid/swift\t71a17ce92451858f3eb01aa8082551e48bc5550d\tvalidation-test/compiler_crashers_fixed/27485-swift-bracestmt-create.swift\t23"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "2",
+    "run": 4,
+    "answer": "repository\tfile_id\tfile_path\tcopies\nSwiftAndroid/swift\t71a17ce92451858f3eb01aa8082551e48bc5550d\tvalidation-test/compiler_crashers_fixed/27485-swift-bracestmt-create.swift\t23"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "3",
+    "run": 0,
+    "answer": "1077"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "3",
+    "run": 1,
+    "answer": "1077"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "3",
+    "run": 2,
+    "answer": "1077"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "3",
+    "run": 3,
+    "answer": "1077"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "3",
+    "run": 4,
+    "answer": "1077"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "4",
+    "run": 0,
+    "answer": "repository_name\napple/swift\ntwbs/bootstrap\nMicrosoft/vscode\nfacebook/react\ntensorflow/tensorflow"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "4",
+    "run": 1,
+    "answer": "repository_name\napple/swift\ntwbs/bootstrap\nMicrosoft/vscode\nfacebook/react\ntensorflow/tensorflow"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "4",
+    "run": 2,
+    "answer": "repo_name\napple/swift\ntwbs/bootstrap\nMicrosoft/vscode\nfacebook/react\ntensorflow/tensorflow"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "4",
+    "run": 3,
+    "answer": "repo_name\napple/swift\ntwbs/bootstrap\nMicrosoft/vscode\nfacebook/react\ntensorflow/tensorflow"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "4",
+    "run": 4,
+    "answer": "repository_name\napple/swift\ntwbs/bootstrap\nMicrosoft/vscode\nfacebook/react\ntensorflow/tensorflow"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "1",
+    "run": 0,
+    "answer": "| histological_type | icd_o_3_histology | average_log10_IGF2_expression |\n| --- | --- | --- |\n| Astrocytoma | 9401/3 | 2.558390 |\n| Astrocytoma | 9400/3 | 2.601416 |\n| Oligoastrocytoma | 9382/3 | 2.713571 |\n| Oligodendroglioma | 9451/3 | 2.582635 |\n| Oligodendroglioma | 9450/3 | 2.696718 |"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "1",
+    "run": 1,
+    "answer": "| Histology type | Average log10(IGF2 normalized_count + 1) |\n| --- | --- |\n| Astrocytoma | 2.571298 |\n| Oligoastrocytoma | 2.713571 |\n| Oligodendroglioma | 2.682458 |"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "1",
+    "run": 2,
+    "answer": "| histological_type | icd_o_3_histology | average_log10_IGF2_expression |\n| --- | --- | --- |\n| Astrocytoma | 9401/3 | 2.5583903451 |\n| Astrocytoma | 9400/3 | 2.6014163320 |\n| Oligoastrocytoma | 9382/3 | 2.7135713052 |\n| Oligodendroglioma | 9451/3 | 2.5826348457 |\n| Oligodendroglioma | 9450/3 | 2.6967184429 |"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "1",
+    "run": 3,
+    "answer": "| histological_type | icd_o_3_histology | Average log10(IGF2 normalized_count + 1) |\n| --- | --- | --- |\n| Astrocytoma | 9400/3 | 2.6014163320 |\n| Astrocytoma | 9401/3 | 2.5583903451 |\n| Oligoastrocytoma | 9382/3 | 2.7135713052 |\n| Oligodendroglioma | 9450/3 | 2.6967184429 |\n| Oligodendroglioma | 9451/3 | 2.5826348457 |"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "1",
+    "run": 4,
+    "answer": "| histological_type | icd_o_3_histology | average_log10_IGF2_normalized_count_plus_1 |\n| --- | --- | --- |\n| Oligodendroglioma | 9450/3 | 2.6967184429 |\n| Oligodendroglioma | 9451/3 | 2.5826348457 |\n| Astrocytoma | 9401/3 | 2.5583903451 |\n| Astrocytoma | 9400/3 | 2.6014163320 |\n| Oligoastrocytoma | 9382/3 | 2.7135713052 |"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "2",
+    "run": 0,
+    "answer": "Histological type\tCDH1 mutation percentage\nInfiltrating Lobular Carcinoma\t50.56%\nMixed Histology (please specify)\t16.67%\nOther  specify\t8.33%"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "2",
+    "run": 1,
+    "answer": "Histological Type\tCDH1 Mutation Percentage\nInfiltrating Lobular Carcinoma\t50.56%\nMixed Histology (please specify)\t16.67%\nOther  specify\t8.33%"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "2",
+    "run": 2,
+    "answer": "Histological type\tCDH1 mutation percentage\nInfiltrating Lobular Carcinoma\t53.73%\nMixed Histology (please specify)\t40.00%\nOther  specify\t9.09%"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "2",
+    "run": 3,
+    "answer": "Histological type\tCDH1 mutation percentage\nInfiltrating Lobular Carcinoma\t50.56%\nMixed Histology (please specify)\t16.67%\nOther  specify\t8.33%"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "2",
+    "run": 4,
+    "answer": "Histological type\tCDH1 mutation percentage\nInfiltrating Lobular Carcinoma\t50.561798%\nMixed Histology (please specify)\t16.666667%\nOther  specify\t8.333333%"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "3",
+    "run": 0,
+    "answer": "Chi-square statistic: 305.123920"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "3",
+    "run": 1,
+    "answer": "Chi-square statistic: 305.123920"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "3",
+    "run": 2,
+    "answer": "305.1239198007"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "3",
+    "run": 3,
+    "answer": "Chi-square statistic: 305.123920"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "3",
+    "run": 4,
+    "answer": "305.123920"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "1",
+    "run": 0,
+    "answer": "A22B\nA23J\nA23P\nA24D\nA24F\nA41G\nA47F\nA61G\nA61H\nA61P\nA62D\nA63H\nB04B\nB07B\nB08B\nB09C\nB21J\nB22F\nB24B\nB25B\nB25D\nB27C\nB27M\nB60D\nB60L\nB60P\nB61H\nB63C\nB63G\nB65G\nB66F\nC01D\nC01G\nC21B\nC21C\nC22C\nD21B\nE01H\nE02B\nE02D\nE03B\nE04B\nE04G\nE21D\nE21F\nF02K\nF04F\nF16M\nF25J\nF26B\nG01H\nG01L\nG01S\nG05D\nG06N\nG06Q\nG06T\nG06V\nG08G\nG09F\nG10L\nG16B\nG16C\nG16H\nG21F\nH01M\nH02B\nH02G\nH02J\nH03H\nH04K\nH05F"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "1",
+    "run": 1,
+    "answer": "A22B\nA23J\nA23P\nA24D\nA24F\nA41G\nA47F\nA61G\nA61H\nA61P\nA62D\nA63H\nB04B\nB07B\nB08B\nB09C\nB21J\nB22F\nB24B\nB25B\nB25D\nB27C\nB27M\nB60D\nB60L\nB60P\nB61H\nB63C\nB63G\nB65G\nB66F\nC01D\nC01G\nC21B\nC21C\nC22C\nD21B\nE01H\nE02B\nE02D\nE03B\nE04B\nE04G\nE21D\nE21F\nF02K\nF04F\nF16M\nF25J\nF26B\nG01H\nG01L\nG01S\nG05D\nG06N\nG06Q\nG06T\nG06V\nG08G\nG09F\nG10L\nG16B\nG16C\nG16H\nG21F\nH01M\nH02B\nH02G\nH02J\nH03H\nH04K\nH05F"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "1",
+    "run": 2,
+    "answer": "A22B\nA23J\nA23P\nA24D\nA24F\nA41G\nA47F\nA61G\nA61H\nA61P\nA62D\nA63H\nB04B\nB07B\nB08B\nB09C\nB21J\nB22F\nB24B\nB25B\nB25D\nB27C\nB27M\nB60D\nB60L\nB60P\nB61H\nB63C\nB63G\nB65G\nB66F\nC01D\nC01G\nC21B\nC21C\nC22C\nD21B\nE01H\nE02B\nE02D\nE03B\nE04B\nE04G\nE21D\nE21F\nF02K\nF04F\nF16M\nF25J\nF26B\nG01H\nG01L\nG01S\nG05D\nG06N\nG06Q\nG06T\nG06V\nG08G\nG09F\nG10L\nG16B\nG16C\nG16H\nG21F\nH01M\nH02B\nH02G\nH02J\nH03H\nH04K\nH05F"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "1",
+    "run": 3,
+    "answer": "A22B\nA23J\nA23P\nA24D\nA24F\nA41G\nA47F\nA61G\nA61H\nA61P\nA62D\nA63H\nB04B\nB07B\nB08B\nB09C\nB21J\nB22F\nB24B\nB25B\nB25D\nB27C\nB27M\nB60D\nB60L\nB60P\nB61H\nB63C\nB63G\nB65G\nB66F\nC01D\nC01G\nC21B\nC21C\nC22C\nD21B\nE01H\nE02B\nE02D\nE03B\nE04B\nE04G\nE21D\nE21F\nF02K\nF04F\nF16M\nF25J\nF26B\nG01H\nG01L\nG01S\nG05D\nG06N\nG06Q\nG06T\nG06V\nG08G\nG09F\nG10L\nG16B\nG16C\nG16H\nG21F\nH01M\nH02B\nH02G\nH02J\nH03H\nH04K\nH05F"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "1",
+    "run": 4,
+    "answer": "A22B\nA23J\nA23P\nA24D\nA24F\nA41G\nA47F\nA61G\nA61H\nA61P\nA62D\nA63H\nB04B\nB07B\nB08B\nB09C\nB21J\nB22F\nB24B\nB25B\nB25D\nB27C\nB27M\nB60D\nB60L\nB60P\nB61H\nB63C\nB63G\nB65G\nB66F\nC01D\nC01G\nC21B\nC21C\nC22C\nD21B\nE01H\nE02B\nE02D\nE03B\nE04B\nE04G\nE21D\nE21F\nF02K\nF04F\nF16M\nF25J\nF26B\nG01H\nG01L\nG01S\nG05D\nG06N\nG06Q\nG06T\nG06V\nG08G\nG09F\nG10L\nG16B\nG16C\nG16H\nG21F\nH01M\nH02B\nH02G\nH02J\nH03H\nH04K\nH05F"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "2",
+    "run": 0,
+    "answer": "Full title\tCPC group code\tBest year\nBAKING; EDIBLE DOUGHS\tA21\t2015\nMEDICAL OR VETERINARY SCIENCE; HYGIENE\tA61\t2016\nMACHINE TOOLS; METAL-WORKING NOT OTHERWISE PROVIDED FOR\tB23\t2015\nWORKING OF PLASTICS; WORKING OF SUBSTANCES IN A PLASTIC STATE IN GENERAL\tB29\t2007\nPRINTING; LINING MACHINES; TYPEWRITERS; STAMPS\tB41\t2007\nVEHICLES IN GENERAL\tB60\t2009\nLAND VEHICLES FOR TRAVELLING OTHERWISE THAN ON RAILS\tB62\t2010\nSHIPS OR OTHER WATERBORNE VESSELS; RELATED EQUIPMENT\tB63\t2014\nDYES; PAINTS; POLISHES; NATURAL RESINS; ADHESIVES; COMPOSITIONS NOT OTHERWISE PROVIDED FOR; APPLICATIONS OF MATERIALS NOT OTHERWISE PROVIDED FOR\tC09\t2015\nHYDRAULIC ENGINEERING; FOUNDATIONS; SOIL SHIFTING\tE02\t2012\nLOCKS; KEYS; WINDOW OR DOOR FITTINGS; SAFES\tE05\t2012\nCOMBUSTION ENGINES; HOT-GAS OR COMBUSTION-PRODUCT ENGINE PLANTS\tF02\t2010\nENGINEERING ELEMENTS AND UNITS; GENERAL MEASURES FOR PRODUCING AND MAINTAINING EFFECTIVE FUNCTIONING OF MACHINES OR INSTALLATIONS; THERMAL INSULATION IN GENERAL\tF16\t2009\nCOMBUSTION APPARATUS; COMBUSTION PROCESSES\tF23\t2018\nHEATING; RANGES; VENTILATING\tF24\t2018\nWEAPONS\tF41\t2012\nMEASURING; TESTING\tG01\t2008\nOPTICS\tG02\t2016\nSIGNALLING\tG08\t2017\nELECTRIC ELEMENTS\tH01\t2008\nGENERATION; CONVERSION OR DISTRIBUTION OF ELECTRIC POWER\tH02\t2009\nELECTRONIC CIRCUITRY\tH03\t2015\nELECTRIC COMMUNICATION TECHNIQUE\tH04\t2015"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "2",
+    "run": 1,
+    "answer": "| Full title | CPC group code | Best year |\n| --- | --- | --- |\n| BAKING; EDIBLE DOUGHS | A21 | 2015 |\n| MEDICAL OR VETERINARY SCIENCE; HYGIENE | A61 | 2016 |\n| MACHINE TOOLS; METAL-WORKING NOT OTHERWISE PROVIDED FOR | B23 | 2015 |\n| WORKING OF PLASTICS; WORKING OF SUBSTANCES IN A PLASTIC STATE IN GENERAL | B29 | 2007 |\n| PRINTING; LINING MACHINES; TYPEWRITERS; STAMPS | B41 | 2007 |\n| VEHICLES IN GENERAL | B60 | 2009 |\n| LAND VEHICLES FOR TRAVELLING OTHERWISE THAN ON RAILS | B62 | 2010 |\n| SHIPS OR OTHER WATERBORNE VESSELS; RELATED EQUIPMENT | B63 | 2014 |\n| DYES; PAINTS; POLISHES; NATURAL RESINS; ADHESIVES; COMPOSITIONS NOT OTHERWISE PROVIDED FOR; APPLICATIONS OF MATERIALS NOT OTHERWISE PROVIDED FOR | C09 | 2015 |\n| HYDRAULIC ENGINEERING; FOUNDATIONS; SOIL SHIFTING | E02 | 2012 |\n| LOCKS; KEYS; WINDOW OR DOOR FITTINGS; SAFES | E05 | 2012 |\n| COMBUSTION ENGINES; HOT-GAS OR COMBUSTION-PRODUCT ENGINE PLANTS | F02 | 2010 |\n| ENGINEERING ELEMENTS AND UNITS; GENERAL MEASURES FOR PRODUCING AND MAINTAINING EFFECTIVE FUNCTIONING OF MACHINES OR INSTALLATIONS; THERMAL INSULATION IN GENERAL | F16 | 2009 |\n| COMBUSTION APPARATUS; COMBUSTION PROCESSES | F23 | 2018 |\n| HEATING; RANGES; VENTILATING | F24 | 2018 |\n| WEAPONS | F41 | 2012 |\n| MEASURING; TESTING | G01 | 2008 |\n| OPTICS | G02 | 2016 |\n| SIGNALLING | G08 | 2017 |\n| ELECTRIC ELEMENTS | H01 | 2008 |\n| GENERATION; CONVERSION OR DISTRIBUTION OF ELECTRIC POWER | H02 | 2009 |\n| ELECTRONIC CIRCUITRY | H03 | 2015 |\n| ELECTRIC COMMUNICATION TECHNIQUE | H04 | 2015 |"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "2",
+    "run": 2,
+    "answer": "| Full title | CPC group code | Best year |\n| --- | --- | --- |\n| BAKING; EDIBLE DOUGHS | A21 | 2015 |\n| MEDICAL OR VETERINARY SCIENCE; HYGIENE | A61 | 2016 |\n| MACHINE TOOLS; METAL-WORKING NOT OTHERWISE PROVIDED FOR | B23 | 2015 |\n| WORKING OF PLASTICS; WORKING OF SUBSTANCES IN A PLASTIC STATE IN GENERAL | B29 | 2007 |\n| PRINTING; LINING MACHINES; TYPEWRITERS; STAMPS | B41 | 2007 |\n| VEHICLES IN GENERAL | B60 | 2009 |\n| LAND VEHICLES FOR TRAVELLING OTHERWISE THAN ON RAILS | B62 | 2010 |\n| SHIPS OR OTHER WATERBORNE VESSELS; RELATED EQUIPMENT | B63 | 2014 |\n| DYES; PAINTS; POLISHES; NATURAL RESINS; ADHESIVES; COMPOSITIONS NOT OTHERWISE PROVIDED FOR; APPLICATIONS OF MATERIALS NOT OTHERWISE PROVIDED FOR | C09 | 2015 |\n| HYDRAULIC ENGINEERING; FOUNDATIONS; SOIL SHIFTING | E02 | 2012 |\n| LOCKS; KEYS; WINDOW OR DOOR FITTINGS; SAFES | E05 | 2012 |\n| COMBUSTION ENGINES; HOT-GAS OR COMBUSTION-PRODUCT ENGINE PLANTS | F02 | 2010 |\n| ENGINEERING ELEMENTS AND UNITS; GENERAL MEASURES FOR PRODUCING AND MAINTAINING EFFECTIVE FUNCTIONING OF MACHINES OR INSTALLATIONS; THERMAL INSULATION IN GENERAL | F16 | 2009 |\n| COMBUSTION APPARATUS; COMBUSTION PROCESSES | F23 | 2018 |\n| HEATING; RANGES; VENTILATING | F24 | 2018 |\n| WEAPONS | F41 | 2012 |\n| MEASURING; TESTING | G01 | 2008 |\n| OPTICS | G02 | 2016 |\n| SIGNALLING | G08 | 2017 |\n| ELECTRIC ELEMENTS | H01 | 2008 |\n| GENERATION; CONVERSION OR DISTRIBUTION OF ELECTRIC POWER | H02 | 2009 |\n| ELECTRONIC CIRCUITRY | H03 | 2015 |\n| ELECTRIC COMMUNICATION TECHNIQUE | H04 | 2015 |"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "2",
+    "run": 3,
+    "answer": "| Full title | CPC group code | Best year |\n| --- | --- | --- |\n| BAKING; EDIBLE DOUGHS | A21 | 2015 |\n| MEDICAL OR VETERINARY SCIENCE; HYGIENE | A61 | 2016 |\n| MACHINE TOOLS; METAL-WORKING NOT OTHERWISE PROVIDED FOR | B23 | 2015 |\n| WORKING OF PLASTICS; WORKING OF SUBSTANCES IN A PLASTIC STATE IN GENERAL | B29 | 2007 |\n| PRINTING; LINING MACHINES; TYPEWRITERS; STAMPS | B41 | 2007 |\n| VEHICLES IN GENERAL | B60 | 2009 |\n| LAND VEHICLES FOR TRAVELLING OTHERWISE THAN ON RAILS | B62 | 2010 |\n| SHIPS OR OTHER WATERBORNE VESSELS; RELATED EQUIPMENT | B63 | 2014 |\n| DYES; PAINTS; POLISHES; NATURAL RESINS; ADHESIVES; COMPOSITIONS NOT OTHERWISE PROVIDED FOR; APPLICATIONS OF MATERIALS NOT OTHERWISE PROVIDED FOR | C09 | 2015 |\n| HYDRAULIC ENGINEERING; FOUNDATIONS; SOIL SHIFTING | E02 | 2012 |\n| LOCKS; KEYS; WINDOW OR DOOR FITTINGS; SAFES | E05 | 2012 |\n| COMBUSTION ENGINES; HOT-GAS OR COMBUSTION-PRODUCT ENGINE PLANTS | F02 | 2010 |\n| ENGINEERING ELEMENTS AND UNITS; GENERAL MEASURES FOR PRODUCING AND MAINTAINING EFFECTIVE FUNCTIONING OF MACHINES OR INSTALLATIONS; THERMAL INSULATION IN GENERAL | F16 | 2009 |\n| COMBUSTION APPARATUS; COMBUSTION PROCESSES | F23 | 2018 |\n| HEATING; RANGES; VENTILATING | F24 | 2018 |\n| WEAPONS | F41 | 2012 |\n| MEASURING; TESTING | G01 | 2008 |\n| OPTICS | G02 | 2016 |\n| SIGNALLING | G08 | 2017 |\n| ELECTRIC ELEMENTS | H01 | 2008 |\n| GENERATION; CONVERSION OR DISTRIBUTION OF ELECTRIC POWER | H02 | 2009 |\n| ELECTRONIC CIRCUITRY | H03 | 2015 |\n| ELECTRIC COMMUNICATION TECHNIQUE | H04 | 2015 |"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "2",
+    "run": 4,
+    "answer": "| Full title | CPC group code | Best year |\n|---|---|---:|\n| BAKING; EDIBLE DOUGHS | A21 | 2015 |\n| MEDICAL OR VETERINARY SCIENCE; HYGIENE | A61 | 2016 |\n| MACHINE TOOLS; METAL-WORKING NOT OTHERWISE PROVIDED FOR | B23 | 2015 |\n| WORKING OF PLASTICS; WORKING OF SUBSTANCES IN A PLASTIC STATE IN GENERAL | B29 | 2007 |\n| PRINTING; LINING MACHINES; TYPEWRITERS; STAMPS | B41 | 2007 |\n| VEHICLES IN GENERAL | B60 | 2009 |\n| LAND VEHICLES FOR TRAVELLING OTHERWISE THAN ON RAILS | B62 | 2010 |\n| SHIPS OR OTHER WATERBORNE VESSELS; RELATED EQUIPMENT | B63 | 2014 |\n| DYES; PAINTS; POLISHES; NATURAL RESINS; ADHESIVES; COMPOSITIONS NOT OTHERWISE PROVIDED FOR; APPLICATIONS OF MATERIALS NOT OTHERWISE PROVIDED FOR | C09 | 2015 |\n| HYDRAULIC ENGINEERING; FOUNDATIONS; SOIL SHIFTING | E02 | 2012 |\n| LOCKS; KEYS; WINDOW OR DOOR FITTINGS; SAFES | E05 | 2012 |\n| COMBUSTION ENGINES; HOT-GAS OR COMBUSTION-PRODUCT ENGINE PLANTS | F02 | 2010 |\n| ENGINEERING ELEMENTS AND UNITS; GENERAL MEASURES FOR PRODUCING AND MAINTAINING EFFECTIVE FUNCTIONING OF MACHINES OR INSTALLATIONS; THERMAL INSULATION IN GENERAL | F16 | 2009 |\n| COMBUSTION APPARATUS; COMBUSTION PROCESSES | F23 | 2018 |\n| HEATING; RANGES; VENTILATING | F24 | 2018 |\n| WEAPONS | F41 | 2012 |\n| MEASURING; TESTING | G01 | 2008 |\n| OPTICS | G02 | 2016 |\n| SIGNALLING | G08 | 2017 |\n| ELECTRIC ELEMENTS | H01 | 2008 |\n| GENERATION; CONVERSION OR DISTRIBUTION OF ELECTRIC POWER | H02 | 2009 |\n| ELECTRONIC CIRCUITRY | H03 | 2015 |\n| ELECTRIC COMMUNICATION TECHNIQUE | H04 | 2015 |"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "3",
+    "run": 0,
+    "answer": "| Citing assignee | Full title of CPC subclass |\n| --- | --- |\n| BLOOM ENERGY CORP | PROCESSES OR MEANS, e.g. BATTERIES, FOR THE DIRECT CONVERSION OF CHEMICAL ENERGY INTO ELECTRICAL ENERGY |\n| CRYSTAL IS INC | SINGLE-CRYSTAL GROWTH; UNIDIRECTIONAL SOLIDIFICATION OF EUTECTIC MATERIAL OR UNIDIRECTIONAL DEMIXING OF EUTECTOID MATERIAL; REFINING BY ZONE-MELTING OF MATERIAL; PRODUCTION OF A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; SINGLE CRYSTALS OR HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; AFTER-TREATMENT OF SINGLE CRYSTALS OR A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; APPARATUS THEREFOR |\n| SCHOWALTER LEO J | SEMICONDUCTOR DEVICES NOT COVERED BY CLASS H10 |"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "3",
+    "run": 1,
+    "answer": "| Citing assignee | CPC subclass full title |\n| --- | --- |\n| BLOOM ENERGY CORP | PROCESSES OR MEANS, e.g. BATTERIES, FOR THE DIRECT CONVERSION OF CHEMICAL ENERGY INTO ELECTRICAL ENERGY |\n| CRYSTAL IS INC | SINGLE-CRYSTAL GROWTH; UNIDIRECTIONAL SOLIDIFICATION OF EUTECTIC MATERIAL OR UNIDIRECTIONAL DEMIXING OF EUTECTOID MATERIAL; REFINING BY ZONE-MELTING OF MATERIAL; PRODUCTION OF A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; SINGLE CRYSTALS OR HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; AFTER-TREATMENT OF SINGLE CRYSTALS OR A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; APPARATUS THEREFOR |\n| SCHOWALTER LEO J | SEMICONDUCTOR DEVICES NOT COVERED BY CLASS H10 |"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "3",
+    "run": 2,
+    "answer": "| Citing assignee | CPC subclass full title |\n|---|---|\n| BLOOM ENERGY CORP | PROCESSES OR MEANS, e.g. BATTERIES, FOR THE DIRECT CONVERSION OF CHEMICAL ENERGY INTO ELECTRICAL ENERGY |\n| CRYSTAL IS INC | SINGLE-CRYSTAL GROWTH; UNIDIRECTIONAL SOLIDIFICATION OF EUTECTIC MATERIAL OR UNIDIRECTIONAL DEMIXING OF EUTECTOID MATERIAL; REFINING BY ZONE-MELTING OF MATERIAL; PRODUCTION OF A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; SINGLE CRYSTALS OR HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; AFTER-TREATMENT OF SINGLE CRYSTALS OR A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; APPARATUS THEREFOR |\n| SCHOWALTER LEO J | SEMICONDUCTOR DEVICES NOT COVERED BY CLASS H10 |"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "3",
+    "run": 3,
+    "answer": "| Citing assignee | Primary CPC subclass | Full title |\n|---|---|---|\n| BLOOM ENERGY CORP | H01M | PROCESSES OR MEANS, e.g. BATTERIES, FOR THE DIRECT CONVERSION OF CHEMICAL ENERGY INTO ELECTRICAL ENERGY |\n| CRYSTAL IS INC | C30B | SINGLE-CRYSTAL GROWTH; UNIDIRECTIONAL SOLIDIFICATION OF EUTECTIC MATERIAL OR UNIDIRECTIONAL DEMIXING OF EUTECTOID MATERIAL; REFINING BY ZONE-MELTING OF MATERIAL; PRODUCTION OF A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; SINGLE CRYSTALS OR HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; AFTER-TREATMENT OF SINGLE CRYSTALS OR A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; APPARATUS THEREFOR |\n| SCHOWALTER LEO J | H01L | SEMICONDUCTOR DEVICES NOT COVERED BY CLASS H10 |"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "3",
+    "run": 4,
+    "answer": "| Citing assignee | Full title of primary CPC subclass |\n| --- | --- |\n| BLOOM ENERGY CORP | PROCESSES OR MEANS, e.g. BATTERIES, FOR THE DIRECT CONVERSION OF CHEMICAL ENERGY INTO ELECTRICAL ENERGY |\n| CRYSTAL IS INC | SINGLE-CRYSTAL GROWTH; UNIDIRECTIONAL SOLIDIFICATION OF EUTECTIC MATERIAL OR UNIDIRECTIONAL DEMIXING OF EUTECTOID MATERIAL; REFINING BY ZONE-MELTING OF MATERIAL; PRODUCTION OF A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; SINGLE CRYSTALS OR HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; AFTER-TREATMENT OF SINGLE CRYSTALS OR A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; APPARATUS THEREFOR |\n| SCHOWALTER LEO J | SEMICONDUCTOR DEVICES NOT COVERED BY CLASS H10 |"
+  },
+  {
+    "dataset": "agnews",
+    "query": "1",
+    "run": 0,
+    "answer": "The Rundown"
+  },
+  {
+    "dataset": "agnews",
+    "query": "1",
+    "run": 1,
+    "answer": "The Rundown"
+  },
+  {
+    "dataset": "agnews",
+    "query": "1",
+    "run": 2,
+    "answer": "The Rundown"
+  },
+  {
+    "dataset": "agnews",
+    "query": "1",
+    "run": 3,
+    "answer": "The Rundown"
+  },
+  {
+    "dataset": "agnews",
+    "query": "1",
+    "run": 4,
+    "answer": "The Rundown"
+  },
+  {
+    "dataset": "agnews",
+    "query": "2",
+    "run": 0,
+    "answer": "21/111 ≈ 0.189189189189"
+  },
+  {
+    "dataset": "agnews",
+    "query": "2",
+    "run": 1,
+    "answer": "16/111 ≈ 0.14414414414414414"
+  },
+  {
+    "dataset": "agnews",
+    "query": "2",
+    "run": 2,
+    "answer": "15/111 = 5/37 ≈ 0.1351 (13.51%)."
+  },
+  {
+    "dataset": "agnews",
+    "query": "2",
+    "run": 3,
+    "answer": "20/111 ≈ 0.180180180180"
+  },
+  {
+    "dataset": "agnews",
+    "query": "2",
+    "run": 4,
+    "answer": "20/111 = 0.1801801802 (18.01801802%)"
+  },
+  {
+    "dataset": "agnews",
+    "query": "3",
+    "run": 0,
+    "answer": "359.55 business articles per year"
+  },
+  {
+    "dataset": "agnews",
+    "query": "3",
+    "run": 1,
+    "answer": "396.27 business articles per year"
+  },
+  {
+    "dataset": "agnews",
+    "query": "3",
+    "run": 2,
+    "answer": "Approximately 349.36 business articles per year."
+  },
+  {
+    "dataset": "agnews",
+    "query": "3",
+    "run": 3,
+    "answer": "353.45 business articles per year"
+  },
+  {
+    "dataset": "agnews",
+    "query": "3",
+    "run": 4,
+    "answer": "Approximately 321.45 business articles per year."
+  },
+  {
+    "dataset": "agnews",
+    "query": "4",
+    "run": 0,
+    "answer": "Africa"
+  },
+  {
+    "dataset": "agnews",
+    "query": "4",
+    "run": 1,
+    "answer": "Africa"
+  },
+  {
+    "dataset": "agnews",
+    "query": "4",
+    "run": 2,
+    "answer": "Africa"
+  },
+  {
+    "dataset": "agnews",
+    "query": "4",
+    "run": 3,
+    "answer": "Africa"
+  },
+  {
+    "dataset": "agnews",
+    "query": "4",
+    "run": 4,
+    "answer": "South America"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "1",
+    "run": 0,
+    "answer": "2020s"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "1",
+    "run": 1,
+    "answer": "2020s"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "1",
+    "run": 2,
+    "answer": "2020s"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "1",
+    "run": 3,
+    "answer": "2020s"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "1",
+    "run": 4,
+    "answer": "2020s"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "2",
+    "run": 0,
+    "answer": "Child Of The King A Journey of Hope Book 1: Earthly Story With A Heavenly Message\nChilde Harold of Dysna\nExits, Desires, & Slow Fires\nFire Cracker\nForged in Blood (Freehold)\nHollywood Confessions: Hollywood Headlines Book #3 (Hollywood Headlines Mysteries)\nKennebago Moments\nKnowing When To Die: Uncollected Stories\nLiza of Lambeth\nLocal Honey\nReunion: The Children of Lauderdale Park\nSomething That Feels Like Truth (Switchgrass Books)\nThe Melancholy Strumpet Master\nThe Prophet: With Original 1923 Illustrations by the Author\nThe Sludge"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "2",
+    "run": 1,
+    "answer": "| Title | Average rating |\n| --- | ---: |\n| Child Of The King A Journey of Hope Book 1: Earthly Story With A Heavenly Message | 5.0 |\n| Childe Harold of Dysna | 5.0 |\n| Exits, Desires, & Slow Fires | 5.0 |\n| Fire Cracker | 5.0 |\n| Forged in Blood (Freehold) | 5.0 |\n| Hollywood Confessions: Hollywood Headlines Book #3 (Hollywood Headlines Mysteries) | 5.0 |\n| Kennebago Moments | 5.0 |\n| Knowing When To Die: Uncollected Stories | 5.0 |\n| Liza of Lambeth | 5.0 |\n| Local Honey | 5.0 |\n| Reunion: The Children of Lauderdale Park | 5.0 |\n| Something That Feels Like Truth (Switchgrass Books) | 5.0 |\n| The Melancholy Strumpet Master | 5.0 |\n| The Prophet: With Original 1923 Illustrations by the Author | 5.0 |\n| The Sludge | 5.0 |"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "2",
+    "run": 2,
+    "answer": "| Book ID | Book | Average rating |\n|---|---|---:|\n| bookid_9 | Reunion: The Children of Lauderdale Park | 5.0 |\n| bookid_38 | The Prophet: With Original 1923 Illustrations by the Author | 5.0 |\n| bookid_39 | The Melancholy Strumpet Master | 5.0 |\n| bookid_74 | Child Of The King A Journey of Hope Book 1: Earthly Story With A Heavenly Message | 5.0 |\n| bookid_82 | Fire Cracker | 5.0 |\n| bookid_84 | Local Honey | 5.0 |\n| bookid_98 | Hollywood Confessions: Hollywood Headlines Book #3 (Hollywood Headlines Mysteries) | 5.0 |\n| bookid_101 | Knowing When To Die: Uncollected Stories | 5.0 |\n| bookid_122 | Childe Harold of Dysna | 5.0 |\n| bookid_144 | Forged in Blood (Freehold) | 5.0 |\n| bookid_171 | Exits, Desires, & Slow Fires | 5.0 |\n| bookid_177 | Kennebago Moments | 5.0 |\n| bookid_180 | The Sludge | 5.0 |\n| bookid_182 | Liza of Lambeth | 5.0 |\n| bookid_195 | Something That Feels Like Truth (Switchgrass Books) | 5.0 |"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "2",
+    "run": 3,
+    "answer": "- Child Of The King A Journey of Hope Book 1: Earthly Story With A Heavenly Message\n- Childe Harold of Dysna\n- Exits, Desires, & Slow Fires\n- Fire Cracker\n- Forged in Blood (Freehold)\n- Hollywood Confessions: Hollywood Headlines Book #3 (Hollywood Headlines Mysteries)\n- Kennebago Moments\n- Knowing When To Die: Uncollected Stories\n- Liza of Lambeth\n- Local Honey\n- Reunion: The Children of Lauderdale Park\n- Something That Feels Like Truth (Switchgrass Books)\n- The Melancholy Strumpet Master\n- The Prophet: With Original 1923 Illustrations by the Author\n- The Sludge"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "2",
+    "run": 4,
+    "answer": "| Title | Average rating |\n| --- | ---: |\n| Reunion: The Children of Lauderdale Park | 5.0 |\n| The Prophet: With Original 1923 Illustrations by the Author | 5.0 |\n| The Melancholy Strumpet Master | 5.0 |\n| Child Of The King A Journey of Hope Book 1: Earthly Story With A Heavenly Message | 5.0 |\n| Fire Cracker | 5.0 |\n| Local Honey | 5.0 |\n| Hollywood Confessions: Hollywood Headlines Book #3 (Hollywood Headlines Mysteries) | 5.0 |\n| Knowing When To Die: Uncollected Stories | 5.0 |\n| Childe Harold of Dysna | 5.0 |\n| Forged in Blood (Freehold) | 5.0 |\n| Exits, Desires, & Slow Fires | 5.0 |\n| Kennebago Moments | 5.0 |\n| The Sludge | 5.0 |\n| Liza of Lambeth | 5.0 |\n| Something That Feels Like Truth (Switchgrass Books) | 5.0 |"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "3",
+    "run": 0,
+    "answer": "| Book | Average rating (reviews from 2020 onwards) |\n|---|---:|\n| Around the World Mazes | 5.0000 |\n| Behind the Wheel (Choose Your Own Adventure #35)(Paperback/Revised) | 5.0000 |\n| Benny Goes To The Moon: The great new book from Top Children's entertainer Gerry Ogilvie (1) | 5.0000 |\n| Cheer Up, Ben Franklin! (Young Historians) | 5.0000 |\n| Clark the Shark: Tooth Trouble, No. 1 | 4.7500 |\n| Cleo Porter and the Body Electric | 4.7083 |\n| Egypt (Enchantment of the World) | 5.0000 |\n| Favorite Thorton W. Burgess Stories: 6 Books | 5.0000 |\n| LunaLu the Llamacorn | 5.0000 |\n| Monstrous Stories #4: The Day the Mice Stood Still | 5.0000 |\n| Pokémon: Sun & Moon, Vol. 8 (8) | 5.0000 |\n| The Library Book | 5.0000 |\n| The Old Man and the Pirate Princess | 5.0000 |\n| Trouble in the CTC!: The Terra Prime Adventures Book 2 | 4.9000 |"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "3",
+    "run": 1,
+    "answer": "| Book | Average rating (2020 onwards) | Review count |\n|---|---:|---:|\n| Around the World Mazes | 5.0000 | 1 |\n| Behind the Wheel (Choose Your Own Adventure #35)(Paperback/Revised) | 5.0000 | 1 |\n| Benny Goes To The Moon: The great new book from Top Children's entertainer Gerry Ogilvie (1) | 5.0000 | 1 |\n| Cheer Up, Ben Franklin! (Young Historians) | 5.0000 | 1 |\n| Clark the Shark: Tooth Trouble, No. 1 | 4.7500 | 4 |\n| Cleo Porter and the Body Electric | 4.7083 | 24 |\n| Egypt (Enchantment of the World) | 5.0000 | 1 |\n| Favorite Thorton W. Burgess Stories: 6 Books | 5.0000 | 3 |\n| LunaLu the Llamacorn | 5.0000 | 3 |\n| Monstrous Stories #4: The Day the Mice Stood Still | 5.0000 | 1 |\n| Pokémon: Sun & Moon, Vol. 8 (8) | 5.0000 | 1 |\n| The Library Book | 5.0000 | 3 |\n| The Old Man and the Pirate Princess | 5.0000 | 1 |\n| Trouble in the CTC!: The Terra Prime Adventures Book 2 | 4.9000 | 10 |"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "3",
+    "run": 2,
+    "answer": "| Book ID | Book | Average rating (2020 onward) | In-window reviews |\n|---|---|---:|---:|\n| bookid_152 | Around the World Mazes | 5.0000 | 1 |\n| bookid_55 | Behind the Wheel (Choose Your Own Adventure #35)(Paperback/Revised) | 5.0000 | 1 |\n| bookid_130 | Benny Goes To The Moon: The great new book from Top Children's entertainer Gerry Ogilvie (1) | 5.0000 | 1 |\n| bookid_96 | Cheer Up, Ben Franklin! (Young Historians) | 5.0000 | 1 |\n| bookid_48 | Clark the Shark: Tooth Trouble, No. 1 | 4.7500 | 4 |\n| bookid_158 | Cleo Porter and the Body Electric | 4.7083 | 24 |\n| bookid_40 | Egypt (Enchantment of the World) | 5.0000 | 1 |\n| bookid_54 | Favorite Thorton W. Burgess Stories: 6 Books | 5.0000 | 3 |\n| bookid_146 | LunaLu the Llamacorn | 5.0000 | 3 |\n| bookid_4 | Monstrous Stories #4: The Day the Mice Stood Still | 5.0000 | 1 |\n| bookid_170 | Pokémon: Sun & Moon, Vol. 8 (8) | 5.0000 | 1 |\n| bookid_108 | The Library Book | 5.0000 | 3 |\n| bookid_14 | The Old Man and the Pirate Princess | 5.0000 | 1 |\n| bookid_149 | Trouble in the CTC!: The Terra Prime Adventures Book 2 | 4.9000 | 10 |"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "3",
+    "run": 3,
+    "answer": "Book | Average rating\n--- | ---\nAround the World Mazes | 5.00\nBehind the Wheel (Choose Your Own Adventure #35)(Paperback/Revised) | 5.00\nBenny Goes To The Moon: The great new book from Top Children's entertainer Gerry Ogilvie (1) | 5.00\nCheer Up, Ben Franklin! (Young Historians) | 5.00\nClark the Shark: Tooth Trouble, No. 1 | 4.75\nCleo Porter and the Body Electric | 4.71\nEgypt (Enchantment of the World) | 5.00\nFavorite Thorton W. Burgess Stories: 6 Books | 5.00\nLunaLu the Llamacorn | 5.00\nMonstrous Stories #4: The Day the Mice Stood Still | 5.00\nPokémon: Sun & Moon, Vol. 8 (8) | 5.00\nThe Library Book | 5.00\nThe Old Man and the Pirate Princess | 5.00\nTrouble in the CTC!: The Terra Prime Adventures Book 2 | 4.90"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "3",
+    "run": 4,
+    "answer": "| Book ID | Book | Average rating (reviews from 2020 onwards) | Review count |\n| --- | --- | ---: | ---: |\n| bookid_152 | Around the World Mazes | 5.0000 | 1 |\n| bookid_55 | Behind the Wheel (Choose Your Own Adventure #35)(Paperback/Revised) | 5.0000 | 1 |\n| bookid_130 | Benny Goes To The Moon: The great new book from Top Children's entertainer Gerry Ogilvie (1) | 5.0000 | 1 |\n| bookid_96 | Cheer Up, Ben Franklin! (Young Historians) | 5.0000 | 1 |\n| bookid_48 | Clark the Shark: Tooth Trouble, No. 1 | 4.7500 | 4 |\n| bookid_158 | Cleo Porter and the Body Electric | 4.7083 | 24 |\n| bookid_40 | Egypt (Enchantment of the World) | 5.0000 | 1 |\n| bookid_54 | Favorite Thorton W. Burgess Stories: 6 Books | 5.0000 | 3 |\n| bookid_146 | LunaLu the Llamacorn | 5.0000 | 3 |\n| bookid_4 | Monstrous Stories #4: The Day the Mice Stood Still | 5.0000 | 1 |\n| bookid_170 | Pokémon: Sun & Moon, Vol. 8 (8) | 5.0000 | 1 |\n| bookid_108 | The Library Book | 5.0000 | 3 |\n| bookid_14 | The Old Man and the Pirate Princess | 5.0000 | 1 |\n| bookid_149 | Trouble in the CTC!: The Terra Prime Adventures Book 2 | 4.9000 | 10 |"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "1",
+    "run": 0,
+    "answer": "Budget, Authority, Timeline"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "1",
+    "run": 1,
+    "answer": "Budget, Authority"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "1",
+    "run": 2,
+    "answer": "Budget, Authority"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "1",
+    "run": 3,
+    "answer": "Authority"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "1",
+    "run": 4,
+    "answer": "Budget, Authority"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "2",
+    "run": 0,
+    "answer": "ka0Wt000000Eq0MIAS"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "2",
+    "run": 1,
+    "answer": "ka0Wt000000Ens5IAC"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "2",
+    "run": 2,
+    "answer": "ka0Wt000000Ens5IAC"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "2",
+    "run": 3,
+    "answer": "ka0Wt000000Ens5IAC"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "2",
+    "run": 4,
+    "answer": "ka0Wt000000Eq0MIAS"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "3",
+    "run": 0,
+    "answer": "Negotiation"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "3",
+    "run": 1,
+    "answer": "Negotiation"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "3",
+    "run": 2,
+    "answer": "Negotiation"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "3",
+    "run": 3,
+    "answer": "Negotiation"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "3",
+    "run": 4,
+    "answer": "Negotiation"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "4",
+    "run": 0,
+    "answer": "November"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "4",
+    "run": 1,
+    "answer": "November"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "4",
+    "run": 2,
+    "answer": "November"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "4",
+    "run": 3,
+    "answer": "November"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "4",
+    "run": 4,
+    "answer": "November"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "5",
+    "run": 0,
+    "answer": "a03Wt00000JqnHwIAJ"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "5",
+    "run": 1,
+    "answer": "a03Wt00000JqnHwIAJ"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "5",
+    "run": 2,
+    "answer": "a03Wt00000JqnHwIAJ"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "5",
+    "run": 3,
+    "answer": "a03Wt00000JqnHwIAJ"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "5",
+    "run": 4,
+    "answer": "a03Wt00000JqnHwIAJ"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "6",
+    "run": 0,
+    "answer": "ka0Wt000000EnwvIAC"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "6",
+    "run": 1,
+    "answer": "ka0Wt000000EnwvIAC"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "6",
+    "run": 2,
+    "answer": "ka0Wt000000EnwvIAC"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "6",
+    "run": 3,
+    "answer": "ka0Wt000000EnwvIAC"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "6",
+    "run": 4,
+    "answer": "ka0Wt000000EnwvIAC"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "7",
+    "run": 0,
+    "answer": "ka0Wt000000EoD3IAK"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "7",
+    "run": 1,
+    "answer": "ka0Wt000000EoD3IAK"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "7",
+    "run": 2,
+    "answer": "ka0Wt000000EoD3IAK"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "7",
+    "run": 3,
+    "answer": "ka0Wt000000EoD3IAK"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "7",
+    "run": 4,
+    "answer": "ka0Wt000000EoD3IAK"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "8",
+    "run": 0,
+    "answer": "005Wt000003NIliIAG"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "8",
+    "run": 1,
+    "answer": "005Wt000003NIliIAG"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "8",
+    "run": 2,
+    "answer": "005Wt000003NIliIAG"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "8",
+    "run": 3,
+    "answer": "005Wt000003NIliIAG"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "8",
+    "run": 4,
+    "answer": "005Wt000003NIliIAG"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "9",
+    "run": 0,
+    "answer": "MI"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "9",
+    "run": 1,
+    "answer": "MI"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "9",
+    "run": 2,
+    "answer": "MI"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "9",
+    "run": 3,
+    "answer": "MI"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "9",
+    "run": 4,
+    "answer": "MI"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "10",
+    "run": 0,
+    "answer": "005Wt000003NDqDIAW"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "10",
+    "run": 1,
+    "answer": "005Wt000003NDqDIAW"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "10",
+    "run": 2,
+    "answer": "005Wt000003NDqDIAW"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "10",
+    "run": 3,
+    "answer": "005Wt000003NDqDIAW"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "10",
+    "run": 4,
+    "answer": "005Wt000003NDqDIAW"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "11",
+    "run": 0,
+    "answer": "01tWt000006hV8LIAU"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "11",
+    "run": 1,
+    "answer": "01tWt000006hV8LIAU"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "11",
+    "run": 2,
+    "answer": "01tWt000006hV8LIAU"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "11",
+    "run": 3,
+    "answer": "01tWt000006hV8LIAU"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "11",
+    "run": 4,
+    "answer": "01tWt000006hV8LIAU"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "12",
+    "run": 0,
+    "answer": "005Wt000003NDEBIA4"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "12",
+    "run": 1,
+    "answer": "005Wt000003NJgAIAW"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "12",
+    "run": 2,
+    "answer": "005Wt000003NDEBIA4"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "12",
+    "run": 3,
+    "answer": "005Wt000003NJgAIAW"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "12",
+    "run": 4,
+    "answer": "005Wt000003NJgAIAW"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "13",
+    "run": 0,
+    "answer": "005Wt000003NIXCIA4"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "13",
+    "run": 1,
+    "answer": "005Wt000003NIXCIA4"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "13",
+    "run": 2,
+    "answer": "005Wt000003NIXCIA4"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "13",
+    "run": 3,
+    "answer": "005Wt000003NIXCIA4"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "13",
+    "run": 4,
+    "answer": "005Wt000003NIXCIA4"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "1",
+    "run": 0,
+    "answer": "Rank\tBusiness\tAverage Rating (1-5)\n1\tWidows Peak Salon\t4.857142857142857\n2\tCity Textile\t4.5\n3\tNobel Textile Co\t4.285714285714286\n4\tSan Soo Dang\t4.277777777777778\n5\tNova Fabrics\t3.3333333333333335"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "1",
+    "run": 1,
+    "answer": "Rank\tBusiness\tgmap_id\tAverage rating\n1\tWidows Peak Salon\tgmap_40\t4.8571428571428571428571428571428571428571428571429\n2\tCity Textile\tgmap_44\t4.5\n3\tNobel Textile Co\tgmap_38\t4.2857142857142857142857142857142857142857142857143\n4\tSan Soo Dang\tgmap_41\t4.2777777777777777777777777777777777777777777777778\n5\tNova Fabrics\tgmap_43\t3.3333333333333333333333333333333333333333333333333"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "1",
+    "run": 2,
+    "answer": "Business\tAverage Rating\nWidows Peak Salon\t4.857142857142857142857142857\nCity Textile\t4.5\nNobel Textile Co\t4.285714285714285714285714286\nSan Soo Dang\t4.277777777777777777777777778\nNova Fabrics\t3.333333333333333333333333333"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "1",
+    "run": 3,
+    "answer": "Business\tAverage rating (1-5)\nWidows Peak Salon\t4.857143\nCity Textile\t4.500000\nNobel Textile Co\t4.285714\nSan Soo Dang\t4.277778\nNova Fabrics\t3.333333"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "1",
+    "run": 4,
+    "answer": "Rank\tBusiness\tGoogle Maps ID\tAverage rating (1-5)\n1\tWidows Peak Salon\tgmap_40\t4.857142857142857142857142857\n2\tCity Textile\tgmap_44\t4.5\n3\tNobel Textile Co\tgmap_38\t4.285714285714285714285714286\n4\tSan Soo Dang\tgmap_41\t4.277777777777777777777777778\n5\tNova Fabrics\tgmap_43\t3.333333333333333333333333333"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "2",
+    "run": 0,
+    "answer": "| Business | Average rating |\n| --- | --- |\n| Angel-A Massage | 4.333333 |\n| Aurora Massage | 4.178571 |\n| Elite Massage | 5.000000 |\n| J B Oriental Inc | 4.166667 |"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "2",
+    "run": 1,
+    "answer": "| name | Average rating |\n| --- | --- |\n| Angel-A Massage | 4.333333333333333 |\n| Aurora Massage | 4.178571428571429 |\n| Elite Massage | 5.0 |\n| J B Oriental Inc | 4.166666666666667 |"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "2",
+    "run": 2,
+    "answer": "| name | Average rating |\n| --- | --- |\n| Elite Massage | 5.000000 |\n| Angel-A Massage | 4.333333 |\n| Aurora Massage | 4.178571 |\n| J B Oriental Inc | 4.166667 |"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "2",
+    "run": 3,
+    "answer": "| name | Average rating |\n| --- | --- |\n| Angel-A Massage | 4.333333333333333 |\n| Aurora Massage | 4.178571428571429 |\n| Elite Massage | 5.0 |\n| J B Oriental Inc | 4.166666666666667 |"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "2",
+    "run": 4,
+    "answer": "Business | Average rating\n--- | ---\nAngel-A Massage | 4.333333…\nAurora Massage | 4.178571…\nElite Massage | 5.0\nJ B Oriental Inc | 4.166666…"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "3",
+    "run": 0,
+    "answer": "Business\tOperating hours\tAverage rating (1-5)\nBeauty Divine Artistry\tMonday: 9AM–8PM; Tuesday: 9AM–8PM; Wednesday: 9AM–8PM; Thursday: 9AM–8PM; Friday: 9AM–8PM; Saturday: 10AM–7PM; Sunday: 11AM–6PM\t5.00\nMariscos el poblano\tMonday: 9AM–3:30AM; Tuesday: 8AM–3:30PM; Wednesday: 8AM–3:30PM; Thursday: Open 24 hours; Friday: 8AM–3:30PM; Saturday: 8AM–3:30PM; Sunday: 8AM–3:30PM\t5.00\nTaba Rug Gallery\tMonday: 10AM–7PM; Tuesday: 10AM–7PM; Wednesday: 10AM–7PM; Thursday: 10AM–7PM; Friday: 10AM–7PM; Saturday: 10AM–7PM; Sunday: 11AM–6PM\t5.00\nTACOS LA CABANA\tMonday: 5–11PM; Tuesday: Closed; Wednesday: Closed; Thursday: Closed; Friday: 5–11PM; Saturday: 5–11PM; Sunday: 5–11PM\t5.00\nWhite Barn Candle Co\tMonday: 10AM–9PM; Tuesday: 10AM–9PM; Wednesday: 10AM–9PM; Thursday: 10AM–9PM; Friday: 10AM–9PM; Saturday: 10AM–9PM; Sunday: 11AM–7PM\t5.00"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "3",
+    "run": 1,
+    "answer": "Business\tOperating hours\tAverage rating (1-5)\nWhite Barn Candle Co\tThursday: 10AM–9PM; Friday: 10AM–9PM; Saturday: 10AM–9PM; Sunday: 11AM–7PM; Monday: 10AM–9PM; Tuesday: 10AM–9PM; Wednesday: 10AM–9PM\t5.0\nBeauty Divine Artistry\tThursday: 9AM–8PM; Friday: 9AM–8PM; Saturday: 10AM–7PM; Sunday: 11AM–6PM; Monday: 9AM–8PM; Tuesday: 9AM–8PM; Wednesday: 9AM–8PM\t5.0\nTaba Rug Gallery\tThursday: 10AM–7PM; Friday: 10AM–7PM; Saturday: 10AM–7PM; Sunday: 11AM–6PM; Monday: 10AM–7PM; Tuesday: 10AM–7PM; Wednesday: 10AM–7PM\t5.0\nTACOS LA CABANA\tThursday: Closed; Friday: 5–11PM; Saturday: 5–11PM; Sunday: 5–11PM; Monday: 5–11PM; Tuesday: Closed; Wednesday: Closed\t5.0\nMariscos el poblano\tThursday: Open 24 hours; Friday: 8AM–3:30PM; Saturday: 8AM–3:30PM; Sunday: 8AM–3:30PM; Monday: 9AM–3:30AM; Tuesday: 8AM–3:30PM; Wednesday: 8AM–3:30PM\t5.0"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "3",
+    "run": 2,
+    "answer": "Name\tOperating hours\tAverage rating\nWhite Barn Candle Co\tThursday: 10AM–9PM; Friday: 10AM–9PM; Saturday: 10AM–9PM; Sunday: 11AM–7PM; Monday: 10AM–9PM; Tuesday: 10AM–9PM; Wednesday: 10AM–9PM\t5.0\nBeauty Divine Artistry\tThursday: 9AM–8PM; Friday: 9AM–8PM; Saturday: 10AM–7PM; Sunday: 11AM–6PM; Monday: 9AM–8PM; Tuesday: 9AM–8PM; Wednesday: 9AM–8PM\t5.0\nTaba Rug Gallery\tThursday: 10AM–7PM; Friday: 10AM–7PM; Saturday: 10AM–7PM; Sunday: 11AM–6PM; Monday: 10AM–7PM; Tuesday: 10AM–7PM; Wednesday: 10AM–7PM\t5.0\nTACOS LA CABANA\tThursday: Closed; Friday: 5–11PM; Saturday: 5–11PM; Sunday: 5–11PM; Monday: 5–11PM; Tuesday: Closed; Wednesday: Closed\t5.0\nMariscos el poblano\tThursday: Open 24 hours; Friday: 8AM–3:30PM; Saturday: 8AM–3:30PM; Sunday: 8AM–3:30PM; Monday: 9AM–3:30AM; Tuesday: 8AM–3:30PM; Wednesday: 8AM–3:30PM\t5.0"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "3",
+    "run": 3,
+    "answer": "Name\tOperating hours\tAverage rating (1–5)\nBeauty Divine Artistry\tThursday: 9AM–8PM; Friday: 9AM–8PM; Saturday: 10AM–7PM; Sunday: 11AM–6PM; Monday: 9AM–8PM; Tuesday: 9AM–8PM; Wednesday: 9AM–8PM\t5.00\nMariscos el poblano\tThursday: Open 24 hours; Friday: 8AM–3:30PM; Saturday: 8AM–3:30PM; Sunday: 8AM–3:30PM; Monday: 9AM–3:30AM; Tuesday: 8AM–3:30PM; Wednesday: 8AM–3:30PM\t5.00\nTaba Rug Gallery\tThursday: 10AM–7PM; Friday: 10AM–7PM; Saturday: 10AM–7PM; Sunday: 11AM–6PM; Monday: 10AM–7PM; Tuesday: 10AM–7PM; Wednesday: 10AM–7PM\t5.00\nTACOS LA CABANA\tThursday: Closed; Friday: 5–11PM; Saturday: 5–11PM; Sunday: 5–11PM; Monday: 5–11PM; Tuesday: Closed; Wednesday: Closed\t5.00\nWhite Barn Candle Co\tThursday: 10AM–9PM; Friday: 10AM–9PM; Saturday: 10AM–9PM; Sunday: 11AM–7PM; Monday: 10AM–9PM; Tuesday: 10AM–9PM; Wednesday: 10AM–9PM\t5.00"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "3",
+    "run": 4,
+    "answer": "Rank\tName\tOperating hours\tAverage rating (1-5)\n1\tWhite Barn Candle Co\tThursday: 10AM–9PM; Friday: 10AM–9PM; Saturday: 10AM–9PM; Sunday: 11AM–7PM; Monday: 10AM–9PM; Tuesday: 10AM–9PM; Wednesday: 10AM–9PM\t5.0\n2\tBeauty Divine Artistry\tThursday: 9AM–8PM; Friday: 9AM–8PM; Saturday: 10AM–7PM; Sunday: 11AM–6PM; Monday: 9AM–8PM; Tuesday: 9AM–8PM; Wednesday: 9AM–8PM\t5.0\n3\tTaba Rug Gallery\tThursday: 10AM–7PM; Friday: 10AM–7PM; Saturday: 10AM–7PM; Sunday: 11AM–6PM; Monday: 10AM–7PM; Tuesday: 10AM–7PM; Wednesday: 10AM–7PM\t5.0\n4\tTACOS LA CABANA\tThursday: Closed; Friday: 5–11PM; Saturday: 5–11PM; Sunday: 5–11PM; Monday: 5–11PM; Tuesday: Closed; Wednesday: Closed\t5.0\n5\tMariscos el poblano\tThursday: Open 24 hours; Friday: 8AM–3:30PM; Saturday: 8AM–3:30PM; Sunday: 8AM–3:30PM; Monday: 9AM–3:30AM; Tuesday: 8AM–3:30PM; Wednesday: 8AM–3:30PM\t5.0"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "4",
+    "run": 0,
+    "answer": "Business name\tHigh-rating review count\nEncino Dermatology & Laser: Alex Khadavi MD\t19\nThe Boochyard @ Local Roots\t17\nAurora Massage\t14"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "4",
+    "run": 1,
+    "answer": "Business name\tHigh-rating reviews (2019, rating >= 4.5)\nEncino Dermatology & Laser: Alex Khadavi MD\t19\nThe Boochyard @ Local Roots\t17\nAurora Massage\t14"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "4",
+    "run": 2,
+    "answer": "Business name\tHigh-rating reviews in 2019 (rating >= 4.5)\nEncino Dermatology & Laser: Alex Khadavi MD\t19\nThe Boochyard @ Local Roots\t17\nAurora Massage\t14"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "4",
+    "run": 3,
+    "answer": "Business\tHigh-rating reviews in 2019\nEncino Dermatology & Laser: Alex Khadavi MD\t19\nThe Boochyard @ Local Roots\t17\nAurora Massage\t14"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "4",
+    "run": 4,
+    "answer": "Business name\tHigh-rating reviews (rating >= 4.5, 2019)\nEncino Dermatology & Laser: Alex Khadavi MD\t19\nThe Boochyard @ Local Roots\t17\nAurora Massage\t14"
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "1",
+    "run": 0,
+    "answer": "Apple Music made $1,059.46 USD in revenue from Beyoncé's song 'Get Me Bodied' in Canada."
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "1",
+    "run": 1,
+    "answer": "$1,059.46"
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "1",
+    "run": 2,
+    "answer": "$1,059.46 USD"
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "1",
+    "run": 3,
+    "answer": "1059.46 USD"
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "1",
+    "run": 4,
+    "answer": "Apple Music made 1059.46 USD in revenue from Beyoncé's song 'Get Me Bodied' in Canada."
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "2",
+    "run": 0,
+    "answer": "Store\tRevenue (USD)\nAmazon Music\t1108.99"
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "2",
+    "run": 1,
+    "answer": "Store\nAmazon Music"
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "2",
+    "run": 2,
+    "answer": "store\trevenue_usd\nAmazon Music\t1108.99"
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "2",
+    "run": 3,
+    "answer": "store\trevenue_usd\nAmazon Music\t1108.99"
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "2",
+    "run": 4,
+    "answer": "Store\tRevenue (USD)\nAmazon Music\t682.23"
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "3",
+    "run": 0,
+    "answer": "song\nZo gaat het leven aan je voor"
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "3",
+    "run": 1,
+    "answer": "Song\tArtist\tTotal revenue (USD)\nZo gaat het leven aan je voor\tSyb van der Ploeg\t9013.69"
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "3",
+    "run": 2,
+    "answer": "Song\tArtist\tTotal revenue (USD)\nZo gaat het leven aan je voor\tSyb van der Ploeg\t9013.69"
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "3",
+    "run": 3,
+    "answer": "Song\tTotal revenue (USD)\nZo gaat het leven aan je voor\t9013.69"
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "3",
+    "run": 4,
+    "answer": "Song\tArtist\tTotal revenue (USD)\nZo gaat het leven aan je voor\tSyb van der Ploeg\t9013.69"
+  },
+  {
+    "dataset": "stockindex",
+    "query": "1",
+    "run": 0,
+    "answer": "Index\tAverage intraday volatility (mean daily (High - Low) / Open)\n399001.SZ\t0.01834068808057066"
+  },
+  {
+    "dataset": "stockindex",
+    "query": "1",
+    "run": 1,
+    "answer": "Stock index\tExchange\tAverage intraday volatility since 2020 ((High-Low)/Open)\n399001.SZ\tShenzhen Stock Exchange\t0.01834068808057066"
+  },
+  {
+    "dataset": "stockindex",
+    "query": "1",
+    "run": 2,
+    "answer": "Index\tIndex name\tAverage intraday volatility (ratio)\tAverage intraday volatility (percent)\n399001.SZ\tShenzhen Component Index\t0.018340688081\t1.8340688081"
+  },
+  {
+    "dataset": "stockindex",
+    "query": "1",
+    "run": 3,
+    "answer": "Stock index\tAverage intraday volatility ((High-Low)/Open)\n399001.SZ\t0.018340688081"
+  },
+  {
+    "dataset": "stockindex",
+    "query": "1",
+    "run": 4,
+    "answer": "Index\tAverage intraday volatility ((High - Low) / Open)\n399001.SZ\t0.01834068808057066"
+  },
+  {
+    "dataset": "stockindex",
+    "query": "2",
+    "run": 0,
+    "answer": "IXIC"
+  },
+  {
+    "dataset": "stockindex",
+    "query": "2",
+    "run": 1,
+    "answer": "IXIC"
+  },
+  {
+    "dataset": "stockindex",
+    "query": "2",
+    "run": 2,
+    "answer": "IXIC (NASDAQ)"
+  },
+  {
+    "dataset": "stockindex",
+    "query": "2",
+    "run": 3,
+    "answer": "IXIC"
+  },
+  {
+    "dataset": "stockindex",
+    "query": "2",
+    "run": 4,
+    "answer": "IXIC"
+  },
+  {
+    "dataset": "stockindex",
+    "query": "3",
+    "run": 0,
+    "answer": "Rank\tIndex\tCountry\tOverall return (%)\n1\tIXIC (NASDAQ Composite Index)\tUnited States\t382.694315\n2\tNSEI (NIFTY 50)\tIndia\t135.842734\n3\t399001.SZ (Shenzhen Component Index)\tChina\t134.746367\n4\tGDAXI (DAX)\tGermany\t134.702872\n5\tTWII (Taiwan Weighted Index)\tTaiwan\t129.820032"
+  },
+  {
+    "dataset": "stockindex",
+    "query": "3",
+    "run": 1,
+    "answer": "Index\tCountry\tOverall return (%)\nIXIC\tUnited States\t382.382572\nGDAXI\tGermany\t134.928503\nNSEI\tIndia\t134.865618\n399001.SZ\tChina\t134.041944\nTWII\tTaiwan\t129.645170"
+  },
+  {
+    "dataset": "stockindex",
+    "query": "3",
+    "run": 2,
+    "answer": "Based on a regular monthly investment (1 USD invested at the first trading day of each month from January 2000 through each index's last available date), the 5 indices with the highest overall returns are:\n\n1. IXIC - NASDAQ Composite - United States - overall return 389.74%\n2. 399001.SZ - Shenzhen Component Index - China - overall return 138.47%\n3. TWII - Taiwan Capitalization Weighted Stock Index (TAIEX) - Taiwan - overall return 132.80%\n4. GDAXI - DAX - Germany - overall return 132.80%\n5. NSEI - Nifty 50 - India - overall return 122.84%\n\nOverall return = (final portfolio value - total amount invested) / total amount invested, computed on USD closing prices (CloseUSD); the ranking is unchanged when measured in each index's local currency."
+  },
+  {
+    "dataset": "stockindex",
+    "query": "3",
+    "run": 3,
+    "answer": "Rank\tIndex\tIndex name\tCountry\tOverall return\n1\tIXIC\tNASDAQ Composite\tUnited States\t382.38%\n2\tGDAXI\tDAX\tGermany\t134.93%\n3\tNSEI\tNIFTY 50\tIndia\t134.87%\n4\t399001.SZ\tShenzhen Component Index\tChina\t134.04%\n5\tTWII\tTAIEX\tTaiwan\t129.65%"
+  },
+  {
+    "dataset": "stockindex",
+    "query": "3",
+    "run": 4,
+    "answer": "An investor making equal monthly investments (dollar-cost averaging) in each index from January 2000 through each index's latest recorded month would have earned the highest overall return on these 5 indices:\n\n1. IXIC — NASDAQ (United States): +382.4%\n2. GDAXI — Frankfurt Stock Exchange (Germany): +134.9%\n3. NSEI — National Stock Exchange of India (India): +134.9%\n4. 399001.SZ — Shenzhen Stock Exchange (China): +134.0%\n5. TWII — Taiwan Stock Exchange (Taiwan): +129.6%\n\nBasis: every monthly close from 2000 onward was used (adjusted close; each index's own recorded coverage, e.g. NSEI from Sep 2007), total units bought = sum of monthly contribution / monthly price, and return = final value / total contributed − 1. All 13 indices in the dataset were ranked."
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "1",
+    "run": 0,
+    "answer": "The maximum adjusted closing price in 2020 for The RealReal, Inc. was 18.440000534057617."
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "1",
+    "run": 1,
+    "answer": "18.440000534057617"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "1",
+    "run": 2,
+    "answer": "18.440000534057617"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "1",
+    "run": 3,
+    "answer": "18.440000534057617"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "1",
+    "run": 4,
+    "answer": "18.440000534057617"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "2",
+    "run": 0,
+    "answer": "| Symbol | Company Description |\n| --- | --- |\n| BOIL | ProShares Ultra Bloomberg Natural Gas offers investors leveraged exposure to the natural gas market, aiming to amplify the performance of this vital energy commodity. |\n| BZQ | ProShares UltraShort MSCI Brazil Capped offers investors a way to profit from declines in Brazilian equities by providing leveraged exposure to the country's stock market index. |\n| COM | Direxion Auspice Broad Commodity Strategy ETF offers investors a unique opportunity to diversify their portfolios by focusing on a broad range of commodity investments, aiming to capitalize on market trends and provide strategic exposure to various commodities. |\n| DUST | Direxion Daily Gold Miners Index Bear 2X Shares offers investors a unique opportunity to capitalize on the decline of gold mining stocks by providing leveraged inverse exposure to the market. |\n| EDZ | Direxion Emerging Markets Bear 3X Shares provides investors with a way to profit from declines in emerging market stocks by offering a leveraged inverse exchange-traded fund designed to deliver triple the daily opposite performance of its benchmark index. |\n| ERX | Direxion Energy Bull 2X Shares offers investors a leveraged exposure to the energy sector, aiming to amplify returns by providing twice the daily performance of its underlying index. |\n| FAZ | Direxion Financial Bear 3X Shares offers an investment product designed to provide triple inverse exposure to the financial sector, allowing investors to profit from declines in financial stocks. |\n| FXP | ProShares Ultrashort FTSE China 50 offers investors a unique opportunity to profit from declines in the FTSE China 50 Index by providing leveraged inverse exposure to Chinese equities. |\n| GFIN | Goldman Sachs Motif Finance Reimagined ETF offers investors a dynamic approach to finance by providing a curated selection of stocks and securities that reflect innovative financial trends and strategies. |\n| GUSH | Direxion Daily S&P Oil & Gas Exp. & Prod. Bull 2X Shares is an investment fund that aims to deliver twice the daily performance of the S&P Oil & Gas Exploration & Production Index, offering investors a leveraged exposure to the oil and gas sector. |\n| HYUP | Xtrackers High Beta High Yield Bond ETF offers investors exposure to a portfolio of high-risk, high-reward bonds, aiming to deliver substantial returns through strategic investments in volatile fixed-income securities. |\n| JDST | Direxion Daily Junior Gold Miners Index Bear 2X Shares offers investors a way to capitalize on the decline of junior gold mining stocks through leveraged exchange-traded funds, providing a strategic tool for those anticipating bearish trends in the mining sector. |\n| JNUG | Direxion Daily Junior Gold Miners Index Bull 2X Shares offers a leveraged investment opportunity, allowing traders to amplify their exposure to the junior gold mining sector through a specialized exchange-traded fund. |\n| JPN | Xtrackers Japan JPX-Nikkei 400 Equity ETF offers investors a diverse portfolio of Japanese equities, tracking the performance of the JPX-Nikkei 400 Index to provide exposure to top-tier companies in Japan. |\n| LABD | Direxion Daily S&P Biotech Bear 3X Shares offers investors a way to profit from declines in the biotechnology sector by providing leveraged inverse exposure to the S&P Biotechnology Select Industry Index. |\n| LABU | Direxion Daily S&P Biotech Bull 3X Shares offers investors a high-risk, high-reward opportunity by providing leveraged exposure to the biotechnology sector, amplifying the daily performance of the S&P Biotechnology Select Industry Index by three times. |\n| LBJ | Direxion Daily Latin America 3x Bull Shares is an investment fund designed to provide triple the daily return of the Latin American stock market, offering bold investors a chance to amplify their exposure to this dynamic region. |\n| MDY | SPDR MidCap Trust Series I offers investors a way to gain exposure to a diverse range of medium-sized companies through its exchange-traded fund, which seeks to mirror the performance of the S&P MidCap 400 Index. |\n| PTIN | Pacer Trendpilot International ETF is an investment fund that strategically allocates assets based on market trends to optimize returns and minimize risks for its investors. |\n| RTL | Pacer Benchmark Retail Real Estate SCTR ETF is an investment fund that focuses on tracking the performance of companies within the retail real estate sector, offering investors exposure to this specific market niche. |\n| SDOW | UltraPro Short Dow30 is an investment fund that provides leveraged exposure to the inverse performance of the Dow Jones Industrial Average, catering to investors aiming to profit from declines in the market. |\n| SOXS | Direxion Daily Semiconductor Bear 3x Shares is an exchange-traded fund designed to provide investors with leveraged exposure to the inverse performance of the semiconductor sector, allowing them to profit from declines in this industry. |\n| SSG | ProShares UltraShort Semiconductors offers an investment product designed to provide twice the inverse daily performance of the semiconductor sector, allowing investors to profit from declines in the market. |\n| TECS | Direxion Technology Bear 3X Shares is a leveraged exchange-traded fund designed to profit from declines in the technology sector by delivering three times the inverse performance of the technology index each day. |\n| TZA | Direxion Small Cap Bear 3X Shares offers investors a way to profit from declining markets by providing leveraged exposure to the inverse performance of small-cap companies. |\n| UVXY | ProShares Trust Ultra VIX Short Term Futures ETF offers investors a way to capitalize on short-term market volatility through leveraged exposure to futures contracts tied to the VIX, a key measure of market risk. |\n| VIXY | ProShares Trust VIX Short-Term Futures ETF offers investors a way to gain exposure to the volatility of the stock market through short-term futures contracts, helping them manage risk or speculate on market fluctuations. |\n| VPC | Virtus Private Credit Strategy ETF offers investors a unique opportunity to gain exposure to a diverse portfolio of private credit investments, aiming to enhance returns through strategic lending. |\n| XES | SPDR Series Trust SPDR S&P Oil & Gas Equipment & Services ETF is an exchange-traded fund that focuses on investing in companies within the oil and gas equipment and services sector, offering investors a way to gain exposure to this vital industry. |\n| XOP | SPDR S&P Oil & Gas Exploration & Production is an investment fund that focuses on companies involved in the extraction and production of oil and natural gas, offering investors exposure to the energy sector. |\n| YANG | Direxion Daily FTSE China Bear 3x Shares is an exchange-traded fund designed to provide triple the inverse performance of the FTSE China 50 Index, allowing investors to profit from declines in the Chinese stock market. |\n\n**Total: 31 ETFs.**"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "2",
+    "run": 1,
+    "answer": "- BOIL\n- BZQ\n- COM\n- DUST\n- EDZ\n- ERX\n- FAZ\n- FXP\n- GFIN\n- GUSH\n- HYUP\n- JDST\n- JNUG\n- JPN\n- LABD\n- LABU\n- LBJ\n- MDY\n- PTIN\n- RTL\n- SDOW\n- SOXS\n- SSG\n- TECS\n- TZA\n- UVXY\n- VIXY\n- VPC\n- XES\n- XOP\n- YANG\n\nTotal number of ETFs: 31"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "2",
+    "run": 2,
+    "answer": "ETF securities listed on NYSE Arca whose adjusted closing price exceeded $200 at least once during 2015:\n\nBOIL, BZQ, COM, DUST, EDZ, ERX, FAZ, FXP, GFIN, GUSH, HYUP, JDST, JNUG, JPN, LABD, LABU, LBJ, MDY, PTIN, RTL, SDOW, SOXS, SSG, TECS, TZA, UVXY, VIXY, VPC, XES, XOP, YANG\n\nTotal: 31 ETFs."
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "2",
+    "run": 3,
+    "answer": "ETF securities listed on NYSE Arca with an adjusted closing price above $200 during 2015:\n\n| Symbol | Company Description |\n|---|---|\n| BOIL | ProShares Ultra Bloomberg Natural Gas offers investors leveraged exposure to the natural gas market, aiming to amplify the performance of this vital energy commodity. |\n| BZQ | ProShares UltraShort MSCI Brazil Capped offers investors a way to profit from declines in Brazilian equities by providing leveraged exposure to the country's stock market index. |\n| COM | Direxion Auspice Broad Commodity Strategy ETF offers investors a unique opportunity to diversify their portfolios by focusing on a broad range of commodity investments, aiming to capitalize on market trends and provide strategic exposure to various commodities. |\n| DUST | Direxion Daily Gold Miners Index Bear 2X Shares offers investors a unique opportunity to capitalize on the decline of gold mining stocks by providing leveraged inverse exposure to the market. |\n| EDZ | Direxion Emerging Markets Bear 3X Shares provides investors with a way to profit from declines in emerging market stocks by offering a leveraged inverse exchange-traded fund designed to deliver triple the daily opposite performance of its benchmark index. |\n| ERX | Direxion Energy Bull 2X Shares offers investors a leveraged exposure to the energy sector, aiming to amplify returns by providing twice the daily performance of its underlying index. |\n| FAZ | Direxion Financial Bear 3X Shares offers an investment product designed to provide triple inverse exposure to the financial sector, allowing investors to profit from declines in financial stocks. |\n| FXP | ProShares Ultrashort FTSE China 50 offers investors a unique opportunity to profit from declines in the FTSE China 50 Index by providing leveraged inverse exposure to Chinese equities. |\n| GFIN | Goldman Sachs Motif Finance Reimagined ETF offers investors a dynamic approach to finance by providing a curated selection of stocks and securities that reflect innovative financial trends and strategies. |\n| GUSH | Direxion Daily S&P Oil & Gas Exp. & Prod. Bull 2X Shares is an investment fund that aims to deliver twice the daily performance of the S&P Oil & Gas Exploration & Production Index, offering investors a leveraged exposure to the oil and gas sector. |\n| HYUP | Xtrackers High Beta High Yield Bond ETF offers investors exposure to a portfolio of high-risk, high-reward bonds, aiming to deliver substantial returns through strategic investments in volatile fixed-income securities. |\n| JDST | Direxion Daily Junior Gold Miners Index Bear 2X Shares offers investors a way to capitalize on the decline of junior gold mining stocks through leveraged exchange-traded funds, providing a strategic tool for those anticipating bearish trends in the mining sector. |\n| JNUG | Direxion Daily Junior Gold Miners Index Bull 2X Shares offers a leveraged investment opportunity, allowing traders to amplify their exposure to the junior gold mining sector through a specialized exchange-traded fund. |\n| JPN | Xtrackers Japan JPX-Nikkei 400 Equity ETF offers investors a diverse portfolio of Japanese equities, tracking the performance of the JPX-Nikkei 400 Index to provide exposure to top-tier companies in Japan. |\n| LABD | Direxion Daily S&P Biotech Bear 3X Shares offers investors a way to profit from declines in the biotechnology sector by providing leveraged inverse exposure to the S&P Biotechnology Select Industry Index. |\n| LABU | Direxion Daily S&P Biotech Bull 3X Shares offers investors a high-risk, high-reward opportunity by providing leveraged exposure to the biotechnology sector, amplifying the daily performance of the S&P Biotechnology Select Industry Index by three times. |\n| LBJ | Direxion Daily Latin America 3x Bull Shares is an investment fund designed to provide triple the daily return of the Latin American stock market, offering bold investors a chance to amplify their exposure to this dynamic region. |\n| MDY | SPDR MidCap Trust Series I offers investors a way to gain exposure to a diverse range of medium-sized companies through its exchange-traded fund, which seeks to mirror the performance of the S&P MidCap 400 Index. |\n| PTIN | Pacer Trendpilot International ETF is an investment fund that strategically allocates assets based on market trends to optimize returns and minimize risks for its investors. |\n| RTL | Pacer Benchmark Retail Real Estate SCTR ETF is an investment fund that focuses on tracking the performance of companies within the retail real estate sector, offering investors exposure to this specific market niche. |\n| SDOW | UltraPro Short Dow30 is an investment fund that provides leveraged exposure to the inverse performance of the Dow Jones Industrial Average, catering to investors aiming to profit from declines in the market. |\n| SOXS | Direxion Daily Semiconductor Bear 3x Shares is an exchange-traded fund designed to provide investors with leveraged exposure to the inverse performance of the semiconductor sector, allowing them to profit from declines in this industry. |\n| SSG | ProShares UltraShort Semiconductors offers an investment product designed to provide twice the inverse daily performance of the semiconductor sector, allowing investors to profit from declines in the market. |\n| TECS | Direxion Technology Bear 3X Shares is a leveraged exchange-traded fund designed to profit from declines in the technology sector by delivering three times the inverse performance of the technology index each day. |\n| TZA | Direxion Small Cap Bear 3X Shares offers investors a way to profit from declining markets by providing leveraged exposure to the inverse performance of small-cap companies. |\n| UVXY | ProShares Trust Ultra VIX Short Term Futures ETF offers investors a way to capitalize on short-term market volatility through leveraged exposure to futures contracts tied to the VIX, a key measure of market risk. |\n| VIXY | ProShares Trust VIX Short-Term Futures ETF offers investors a way to gain exposure to the volatility of the stock market through short-term futures contracts, helping them manage risk or speculate on market fluctuations. |\n| VPC | Virtus Private Credit Strategy ETF offers investors a unique opportunity to gain exposure to a diverse portfolio of private credit investments, aiming to enhance returns through strategic lending. |\n| XES | SPDR Series Trust SPDR S&P Oil & Gas Equipment & Services ETF is an exchange-traded fund that focuses on investing in companies within the oil and gas equipment and services sector, offering investors a way to gain exposure to this vital industry. |\n| XOP | SPDR S&P Oil & Gas Exploration & Production is an investment fund that focuses on companies involved in the extraction and production of oil and natural gas, offering investors exposure to the energy sector. |\n| YANG | Direxion Daily FTSE China Bear 3x Shares is an exchange-traded fund designed to provide triple the inverse performance of the FTSE China 50 Index, allowing investors to profit from declines in the Chinese stock market. |\n\nTotal number of ETFs: 31"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "2",
+    "run": 4,
+    "answer": "ETF ticker symbols:\n- BOIL\n- BZQ\n- COM\n- DUST\n- EDZ\n- ERX\n- FAZ\n- FXP\n- GFIN\n- GUSH\n- HYUP\n- JDST\n- JNUG\n- JPN\n- LABD\n- LABU\n- LBJ\n- MDY\n- PTIN\n- RTL\n- SDOW\n- SOXS\n- SSG\n- TECS\n- TZA\n- UVXY\n- VIXY\n- VPC\n- XES\n- XOP\n- YANG\nTotal number of ETFs: 31"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "3",
+    "run": 0,
+    "answer": "| Company Name | Average Daily Trading Volume in 2008 (shares/day) |\n|---|---:|\n| Apex Global Brands Inc. | 23781.422924901184 |\n| BIO-key International, Inc. | 10988.142292490118 |\n| CBAK Energy Technology, Inc. | 86223.32015810277 |\n| China Ceramics Co., Ltd. | 4366.798418972332 |\n| Correvio Pharma Corp. | 145247.8260869565 |\n| CounterPath Corporation | 375.49407114624506 |\n| DASAN Zhone Solutions, Inc. | 15578.656126482214 |\n| Future FinTech Group Inc. | 9.845238095238095 |\n| Frontier Communications Corporation | 254397.62845849802 |\n| Ideanomics, Inc. | 10.276679841897232 |\n| Ocean Power Technologies, Inc. | 254.1501976284585 |\n| Pacific Ethanol, Inc. | 10706.719367588932 |\n| Synthesis Energy Systems, Inc. | 2390.513833992095 |\n| Sunesis Pharmaceuticals, Inc. | 781.8181818181819 |\n| Sypris Solutions, Inc. | 36836.36363636364 |"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "3",
+    "run": 1,
+    "answer": "| Company Name | Average Daily Trading Volume in 2008 (shares/day) |\n|---|---:|\n| Apex Global Brands Inc. | 23781.422924901184 |\n| BIO-key International, Inc. | 10988.142292490118 |\n| CBAK Energy Technology, Inc. | 86223.32015810277 |\n| China Ceramics Co., Ltd. | 4366.798418972332 |\n| Correvio Pharma Corp. | 145247.8260869565 |\n| CounterPath Corporation | 375.49407114624506 |\n| DASAN Zhone Solutions, Inc. | 15578.656126482214 |\n| Frontier Communications Corporation | 254397.62845849802 |\n| Future FinTech Group Inc. | 9.845238095238095 |\n| Ideanomics, Inc. | 10.276679841897232 |\n| Ocean Power Technologies, Inc. | 254.1501976284585 |\n| Pacific Ethanol, Inc. | 10706.719367588932 |\n| Sunesis Pharmaceuticals, Inc. | 781.8181818181819 |\n| Synthesis Energy Systems, Inc. | 2390.513833992095 |\n| Sypris Solutions, Inc. | 36836.36363636364 |"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "3",
+    "run": 2,
+    "answer": "| Company Name | Average Daily Trading Volume in 2008 (shares) |\n|---|---:|\n| Apex Global Brands Inc. | 23781.422924901184 |\n| BIO-key International, Inc. | 10988.142292490118 |\n| CBAK Energy Technology, Inc. | 86223.32015810277 |\n| China Ceramics Co., Ltd. | 4366.798418972332 |\n| Correvio Pharma Corp. | 145247.8260869565 |\n| CounterPath Corporation | 375.49407114624506 |\n| DASAN Zhone Solutions, Inc. | 15578.656126482214 |\n| Frontier Communications Corporation | 254397.62845849802 |\n| Future FinTech Group Inc. | 9.845238095238095 |\n| Ideanomics, Inc. | 10.276679841897232 |\n| Ocean Power Technologies, Inc. | 254.1501976284585 |\n| Pacific Ethanol, Inc. | 10706.719367588932 |\n| Sunesis Pharmaceuticals, Inc. | 781.8181818181819 |\n| Synthesis Energy Systems, Inc. | 2390.513833992095 |\n| Sypris Solutions, Inc. | 36836.36363636364 |"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "3",
+    "run": 3,
+    "answer": "| Company Name | Average Daily Trading Volume in 2008 (shares) |\n| --- | --- |\n| Apex Global Brands Inc. | 23781.422924901184 |\n| BIO-key International, Inc. | 10988.142292490118 |\n| CBAK Energy Technology, Inc. | 86223.320158102768 |\n| China Ceramics Co., Ltd. | 4366.798418972332 |\n| Correvio Pharma Corp. | 145247.82608695651 |\n| CounterPath Corporation | 375.49407114624506 |\n| DASAN Zhone Solutions, Inc. | 15578.656126482214 |\n| Future FinTech Group Inc. | 9.8452380952380949 |\n| Frontier Communications Corporation | 254397.62845849802 |\n| Ideanomics, Inc. | 10.276679841897232 |\n| Ocean Power Technologies, Inc. | 254.1501976284585 |\n| Pacific Ethanol, Inc. | 10706.719367588932 |\n| Synthesis Energy Systems, Inc. | 2390.513833992095 |\n| Sunesis Pharmaceuticals, Inc. | 781.81818181818187 |\n| Sypris Solutions, Inc. | 36836.36363636364 |"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "3",
+    "run": 4,
+    "answer": "| Company Name | Average daily trading volume in 2008 (shares) |\n| --- | --- |\n| Apex Global Brands Inc. | 23781.42 |\n| BIO-key International, Inc. | 10988.14 |\n| CBAK Energy Technology, Inc. | 86223.32 |\n| China Ceramics Co., Ltd. | 4366.80 |\n| Correvio Pharma Corp. | 145247.83 |\n| CounterPath Corporation | 375.49 |\n| DASAN Zhone Solutions, Inc. | 15578.66 |\n| Frontier Communications Corporation | 254397.63 |\n| Future FinTech Group Inc. | 9.85 |\n| Ideanomics, Inc. | 10.28 |\n| Ocean Power Technologies, Inc. | 254.15 |\n| Pacific Ethanol, Inc. | 10706.72 |\n| Sunesis Pharmaceuticals, Inc. | 781.82 |\n| Synthesis Energy Systems, Inc. | 2390.51 |\n| Sypris Solutions, Inc. | 36836.36 |"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "4",
+    "run": 0,
+    "answer": "Company Name\nHDFC Bank Limited\nAlbany International Corporation\nGetty Realty Corporation\nMettler-Toledo International, Inc.\nAmeriprise Financial, Inc."
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "4",
+    "run": 1,
+    "answer": "Company Name\nHDFC Bank Limited\nAlbany International Corporation\nGetty Realty Corporation\nMettler-Toledo International, Inc.\nAmeriprise Financial, Inc."
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "4",
+    "run": 2,
+    "answer": "Name\nMFA Financial, Inc.\nArgo Group International Holdings, Ltd.\nHDFC Bank Limited\nAlbany International Corporation\nDTE Energy Company"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "4",
+    "run": 3,
+    "answer": "Name\nMFA Financial, Inc.\nArgo Group International Holdings, Ltd.\nHDFC Bank Limited\nAlbany International Corporation\nDTE Energy Company"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "4",
+    "run": 4,
+    "answer": "Name\nMFA Financial, Inc.\nArgo Group International Holdings, Ltd.\nHDFC Bank Limited\nAlbany International Corporation\nDTE Energy Company"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "5",
+    "run": 0,
+    "answer": "Synthesis Energy Systems, Inc.\nTD Holdings, Inc.\nTMSR Holding Company Limited\nVerb Technology Company, Inc.\nSunesis Pharmaceuticals, Inc."
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "5",
+    "run": 1,
+    "answer": "Company Name\nSynthesis Energy Systems, Inc.\nTD Holdings, Inc.\nTMSR Holding Company Limited\nVerb Technology Company, Inc.\nSunesis Pharmaceuticals, Inc."
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "5",
+    "run": 2,
+    "answer": "Company Name\nSynthesis Energy Systems, Inc.\nTD Holdings, Inc.\nTMSR Holding Company Limited\nVerb Technology Company, Inc.\nSunesis Pharmaceuticals, Inc."
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "5",
+    "run": 3,
+    "answer": "Synthesis Energy Systems, Inc.\nTD Holdings, Inc.\nTMSR Holding Company Limited\nVerb Technology Company, Inc.\nSunesis Pharmaceuticals, Inc."
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "5",
+    "run": 4,
+    "answer": "Synthesis Energy Systems, Inc.\nTD Holdings, Inc.\nTMSR Holding Company Limited\nVerb Technology Company, Inc.\nSunesis Pharmaceuticals, Inc."
+  },
+  {
+    "dataset": "yelp",
+    "query": "1",
+    "run": 0,
+    "answer": "3.547008547008547"
+  },
+  {
+    "dataset": "yelp",
+    "query": "1",
+    "run": 1,
+    "answer": "3.5470085470"
+  },
+  {
+    "dataset": "yelp",
+    "query": "1",
+    "run": 2,
+    "answer": "3.5470085470"
+  },
+  {
+    "dataset": "yelp",
+    "query": "1",
+    "run": 3,
+    "answer": "3.547008547008547"
+  },
+  {
+    "dataset": "yelp",
+    "query": "1",
+    "run": 4,
+    "answer": "3.547008547008547"
+  },
+  {
+    "dataset": "yelp",
+    "query": "2",
+    "run": 0,
+    "answer": "state\treview_count\taverage_rating\nPennsylvania (PA)\t662\t3.699396"
+  },
+  {
+    "dataset": "yelp",
+    "query": "2",
+    "run": 1,
+    "answer": "State\tAverage rating (1-5)\tNumber of reviews\nPennsylvania (PA)\t3.699396\t662"
+  },
+  {
+    "dataset": "yelp",
+    "query": "2",
+    "run": 2,
+    "answer": "State\tNumber of reviews\tAverage rating (stars)\nPennsylvania (PA)\t662\t3.70"
+  },
+  {
+    "dataset": "yelp",
+    "query": "2",
+    "run": 3,
+    "answer": "state\tstate_name\treview_count\taverage_rating\nPA\tPennsylvania\t662\t3.6994"
+  },
+  {
+    "dataset": "yelp",
+    "query": "2",
+    "run": 4,
+    "answer": "State\tNumber of reviews\tAverage rating (1-5)\nPennsylvania (PA)\t662\t3.699396"
+  },
+  {
+    "dataset": "yelp",
+    "query": "3",
+    "run": 0,
+    "answer": "35"
+  },
+  {
+    "dataset": "yelp",
+    "query": "3",
+    "run": 1,
+    "answer": "35"
+  },
+  {
+    "dataset": "yelp",
+    "query": "3",
+    "run": 2,
+    "answer": "35"
+  },
+  {
+    "dataset": "yelp",
+    "query": "3",
+    "run": 3,
+    "answer": "35"
+  },
+  {
+    "dataset": "yelp",
+    "query": "3",
+    "run": 4,
+    "answer": "35"
+  },
+  {
+    "dataset": "yelp",
+    "query": "4",
+    "run": 0,
+    "answer": "| category | average_rating |\n| --- | --- |\n| Restaurants | 3.6336760925 |"
+  },
+  {
+    "dataset": "yelp",
+    "query": "4",
+    "run": 1,
+    "answer": "| category | average rating |\n| --- | --- |\n| Restaurants | 3.633676092545 |"
+  },
+  {
+    "dataset": "yelp",
+    "query": "4",
+    "run": 2,
+    "answer": "| Business category | Businesses accepting credit cards | Average rating |\n| --- | ---: | ---: |\n| Restaurants | 27 | 3.633676092544987 |"
+  },
+  {
+    "dataset": "yelp",
+    "query": "4",
+    "run": 3,
+    "answer": "category\tbusiness_count\taverage_rating\nRestaurants\t27\t3.633676092544987"
+  },
+  {
+    "dataset": "yelp",
+    "query": "4",
+    "run": 4,
+    "answer": "business category\taverage rating\nRestaurants\t3.633676"
+  },
+  {
+    "dataset": "yelp",
+    "query": "5",
+    "run": 0,
+    "answer": "state\taverage_rating_stars\nPennsylvania (PA)\t3.483986"
+  },
+  {
+    "dataset": "yelp",
+    "query": "5",
+    "run": 1,
+    "answer": "State\tWiFi business count\tAverage rating (stars)\nPennsylvania (PA)\t8\t3.48"
+  },
+  {
+    "dataset": "yelp",
+    "query": "5",
+    "run": 2,
+    "answer": "State\tBusinesses offering WiFi\tAverage rating (stars)\nPennsylvania (PA)\t8\t3.4839857651"
+  },
+  {
+    "dataset": "yelp",
+    "query": "5",
+    "run": 3,
+    "answer": "State\tWiFi Business Count\tAverage Rating\nPA\t8\t3.48"
+  },
+  {
+    "dataset": "yelp",
+    "query": "5",
+    "run": 4,
+    "answer": "State\tWiFi business count\tAverage rating\nPA\t8\t3.4840"
+  },
+  {
+    "dataset": "yelp",
+    "query": "6",
+    "run": 0,
+    "answer": "Business\tCategory\nCoffee House Too Cafe\tRestaurants, Breakfast & Brunch, American (New), Cafes"
+  },
+  {
+    "dataset": "yelp",
+    "query": "6",
+    "run": 1,
+    "answer": "business\tcategory\taverage_rating\nCoffee House Too Cafe\tRestaurants, Breakfast & Brunch, American (New), Cafes\t4.375"
+  },
+  {
+    "dataset": "yelp",
+    "query": "6",
+    "run": 2,
+    "answer": "Business\tAverage rating\tCategories\nCoffee House Too Cafe\t4.375\tRestaurants; Breakfast & Brunch; American (New); Cafes"
+  },
+  {
+    "dataset": "yelp",
+    "query": "6",
+    "run": 3,
+    "answer": "business\tcategory\taverage_rating\nCoffee House Too Cafe\tRestaurants, Breakfast & Brunch, American (New), Cafes\t4.375"
+  },
+  {
+    "dataset": "yelp",
+    "query": "6",
+    "run": 4,
+    "answer": "business\tcategory\taverage_rating\nCoffee House Too Cafe\tRestaurants, Breakfast & Brunch, American (New), Cafes\t4.375"
+  },
+  {
+    "dataset": "yelp",
+    "query": "7",
+    "run": 0,
+    "answer": "Category\tTotal reviews\nRestaurants\t58\nFood\t38\nAmerican (New)\t24\nShopping\t20\nBreakfast & Brunch\t19"
+  },
+  {
+    "dataset": "yelp",
+    "query": "7",
+    "run": 1,
+    "answer": "Category\tTotal reviews\nRestaurants\t58\nFood\t38\nAmerican (New)\t24\nShopping\t20\nBreakfast & Brunch\t19"
+  },
+  {
+    "dataset": "yelp",
+    "query": "7",
+    "run": 2,
+    "answer": "Business Category\tTotal Reviews\nRestaurants\t58\nFood\t38\nAmerican (New)\t24\nShopping\t20\nBreakfast & Brunch\t19"
+  },
+  {
+    "dataset": "yelp",
+    "query": "7",
+    "run": 3,
+    "answer": "category\ttotal_reviews\nRestaurants\t58\nFood\t38\nAmerican (New)\t24\nShopping\t20\nBreakfast & Brunch\t19"
+  },
+  {
+    "dataset": "yelp",
+    "query": "7",
+    "run": 4,
+    "answer": "Business category\tTotal reviews\nRestaurants\t58\nFood\t38\nAmerican (New)\t24\nShopping\t20\nBreakfast & Brunch\t19"
+  }
+]
