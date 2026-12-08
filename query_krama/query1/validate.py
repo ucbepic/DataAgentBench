@@ -4,7 +4,9 @@ import re
 def validate(llm_output: str):
     expected = "NWCC"
 
-    if expected.upper() in llm_output.upper():
+    # Whole-word match, as the abbreviation loop below already does. Plain
+    # containment accepted the gold glued inside a longer token.
+    if re.search(r'\b' + re.escape(expected) + r'\b', llm_output, re.IGNORECASE):
         return True, f"Found expected GACC abbreviation: {expected}"
 
     gacc_abbrevs = ["AICC", "NRCC", "NWCC", "RMCC", "SACC", "SWCC", "ONCC", "OSCC", "EACC", "GBCC"]
