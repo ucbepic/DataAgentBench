@@ -2,27 +2,33 @@ import re
 
 def validate(llm_output: str):
     """
-    Validate if LLM output contains the expected knowledge article ID.
-    Expected: ka0Wt000000Eq0MIAS
+    Validate if LLM output contains an accepted knowledge article ID.
+    Accepted:
+        ka0Wt000000Eq0MIAS (Volume-Based Discounts), the original golden,
+            which holds when the article's dollar tiers are read as unit quantities
+        ka0Wt000000Ens5IAC (Mandatory Bundles for Quotes), which the quote
+            violates as written: it has PulseSim Pro without CircuitMaster
+            Analyzer and VeriSim Express (see issue #119)
     Returns:
         (True, "OK") if found
         (False, reason) if not
     """
-    expected = "ka0Wt000000Eq0MIAS"
+    accepted = ["ka0Wt000000Eq0MIAS", "ka0Wt000000Ens5IAC"]
 
     # Clean the output and check for exact match
     llm_output_clean = llm_output.strip()
 
     # Check for exact ID match (case sensitive for IDs)
-    if expected in llm_output_clean:
-        return True, f"Found expected agent ID: {expected}"
+    for expected in accepted:
+        if expected in llm_output_clean:
+            return True, f"Found expected agent ID: {expected}"
 
     # Check if any knowledge article ID pattern is present (starts with 'ka0')
     ka_pattern = r'ka0[A-Za-z0-9]{15}'
     found_ids = re.findall(ka_pattern, llm_output_clean)
 
     if found_ids:
-        reason = f"Found knowledge article IDs {found_ids}, but expected '{expected}'"
+        reason = f"Found knowledge article IDs {found_ids}, but expected one of {accepted}"
         return False, reason
     else:
         # Check for "None" or "No violation" responses
