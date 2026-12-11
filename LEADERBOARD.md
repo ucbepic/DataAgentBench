@@ -1,4 +1,4 @@
-# DAB Leaderboard
+# DAB Leaderboard (v1.0)
 
 The live leaderboard is on the [website](https://ucbepic.github.io/DataAgentBench/).
 

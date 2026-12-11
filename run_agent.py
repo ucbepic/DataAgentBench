@@ -24,6 +24,7 @@ DATASET_LIST = [
     "cve",
     "usaspending",
     "krama",
+    "imdb",
 ]
 
 if __name__ == "__main__":

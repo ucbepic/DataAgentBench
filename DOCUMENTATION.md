@@ -26,7 +26,7 @@ This document explains how to set up and run the Data Agent Benchmark (DAB), how
 ## Benchmark Overview
 
 
-This benchmark contains **16** datasets and **94** queries across **12** domains and **4** DBMSes:
+This benchmark contains **17** datasets and **104** queries across various domains and **4** DBMSes:
 
 | Dataset          | #DBs | DBMSes                     | #Tbls | #Queries |
 | ---------------- | ---- | -------------------------- | ----- | -------- |
@@ -38,6 +38,7 @@ This benchmark contains **16** datasets and **94** queries across **12** domains
 | deps_dev_v1      | 2    | DuckDB, SQLite             | 3    | 2        |
 | github_repos     | 2    | DuckDB, SQLite             | 6    | 4        |
 | googlelocal      | 2    | PostgreSQL, SQLite         | 2    | 4        |
+| imdb             | 2    | PostgreSQL, SQLite         | 21   | 10       |
 | krama            | 3    | MongoDB, SQLite            | 5    | 10       |
 | music_brainz_20k | 2    | DuckDB, SQLite             | 2    | 3        |
 | pancancer_atlas  | 2    | DuckDB, PostgreSQL         | 3    | 3        |

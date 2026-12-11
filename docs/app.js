@@ -9,6 +9,7 @@ const DATASET_FOLDER_MAP = {
   deps_dev_v1: "query_DEPS_DEV_V1",
   github_repos: "query_GITHUB_REPOS",
   googlelocal: "query_googlelocal",
+  imdb: "query_imdb",
   krama: "query_krama",
   music_brainz_20k: "query_music_brainz_20k",
   pancancer_atlas: "query_PANCANCER_ATLAS",
@@ -27,6 +28,7 @@ const DATASET_METADATA = {
   deps_dev_v1: { dbCount: 2, dbms: "DuckDB, SQLite", tableCount: 3, queryCount: 2 },
   github_repos: { dbCount: 2, dbms: "DuckDB, SQLite", tableCount: 6, queryCount: 4 },
   googlelocal: { dbCount: 2, dbms: "PostgreSQL, SQLite", tableCount: 2, queryCount: 4 },
+  imdb: { dbCount: 2, dbms: "PostgreSQL, SQLite", tableCount: 21, queryCount: 10 },
   krama: { dbCount: 3, dbms: "MongoDB, SQLite", tableCount: 5, queryCount: 10 },
   music_brainz_20k: { dbCount: 2, dbms: "DuckDB, SQLite", tableCount: 2, queryCount: 3 },
   pancancer_atlas: { dbCount: 2, dbms: "DuckDB, PostgreSQL", tableCount: 3, queryCount: 3 },
@@ -36,6 +38,11 @@ const DATASET_METADATA = {
   usaspending: { dbCount: 4, dbms: "DuckDB, MongoDB, PostgreSQL, SQLite", tableCount: 7, queryCount: 10 },
   yelp: { dbCount: 2, dbms: "DuckDB, MongoDB", tableCount: 5, queryCount: 7 }
 };
+// The 12 DAB v1.0 datasets: the leaderboard and per-dataset scores cover these only.
+const V1_DATASETS = [
+  "agnews", "bookreview", "crmarenapro", "deps_dev_v1", "github_repos", "googlelocal",
+  "music_brainz_20k", "pancancer_atlas", "patents", "stockindex", "stockmarket", "yelp"
+];
 const DATASET_ALIASES = {
   deps_dev: "deps_dev_v1",
   music_brainz: "music_brainz_20k",
@@ -151,7 +158,7 @@ function buildAgentMatrix(leaderboards) {
     { key: "react_kimik2", label: "Kimi-K2 ReAct" }
   ];
   const rowsByDataset = {};
-  Object.keys(DATASET_METADATA).forEach((dataset) => {
+  V1_DATASETS.forEach((dataset) => {
     rowsByDataset[dataset] = { dataset };
   });
 

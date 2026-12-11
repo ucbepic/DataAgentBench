@@ -29,6 +29,7 @@ answer source.
 | crmarenapro | `core_crm.db`, `sales_pipeline.duckdb`, pg `crm_support`(+`support.sql`), `products_orders.db`, `activities.duckdb`, `territory.db` |
 | cve | `vulns.db`, `cpe.duckdb`, pg `cve_kev`(+`kev.sql`), mongo `cve_descriptions` |
 | googlelocal | pg `googlelocal_db`, `review_query.db` |
+| imdb | pg `movies_db`(+`movies.sql`), `people.sqlite` |
 | krama | mongo `domain_docs_db`, `us_geo.db`, `domain_assets.db` |
 | music_brainz_20k | `tracks.db`, `sales.duckdb` |
 | stockindex | `indexInfo_query.db`, `indextrade_query.db` |

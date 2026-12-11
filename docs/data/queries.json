@@ -468,5 +468,55 @@
     "dataset": "krama",
     "queryId": "query10",
     "text": "During the geomagnetic storm period captured in the space-track orbital observations for satellite NORAD 58214, what is the mean BSTAR drag coefficient of satellite NORAD 43180 as recorded in its TLE data? Round to 6 decimal places."
+  },
+  {
+    "dataset": "imdb",
+    "queryId": "query1",
+    "text": "Among movies, TV movies, video movies, and video games produced after 1990 that are tagged with at least one keyword, are associated with a US company, have a US internet release date recorded in the 1990s or 2000s, and have a complete and verified cast listing — what is the alphabetically first title, and what type of title is it?"
+  },
+  {
+    "dataset": "imdb",
+    "queryId": "query2",
+    "text": "Among writers who have a registered pseudonym and are credited on titles associated with a US company, what is the alphabetically first pseudonym and the alphabetically first title?"
+  },
+  {
+    "dataset": "imdb",
+    "queryId": "query3",
+    "text": "Among female actresses credited with a voice role — including general voice, uncredited voice, Japanese dubbed version, or English dubbed version — in titles produced after 2000 that are associated with a US company and have a release date on record, where the actress has a registered alternate name and played a named character, what is the alphabetically first actress name and the alphabetically first title?"
+  },
+  {
+    "dataset": "imdb",
+    "queryId": "query4",
+    "text": "Among cast and crew members whose name starts with 'Z' and who are credited in movies tagged with the keyword 'character-name-in-title' — indicating the movie's title contains a character's name — that are associated with at least one company, what is the alphabetically first name?"
+  },
+  {
+    "dataset": "imdb",
+    "queryId": "query5",
+    "text": "Among titles of kind 'movie' (excluding TV movies, video movies, and other title types) that have a release date and a rating on record and are associated with a US production company, what are the alphabetically first company name, the alphabetically first rating value, and the alphabetically first title?"
+  },
+  {
+    "dataset": "imdb",
+    "queryId": "query6",
+    "text": "Among female actresses whose name contains 'An', who have a registered alternate name, played a named character, and have trivia on record, and who are credited with a voice role (general, uncredited, Japanese version, or English version) in a computer-animated film produced between 2000 and 2010 with a Japan or USA release in the 2000s, associated with a US company, and with a complete and verified cast listing — what are the alphabetically first character name, the alphabetically first actress name, and the alphabetically first title?"
+  },
+  {
+    "dataset": "imdb",
+    "queryId": "query7",
+    "text": "Among cast and crew members who have a registered pseudonym and are credited in movies tagged with the keyword 'character-name-in-title' — indicating the movie's title contains a character's name — that are associated with a US company, what are the alphabetically first pseudonym and the alphabetically first title?"
+  },
+  {
+    "dataset": "imdb",
+    "queryId": "query8",
+    "text": "Among female actresses credited with a voice role — including general voice, uncredited voice, Japanese version, or English version — who have a registered alternate name (with the alternate name belonging to the same person holding the credit) and played a named character, in movies associated with a US company, what are the alphabetically first alternate name, the alphabetically first character name, the alphabetically first actress name, and the alphabetically first title?"
+  },
+  {
+    "dataset": "imdb",
+    "queryId": "query9",
+    "text": "Among male writers credited in a writing role — writer, head writer, written by, story, or story editor — on Horror or Thriller movies that are tagged with at least one of the keywords 'murder', 'violence', 'blood', 'gore', 'death', 'female-nudity', or 'hospital', have a vote count on record, and are associated with a Lionsgate company, where the genre, vote count, keyword, company, and writer credit all refer to the same movie — what are the alphabetically first genre, the alphabetically first vote count, the alphabetically first writer name, and the alphabetically first title?"
+  },
+  {
+    "dataset": "imdb",
+    "queryId": "query10",
+    "text": "Among cast members who played a character whose name is not null and contains 'man' or 'Man', in titles of kind 'movie' produced after 2000, tagged with at least one of the keywords 'superhero', 'marvel-comics', 'based-on-comic', 'tv-special', 'fight', 'violence', 'magnet', 'web', 'claw', or 'laser', and with a cast listing whose completeness status contains 'complete', where the keyword tag, cast credit, and cast completeness record all refer to the same movie — what are the alphabetically first cast member name and the alphabetically first title?"
   }
 ]

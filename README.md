@@ -26,7 +26,10 @@ Like real-world data, each dataset is deliberately messy:
 
 
 
+## Release History
 
+- **2026-12-11:** Released DAB v2.0, with 50 new queries in 5 new datasets: civic_unstructured, cve, imdb, krama, and usaspending.
+- **2026-03-02:** Released DAB v1.0, with 54 queries in 12 datasets.
 
 ## How to Submit to the Leaderboard
 
