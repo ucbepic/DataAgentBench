@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "query_*/**/validate.py"
+      - "query_*/**/ground_truth.csv"
+      - "common_scaffold/validate/**"
       - "tests/**"
       - ".github/workflows/validators.yml"
   push:
@@ -11,6 +13,8 @@ on:
       - main
     paths:
       - "query_*/**/validate.py"
+      - "query_*/**/ground_truth.csv"
+      - "common_scaffold/validate/**"
       - "tests/**"
       - ".github/workflows/validators.yml"
   workflow_dispatch:
