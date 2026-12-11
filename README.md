@@ -183,21 +183,25 @@ We will validate each submission — see [SUBMISSION_RUBRIC.md](SUBMISSION_RUBRI
 ## 📊 Benchmark Overview
 
 
-This benchmark contains **12** datasets and **54** queries across **9** domains and **4** DBMSes:
+This benchmark contains **16** datasets and **94** queries across **12** domains and **4** DBMSes:
 
 | Dataset          | #DBs | DBMSes                     | #Tbls | #Queries |
 | ---------------- | ---- | -------------------------- | ----- | -------- |
 | agnews           | 2    | MongoDB, SQLite            | 3    | 4        |
 | bookreview       | 2    | PostgreSQL, SQLite         | 2    | 3        |
+| civic_unstructured | 2  | MongoDB, SQLite            | 2    | 10       |
 | crmarenapro      | 6    | DuckDB, PostgreSQL, SQLite | 27   | 13       |
+| cve              | 4    | DuckDB, MongoDB, PostgreSQL, SQLite | 8 | 10    |
 | deps_dev_v1      | 2    | DuckDB, SQLite             | 3    | 2        |
 | github_repos     | 2    | DuckDB, SQLite             | 6    | 4        |
 | googlelocal      | 2    | PostgreSQL, SQLite         | 2    | 4        |
+| krama            | 3    | MongoDB, SQLite            | 5    | 10       |
 | music_brainz_20k | 2    | DuckDB, SQLite             | 2    | 3        |
 | pancancer_atlas  | 2    | DuckDB, PostgreSQL         | 3    | 3        |
 | patents          | 2    | PostgreSQL, SQLite         | 2    | 3        |
 | stockindex       | 2    | DuckDB, SQLite             | 2    | 3        |
 | stockmarket      | 2    | DuckDB, SQLite             | 2754 | 5        |
+| usaspending      | 4    | DuckDB, MongoDB, PostgreSQL, SQLite | 7 | 10    |
 | yelp             | 2    | DuckDB, MongoDB            | 5    | 7        |
 
 

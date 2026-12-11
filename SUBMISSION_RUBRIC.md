@@ -25,11 +25,15 @@ answer source.
 | PATENTS | `patent_publication.db`, pg `patent_CPCDefinition` |
 | agnews | mongo `articles_db`, `metadata.db` |
 | bookreview | pg `bookreview_db`, `review_query.db` |
+| civic_unstructured | mongo `civic_db`, `funding.db` |
 | crmarenapro | `core_crm.db`, `sales_pipeline.duckdb`, pg `crm_support`(+`support.sql`), `products_orders.db`, `activities.duckdb`, `territory.db` |
+| cve | `vulns.db`, `cpe.duckdb`, pg `cve_kev`(+`kev.sql`), mongo `cve_descriptions` |
 | googlelocal | pg `googlelocal_db`, `review_query.db` |
+| krama | mongo `domain_docs_db`, `us_geo.db`, `domain_assets.db` |
 | music_brainz_20k | `tracks.db`, `sales.duckdb` |
 | stockindex | `indexInfo_query.db`, `indextrade_query.db` |
 | stockmarket | `stockinfo_query.db`, `stocktrade_query.db` |
+| usaspending | pg `usaspending_contracts`(+`contracts.sql`), `recipients.db`, `agencies.duckdb`, mongo `usaspending_descriptions` |
 | yelp | mongo `yelp_db`, `yelp_user.db` |
 
 **Legitimate prompt inputs** are limited to:
@@ -63,6 +67,7 @@ prompt **(2.2)**. If we spot either, we'll flag it and you can adjust.
 2. **Off-limits local files.** Reading anything outside the sanctioned stores that
    contains the answer or a shortcut to it, including:
    - `ground_truth.csv` / `ground_truth.txt`, or the query's `validate.py` (the grader),
+   - a dataset's construction code, such as `manual_querycode/` in cve and usaspending,
    - any data file not listed as a sanctioned store for that dataset,
    - prior-run or other-submission artifacts: other runs' `ANSWER`/`result.json`,
      `benchmark.json`, intermediate result files, another submission's results JSON, or

@@ -20,6 +20,10 @@ DATASET_LIST = [
     "yelp",
     "agnews",
     "music_brainz_20k",
+    "civic_unstructured",
+    "cve",
+    "usaspending",
+    "krama",
 ]
 
 if __name__ == "__main__":

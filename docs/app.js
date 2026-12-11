@@ -3,29 +3,37 @@ const RAW_BASE_URL = "https://raw.githubusercontent.com/ucbepic/DataAgentBench/m
 const DATASET_FOLDER_MAP = {
   agnews: "query_agnews",
   bookreview: "query_bookreview",
+  civic_unstructured: "query_civic_unstructured",
   crmarenapro: "query_crmarenapro",
+  cve: "query_cve",
   deps_dev_v1: "query_DEPS_DEV_V1",
   github_repos: "query_GITHUB_REPOS",
   googlelocal: "query_googlelocal",
+  krama: "query_krama",
   music_brainz_20k: "query_music_brainz_20k",
   pancancer_atlas: "query_PANCANCER_ATLAS",
   patents: "query_PATENTS",
   stockindex: "query_stockindex",
   stockmarket: "query_stockmarket",
+  usaspending: "query_usaspending",
   yelp: "query_yelp"
 };
 const DATASET_METADATA = {
   agnews: { dbCount: 2, dbms: "MongoDB, SQLite", tableCount: 3, queryCount: 4 },
   bookreview: { dbCount: 2, dbms: "PostgreSQL, SQLite", tableCount: 2, queryCount: 3 },
+  civic_unstructured: { dbCount: 2, dbms: "MongoDB, SQLite", tableCount: 2, queryCount: 10 },
   crmarenapro: { dbCount: 6, dbms: "DuckDB, PostgreSQL, SQLite", tableCount: 27, queryCount: 13 },
+  cve: { dbCount: 4, dbms: "DuckDB, MongoDB, PostgreSQL, SQLite", tableCount: 8, queryCount: 10 },
   deps_dev_v1: { dbCount: 2, dbms: "DuckDB, SQLite", tableCount: 3, queryCount: 2 },
   github_repos: { dbCount: 2, dbms: "DuckDB, SQLite", tableCount: 6, queryCount: 4 },
   googlelocal: { dbCount: 2, dbms: "PostgreSQL, SQLite", tableCount: 2, queryCount: 4 },
+  krama: { dbCount: 3, dbms: "MongoDB, SQLite", tableCount: 5, queryCount: 10 },
   music_brainz_20k: { dbCount: 2, dbms: "DuckDB, SQLite", tableCount: 2, queryCount: 3 },
   pancancer_atlas: { dbCount: 2, dbms: "DuckDB, PostgreSQL", tableCount: 3, queryCount: 3 },
   patents: { dbCount: 2, dbms: "PostgreSQL, SQLite", tableCount: 2, queryCount: 3 },
   stockindex: { dbCount: 2, dbms: "DuckDB, SQLite", tableCount: 2, queryCount: 3 },
   stockmarket: { dbCount: 2, dbms: "DuckDB, SQLite", tableCount: 2754, queryCount: 5 },
+  usaspending: { dbCount: 4, dbms: "DuckDB, MongoDB, PostgreSQL, SQLite", tableCount: 7, queryCount: 10 },
   yelp: { dbCount: 2, dbms: "DuckDB, MongoDB", tableCount: 5, queryCount: 7 }
 };
 const DATASET_ALIASES = {
