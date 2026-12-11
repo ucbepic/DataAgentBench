@@ -11,6 +11,11 @@ DAB welcomes [leaderboard submissions](#how-to-submit-to-the-leaderboard), and y
 
 <!-- <p align="center"><img src="docs/logo.png" width="300"/></p> -->
 
+## News
+
+- **2026-12-11:** Released DAB v2.0, with 50 new queries in 5 new datasets: civic_unstructured, cve, imdb, krama, and usaspending.
+- **2026-03-02:** Released DAB v1.0, with 54 queries in 12 datasets.
+
 ## Datasets and Queries
 
 DAB has 17 datasets and 104 queries from various domains.
@@ -25,11 +30,6 @@ Like real-world data, each dataset is deliberately messy:
 - **Values hidden in text.** Some values a query needs appear only inside free text. The agent must extract them before it can use them.
 
 
-
-## Release History
-
-- **2026-12-11:** Released DAB v2.0, with 50 new queries in 5 new datasets: civic_unstructured, cve, imdb, krama, and usaspending.
-- **2026-03-02:** Released DAB v1.0, with 54 queries in 12 datasets.
 
 ## How to Submit to the Leaderboard
 

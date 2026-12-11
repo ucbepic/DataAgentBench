@@ -374,4 +374,30 @@ DAB allows you to **implement and run your own agents** while leveraging built-i
 
 ## Reporting Bugs
 
-<!-- TODO: explain how to open a GitHub issue to report a bug in a task (query, ground truth, or validator). -->
+If you find a bug in a task, please [open an issue](https://github.com/ucbepic/DataAgentBench/issues/new).
+
+**Title.** The place of the bug, in the form `dataset/query/place`. The place is one of:
+
+- the question in `query.json`
+- the expected answer in `ground_truth.csv`
+- the answer checker in `validate.py`
+
+For example: `query_cve/query3/ground_truth.csv`.
+
+**Description.** In the issue, explain:
+
+1. **The bug.** Describe what is wrong in one to three short sentences.
+2. **Details (optional).** Add anything that shows or explains the bug, such as a code snippet, or the data involved.
+3. **Your fix (optional).** If you have one, propose it in one to three short sentences, followed by any details (e.g., a code snippet to fix it).
+
+A made-up example, for the title above:
+
+> **Bug:** The ground truth counts CVE-2023-1234 twice. The correct count is 41, not 42.
+>
+> **Details:** This query shows that CVE-2023-1234 appears twice in the KEV table:
+>
+> ```sql
+> SELECT cve_id, COUNT(*) FROM kev_entries GROUP BY cve_id HAVING COUNT(*) > 1;
+> ```
+>
+> **Fix:** Remove the duplicate row from `ground_truth.csv`.
