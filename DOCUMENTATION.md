@@ -1,4 +1,4 @@
-# DAB Documentation
+# DAB v1.0 Documentation
 
 This document explains how to set up and run the Data Agent Benchmark (DAB), how its datasets and queries are organized, and how to build your own agent. For the paper, the leaderboard, and how to submit results, see the [README](README.md).
 
