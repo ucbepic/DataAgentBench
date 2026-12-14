@@ -6,14 +6,15 @@
 [![Paper][paper-badge]][paper]
 
 
-[Data Agent Benchmark (DAB)](https://github.com/ucbepic/DataAgentBench) is the first benchmark designed to evaluate data agents on diverse, complex, realistic, high-quality data-oriented tasks. 
+[Data Agent Benchmark (DAB)](https://github.com/ucbepic/DataAgentBench) is a benchmark designed to evaluate data agents on diverse, complex, realistic, high-quality data-oriented tasks. 
 DAB welcomes [leaderboard submissions](#how-to-submit-to-the-leaderboard), and you can [open an issue](DOCUMENTATION.md#reporting-bugs) to report bugs in any task.
 
-<!-- <p align="center"><img src="docs/logo.png" width="300"/></p> -->
 
 ## News
 
-- **2026-12-11:** Released DAB v2.0, with 50 new queries in 5 new datasets: civic_unstructured, cve, imdb, krama, and usaspending.
+- **2026-12-11:** Released DAB v2.0:
+  - 50 new queries in 5 new datasets: civic_unstructured, cve, imdb, krama, and usaspending
+  - DAB can run on [Harbor](#run-the-benchmark)
 - **2026-03-02:** Released DAB v1.0, with 54 queries in 12 datasets.
 
 ## Datasets and Queries
@@ -24,10 +25,59 @@ To answer a query, an agent has to combine data from multiple databases and uses
 
 <p align="center"><img src="docs/dataset_treemap.svg" alt="DAB datasets grouped by domain. Tile area shows the number of queries; chips show the database systems each dataset uses." width="820"/></p>
 
-Like real-world data, each dataset is deliberately messy:
+Each dataset is deliberately messy in two ways to mirror the complexity of enterprise data:
 
-- **Mismatched join keys.** The same entity's key can be formatted differently in different tables. The agent must reconcile the formats before it can join the tables.
-- **Values hidden in text.** Some values a query needs appear only inside free text. The agent must extract them before it can use them.
+**Mismatched join keys.** The same entity's key can be formatted differently in different tables. The agent must reconcile the formats before it can join the tables.
+
+**Values hidden in text.** Some values a query needs appear only inside free text. The agent must extract them before it can use them.
+
+## Run the Benchmark
+
+DAB runs on [Harbor](https://docs.harborframework.com/): each query runs in its own Docker container with its databases already loaded, and the agent has up to one hour to answer it. A full run of DAB needs ~35 GB free disk space. 
+DAB currently supports running Harbor locally; it doesn't support [cloud sandboxes](https://docs.harborframework.com/sandboxes/pre-integrated-sandboxes#run-with-a-cloud-sandbox).
+
+**1. Install** [Docker](https://docs.docker.com/get-started/get-docker/), [Harbor](https://docs.harborframework.com/getting-started/installation), and PyYAML:
+
+```bash
+$ uv tool install harbor    # or: pip install harbor
+$ pip install pyyaml
+```
+
+**2. Clone** this benchmark:
+
+```bash
+$ git clone https://github.com/ucbepic/DataAgentBench.git
+$ cd DataAgentBench
+```
+
+**3. Download** the data:
+
+```bash
+$ bash download.sh
+```
+
+**4. Run all queries, 5 trials each:**
+
+Connect your agent to [Harbor](https://docs.harborframework.com/agents), and run all queries, 5 times for each:
+
+```bash
+$ python harbor/run.py --all --description --hints -- -a <agent> -m <provider/model> -k 5
+```
+
+Results go to `harbor/jobs/`. 
+
+To run a subset of queries, use `--tasks` instead of `--all`. For example:
+
+```bash
+$ python harbor/run.py --tasks cve yelp/3 agnews/1 --description --hints -- -a <agent> -m <provider/model> -k 5 # run all queries in the cve dataset, query 3 in yelp, and query 1 in agnews
+```
+
+To leave the database description or the hints out of the prompt, drop `--description` or `--hints`:
+
+```bash
+$ python harbor/run.py --all -- -a <agent> -m <provider/model> -k 5                 # query only
+$ python harbor/run.py --all --description -- -a <agent> -m <provider/model> -k 5   # query and database description, without hints
+```
 
 
 
