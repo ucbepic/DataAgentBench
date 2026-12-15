@@ -1,198 +1,113 @@
-# DAB v1.0 Documentation
+# DAB Documentation
 
-This document explains how to set up and run the Data Agent Benchmark (DAB), how its datasets and queries are organized, and how to build your own agent. For the paper, the leaderboard, and how to submit results, see the [README](README.md).
+This document explains how the Data Agent Benchmark (DAB) organizes its datasets and queries, how to run your agent on DAB with Harbor, how DAB evaluates the answers, and how to build your own agent and report bugs. 
 
 ## Table of Contents
 
-* [Benchmark Overview](#benchmark-overview)
-* [Prerequisites](#prerequisites)
-  * [Clone the Repository](#clone-the-repository)
-  * [Install Dependencies](#install-dependencies)
-  * [Setup Docker](#setup-docker)
-  * [Setup Databases](#setup-databases)
-  * [Set Database Configurations](#set-database-configurations)
-  * [Add API Credentials](#add-api-credentials)
+* [Overview](#overview)
+  * [Datasets and Queries](#datasets-and-queries)
+  * [Repository Structure](#repository-structure)
 * [Run the Benchmark](#run-the-benchmark)
-  * [Run the Built-in Agent](#run-the-built-in-agent-on-a-single-query)
-  * [Execution Logs](#execution-logs)
-  * [Validate Agent Answer](#validate-agent-answer)
-* [Evaluate the Answers](#evaluate-the-answers)
+  * [Run the Full Benchmark](#run-the-full-benchmark)
+  * [Run a Subset of Queries](#run-a-subset-of-queries)
+  * [Run the Benchmark without Database Description or Hints](#run-the-benchmark-without-database-description-or-hints)
+  * [Run DAB's Built-in Agent](#run-dabs-built-in-agent)
+  * [Compute Pass@1 (50 Runs)](#compute-pass1-50-runs)
+  * [Validate a Single Run](#validate-a-single-run)
+* [Evaluation](#evaluation)
   * [LLM Judge Ensemble](#llm-judge-ensemble)
-  * [Non-LLM Judge](#non-llm-judge)
-  * [Judge a Job Again](#judge-a-job-again)
-* [Datasets and Queries](#datasets-and-queries)
-  * [Dataset](#dataset)
-  * [Query](#query)
+  * [Non-LLM Evaluation](#non-llm-evaluation)
+  * [Re-Evaluation without Rerunning the Agent](#re-evaluation-without-rerunning-the-agent)
 * [Create Your Customized Agents](#create-your-customized-agents)
 * [Reporting Bugs](#reporting-bugs)
 
 
-## Benchmark Overview
-
-
-This benchmark contains **17** datasets and **104** queries across various domains and **4** DBMSes:
-
-| Dataset          | #DBs | DBMSes                     | #Tbls | #Queries |
-| ---------------- | ---- | -------------------------- | ----- | -------- |
-| agnews           | 2    | MongoDB, SQLite            | 3    | 4        |
-| bookreview       | 2    | PostgreSQL, SQLite         | 2    | 3        |
-| civic_unstructured | 2  | MongoDB, SQLite            | 2    | 10       |
-| crmarenapro      | 6    | DuckDB, PostgreSQL, SQLite | 27   | 13       |
-| cve              | 4    | DuckDB, MongoDB, PostgreSQL, SQLite | 8 | 10    |
-| deps_dev_v1      | 2    | DuckDB, SQLite             | 3    | 2        |
-| github_repos     | 2    | DuckDB, SQLite             | 6    | 4        |
-| googlelocal      | 2    | PostgreSQL, SQLite         | 2    | 4        |
-| imdb             | 2    | PostgreSQL, SQLite         | 21   | 10       |
-| krama            | 3    | MongoDB, SQLite            | 5    | 10       |
-| music_brainz_20k | 2    | DuckDB, SQLite             | 2    | 3        |
-| pancancer_atlas  | 2    | DuckDB, PostgreSQL         | 3    | 3        |
-| patents          | 2    | PostgreSQL, SQLite         | 2    | 3        |
-| stockindex       | 2    | DuckDB, SQLite             | 2    | 3        |
-| stockmarket      | 2    | DuckDB, SQLite             | 2754 | 5        |
-| usaspending      | 4    | DuckDB, MongoDB, PostgreSQL, SQLite | 7 | 10    |
-| yelp             | 2    | DuckDB, MongoDB            | 5    | 7        |
+## Overview
 
 
 
+### Datasets and Queries
 
+DAB (v2.0) contains **17** datasets and **104** queries across various domains and **4** DBMSes:
 
-## Prerequisites
+<p align="center"><img src="docs/dataset_treemap.svg" alt="DAB datasets grouped by domain. Tile area shows the number of queries; chips show the database systems each dataset uses." width="820"/></p>
 
-Before running DAB, please complete the following setup steps.
+The number of tables in each dataset:
 
-### Clone the Repository
+| Dataset            | #Tables | Dataset            | #Tables |
+| ------------------ | ------- | ------------------ | ------- |
+| agnews             | 3       | krama              | 5       |
+| bookreview         | 2       | music_brainz_20k   | 2       |
+| civic_unstructured | 2       | pancancer_atlas    | 3       |
+| crmarenapro        | 27      | patents            | 2       |
+| cve                | 8       | stockindex         | 2       |
+| deps_dev_v1        | 3       | stockmarket        | 2754    |
+| github_repos       | 6       | usaspending        | 7       |
+| googlelocal        | 2       | yelp               | 5       |
+| imdb               | 21      |                    |         |
 
-Many datasets in DAB contain large database files exceeding 50MB and are tracked with Git LFS. If you want those files to come down during the clone itself, enable Git LFS **before** cloning:
-```bash
-git lfs install
-```
-Then clone and run the downloader:
-```bash
-git clone https://github.com/ucbepic/DataAgentBench.git
-cd DataAgentBench
-bash download.sh
-```
+### Repository Structure
 
-`download.sh` serves two purposes:
-
-- **Downloads large datasets that aren't on GitHub.** The ~5GB `PATENTS` database (`patent_publication.db`) is too large for the repo, so it's fetched from the Hugging Face mirror.
-- **Repairs failed Git LFS pulls.** If Git LFS wasn't enabled before cloning or hit an error, some tracked files end up missing or as pointer stubs. The script checks each file in [`dataset_manifest.tsv`](./dataset_manifest.tsv) against its sha256 and (re)downloads any mismatch from the [Hugging Face Hub](https://huggingface.co/datasets/ruiyingm/DataAgentBench-data) mirror.
-
-Files that already match are left untouched.
-
-
-### Install Dependencies
-
-We recommend using a dedicated virtual environment to ensure reproducibility.
-
-**Using Conda (recommended):**
-
-```bash
-sudo apt-get install libpq-dev
-conda env create -f environment.yaml
-conda activate dabench
-```
-
-This will install all required dependencies specified in [environment.yaml](./environment.yaml).
-
-
-### Setup Docker
-
-- **Install Docker**
-   Follow the [official guide](https://www.docker.com/get-started/).
-
-    Version used in our experiments: **28.4.0**
-
-- **Build the Docker image**:
-  The image includes **Python 3.12**, **pandas**, and **PyArrow** pre-installed:
-
-    ```bash
-    docker build -t python-data:3.12 .
-    ```
-
-### Setup Databases
-
-DAB evaluates agents across multiple database systems, so you must install and configure the following databases locally.
-- **PostgreSQL**: 
-  Install PostgreSQL from the [official website](https://www.postgresql.org/) and start the server.
-  - **Minimum required version**: 17.5
-  - Version used in our experiments: 17.7 (Ubuntu 17.7-3.pgdg24.04+1)
-- **MongoDB**:
-  Install MongoDB Community Edition from the [official website](https://www.mongodb.com/) and start the server.
-  - Version used in our experiments: v8.2.1
-- **SQLite & DuckDB**: 
-  They operate directly on database files and do not require running a server.
-
-### Set Database Configurations
-
-After installing all databases, you need to configure connection parameters to match your local setup.
-
-Default configuration values (defined in [db_config.py](./common_scaffold/tools/db_utils/)):
-
-|**Parameter**|**Default value**|
-|:-:|:-:|
-|PG_CLIENT | "psql" |
-| PG_HOST | "127.0.0.1" |
-| PG_PORT | 5432 |
-| PG_USER | "postgres" |
-| PG_PASSWORD | "" |
-| PG_DB | "test" |
-| MONGO_URI | "mongodb://localhost:27017/" |
-| SQLITE_PATH | "data/mydb.sqlite" |
-| DUCKDB_PATH | "data/mydb.duckdb" |
-
-**Option 1**:
-Create a `.env` file in the project root. E.g.,
+Each dataset in DAB is a folder under the project root. It contains the databases, the queries, and other metadata used in an agent's prompt:
 
 ```
-# PostgreSQL
-PG_PASSWORD=your_password
-PG_DB=mydb
-# MongoDB (if authentication is required)
-MONGO_URI=mongodb://username:password@localhost:27017/?authSource=admin
+query_<dataset_name>/
+├─ query_dataset/                  <- All database files
+│  ├─ <database_1>
+│  └─ <database_2>
+├─ db_config.yaml                  <- Database connection configuration
+├─ db_description.txt              <- Optional description of the schemas
+├─ db_description_withhint.txt     <- Optional hints for the queries
+├─ query1/                         <- Each query in its own folder
+├─ query2/
+└─ ...
 ```
 
-**Option 2**: 
-Modify the defaults in [db_config.py](./common_scaffold/tools/db_utils/).
-
-
-
-
-### Add API Credentials
-Create a `.env` file in the project root and add your API keys:
+Each query folder, inside its dataset folder, contains the query itself, its ground-truth answer, and a code snippet for the [non-LLM evaluation](#non-llm-evaluation):
 
 ```
-AZURE_API_BASE=
-AZURE_API_KEY=
-AZURE_API_VERSION=
-GEMINI_API_KEY=
-TOGETHER_API_KEY=
+query<N>/
+├─ query.json           <- The natural-language question
+├─ ground_truth.csv     <- The ground-truth answer
+└─ validate.py          <- Non-LLM evaluation of the agent's answer
 ```
-
-Currently, we support 
-- Microsoft Azure API (for GPT models)
-- Google Gemini API (for Gemini models)
-- Together.AI API (for Kimi models)
-
-If you want to use a model not yet supported by default, you may register it in [DataAgent.py](./common_scaffold/DataAgent.py):
-```python
-# DataAgent.py (from line 76)
-if "gpt" in deployment_name.lower():
-      self.client = AzureOpenAI(
-          api_key=os.getenv("AZURE_API_KEY"),
-          api_version=os.getenv("AZURE_API_VERSION"),
-          azure_endpoint=os.getenv("AZURE_API_BASE")
-      )
-  # add a new model here as an `elif` branch
-  else:
-      raise ValueError(f"Unsupported deployment name: {deployment_name}")
-```
-and a customized prompt to adapt to the format of your model's tool call ID in [prompt_builder.py](./common_scaffold/prompts/prompt_builder.py).
 
 ## Run the Benchmark
 
-### Run the Built-in Agent on a Single Query
+You can run your agent on DAB with [Harbor](https://docs.harborframework.com/), on [all queries](#run-the-full-benchmark) or on [a subset of queries](#run-a-subset-of-queries). You can also run your agent with one of the [three types of prompts](#run-the-benchmark-without-database-description-or-hints): (1) the query only; (2) the query and a description of its dataset's schema; (3) the query, the dataset description, and hints for answering the query.
 
+### Run the Full Benchmark
+
+To run your agent on all 104 queries, with `k` ($\ge$ 5) trials each, first connect your agent to [Harbor](https://docs.harborframework.com/agents). Then, in the root folder of the DAB repository, run:
+
+```bash
+$ python harbor/run.py --all --description --hints -- -a <agent> -m <provider/model> -k <k>
+```
+
+The results go to `harbor/jobs/`.
+
+### Run a Subset of Queries
+
+To run a subset of queries, use `--tasks` instead of `--all`. For example, `--tasks agnews/1` runs query 1 of agnews, and `--tasks agnews` runs all queries of agnews. You can also combine them:
+
+```bash
+$ python harbor/run.py --tasks cve yelp/3 agnews/1 --description --hints -- -a <agent> -m <provider/model> -k 5 # run all queries in the cve dataset, query 3 in yelp, and query 1 in agnews
+```
+
+### Run the Benchmark without Database Description or Hints
+
+In the commands above, the prompt of each query includes not only the query, but also the database description (e.g., [agnews's description](query_agnews/db_description.txt)) and the hints (e.g., [agnews's hints](query_agnews/db_description_withhint.txt)). To leave the database description or the hints out of the prompt, drop `--description` or `--hints`:
+
+```bash
+$ python harbor/run.py --all -- -a <agent> -m <provider/model> -k 5                 # query only
+$ python harbor/run.py --all --description -- -a <agent> -m <provider/model> -k 5   # query and database description, without hints
+```
+
+
+### Run DAB's Built-in Agent
+
+TODO: intergrate into harbor later.
+<!-- 
 DAB comes with a built-in agent. You can run the agent on a specific query as follows:
 
 **Example:** Run a single trial of GPT-5-mini on `query1` of the `bookreview` dataset, with up to 100 agent iterations and dataset hints enabled:
@@ -205,10 +120,10 @@ python run_agent.py \
     --iterations 100 \
     --use_hints \
     --root_name run_0
-```
+``` -->
 
 
-### Execution Logs
+<!-- ### Execution Logs
 
 Logs for this run will be saved under:
 
@@ -224,14 +139,14 @@ run_0/
 ├─ final_agent.json        <- Full agent trajectory and execution statistics
 ├─ llm_calls.jsonl         <- All LLM API calls made by the agent
 └─ tool_calls.jsonl        <- All tool calls made by the agent
-```
+``` -->
 
-### Validate Agent Answer
+<!-- ### Validate Agent Answer
 
 
 DAB provides utilities to compute both **aggregated Pass@1 accuracy of a dataset** and **single-run correctness**.
 
-#### Compute Pass@1 (50 Runs)
+### Compute Pass@1 (50 Runs)
 
 We provide a script [`avg_accuracy.py`](./python_script/) to compute **Pass@1 accuracy** across **50 runs per query** of a dataset.
 
@@ -259,7 +174,7 @@ print(avg_acc("bookreview", "gpt-5-mini"))
 This will aggregate validation results across runs and queries and report the final Pass@1 accuracy for the dataset.
 
 
-#### Validate a Single Run
+### Validate a Single Run
 
 After an agent run completes, you can validate its final answer against the ground truth:
 
@@ -292,43 +207,45 @@ The validation result follows this structure:
   "ground_truth": "...",    # The ground-truth answer
   "llm_answer": "...",      # The agent's final answer
 }
-```
+``` -->
 
 
-## Evaluate the Answers
+## Evaluation
 
-When you run DAB with `harbor/run.py`, Harbor judges each answer right after the agent finishes. There are two judges:
+DAB evaluates the *pass@1* score of each query.
+When you run DAB locally with `harbor/run.py`, each answer is evaluated right after the agent finishes. There are two evaluation methods:
 
-* the **LLM judge ensemble** (the default), which the leaderboard uses;
-* the **non-LLM judge** (`--judge non-llm`), which uses each query's `validate.py` to check answers with code and need no API keys.
+* the [**LLM judge ensemble**](#llm-judge-ensemble) (the default), which uses one or more LLMs to judge whether each answer is correct;
+* the [**non-LLM evaluation**](#non-llm-evaluation), which uses code instead of LLMs and gives approximate scores.
 
-Each trial's `verifier/` folder holds two files:
-
-* `reward.json`: `{"reward": 1 or 0, "unsure": 1 or 0}`;
-* `result.json`: the verdict, the answer, and each judge's votes (or the validator's reason).
+The evaluation result of each answer is stored in its trial's `verifier/` folder. For a finished run, you can also [**re-evaluate the answers without rerunning your agent**](#re-evaluation-without-rerunning-the-agent).
 
 ### LLM Judge Ensemble
 
-Each LLM judge reads the question, the agent's answer and the query's criteria for a correct answer, and votes 1 (correct) or 0 (incorrect). An ensemble runs several judges, several times each. Its verdict is:
+An ensemble consists of one or more LLM judges $J_1, \ldots, J_n$ ($n \ge 1$). Each judge $J_i$ checks each answer for $k_i \ge 1$ times, and each time outputs a vote: 1 (correct) or 0 (incorrect). The final result is:
 
 * **correct** if more than half of all votes are 1;
 * **incorrect** if more than half of all votes are 0;
-* **unsure** otherwise, for example after a 2-2 split. An unsure answer scores 0, and the report lists it for a person to check.
+* **unsure** otherwise. An unsure answer scores 0, and is reported for a human expert to audit.
 
-A judge call that fails after retries casts no vote.
 
-Choose the ensemble with `--ensemble`, as a comma-separated list of `judge/model:trials`. The default, which the leaderboard uses, is `decision/gpt-6-luna:2,generation/claude-sonnet-5-5:2`: two trials of each model, so four votes. Put `--ensemble` before `--`, since it is an option of `run.py`, not of Harbor:
+#### Two Types of LLM Judges
+
+DAB supports two types of LLM judges:
+
+* **decision** models (e.g., `gpt-6-luna` and `typesafe/jev-1.13`) return the probability that the answer is correct. A check votes 1 when this probability is above 0.7.
+* **generation** models (e.g., `claude-sonnet-5-5`, OpenAI `gpt-*` models, and any model on OpenRouter) are chat models that reply 1 (correct) or 0 (wrong).
+
+
+#### Set Up a Customized Ensemble
+
+To [run the benchmark](README.md#run-the-benchmark) with a customized LLM ensemble, first set the API keys that your ensemble needs in your shell:
 
 ```bash
-$ python harbor/run.py --all --ensemble decision/gpt-6-luna:3 -- -a <agent> -m <provider/model> -k 5
+$ export <KEY>=<your-api-key> # E.g., OPENAI_API_KEY=<your OpenAI key>
 ```
 
-There are two kinds of judges:
-
-* **decision** models return the probability that the answer is correct. A trial votes 1 when that probability is above 0.7.
-* **generation** models are chat models that reply 1 or 0.
-
-Each model needs a key in your shell:
+Each judge model needs one of these keys:
 
 | Judge | Model | Key |
 | --- | --- | --- |
@@ -338,38 +255,62 @@ Each model needs a key in your shell:
 | `generation` | `gpt-*` | `OPENAI_API_KEY` |
 | `generation` | any other model, by its OpenRouter name | `OPENROUTER_API_KEY` |
 
-For Claude models, the judge uses the subscription when `CLAUDE_CODE_OAUTH_TOKEN` is set, and API credit when only `ANTHROPIC_API_KEY` is set. Get the token once with `claude setup-token`. With the subscription, the task's image also installs Claude Code, which the judge runs as `claude -p`.
+DAB checks that all the keys your ensemble needs are set before it builds and runs anything.
 
-`run.py` checks that the keys are set before it builds anything. Harbor asks you to confirm before it passes them into the container; add `-y` after `--` to skip the question.
-
-### Non-LLM Judge
-
-Add `--judge non-llm` to use each query's original `validate.py`, which checks whether the ground truth appears in the answer. It needs no keys, so it is a cheap way to debug an agent. Its scores are only approximate: it can miss a correct answer that is worded differently, so it never returns unsure.
-
-### Judge a Job Again
-
-To judge a finished job again, for example with a different ensemble, run `eval/eval.py` on the job folder or on one of its trial folders. It does not rerun the agent:
+Then, when you run the benchmark, add `--ensemble` followed by a comma-separated list of judges, each written as $J_i$:$k_i$, where $J_i$ is `judge-type/model-name`. For example, an ensemble with one decision model that checks each answer 3 times:
 
 ```bash
-$ python -m eval.eval harbor/jobs/<job>
+$ python harbor/run.py --all --ensemble decision/gpt-6-luna:3 -- -a <agent> -m <provider/model> -k 5
+```
+
+If you omit `--ensemble`, Harbor uses the default ensemble, `decision/gpt-6-luna:2,generation/claude-sonnet-5-5:2`, used by DAB's leaderboard.
+
+
+
+
+### Non-LLM Evaluation
+
+
+To use the non-LLM evaluation, add `--judge non-llm`:
+
+```bash
+$ python harbor/run.py --all --judge non-llm -- -a <agent> -m <provider/model> -k 5
+```
+
+This method is a cheap way to debug your agent. Its scores are only approximate.
+
+### Re-Evaluation without Rerunning the Agent
+
+To evaluate a finished job again (e.g., with an LLM judge ensemble after you ran the benchmark with the non-LLM evaluation), run `eval/eval.py`. It does not rerun your agent.
+
+
+#### Re-evaluate the Full Benchmark
+
+```bash
+$ python -m eval.eval harbor/jobs/<job> # use the default ensemble
 $ python -m eval.eval harbor/jobs/<job> --ensemble decision/gpt-6-luna:3
+```
+
+#### Re-evaluate a Single Answer
+
+```bash
 $ python -m eval.eval harbor/jobs/<job>/<trial>
 ```
 
-It writes `scores_<time>.json` in that folder, with every setting of the run (defaults included) under `"args"`. Other options:
+#### Evaluation Results
 
-* `--dry-run` prints each judge's request and makes no calls;
-* `--workers N` sets the number of parallel calls per judge model (default 10);
-* `--temperature T` sets the temperature of generation models (not for Claude on the subscription).
+The results are written to `scores_<time>.json` in the folder that you re-evaluate (a job folder or a trial folder).
 
-To print a job's report again (undecided answers and pass@1 per dataset):
+To print the results of the re-evaluation, including the unsure answers (see [LLM Judge Ensemble](#llm-judge-ensemble)) and pass@1 per dataset, give `harbor/report.py` the scores file:
 
 ```bash
-$ python harbor/report.py harbor/jobs/<job>               # for a terminal
-$ python harbor/report.py harbor/jobs/<job> --markdown    # Markdown
+$ python harbor/report.py harbor/jobs/<job>/scores_<time>.json               # print in the terminal
+$ python harbor/report.py harbor/jobs/<job>/scores_<time>.json --markdown    # print as Markdown
 ```
 
-## Datasets and Queries
+Given the job folder instead (`python harbor/report.py harbor/jobs/<job>`), it prints the results of the original run.
+
+
 
 <!-- To add a new dataset to DAB, you **must strictly follow the prescribed dataset and query folder structures** described above. This ensures that the benchmark can automatically locate databases, queries, and validation scripts. -->
 
@@ -384,46 +325,6 @@ Once ready, please submit a **pull request** to our GitHub repository for review
 We welcome high-quality, realistic datasets that reflect complex enterprise data scenarios. -->
 
 
-### Dataset
-
-A dataset in DAB is organized as a folder under the project root. For example, for dataset `bookreview`:
-
-```
-query_bookreview/
-├─ query_dataset/                  <- All database files
-│  ├─ books_info.sql
-│  └─ review_query.db
-├─ query1/                         <- Each query stored in a separate folder
-├─ db_config.yaml                   <- Database connection configuration
-├─ db_description.txt               <- Description of the database schemas
-└─ db_description_with_hint.txt     <- Optional hints for queries
-```
-
-<!-- Make sure you use the supported database formats: **PostgreSQL**， **MongoDB**, **SQLite**, or **DuckDB**.  -->
-
-### Query
-
-Each query is stored within its corresponding dataset folder:
-
-```
-query_1/
-├─ query.json           <- The query as a double-quoted string
-├─ ground_truth.csv     <- The ground-truth answer in plain text
-└─ validate.py          <- Python script to validate an agent's output
-```
-
-`validate.py` defines a `validate` function with the following signature:
-
-```python
-def validate(llm_output: str):
-    """
-    Validate if the ground truth is present in the agent's answer.
-
-    Returns:
-        (True, "OK")   – if the answer matches the ground-truth
-        (False, reason) – if it does not match
-    """
-```
 
 
 ## Create Your Customized Agents

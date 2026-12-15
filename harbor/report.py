@@ -7,9 +7,13 @@ Prints two parts:
   2. pass@1 per dataset (the average over its trials), with an unsure or
      failed trial counted as 0; the overall pass@1 is the mean over datasets.
 
+The verdicts come from the run itself (each trial's verifier/reward.json), or,
+given a scores_<time>.json that eval/eval.py wrote, from that re-evaluation.
+
 Usage (from the repo root):
-    python harbor/report.py harbor/jobs/<job>               compact, for a terminal
-    python harbor/report.py harbor/jobs/<job> --markdown    Markdown, for a PR comment
+    python harbor/report.py harbor/jobs/<job>                      compact, for a terminal
+    python harbor/report.py harbor/jobs/<job> --markdown           Markdown, for a PR comment
+    python harbor/report.py harbor/jobs/<job>/scores_<time>.json   the re-evaluation's verdicts
 """
 
 from __future__ import annotations
@@ -42,6 +46,35 @@ def read_trials(job_dir: Path) -> list[dict]:
         trials.append({"dataset": dataset, "query": number, "run": trial_dir.name.rpartition("__")[2],
                        "reward": reward, "answer": result.get("answer")})
     return trials
+
+
+def is_trial(folder: Path) -> bool:
+    return (folder / "verifier").is_dir() or (folder / "agent").is_dir()
+
+
+def read_scores(scores_file: Path) -> tuple[list[dict], str]:
+    """Trials with the verdicts of a scores_<time>.json, and a line naming its source.
+
+    The scores file sits in the folder eval/eval.py judged: a job, or one of its
+    trials (then only that trial is reported). A trial it skipped (no saved
+    answer) counts as failed, as in the run.
+    """
+    data = json.loads(scores_file.read_text())
+    judged = scores_file.parent
+    job_dir = judged.parent if is_trial(judged) else judged
+    verdicts = {(a["dataset"], a["query"], a["run"]): a for a in data["answers"]}
+    trials = []
+    for t in read_trials(job_dir):
+        if is_trial(judged) and t["run"] != judged.name.rpartition("__")[2]:
+            continue
+        scored = verdicts.get((t["dataset"], t["query"], t["run"]))
+        t["reward"] = None if scored is None else {"reward": int(scored["verdict"] == "correct"),
+                                                   "unsure": int(scored["verdict"] == "unsure")}
+        if scored is not None:
+            t["answer"] = scored["answer"]
+        trials.append(t)
+    ensemble = data.get("args", {}).get("ensemble", "?")
+    return trials, f"Verdicts from {scores_file.name} (ensemble {ensemble})"
 
 
 def cut(text: str, limit: int, markdown: bool) -> str:
@@ -81,14 +114,18 @@ def use_color() -> bool:
     return sys.stdout.isatty() and "NO_COLOR" not in os.environ
 
 
-def report(job_dir: Path, markdown: bool = False, color: bool | None = None) -> str:
-    """The report as text. color: ANSI colors in the terminal version (default: use_color())."""
-    trials = read_trials(job_dir)
+def report(path: Path, markdown: bool = False, color: bool | None = None) -> str:
+    """The report as text, for a job folder or a scores_<time>.json (see read_scores).
+    color: ANSI colors in the terminal version (default: use_color())."""
+    if path.is_file():
+        trials, source = read_scores(path)
+    else:
+        trials, source = read_trials(path), None
     if not trials:
         return "no trials finished in this job"
     paint = painter(not markdown and (use_color() if color is None else color))
     heading = (lambda t, *codes: f"### {t}") if markdown else (lambda t, *codes: paint(t, BOLD, *codes))
-    out = []
+    out = [paint(source, DIM) + "\n"] if source else []
 
     unsure = [t for t in trials if t["reward"] and t["reward"].get("unsure")]
     out.append(heading(f"Answers the automatic judge is unsure about (to check by humans): {len(unsure)}",
@@ -140,10 +177,13 @@ def report(job_dir: Path, markdown: bool = False, color: bool | None = None) -> 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("job_dir", type=Path, help="a job folder, e.g. harbor/jobs/2026-12-14__10-00-00")
+    parser.add_argument("path", type=Path, help="a job folder, e.g. harbor/jobs/2026-12-14__10-00-00, "
+                        "or a scores_<time>.json that eval/eval.py wrote in a job or trial folder")
     parser.add_argument("--markdown", action="store_true", help="Markdown tables, for a PR comment")
     args = parser.parse_args(argv)
-    print(report(args.job_dir, args.markdown))
+    if not args.path.exists():
+        parser.error(f"{args.path} does not exist")
+    print(report(args.path, args.markdown))
     return 0
 
 
