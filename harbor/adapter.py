@@ -11,7 +11,7 @@ Each DAB query becomes one Harbor task folder:
                            read-only from the repo)
         tests/             the judge, run by Harbor only after the agent finishes:
                            the LLM judge (eval/) and the query's question, or,
-                           with --judge validator, the query's unchanged
+                           with --judge non-llm, the query's unchanged
                            validate.py and ground_truth.csv; it writes
                            reward.json and result.json (see template/verify.py)
         solution/solve.sh  oracle: writes the ground-truth answer (TODO: replace with
@@ -23,13 +23,13 @@ Two flags choose which DAB prompt the agent sees:
     --description --hints    + db_description_withhint.txt                  
 
 More flags choose the judge:
-    --judge llm|validator               the LLM judge ensemble (default; see
+    --judge llm|non-llm                 the LLM judge ensemble (default; see
                                         eval/eval.py) or the query's validate.py
     --ensemble judge/model:trials,...   default decision/gpt-6-luna:2,generation/claude-sonnet-5-5:2
-    --claude-auth subscription|api-key  how claude-* models are paid (default subscription)
-The task passes the API keys the ensemble needs from your shell to the verifier,
-and, for Claude on the subscription, installs Claude Code in the image and
-passes CLAUDE_CODE_OAUTH_TOKEN (made once with `claude setup-token`).
+The task passes the API keys the ensemble needs from your shell to the verifier.
+Claude models use your Claude Code subscription when CLAUDE_CODE_OAUTH_TOKEN
+is set (made once with `claude setup-token`; the image then gets Claude Code),
+or else API credit when ANTHROPIC_API_KEY is set.
 
 Nothing in the query folders is changed. All databases run inside the task
 container. Every task allows network access, as run_agent.py does.
@@ -224,23 +224,25 @@ def instruction_md(mode: str, query: str, db_description: str, hints: str,
     return "\n\n".join(paragraphs) + "\n"
 
 
-def judge_settings(judge_kind: str = "llm", ensemble: str = judge.ENSEMBLE,
-                   claude_auth: str = "subscription") -> tuple[dict[str, str], bool]:
+def judge_settings(judge_kind: str = "llm", ensemble: str = judge.ENSEMBLE) -> tuple[dict[str, str], bool]:
     """Return (verifier environment, whether the image needs Claude Code).
 
-    judge_kind "validator" needs neither keys nor Claude Code. For "llm", the
-    environment names the ensemble and how Claude is paid, and passes each
-    key the ensemble's models need from the host as "${KEY}", which Harbor
-    fills in from your shell. Raises ValueError on a bad judge or ensemble.
+    judge_kind "non-llm" needs neither keys nor Claude Code. For "llm", the
+    environment names the ensemble and passes each key the ensemble's models
+    need from the host as "${KEY}", which Harbor fills in from your shell.
+    Claude models are paid as judge.claude_auth() decides from your shell:
+    the subscription passes only CLAUDE_CODE_OAUTH_TOKEN (and the image needs
+    Claude Code), API credit only ANTHROPIC_API_KEY, so the verifier decides
+    the same way. Raises ValueError on a bad judge or ensemble.
     """
-    if judge_kind == "validator":
-        return {"DAB_JUDGE": "validator"}, False
+    if judge_kind == "non-llm":
+        return {"DAB_JUDGE": "non-llm"}, False
     if judge_kind != "llm":
-        raise ValueError(f"unknown judge {judge_kind!r}: use llm or validator")
-    env = {"DAB_JUDGE": "llm", "DAB_ENSEMBLE": ensemble, "DAB_CLAUDE_AUTH": claude_auth}
+        raise ValueError(f"unknown judge {judge_kind!r}: use llm or non-llm")
+    env = {"DAB_JUDGE": "llm", "DAB_ENSEMBLE": ensemble}
     needs_claude_code = False
     for kind, model, _ in judge.parse_ensemble(ensemble):
-        url, key_env = judge.endpoint(kind, model, claude_auth)
+        url, key_env = judge.endpoint(kind, model)
         if key_env:
             env[key_env] = "${" + key_env + "}"
         if url == judge.CLAUDE_CODE:
@@ -524,7 +526,7 @@ def write_task(
 
     tests = task_dir / "tests"
     tests.mkdir()
-    if verifier_env["DAB_JUDGE"] == "validator":
+    if verifier_env["DAB_JUDGE"] == "non-llm":
         shutil.copy2(query_dir / "validate.py", tests / "validate.py")
         shutil.copy2(query_dir / "ground_truth.csv", tests / "ground_truth.csv")
         # validate.py files import the shared helper common_scaffold.validate.levenshtein.
@@ -546,15 +548,12 @@ def write_task(
 
 
 def add_judge_flags(parser: argparse.ArgumentParser) -> None:
-    """--judge, --ensemble and --claude-auth, shared by adapter.py and run.py."""
-    parser.add_argument("--judge", choices=("llm", "validator"), default="llm",
-                        help="llm: the LLM judge ensemble (default); validator: the query's "
+    """--judge and --ensemble, shared by adapter.py and run.py."""
+    parser.add_argument("--judge", choices=("llm", "non-llm"), default="llm",
+                        help="llm: the LLM judge ensemble (default); non-llm: the query's "
                              "original validate.py, with no keys needed")
     parser.add_argument("--ensemble", default=judge.ENSEMBLE,
                         help=f"with --judge llm: judge/model:trials, comma-separated (default {judge.ENSEMBLE})")
-    parser.add_argument("--claude-auth", choices=("subscription", "api-key"), default="subscription",
-                        help="with --judge llm, for claude-* models: your Claude Code subscription (default; Claude Code "
-                             "is installed in the image) or ANTHROPIC_API_KEY")
 
 
 def add_instruction_flags(parser: argparse.ArgumentParser) -> None:
@@ -599,7 +598,6 @@ def generate_tasks(
     agent_timeout: float = 3600.0,
     overwrite: bool = False,
     ensemble: str = judge.ENSEMBLE,
-    claude_auth: str = "subscription",
     judge_kind: str = "llm",
 ) -> list[Path]:
     """Write one task folder per selected query into output_dir.
@@ -610,7 +608,7 @@ def generate_tasks(
     if mode not in INSTRUCTION_MODES:
         raise ValueError(f"unknown instruction mode {mode!r}. Choices: {', '.join(INSTRUCTION_MODES)}")
     render_oracle = load_oracle_renderer()
-    verifier_env, claude_code = judge_settings(judge_kind, ensemble, claude_auth)
+    verifier_env, claude_code = judge_settings(judge_kind, ensemble)
     written = []
     for dataset, wanted in selection.items():
         dataset_dir = REPO_ROOT / f"query_{dataset}"
@@ -674,7 +672,7 @@ def main(argv: list[str] | None = None) -> None:
             selection[d] = [q for q in args.queries if q in available]
     try:
         written = generate_tasks(selection, mode, output_dir, args.agent_timeout, args.overwrite,
-                                 args.ensemble, args.claude_auth, args.judge)
+                                 args.ensemble, args.judge)
     except ValueError as e:
         parser.error(str(e))
     print(f"wrote {len(written)} task(s) to {output_dir}")

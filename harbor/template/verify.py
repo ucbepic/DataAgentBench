@@ -6,9 +6,9 @@ two judges, chosen by harbor/run.py --judge (DAB_JUDGE in the task's
 verifier settings):
 
     llm (default)  the LLM judge ensemble, eval/eval.py, copied next to this
-                   file with the query's question; DAB_ENSEMBLE and
-                   DAB_CLAUDE_AUTH choose the models
-    validator      the query's original validate.py, copied next to this
+                   file with the query's question; DAB_ENSEMBLE chooses
+                   the models
+    non-llm        the query's original validate.py, copied next to this
                    file with its ground truth
 
 and writes:
@@ -33,10 +33,10 @@ LOGS_DIR = Path("/logs/verifier")
 
 
 def judge_llm(dataset: str, query: str, answer: str) -> dict:
-    from eval.eval import evaluate
+    from eval.eval import claude_auth, evaluate, parse_ensemble
 
     scored = evaluate([{"dataset": dataset, "query": query, "answer": answer}],
-                      os.environ["DAB_ENSEMBLE"], claude_auth=os.environ["DAB_CLAUDE_AUTH"])[0]
+                      os.environ["DAB_ENSEMBLE"])[0]
     judges = []
     for j in scored["judges"]:
         detail = "probability" if j["judge"] == "decision" else "reply"
@@ -45,7 +45,10 @@ def judge_llm(dataset: str, query: str, answer: str) -> dict:
         for vote, d, error in zip(j["votes"], details, j["errors"]):
             trials.append({"vote": vote, "error": error} if error else {"vote": vote, detail: d})
         judges.append({"model": f"{j['judge']}/{j['model']}", "trials": trials})
-    return {"verdict": scored["verdict"], "answer": answer, "judges": judges}
+    result = {"verdict": scored["verdict"], "answer": answer, "judges": judges}
+    if any(j == "generation" and m.startswith("claude-") for j, m, _ in parse_ensemble(os.environ["DAB_ENSEMBLE"])):
+        result["claude_auth"] = claude_auth()  # subscription or api-key, from the verifier's environment
+    return result
 
 
 def judge_validator(answer: str) -> dict:
@@ -70,7 +73,7 @@ def main() -> None:
 
     if answer == "":  # no answer to judge
         result = {"verdict": "incorrect", "answer": answer}
-    elif os.environ.get("DAB_JUDGE", "llm") == "validator":
+    elif os.environ.get("DAB_JUDGE", "llm") == "non-llm":
         result = judge_validator(answer)
     else:
         result = judge_llm(dataset, query, answer)

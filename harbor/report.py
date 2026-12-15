@@ -4,8 +4,8 @@ Prints two parts:
   1. Answers the judge could not decide (unsure), to check by hand: dataset/query/run, question,
      ground truth, agent answer. In a terminal, one short block per answer,
      each line cut to the terminal's width; in Markdown, a table.
-  2. Per-dataset average score, with an unsure answer counted as 0; the
-     overall score is the mean over datasets.
+  2. pass@1 per dataset (the average over its trials), with an unsure or
+     failed trial counted as 0; the overall pass@1 is the mean over datasets.
 
 Usage (from the repo root):
     python harbor/report.py harbor/jobs/<job>               compact, for a terminal
@@ -116,25 +116,24 @@ def report(job_dir: Path, markdown: bool = False, color: bool | None = None) -> 
         by_dataset[t["dataset"]].append(t)
     rows, styles, means = [], [], []
     for dataset, ts in sorted(by_dataset.items()):
-        judged = [t for t in ts if t["reward"] is not None]
-        mean = sum(t["reward"]["reward"] for t in judged) / len(judged) if judged else None
-        if mean is not None:
-            means.append(mean)
+        # A failed trial (no reward) counts as 0.
+        mean = sum(t["reward"]["reward"] if t["reward"] else 0 for t in ts) / len(ts)
+        means.append(mean)
         n_unsure = sum(bool(t["reward"] and t["reward"]["unsure"]) for t in ts)
-        n_failed = len(ts) - len(judged)
-        rows.append([dataset, str(len(ts)), str(n_unsure), str(n_failed), "-" if mean is None else f"{mean:.3f}"])
+        n_failed = sum(t["reward"] is None for t in ts)
+        rows.append([dataset, str(len(ts)), str(n_unsure), str(n_failed), f"{mean:.3f}"])
         styles.append([(), (), (YELLOW,) if n_unsure else (DIM,), (RED,) if n_failed else (DIM,), (BOLD,)])
     overall = f"{sum(means) / len(means):.3f}" if means else "-"
-    rows.append(["overall (average over datasets)", "", "", "", overall])
+    rows.append(["overall pass@1 (average over datasets)", "", "", "", overall])
     styles.append([(BOLD,), (), (), (), (BOLD, GREEN)])
     out.append("")
-    out.append(heading("Score per dataset"))
-    out.append(table(["dataset", "trials", "unsure", "failed", "score"], rows, markdown, paint, styles))
+    out.append(heading("pass@1 per dataset (average over #queries × k trials)"))
+    out.append(table(["dataset", "trials", "unsure", "failed", "pass@1"], rows, markdown, paint, styles))
     if unsure:
-        out.append("\n" + paint("unsure: counts as score 0 here (listed above, to check)", YELLOW))
+        out.append("\n" + paint("unsure: counts as 0 here (listed above, to check)", YELLOW))
     if any(t["reward"] is None for t in trials):
         # Markdown needs a blank line to keep the two notes apart.
-        out.append(("\n" if markdown or not unsure else "") + paint("failed: the trial has no score; "
+        out.append(("\n" if markdown or not unsure else "") + paint("failed: counts as 0 here; "
                                  "check its folder for details (the agent or the judge failed)", RED))
     return "\n".join(out)
 

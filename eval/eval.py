@@ -20,8 +20,11 @@ with every argument of the run, defaults included, at the top under "args".
 Usage:
     python -m eval.eval harbor/jobs/<job> --ensemble decision/gpt-6-luna:2,generation/claude-sonnet-5-5:2
     python -m eval.eval harbor/jobs/<job>/<trial>
-    (the default ensemble; Claude runs on your Claude Code subscription,
-        or add --claude-auth api-key to pay with ANTHROPIC_API_KEY)
+    (the default ensemble)
+
+Claude judge models use your Claude Code subscription (CLAUDE_CODE_OAUTH_TOKEN,
+or your Claude Code sign-in) unless only ANTHROPIC_API_KEY is set, which pays
+with API credit instead; see claude_auth().
 """
 
 import argparse
@@ -51,10 +54,9 @@ JEV_URL = "https://openrouter.ai/api/v1/decisions"
 OPENAI_DECISIONS_URL = "https://api.openai.com/v1/decisions"
 OPENAI_DECISION_MODELS = ("gpt-6-luna",)
 # Generation judges: chat models behind OpenAI-compatible endpoints, picked
-# by model id. For claude-* models, claude_auth="subscription" sends the same
-# prompt to the same model through the local Claude Code CLI (`claude -p`),
-# paid by your Claude Code subscription, since a subscription cannot call the
-# API directly.
+# by model id. For claude-* models on the subscription (see claude_auth), the
+# same prompt goes to the same model through the local Claude Code CLI
+# (`claude -p`), since a subscription cannot call the API directly.
 ANTHROPIC_URL = "https://api.anthropic.com/v1"
 OPENAI_URL = "https://api.openai.com/v1"
 OPENROUTER_URL = "https://openrouter.ai/api/v1"
@@ -233,21 +235,32 @@ def parse_ensemble(spec):
     return members
 
 
-def endpoint(judge, model, claude_auth="subscription"):
+def claude_auth(env=None):
+    """How claude-* judge models are paid, decided by the environment.
+
+    "subscription" (`claude -p`) when CLAUDE_CODE_OAUTH_TOKEN is set, or when
+    neither it nor ANTHROPIC_API_KEY is (then Claude Code's own sign-in is
+    used); "api-key" (Anthropic's API) when only ANTHROPIC_API_KEY is set.
+    """
+    env = os.environ if env is None else env
+    if env.get("ANTHROPIC_API_KEY") and not env.get("CLAUDE_CODE_OAUTH_TOKEN"):
+        return "api-key"
+    return "subscription"
+
+
+def endpoint(judge, model):
     """Return (url, key variable) for one judge model.
 
       decision, Jev (typesafe/*):     OpenRouter's Decisions API, OPENROUTER_API_KEY
       decision, OpenAI (gpt-6-luna):  OpenAI's Decisions API, OPENAI_API_KEY
-      generation, claude-*:           with claude_auth="subscription" (the
-                                      default), the local `claude -p` (url
-                                      CLAUDE_CODE, no key); with "api-key",
-                                      Anthropic, ANTHROPIC_API_KEY
+      generation, claude-*:           on the subscription, the local
+                                      `claude -p` (url CLAUDE_CODE, no key);
+                                      otherwise Anthropic, ANTHROPIC_API_KEY
+                                      (see claude_auth)
       generation, gpt-*:              OpenAI, OPENAI_API_KEY
       generation, anything else:      OpenRouter, OPENROUTER_API_KEY
-    Raises ValueError on an unknown judge, decision model, or claude_auth.
+    Raises ValueError on an unknown judge or decision model.
     """
-    if claude_auth not in ("api-key", "subscription"):
-        raise ValueError(f"unknown claude_auth {claude_auth!r}: use api-key or subscription")
     if judge == "decision":
         if model.startswith("typesafe/"):
             return JEV_URL, "OPENROUTER_API_KEY"
@@ -256,7 +269,7 @@ def endpoint(judge, model, claude_auth="subscription"):
         raise ValueError(f"unknown decision model {model!r}: use typesafe/jev-* or one of {OPENAI_DECISION_MODELS}")
     if judge == "generation":
         if model.startswith("claude-"):
-            if claude_auth == "subscription":
+            if claude_auth() == "subscription":
                 return CLAUDE_CODE, None
             return ANTHROPIC_URL + "/chat/completions", "ANTHROPIC_API_KEY"
         if model.startswith("gpt-"):
@@ -265,7 +278,7 @@ def endpoint(judge, model, claude_auth="subscription"):
     raise ValueError(f"unknown judge {judge!r}: use decision or generation")
 
 
-def make_trial(judge, model, temperature=None, claude_auth="subscription", retries=5):
+def make_trial(judge, model, temperature=None, retries=5):
     """Return trial(qid, agent_answer) -> (vote, detail, error) for one judge model.
 
     The detail is P(yes) for a decision model and the reply for a generation
@@ -274,7 +287,7 @@ def make_trial(judge, model, temperature=None, claude_auth="subscription", retri
     reply that is not 1 or 0, before its trial counts as failed. A bad judge,
     model, or missing key raises at once, before any call.
     """
-    url, key_env = endpoint(judge, model, claude_auth)
+    url, key_env = endpoint(judge, model)
     if url == CLAUDE_CODE and temperature is not None:
         raise ValueError("the Claude Code subscription does not take a temperature")
     api_key = os.environ.get(key_env) if key_env else None
@@ -336,7 +349,7 @@ def make_trial(judge, model, temperature=None, claude_auth="subscription", retri
     return trial
 
 
-def evaluate(records, ensemble=ENSEMBLE, workers=WORKERS, temperature=None, claude_auth="subscription"):
+def evaluate(records, ensemble=ENSEMBLE, workers=WORKERS, temperature=None):
     """Score answers with an ensemble of judge models.
 
     records: dicts with "dataset", "query", and "answer" (any other keys, such
@@ -356,7 +369,7 @@ def evaluate(records, ensemble=ENSEMBLE, workers=WORKERS, temperature=None, clau
                probabilities (decision) or replies (generation)
     """
     members = parse_ensemble(ensemble)
-    trials = [make_trial(judge, model, temperature, claude_auth) for judge, model, _ in members]
+    trials = [make_trial(judge, model, temperature) for judge, model, _ in members]
     pools = [ThreadPoolExecutor(max_workers=workers) for _ in members]
     try:
         # Queue every call first, so all the models' pools work at once.
@@ -425,16 +438,13 @@ def main():
                     help=f"parallel calls per judge model; all models run at once (default {WORKERS})")
     ap.add_argument("--dry-run", action="store_true", help="print each judge model's request for each answer and exit")
     ap.add_argument("--temperature", type=float, help="for generation models (default: the endpoint's own)")
-    ap.add_argument("--claude-auth", choices=("subscription", "api-key"), default="subscription",
-                    help="for claude-* generation models: pay with your Claude Code subscription "
-                         "(default; runs the local claude CLI) or with ANTHROPIC_API_KEY")
     args = ap.parse_args()
     if args.workers < 1:
         ap.error("--workers must be at least 1")
     # Check the ensemble and the input before any call.
     try:
         members = parse_ensemble(args.ensemble)
-        urls = [endpoint(judge, model, args.claude_auth) for judge, model, _ in members]
+        urls = [endpoint(judge, model) for judge, model, _ in members]
         records, skipped = load_answers(args.path)
     except ValueError as e:
         ap.error(str(e))
@@ -460,11 +470,13 @@ def main():
     started = datetime.datetime.now()
     start = time.time()
     try:
-        scored = evaluate(records, args.ensemble, args.workers, args.temperature, args.claude_auth)
+        scored = evaluate(records, args.ensemble, args.workers, args.temperature)
     except (ValueError, RuntimeError) as e:  # a bad setup, such as a missing key
         sys.exit(str(e))
     output = args.path / f"scores_{started:%Y-%m-%d__%H-%M-%S}.json"
     run_args = {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items() if k != "dry_run"}
+    if any(judge == "generation" and model.startswith("claude-") for judge, model, _ in members):
+        run_args["claude_auth"] = claude_auth()  # chosen from the environment, not an argument
     output.write_text(json.dumps({"args": run_args, "answers": scored}, indent=2, ensure_ascii=False) + "\n")
     count = {v: sum(r["verdict"] == v for r in scored) for v in ("correct", "incorrect", "unsure")}
     trial_errors = sum(e is not None for r in scored for j in r["judges"] for e in j["errors"])

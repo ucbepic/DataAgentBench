@@ -16,6 +16,10 @@ This document explains how to set up and run the Data Agent Benchmark (DAB), how
   * [Run the Built-in Agent](#run-the-built-in-agent-on-a-single-query)
   * [Execution Logs](#execution-logs)
   * [Validate Agent Answer](#validate-agent-answer)
+* [Evaluate the Answers](#evaluate-the-answers)
+  * [LLM Judge Ensemble](#llm-judge-ensemble)
+  * [Non-LLM Judge](#non-llm-judge)
+  * [Judge a Job Again](#judge-a-job-again)
 * [Datasets and Queries](#datasets-and-queries)
   * [Dataset](#dataset)
   * [Query](#query)
@@ -290,6 +294,80 @@ The validation result follows this structure:
 }
 ```
 
+
+## Evaluate the Answers
+
+When you run DAB with `harbor/run.py`, Harbor judges each answer right after the agent finishes. There are two judges:
+
+* the **LLM judge ensemble** (the default), which the leaderboard uses;
+* the **non-LLM judge** (`--judge non-llm`), which uses each query's `validate.py` to check answers with code and need no API keys.
+
+Each trial's `verifier/` folder holds two files:
+
+* `reward.json`: `{"reward": 1 or 0, "unsure": 1 or 0}`;
+* `result.json`: the verdict, the answer, and each judge's votes (or the validator's reason).
+
+### LLM Judge Ensemble
+
+Each LLM judge reads the question, the agent's answer and the query's criteria for a correct answer, and votes 1 (correct) or 0 (incorrect). An ensemble runs several judges, several times each. Its verdict is:
+
+* **correct** if more than half of all votes are 1;
+* **incorrect** if more than half of all votes are 0;
+* **unsure** otherwise, for example after a 2-2 split. An unsure answer scores 0, and the report lists it for a person to check.
+
+A judge call that fails after retries casts no vote.
+
+Choose the ensemble with `--ensemble`, as a comma-separated list of `judge/model:trials`. The default, which the leaderboard uses, is `decision/gpt-6-luna:2,generation/claude-sonnet-5-5:2`: two trials of each model, so four votes. Put `--ensemble` before `--`, since it is an option of `run.py`, not of Harbor:
+
+```bash
+$ python harbor/run.py --all --ensemble decision/gpt-6-luna:3 -- -a <agent> -m <provider/model> -k 5
+```
+
+There are two kinds of judges:
+
+* **decision** models return the probability that the answer is correct. A trial votes 1 when that probability is above 0.7.
+* **generation** models are chat models that reply 1 or 0.
+
+Each model needs a key in your shell:
+
+| Judge | Model | Key |
+| --- | --- | --- |
+| `decision` | `gpt-6-luna` | `OPENAI_API_KEY` |
+| `decision` | `typesafe/jev-*` | `OPENROUTER_API_KEY` |
+| `generation` | `claude-*` | `CLAUDE_CODE_OAUTH_TOKEN` (Claude Code subscription) or `ANTHROPIC_API_KEY` (API credit) |
+| `generation` | `gpt-*` | `OPENAI_API_KEY` |
+| `generation` | any other model, by its OpenRouter name | `OPENROUTER_API_KEY` |
+
+For Claude models, the judge uses the subscription when `CLAUDE_CODE_OAUTH_TOKEN` is set, and API credit when only `ANTHROPIC_API_KEY` is set. Get the token once with `claude setup-token`. With the subscription, the task's image also installs Claude Code, which the judge runs as `claude -p`.
+
+`run.py` checks that the keys are set before it builds anything. Harbor asks you to confirm before it passes them into the container; add `-y` after `--` to skip the question.
+
+### Non-LLM Judge
+
+Add `--judge non-llm` to use each query's original `validate.py`, which checks whether the ground truth appears in the answer. It needs no keys, so it is a cheap way to debug an agent. Its scores are only approximate: it can miss a correct answer that is worded differently, so it never returns unsure.
+
+### Judge a Job Again
+
+To judge a finished job again, for example with a different ensemble, run `eval/eval.py` on the job folder or on one of its trial folders. It does not rerun the agent:
+
+```bash
+$ python -m eval.eval harbor/jobs/<job>
+$ python -m eval.eval harbor/jobs/<job> --ensemble decision/gpt-6-luna:3
+$ python -m eval.eval harbor/jobs/<job>/<trial>
+```
+
+It writes `scores_<time>.json` in that folder, with every setting of the run (defaults included) under `"args"`. Other options:
+
+* `--dry-run` prints each judge's request and makes no calls;
+* `--workers N` sets the number of parallel calls per judge model (default 10);
+* `--temperature T` sets the temperature of generation models (not for Claude on the subscription).
+
+To print a job's report again (undecided answers and pass@1 per dataset):
+
+```bash
+$ python harbor/report.py harbor/jobs/<job>               # for a terminal
+$ python harbor/report.py harbor/jobs/<job> --markdown    # Markdown
+```
 
 ## Datasets and Queries
 

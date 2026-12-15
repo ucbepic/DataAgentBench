@@ -7,7 +7,7 @@
 
 
 [Data Agent Benchmark (DAB)](https://github.com/ucbepic/DataAgentBench) is a benchmark designed to evaluate data agents on diverse, complex, realistic, high-quality data-oriented tasks. 
-DAB welcomes [leaderboard submissions](#how-to-submit-to-the-leaderboard), and you can [open an issue](DOCUMENTATION.md#reporting-bugs) to report bugs in any task.
+DAB welcomes [leaderboard submissions](#submit-to-the-leaderboard), and you can [open an issue](DOCUMENTATION.md#reporting-bugs) to report bugs in any task.
 
 
 ## News
@@ -21,7 +21,7 @@ DAB welcomes [leaderboard submissions](#how-to-submit-to-the-leaderboard), and y
 
 DAB has 17 datasets and 104 queries from various domains.
 Each dataset stores its data in 2-4 different database systems.
-To answer a query, an agent has to combine data from multiple databases and uses domain knowledge.
+To answer a query, an agent has to combine data from multiple databases and use domain knowledge.
 
 <p align="center"><img src="docs/dataset_treemap.svg" alt="DAB datasets grouped by domain. Tile area shows the number of queries; chips show the database systems each dataset uses." width="820"/></p>
 
@@ -33,7 +33,7 @@ Each dataset is deliberately messy in two ways to mirror the complexity of enter
 
 ## Run the Benchmark
 
-DAB runs on [Harbor](https://docs.harborframework.com/): each query runs in its own Docker container with its databases already loaded, and the agent has up to one hour to answer it. A full run of DAB needs ~35 GB free disk space. 
+DAB runs on [Harbor](https://docs.harborframework.com/): each query runs in its own Docker container with its databases already loaded, and the agent has up to one hour to answer it. A full run of DAB needs ~35 GB free disk space; each query requires at least 5 trials.
 DAB currently supports running Harbor locally; it doesn't support [cloud sandboxes](https://docs.harborframework.com/sandboxes/pre-integrated-sandboxes#run-with-a-cloud-sandbox).
 
 **1. Install** [Docker](https://docs.docker.com/get-started/get-docker/), [Harbor](https://docs.harborframework.com/getting-started/installation), and PyYAML:
@@ -56,17 +56,40 @@ $ cd DataAgentBench
 $ bash download.sh
 ```
 
-**4. Run all queries, 5 trials each:**
+**4. Choose** a local evaluation method:
+When you [submit to the leaderboard](#submit-to-the-leaderboard), DAB v2.0 evaluates your answers with an ensemble of LLM judges (`gpt-6-luna` and `claude-sonnet-5-5`).
+Locally, you can evaluate answers in one of two ways:
 
-Connect your agent to [Harbor](https://docs.harborframework.com/agents), and run all queries, 5 times for each:
+- **LLM as a judge.** You can set up any ensemble of LLM judges (see the [documentation](DOCUMENTATION.md#evaluate-the-answers)).
+For example,
+to use the leaderboard's ensemble, you need an OpenAI API key, and either a Claude Code subscription or Anthropic API credit. Judging a full run (104 queries, 5 trials each) costs about $0.10 of OpenAI usage and $3 of Claude usage. Set the keys before you run step 5:
+
+  ```bash
+  $ export OPENAI_API_KEY=<your OpenAI key>
+  # then, for Claude, either a Claude Code subscription:
+  $ claude setup-token                        # prints a token
+  $ export CLAUDE_CODE_OAUTH_TOKEN=<token>
+  # or Anthropic API credit:
+  $ export ANTHROPIC_API_KEY=<your Anthropic key>
+  ```
+
+- **Non-LLM evaluation.** If you don't have the API credentials, or want a cheap evaluation while you debug your agent, you can add `--judge non-llm` to the command in step 5 to evaluate answers with code instead of LLMs. This method gives approximate scores.
+
+
+**5. Run** all queries, 5 trials each:
+
+Connect your agent to [Harbor](https://docs.harborframework.com/agents), then run every query 5 times:
 
 ```bash
 $ python harbor/run.py --all --description --hints -- -a <agent> -m <provider/model> -k 5
 ```
 
-Results go to `harbor/jobs/`. 
 
-To run a subset of queries, use `--tasks` instead of `--all`. For example:
+
+<!-- below goes to docs -->
+<!-- Results go to `harbor/jobs/`.  -->
+
+<!-- To run a subset of queries, use `--tasks` instead of `--all`. For example:
 
 ```bash
 $ python harbor/run.py --tasks cve yelp/3 agnews/1 --description --hints -- -a <agent> -m <provider/model> -k 5 # run all queries in the cve dataset, query 3 in yelp, and query 1 in agnews
@@ -77,11 +100,33 @@ To leave the database description or the hints out of the prompt, drop `--descri
 ```bash
 $ python harbor/run.py --all -- -a <agent> -m <provider/model> -k 5                 # query only
 $ python harbor/run.py --all --description -- -a <agent> -m <provider/model> -k 5   # query and database description, without hints
+``` -->
+
+<!-- below goes to docs -->
+<!-- 
+**6. Read the results.** After the run, `harbor/run.py` prints a report of the job:
+
+- the answers the judge could not decide, for you to check by hand;
+- pass@1 per dataset (the average over its trials), and the overall pass@1, which is the average over datasets. An undecided answer and a failed trial both count as 0.
+
+To print the report again, or as Markdown:
+
+```bash
+$ python harbor/report.py harbor/jobs/<job>               # for a terminal
+$ python harbor/report.py harbor/jobs/<job> --markdown    # Markdown
 ```
 
+To judge a finished job again, for example with a different ensemble, run `eval/eval.py` on the job folder or on one of its trial folders. It does not rerun the agent, and it writes `scores_<time>.json` in that folder:
+
+```bash
+$ python -m eval.eval harbor/jobs/<job>
+$ python -m eval.eval harbor/jobs/<job> --ensemble decision/gpt-6-luna:3
+```
+
+To score answers with each query's original `validate.py` instead of the LLM judge, pass `--judge non-llm` to `harbor/run.py`. This needs no keys. -->
 
 
-## How to Submit to the Leaderboard
+## Submit to the Leaderboard
 
 To contribute your agent's results to the DAB leaderboard:
 

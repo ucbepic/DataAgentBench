@@ -3,14 +3,15 @@
 A harbor task is a single query in DAB.
 Picks the queries; runs `harbor run` on them with your agent; deletes the
 generated task folders afterwards; and prints the job's report (unsure
-answers to audit, and the score per dataset; see harbor/report.py).
+answers to audit, and pass@1 per dataset; see harbor/report.py).
 Results are in harbor/jobs.
 
 Answers are judged by the LLM judge ensemble (eval/eval.py), chosen with
---ensemble and --claude-auth. The keys it needs must be set in your shell,
-e.g. OPENAI_API_KEY for gpt-6-luna, and, for Claude on your subscription,
-CLAUDE_CODE_OAUTH_TOKEN, made once with `claude setup-token`. To use the
-queries' original validate.py instead, with no keys, pass --judge validator.
+--ensemble. The keys it needs must be set in your shell, e.g. OPENAI_API_KEY
+for gpt-6-luna, and, for Claude, CLAUDE_CODE_OAUTH_TOKEN for your Claude Code
+subscription (made once with `claude setup-token`) or ANTHROPIC_API_KEY for API
+credit; with both set, the subscription is used. To use the queries' original
+validate.py instead, with no keys, pass --judge non-llm.
 
 Examples (run from the repo root):
     # Claude Code on two cve queries, without database description or hints
@@ -109,7 +110,7 @@ def main(argv: list[str] | None = None) -> int:
                             "query N; e.g. cve/3, yelp/1). Items can be mixed: --tasks yelp cve/3 cve/1")
     which.add_argument("--all", action="store_true", help="run all DAB queries")
     adapter.add_instruction_flags(parser)  # --description, --hints; the query is always included
-    adapter.add_judge_flags(parser)  # --judge, --ensemble, --claude-auth
+    adapter.add_judge_flags(parser)  # --judge, --ensemble
     parser.add_argument("--agent-timeout", type=float, default=3600.0,
                         help="agent time limit per task, in seconds (default: 3600)")
     parser.add_argument("--keep-tasks", action="store_true",
@@ -130,13 +131,15 @@ def main(argv: list[str] | None = None) -> int:
 
     # The judge's keys come from this shell; check them before building anything.
     try:
-        verifier_env, _ = adapter.judge_settings(args.judge, args.ensemble, args.claude_auth)
+        verifier_env, _ = adapter.judge_settings(args.judge, args.ensemble)
     except ValueError as e:
         parser.error(str(e))
     missing = [v[2:-1] for v in verifier_env.values() if v.startswith("${") and v[2:-1] not in os.environ]
     if missing:
-        hint = " (make it once with `claude setup-token`)" if "CLAUDE_CODE_OAUTH_TOKEN" in missing else ""
-        parser.error(f"the judge needs {', '.join(missing)} in your shell{hint}")
+        missing = [m if m != "CLAUDE_CODE_OAUTH_TOKEN" else
+                   "CLAUDE_CODE_OAUTH_TOKEN (made once with `claude setup-token`) or ANTHROPIC_API_KEY"
+                   for m in missing]
+        parser.error(f"the judge needs {', '.join(missing)} in your shell")
 
     size = sum(adapter.dataset_size_bytes(d) for d in selection)
     print(f"datasets: {', '.join(selection)} ({human_size(size)} of database files to build)")
@@ -147,8 +150,7 @@ def main(argv: list[str] | None = None) -> int:
         try:
             mode = adapter.instruction_mode(args.description, args.hints)
             tasks = adapter.generate_tasks(selection, mode, run_dir, args.agent_timeout,
-                                           ensemble=args.ensemble, claude_auth=args.claude_auth,
-                                           judge_kind=args.judge)
+                                           ensemble=args.ensemble, judge_kind=args.judge)
         except ValueError as e:
             parser.error(str(e))
         print(f"generated {len(tasks)} task(s) ({mode}) in {run_dir}")
