@@ -12,8 +12,6 @@ This document explains how the Data Agent Benchmark (DAB) organizes its datasets
   * [Run a Subset of Queries](#run-a-subset-of-queries)
   * [Run the Benchmark without Database Description or Hints](#run-the-benchmark-without-database-description-or-hints)
   * [Run DAB's Built-in Agent](#run-dabs-built-in-agent)
-  * [Compute Pass@1 (50 Runs)](#compute-pass1-50-runs)
-  * [Validate a Single Run](#validate-a-single-run)
 * [Evaluation](#evaluation)
   * [LLM Judge Ensemble](#llm-judge-ensemble)
   * [Non-LLM Evaluation](#non-llm-evaluation)
@@ -301,14 +299,17 @@ $ python -m eval.eval harbor/jobs/<job>/<trial>
 
 The results are written to `scores_<time>.json` in the folder that you re-evaluate (a job folder or a trial folder).
 
-To print the results of the re-evaluation, including the unsure answers (see [LLM Judge Ensemble](#llm-judge-ensemble)) and pass@1 per dataset, give `harbor/report.py` the scores file:
+`harbor/report.py` prints the results, including the unsure answers (see [LLM Judge Ensemble](#llm-judge-ensemble)) and pass@1 per dataset. It reports results from either of two sources:
+
+* a **job folder**: the results of the original harbor run;
+* a **scores file**: the results of a re-evaluation.
+
+Each can be printed for the terminal, or as Markdown with `--markdown`, e.g.,
 
 ```bash
-$ python harbor/report.py harbor/jobs/<job>/scores_<time>.json               # print in the terminal
-$ python harbor/report.py harbor/jobs/<job>/scores_<time>.json --markdown    # print as Markdown
+$ python harbor/report.py harbor/jobs/<job>                                  # original run, in the terminal
+$ python harbor/report.py harbor/jobs/<job>/scores_<time>.json --markdown    # re-evaluation, as Markdown
 ```
-
-Given the job folder instead (`python harbor/report.py harbor/jobs/<job>`), it prints the results of the original run.
 
 
 
