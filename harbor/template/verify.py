@@ -1,69 +1,85 @@
 """Grade one DAB query inside a Harbor trial.
 
 Harbor copies this folder to /tests after the agent finishes and runs test.sh.
-It reads the agent's answer from /app/answer.txt, runs the query's unchanged
-validate.py on it, and writes the reward (1 or 0) to /logs/verifier/reward.txt.
+It reads the agent's answer from /app/answer.txt and judges it with one of
+two judges, chosen by harbor/run.py --judge (DAB_JUDGE in the task's
+verifier settings):
 
-This mirrors common_scaffold/validate/validate.py, which run_agent.py uses:
-an empty answer fails, otherwise the query's validate(llm_output) decides.
+    llm (default)  the LLM judge ensemble, eval/eval.py, copied next to this
+                   file with the query's question; DAB_ENSEMBLE and
+                   DAB_CLAUDE_AUTH choose the models
+    validator      the query's original validate.py, copied next to this
+                   file with its ground truth
+
+and writes:
+
+    /logs/verifier/reward.json   {"reward": 1 or 0, "unsure": 1 or 0}
+                                 an unsure verdict (llm only) scores 0 and sets unsure
+    /logs/verifier/result.json   the verdict and the answer, plus each model's
+                                 per-trial votes (llm) or the validator's reason
 """
 
 import importlib.util
 import json
+import os
 import sys
-import traceback
 from pathlib import Path
 
 TESTS_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(TESTS_DIR))
+
 ANSWER_PATH = Path("/app/answer.txt")
 LOGS_DIR = Path("/logs/verifier")
 
-# validate.py files import the shared helper common_scaffold.validate.levenshtein,
-# which the generator copies next to this file.
-sys.path.insert(0, str(TESTS_DIR))
+
+def judge_llm(dataset: str, query: str, answer: str) -> dict:
+    from eval.eval import evaluate
+
+    scored = evaluate([{"dataset": dataset, "query": query, "answer": answer}],
+                      os.environ["DAB_ENSEMBLE"], claude_auth=os.environ["DAB_CLAUDE_AUTH"])[0]
+    judges = []
+    for j in scored["judges"]:
+        detail = "probability" if j["judge"] == "decision" else "reply"
+        details = j["probabilities"] if j["judge"] == "decision" else j["replies"]
+        trials = []
+        for vote, d, error in zip(j["votes"], details, j["errors"]):
+            trials.append({"vote": vote, "error": error} if error else {"vote": vote, detail: d})
+        judges.append({"model": f"{j['judge']}/{j['model']}", "trials": trials})
+    return {"verdict": scored["verdict"], "answer": answer, "judges": judges}
 
 
-def run_validator(answer: str) -> tuple[bool, str]:
+def judge_validator(answer: str) -> dict:
     spec = importlib.util.spec_from_file_location("validate", TESTS_DIR / "validate.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    result = module.validate(answer)
-    # Validators return (bool, reason); tolerate a bare bool.
-    if isinstance(result, tuple):
-        return bool(result[0]), str(result[1]) if len(result) > 1 else ""
-    return bool(result), ""
+    try:
+        result = module.validate(answer)
+        # Validators return (bool, reason); tolerate a bare bool.
+        is_valid, reason = (bool(result[0]), str(result[1]) if len(result) > 1 else "") \
+            if isinstance(result, tuple) else (bool(result), "")
+    except Exception as e:
+        is_valid, reason = False, f"validator raised {type(e).__name__}: {e}"
+    return {"verdict": "correct" if is_valid else "incorrect", "answer": answer, "reason": reason}
 
 
 def main() -> None:
     LOGS_DIR.mkdir(parents=True, exist_ok=True)
+    dataset, query = (TESTS_DIR / "qid.txt").read_text().strip().split("/")
+    # Drop trailing whitespace only, such as the newline `echo` adds.
+    answer = ANSWER_PATH.read_text(encoding="utf-8", errors="replace").rstrip() if ANSWER_PATH.exists() else ""
 
-    if ANSWER_PATH.exists():
-        # Drop trailing whitespace only, such as the newline `echo` adds.
-        answer = ANSWER_PATH.read_text(encoding="utf-8", errors="replace").rstrip()
+    if answer == "":  # no answer to judge
+        result = {"verdict": "incorrect", "answer": answer}
+    elif os.environ.get("DAB_JUDGE", "llm") == "validator":
+        result = judge_validator(answer)
     else:
-        answer = ""
+        result = judge_llm(dataset, query, answer)
 
-    if answer == "":
-        is_valid, reason = False, f"no answer: {ANSWER_PATH} is missing or empty"
-    else:
-        try:
-            is_valid, reason = run_validator(answer)
-        except Exception:
-            is_valid, reason = False, "validator raised an error:\n" + traceback.format_exc()
-
-    (LOGS_DIR / "reward.txt").write_text("1\n" if is_valid else "0\n")
-    (LOGS_DIR / "result.json").write_text(
-        json.dumps(
-            {
-                "is_valid": is_valid,
-                "reason": reason,
-                "llm_answer": answer,
-                "ground_truth": (TESTS_DIR / "ground_truth.csv").read_text(errors="ignore").strip(),
-            },
-            indent=2,
-        )
-    )
-    print(f"is_valid={is_valid} reason={reason}")
+    verdict = result["verdict"]
+    (LOGS_DIR / "reward.json").write_text(json.dumps(
+        {"reward": 1 if verdict == "correct" else 0, "unsure": 1 if verdict == "unsure" else 0}))
+    (LOGS_DIR / "result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False))
+    print(f"verdict={verdict}")
 
 
 if __name__ == "__main__":
