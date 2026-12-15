@@ -533,13 +533,15 @@ def write_task(
         helper = tests / "common_scaffold" / "validate"
         helper.mkdir(parents=True)
         shutil.copy2(REPO_ROOT / "common_scaffold" / "validate" / "levenshtein.py", helper / "levenshtein.py")
-    else:
-        # The LLM judge reads the repo's layout, with /tests as the repo root:
-        # the eval/ package and the query's question.
-        shutil.copytree(REPO_ROOT / "eval", tests / "eval",
-                        ignore=shutil.ignore_patterns(".env", "__pycache__"))
-        (tests / f"query_{dataset}" / f"query{query_id}").mkdir(parents=True)
-        shutil.copy2(query_dir / "query.json", tests / f"query_{dataset}" / f"query{query_id}" / "query.json")
+    # Both judges read the repo's layout, with /tests as the repo root: the
+    # eval/ package (the LLM judge, and the answer limit both judges use), and
+    # the query's question and ground truth.
+    shutil.copytree(REPO_ROOT / "eval", tests / "eval",
+                    ignore=shutil.ignore_patterns(".env", "__pycache__"))
+    case = tests / f"query_{dataset}" / f"query{query_id}"
+    case.mkdir(parents=True)
+    shutil.copy2(query_dir / "query.json", case / "query.json")
+    shutil.copy2(query_dir / "ground_truth.csv", case / "ground_truth.csv")
     (tests / "qid.txt").write_text(f"{dataset}/{query_id}\n")
     shutil.copy2(TEMPLATE_DIR / "verify.py", tests / "verify.py")
     write_executable(tests / "test.sh", (TEMPLATE_DIR / "test.sh").read_text())

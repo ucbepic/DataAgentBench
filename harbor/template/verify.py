@@ -45,7 +45,7 @@ def judge_llm(dataset: str, query: str, answer: str) -> dict:
         for vote, d, error in zip(j["votes"], details, j["errors"]):
             trials.append({"vote": vote, "error": error} if error else {"vote": vote, detail: d})
         judges.append({"model": f"{j['judge']}/{j['model']}", "trials": trials})
-    result = {"verdict": scored["verdict"], "answer": answer, "judges": judges}
+    result = {"verdict": scored["verdict"], "judges": judges}
     if any(j == "generation" and m.startswith("claude-") for j, m, _ in parse_ensemble(os.environ["DAB_ENSEMBLE"])):
         result["claude_auth"] = claude_auth()  # subscription or api-key, from the verifier's environment
     return result
@@ -62,7 +62,7 @@ def judge_validator(answer: str) -> dict:
             if isinstance(result, tuple) else (bool(result), "")
     except Exception as e:
         is_valid, reason = False, f"validator raised {type(e).__name__}: {e}"
-    return {"verdict": "correct" if is_valid else "incorrect", "answer": answer, "reason": reason}
+    return {"verdict": "correct" if is_valid else "incorrect", "reason": reason}
 
 
 def main() -> None:
@@ -71,12 +71,18 @@ def main() -> None:
     # Drop trailing whitespace only, such as the newline `echo` adds.
     answer = ANSWER_PATH.read_text(encoding="utf-8", errors="replace").rstrip() if ANSWER_PATH.exists() else ""
 
+    from eval.eval import cut_answer
+
+    judged, limit = cut_answer(f"{dataset}/{query}", answer)
     if answer == "":  # no answer to judge
-        result = {"verdict": "incorrect", "answer": answer}
+        result = {"verdict": "incorrect"}
     elif os.environ.get("DAB_JUDGE", "llm") == "non-llm":
-        result = judge_validator(answer)
+        result = judge_validator(judged)
     else:
-        result = judge_llm(dataset, query, answer)
+        result = judge_llm(dataset, query, judged)
+    # The full answer, so that a re-evaluation (eval/eval.py) can cut it the same way.
+    result = {"verdict": result.pop("verdict"), "answer": answer,
+              **({"truncated_to": limit} if limit else {}), **result}
 
     verdict = result["verdict"]
     (LOGS_DIR / "reward.json").write_text(json.dumps(

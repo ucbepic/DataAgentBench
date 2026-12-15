@@ -216,6 +216,8 @@ When you run DAB locally with `harbor/run.py`, each answer is evaluated right af
 * the [**LLM judge ensemble**](#llm-judge-ensemble) (the default), which uses one or more LLMs to judge whether each answer is correct;
 * the [**non-LLM evaluation**](#non-llm-evaluation), which uses code instead of LLMs and gives approximate scores.
 
+Both methods evaluate only the first *L* + 200 characters of an answer, where *L* is the length of the query's ground truth. This stops an agent from padding its answer with many candidates so that one of them matches.
+
 The evaluation result of each answer is stored in its trial's `verifier/` folder. For a finished run, you can also [**re-evaluate the answers without rerunning your agent**](#re-evaluation-without-rerunning-the-agent).
 
 ### LLM Judge Ensemble

@@ -10,12 +10,6 @@ A judge is either a decision model (Jev or OpenAI's) or a generation
 model (any chat model: claude-* at Anthropic, gpt-* at OpenAI, anything
 else at OpenRouter).
 
-Inside a Harbor trial, harbor/template/verify.py calls evaluate() on the
-agent's answer. From the command line, this rejudges the answers a Harbor
-job saved, with no agent rerun: all trials of a job folder, or one trial.
-The scored answers go to scores_<time>.json in that folder, named like Harbor's
-job folders (e.g. scores_2026-12-14__21-40-00.json, the time judging started),
-with every argument of the run, defaults included, at the top under "args".
 
 Usage:
     python -m eval.eval harbor/jobs/<job> --ensemble decision/gpt-6-luna:2,generation/claude-sonnet-5-5:2
@@ -65,6 +59,7 @@ CLAUDE_SYSTEM_PROMPT = "You grade answers. Follow the user's instructions exactl
 QUESTION_ID = "correct"
 THRESHOLD = 0.7  # a decision trial says yes only when P(yes) > THRESHOLD (TypeSafe suggests 0.7)
 WORKERS = 10  # parallel calls per judge model; all models run at once
+ANSWER_WINDOW = 200  # characters of an answer judged beyond its ground truth's length (see cut_answer)
 
 _rate_limited = 0  # HTTP 429 replies seen, reported after a batch run
 _rate_lock = threading.Lock()
@@ -87,6 +82,19 @@ def load_case(qid):
     qdir = REPO / f"query_{dataset}" / f"query{n}"
     question = json.loads((qdir / "query.json").read_text())
     return question, CRITERIA[qid]
+
+
+def cut_answer(qid, answer):
+    """Return (the answer's first answer_limit(qid) characters, the limit if it cut, else None).
+
+    Both judges (this LLM ensemble and the non-LLM validate.py) see only the
+    cut answer. The limit stops an agent from padding its answer with many
+    candidates, or dumping numbers, so that one of them matches.
+    """
+    dataset, n = qid.split("/")
+    ground_truth = REPO / f"query_{dataset}" / f"query{n}" / "ground_truth.csv"
+    limit = len(ground_truth.read_text(encoding="utf-8-sig", errors="replace").strip()) + ANSWER_WINDOW
+    return (answer[:limit], limit) if len(answer) > limit else (answer, None)
 
 
 def build_request(qid, agent_answer, judge="decision", model=MODEL):
@@ -454,8 +462,12 @@ def main():
     if unknown:
         sys.exit(f"no criteria for: {', '.join(unknown)}")
 
+    # Judge each answer's first characters only, as Harbor's verifier does.
+    cuts = [cut_answer(f"{r['dataset']}/{r['query']}", r["answer"]) for r in records]
+    judged = [{**r, "answer": answer} for r, (answer, _) in zip(records, cuts)]
+
     if args.dry_run:
-        for r in records:
+        for r in judged:
             qid = f"{r['dataset']}/{r['query']}"
             for (judge, model, trials), (url, key_env) in zip(members, urls):
                 request = build_request(qid, r["answer"], judge, model)
@@ -470,9 +482,13 @@ def main():
     started = datetime.datetime.now()
     start = time.time()
     try:
-        scored = evaluate(records, args.ensemble, args.workers, args.temperature)
+        scored = evaluate(judged, args.ensemble, args.workers, args.temperature)
     except (ValueError, RuntimeError) as e:  # a bad setup, such as a missing key
         sys.exit(str(e))
+    for r, original, (_, limit) in zip(scored, records, cuts):
+        r["answer"] = original["answer"]  # the full answer, as in the trial's result.json
+        if limit:
+            r["truncated_to"] = limit
     output = args.path / f"scores_{started:%Y-%m-%d__%H-%M-%S}.json"
     run_args = {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items() if k != "dry_run"}
     if any(judge == "generation" and model.startswith("claude-") for judge, model, _ in members):
