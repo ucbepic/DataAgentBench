@@ -112,7 +112,8 @@ def resolve_commit(commit: str, ref: str) -> str:
 
 
 def digests_at(commit: str, ref: str = "origin/main") -> dict[str, dict[str, str]]:
-    """{prompt mode: {task name: digest}} for every task at commit, which must be on ref."""
+    """{prompt mode: {task name: digest}} for every task at commit, which must be on ref.
+    Raises ValueError if it is not, or if the commit's tasks cannot be generated."""
     sha = resolve_commit(commit, ref)
     with tempfile.TemporaryDirectory(prefix="dab-digests-") as tmp:
         repo = Path(tmp) / "repo"
@@ -141,8 +142,11 @@ def digests_at(commit: str, ref: str = "origin/main") -> dict[str, dict[str, str
         result = {}
         for mode, flags in INSTRUCTION_FLAGS.items():
             out = Path(tmp) / "tasks"
-            subprocess.run([sys.executable, str(repo / "harbor" / "adapter.py"), *flags,
-                            "--output-dir", str(out)], check=True, capture_output=True)
+            generated = subprocess.run([sys.executable, str(repo / "harbor" / "adapter.py"), *flags,
+                                        "--output-dir", str(out)], capture_output=True, text=True)
+            if generated.returncode != 0:  # e.g. a commit from before Harbor tasks
+                raise ValueError(f"cannot generate the tasks of commit {sha[:12]}: "
+                                 f"{(generated.stderr.strip().splitlines() or ['adapter.py failed'])[-1]}")
             result[mode] = {t.name: task_digest(t, file_hash) for t in sorted((out / mode).iterdir())}
         return result
 

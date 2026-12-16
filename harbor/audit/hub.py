@@ -1,38 +1,47 @@
 # Copied from harbor-framework/terminal-bench, leaderboard/src/leaderboard/core/hub.py
 # at commit 8d13a232511b6eb7ce4e2b68ec0decd53df72cc5, under the Apache License 2.0
-# (harbor/audit/LICENSE).
-"""hub: shared low-level access to the Harbor Hub + registry.
+# (harbor/audit/LICENSE). Changed for DataAgentBench (DAB); see git history.
+"""hub: shared low-level access to a submission's jobs and trials.
 
-Constants and I/O helpers used by both the submission generator (filter) and
-the static checker (static_analysis):
+A job is a link to a job on the Harbor Hub (or its bare UUID), or the path of
+a local job folder (harbor/jobs/<time>), which gives the same records from the
+job's files, so that a run can be checked before it is uploaded.
 
   * hub_json / hub_job_trials -- the `harbor hub` CLI (job show, job trials)
-  * dataset_task_digests      -- the canonical per-task sha256 digests for
-                                 the selected dataset, fetched from the registry
-                                 at runtime (a metadata query, no task content)
+  * job_config / job_trials   -- a job's config and its trials' rows, from the
+                                 Hub or a local job folder
+  * trial_detail              -- one trial's full record (config, task digest,
+                                 rewards, trajectory)
+  * dab_commit                -- the DAB commit a job or trial ran from
+                                 (harbor/run.py records it; harbor/digests.py
+                                 gives its tasks' digests)
 """
 
 from __future__ import annotations
 
-import asyncio
 import json
 import re
 import subprocess
 import sys
-
-from leaderboard.core.targets import LEADERBOARD_PACKAGE, fetch_dataset_task_digests, leaderboard_name
+from pathlib import Path
 
 _ANSI = re.compile(r"\x1b\[[0-9;]*m")
 
-# The dataset this leaderboard repo tracks. Filtering is anchored to it: a job
-# that did not run this dataset is rejected, so trials from other datasets are
-# never considered. The target leaderboard supplies the validation version.
-DATASET = "terminal-bench/terminal-bench"
+# DAB's tasks are generated locally, not taken from the Harbor registry, so a
+# trial names no dataset; filtering is anchored to DAB's task names instead
+# (e.g. agnews-query1), and the static check's task digests prove they are
+# DAB's tasks.
+TASK_NAME = re.compile(r"[a-z0-9_]+-query[0-9]+")
 
 # Base URL for human-facing hub links (trial pages, judge jobs, the
 # leaderboard). API access does not go through this -- harbor resolves its own
 # Supabase URL.
 HUB_URL = "https://hub.harborframework.com"
+
+
+def is_local(link: str) -> bool:
+    """True for the path of a local job folder, False for a Hub link or UUID."""
+    return Path(link).is_dir()
 
 
 def job_uuid(link: str) -> str:
@@ -87,26 +96,91 @@ def trial_model(trial: dict) -> str | None:
 
 def submission_trials(submission: dict) -> list[dict]:
     """Bulk trial metadata for a submission: every latest-attempt trial of its
-    source_jobs on the dataset matching the submission's source_filter (agent,
+    source_jobs on a DAB task matching the submission's source_filter (agent,
     agent version, model). Shared by static_analysis (checks + metrics) and
     clone_trials, so what is checked is exactly what gets cloned."""
-    leaderboard_name(submission)
     sf = submission["source_filter"]
     return [
         t
         for link in submission["source_jobs"]
-        for t in hub_job_trials(job_uuid(link))
-        if t.get("source") == DATASET
+        for t in job_trials(link)
+        if TASK_NAME.fullmatch(t.get("task_name") or "")
         and t.get("agent_name") == sf["agent"]
         and t.get("agent_version") == sf["agent_version"]
         and trial_model(t) == sf["model_name"]
     ]
 
 
-def dataset_task_digests(
-    ref: str, dataset: str = LEADERBOARD_PACKAGE
-) -> dict[str, str]:
-    """Canonical {task_name: sha256 ref} for the dataset version, from the
-    registry. A metadata-only query (no task content downloaded)."""
+def dab_commit(config: dict) -> str | None:
+    """The DAB commit a job or trial config ran from (DAB_COMMIT, which
+    harbor/run.py passes to the verifier), or None."""
+    return ((config.get("verifier") or {}).get("env") or {}).get("DAB_COMMIT")
 
-    return asyncio.run(fetch_dataset_task_digests(ref, dataset))
+
+# ---------------------------------------------------------------------------
+# A job from the Hub or from a local job folder
+# ---------------------------------------------------------------------------
+
+
+def job_config(link: str) -> dict:
+    """The job's config.json."""
+    if is_local(link):
+        return json.loads((Path(link) / "config.json").read_text())
+    return hub_json(["job", "show", job_uuid(link)]).get("config", {})
+
+
+def job_trials(link: str) -> list[dict]:
+    """The job's trial rows, in the Hub's bulk format (see local_trial_rows)."""
+    if is_local(link):
+        return local_trial_rows(Path(link))
+    return hub_job_trials(job_uuid(link))
+
+
+def local_trial_rows(job_dir: Path) -> list[dict]:
+    """The Hub's bulk trial rows, made from a local job folder's trial
+    result.json files. `_dir` keeps the trial's folder, for trial_detail."""
+    rows = []
+    for result_file in sorted(job_dir.glob("*/result.json")):
+        r = json.loads(result_file.read_text())
+        info = r.get("agent_info") or {}
+        model = info.get("model_info") or {}
+        usage = r.get("agent_result") or {}
+        rows.append({
+            "id": r.get("id"),
+            "job_id": (r.get("config") or {}).get("job_id"),
+            "task_name": r.get("task_name"),
+            "source": r.get("source"),
+            "reward": ((r.get("verifier_result") or {}).get("rewards") or {}).get("reward"),
+            "agent_name": info.get("name"),
+            "agent_version": info.get("version"),
+            "model_provider": model.get("provider"),
+            "model_name": model.get("name"),
+            "error_type": (r.get("exception_info") or {}).get("exception_type"),
+            "input_tokens": usage.get("n_input_tokens"),
+            "cache_tokens": usage.get("n_cache_tokens"),
+            "output_tokens": usage.get("n_output_tokens"),
+            "cost_usd": usage.get("cost_usd"),
+            "started_at": r.get("started_at"),
+            "finished_at": r.get("finished_at"),
+            "_dir": str(result_file.parent),
+        })
+    return rows
+
+
+def local_trial_detail(row: dict) -> dict:
+    """The Hub's trial-detail payload, made from a local trial folder: its own
+    config, the task digest Harbor recorded in the job's lock.json, its
+    rewards, and its ATIF trajectory, if any."""
+    trial_dir = Path(row["_dir"])
+    result = json.loads((trial_dir / "result.json").read_text())
+    lock = json.loads((trial_dir.parent / "lock.json").read_text())
+    task = next((t["task"] for t in lock.get("trials", [])
+                 if (t.get("task") or {}).get("name") == result.get("task_name")), {})
+    trajectory = trial_dir / "agent" / "trajectory.json"
+    return {
+        "task_name": result.get("task_name"),
+        "config": json.loads((trial_dir / "config.json").read_text()),
+        "lock": {"task": task},
+        "verifier_result": result.get("verifier_result"),
+        "trajectory_path": str(trajectory) if trajectory.is_file() else None,
+    }

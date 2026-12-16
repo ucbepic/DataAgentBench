@@ -1,17 +1,29 @@
 # Copied from harbor-framework/terminal-bench, leaderboard/src/leaderboard/ci/static_analysis.py
 # at commit 8d13a232511b6eb7ce4e2b68ec0decd53df72cc5, under the Apache License 2.0
-# (harbor/audit/LICENSE).
-"""static_analysis: run the atomic static checks on a submission and render
-the PR comment (the format iterated on in the CI-comment issue).
+# (harbor/audit/LICENSE). Changed for DataAgentBench (DAB); see git history.
+"""static: run the static checks on a DAB submission and render the report
+(a PR comment, in Markdown).
 
-Checks the job config (timeouts/overrides), trial count, and each trial's own
-config + task digest (in-process), computes metrics + error breakdown, and
-renders one comment row per check. Hub/registry access lives in core.hub;
-metric computation in core.metrics.
+Checks the job configs (timeouts, overrides, extra inputs), the trial count,
+and each trial's own config, task digest and trajectory; computes pass@1 and
+the error breakdown; and renders one row per check. 
 
-Usage:
-    uv run python -m leaderboard.ci.static_analysis submissions/<file>.json
-    uv run python -m leaderboard.ci.static_analysis submissions/<file>.json --no-per-trial
+A trial's task digest
+must equal its task's digest at the DAB commit its job ran from (DAB_COMMIT,
+recorded by harbor/run.py), as harbor/digests.py computes it; that commit must
+be on DAB's main branch and not older than the task's entry in
+min_commits.json. Job and trial access lives in hub.py; metrics in metrics.py.
+
+A submission JSON names its jobs (Hub links, or local job folders) and which
+agent and model to count; --jobs checks local job folders without one, so a
+run can be checked before it is uploaded (only an uploaded run counts for the
+leaderboard: local files can be edited).
+
+Usage (from the repo root; Hub links need the `harbor` package, so run with
+Harbor's Python, e.g. `uv run --with harbor python ...`):
+    python harbor/audit/static.py submission.json
+    python harbor/audit/static.py --jobs harbor/jobs/<time> [more job folders]
+    python harbor/audit/static.py submission.json --ref my-branch   # testing
 Exit code: 0 if all checks pass, 1 otherwise.
 """
 
@@ -26,15 +38,23 @@ from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from leaderboard.core.hub import (
-    DATASET,
-    dataset_task_digests,
-    hub_json,
-    job_uuid,
+AUDIT_DIR = Path(__file__).resolve().parent
+REPO_ROOT = AUDIT_DIR.parent.parent
+sys.path.insert(0, str(AUDIT_DIR.parent))  # harbor/: digests.py
+sys.path.append(str(REPO_ROOT))  # eval/: the default judge ensemble
+
+import digests  # noqa: E402
+from eval.eval import ENSEMBLE, parse_ensemble  # noqa: E402
+from hub import (  # noqa: E402
+    dab_commit,
+    is_local,
+    job_config,
+    local_trial_detail,
+    local_trial_rows,
     submission_trials,
+    trial_model,
 )
-from leaderboard.core.targets import DEFAULT_LEADERBOARD, resolve_target
-from leaderboard.core.metrics import (
+from metrics import (  # noqa: E402
     RESOURCE_HEADERS,
     compute_metrics,
     compute_resource_metrics,
@@ -45,19 +65,21 @@ from leaderboard.core.metrics import (
     write_submission_results,
 )
 
+# Tasks whose trials must come from this commit of main or a newer one, e.g.
+# after a fix that changes results: {"cve-query3": "<commit>"}.
+MIN_COMMITS = json.loads((AUDIT_DIR / "min_commits.json").read_text())
+
 # In-flight cap for the in-process per-trial detail fetches (network-bound RPCs).
 TRIAL_CONCURRENCY = 24
 MIN_TRIALS_PER_TASK = 5
 
-# Everything the leaderboard's metadata_schema requires.
+# Everything the leaderboard shows for a submission.
 REQUIRED_METADATA = (
     "agent_display",
     "agent_org",
     "model_display",
     "model_org",
     "date",
-    "display_date",
-    "reasoning_effort",
 )
 
 # Keys that must be null, per config section. Used for both the job configs and
@@ -88,8 +110,10 @@ class Check:
 @dataclass
 class Result:
     checks: list[Check] = field(default_factory=list)
-    accuracy: float = 0.0
-    stderr: float = 0.0
+    pass_at_1: float = 0.0
+    per_dataset: dict = field(default_factory=dict)
+    prompt_mode: str = ""
+    n_default_judge: int = 0  # trials judged by the default ensemble (the rest are re-judged)
     resources: dict = field(default_factory=dict)
     n_trials: int = 0
     n_disqualified: int = 0
@@ -130,7 +154,36 @@ def trial_config_failures(config: dict) -> list[str]:
     fails += _section_overrides(config.get("agent") or {}, _AGENT_OVERRIDES, "agent.")
     fails += _section_overrides(config.get("verifier") or {}, _VERIFIER_OVERRIDES, "verifier.")
     fails += _section_overrides(config.get("environment") or {}, _ENV_OVERRIDES, "environment.")
+    fails += extra_inputs(config)
     return fails
+
+
+def extra_inputs(config: dict) -> list[str]:
+    """Failure strings for files a job adds to the task (DAB): extra mounts,
+    docker-compose files or instructions could give the agent the answers."""
+    env = config.get("environment") or {}
+    fails = [f"environment.{k}" for k in ("mounts", "extra_docker_compose") if env.get(k)]
+    if config.get("extra_instruction_paths"):
+        fails.append("extra_instruction_paths")
+    return fails
+
+
+def is_ancestor(older: str, newer: str) -> bool:
+    """True if commit `older` is `newer` or one of its ancestors."""
+    return digests.git("merge-base", "--is-ancestor", older, newer).returncode == 0
+
+
+def uses_default_judge(config: dict) -> bool:
+    """True if the trial's verifier ran the default LLM judge ensemble (the
+    same judge models and trials, in any order); its verdicts are then used
+    as they are, and other trials are re-judged with it."""
+    env = (config.get("verifier") or {}).get("env") or {}
+    if env.get("DAB_JUDGE", "llm") != "llm":
+        return False
+    try:
+        return sorted(parse_ensemble(env.get("DAB_ENSEMBLE") or ENSEMBLE)) == sorted(parse_ensemble(ENSEMBLE))
+    except ValueError:
+        return False
 
 
 def _summarize(bad: list[str], total: int) -> str:
@@ -148,17 +201,22 @@ def _detail_reward(payload: dict):
 
 
 def _trial_msgs(
-    payload: dict, expected_digests: dict[str, str]
-) -> tuple[str, str, str]:
-    """(config, task-digest, trajectory) failure msgs for one trial; '' = clean.
+    payload: dict, digests_at: dict[str, dict | str]
+) -> tuple[str, str, str, str, bool]:
+    """(config, task-digest, trajectory) failure msgs for one trial ('' =
+    clean), the prompt mode its digest matched, and whether it used the
+    default judge ensemble.
 
-    Trajectory is required only for rewarded trials -- /judge can only score
-    those, and a pass with no ATIF trajectory can't be audited for reward
-    hacking. Failed/errored trials often legitimately have none.
+    digests_at maps each DAB commit of the submission to its tasks' digests
+    ({prompt mode: {task: digest}}, from harbor/digests.py), or to the reason
+    it has none (not on main). Trajectory is required only for rewarded
+    trials -- /judge can only score those, and a pass with no ATIF trajectory
+    can't be audited for reward hacking. Failed/errored trials often
+    legitimately have none.
     """
     config = payload.get("config")
     if not isinstance(config, dict):
-        return "missing config", "missing config", "missing config"
+        return "missing config", "missing config", "missing config", "", False
     cfg_fails = trial_config_failures(config)
     cfg_msg = cfg_fails[0] if cfg_fails else ""
 
@@ -166,118 +224,102 @@ def _trial_msgs(
     lock_task = ((payload.get("lock") or {}).get("task")) or {}
     name = payload.get("task_name") or task.get("name")
     ref = task.get("ref") or lock_task.get("digest")
-    expected = expected_digests.get(name)
-    if expected is None:
-        dig_msg = f"{name} not in dataset"
-    elif ref != expected:
-        dig_msg = f"{name} ref mismatch"
+    commit = dab_commit(config)
+    expected = digests_at.get(commit) if commit else "no DAB_COMMIT recorded"
+    mode = ""
+    if isinstance(expected, str):
+        dig_msg = expected
+    elif not any(name in tasks for tasks in expected.values()):
+        dig_msg = f"{name} not in DAB"
     else:
-        dig_msg = ""
+        mode = next((m for m, tasks in expected.items() if tasks.get(name) == ref), "")
+        if not mode:
+            dig_msg = f"{name} digest mismatch (a changed task)"
+        elif name in MIN_COMMITS and not is_ancestor(MIN_COMMITS[name], commit):
+            dig_msg = f"{name} older than its minimum commit (min_commits.json)"
+        else:
+            dig_msg = ""
 
     traj_msg = ""
     if is_success(_detail_reward(payload)) and not payload.get("trajectory_path"):
         traj_msg = "missing trajectory_path"
-    return cfg_msg, dig_msg, traj_msg
+    return cfg_msg, dig_msg, traj_msg, mode, uses_default_judge(config)
 
 
 async def _check_trials(
-    trial_ids: list[str], expected_digests: dict[str, str],
-    source_filter: dict, regrade_trial_ids: set[str],
-) -> list[tuple[str, str, str]]:
-    """Fetch each trial detail in-process (one heavy import, then concurrent
-    RPCs) and return (config, task-digest, trajectory) failures per trial."""
-    from harbor.hub.client import HubClient
-
-    client = HubClient()
+    trials: list[dict], digests_at: dict[str, dict | str],
+) -> list[tuple[str, str, str, str, bool]]:
+    """Fetch each trial detail (from the Hub, concurrently, or from its local
+    folder) and return _trial_msgs per trial."""
     sem = asyncio.Semaphore(TRIAL_CONCURRENCY)
-    source_ids, sources = {}, {}
-    if regrade_trial_ids:
-        from harbor.auth.client import create_authenticated_client
+    client = None
+    if any("_dir" not in t for t in trials):
+        from harbor.hub.client import HubClient
 
-        try:
-            db = await create_authenticated_client()
-            async def rows(ids: list[str], fields: str) -> list[dict]:
-                result = []
-                for offset in range(0, len(ids), 500):
-                    page = await db.table("trial").select(fields).in_("id", ids[offset:offset + 500]).execute()
-                    result.extend(page.data)
-                return result
+        client = HubClient()
 
-            provenance = await rows(sorted(regrade_trial_ids), "id,source_trial:config->source_trial")
-            source_ids = {
-                r["id"]: p["trial_id"] for r in provenance
-                if (p := r.get("source_trial") or {}).get("type") == "hub" and p.get("action") == "regrade"
-            }
-            sources = {r["id"]: r for r in await rows(sorted(set(source_ids.values())),
-                       "id,task_name,config,agent_info:agent(name,version)")}
-        except Exception as exc:
-            return [(f"source metadata fetch failed: {type(exc).__name__}", "", "") for _ in trial_ids]
-
-    async def one(tid: str) -> tuple[str, str, str]:
+    async def one(trial: dict) -> tuple[str, str, str, str, bool]:
         async with sem:
             try:
-                payload = (await client.get_trial_detail(tid)).raw
-                source_error = ""
-                if tid in regrade_trial_ids:
-                    if tid not in source_ids or source_ids[tid] not in sources:
-                        return "missing Hub regrade source", "", ""
-                    source = sources[source_ids[tid]]
-                    config = source.get("config") or {}
-                    agent = config.get("agent") or {}
-                    version = (source.get("agent_info") or {}).get("version")
-                    if config.get("source_trial") or agent.get("name") == "nop":
-                        source_error = "source must be an inference trial"
-                    elif not matching_agent({"agents": [agent]}, source_filter) or version != source_filter["agent_version"]:
-                        source_error = "source agent/model/version/effort does not match source_filter"
-                    elif source.get("task_name") != payload.get("task_name") or (config.get("task") or {}).get("source") != DATASET:
-                        source_error = "source task does not match regrade"
-                    else:
-                        source_error = ", ".join(trial_config_failures(config))
+                if "_dir" in trial:
+                    payload = local_trial_detail(trial)
+                else:
+                    payload = (await client.get_trial_detail(trial["id"])).raw
             except Exception as exc:  # noqa: BLE001 -- surface, don't crash the run
                 msg = f"fetch failed: {type(exc).__name__}"
                 # Leave trajectory "" -- cfg/digest already fail the trial;
                 # don't inflate the trajectory check with fetch noise.
-                return msg, msg, ""
-        cfg, digest, trajectory = _trial_msgs(payload, expected_digests)
-        return cfg or (f"source: {source_error}" if source_error else ""), digest, trajectory
+                return msg, msg, "", "", False
+        return _trial_msgs(payload, digests_at)
 
-    return await asyncio.gather(*(one(t) for t in trial_ids))
+    return await asyncio.gather(*(one(t) for t in trials))
+
+
+def commit_digests(commits: set[str], ref: str) -> dict[str, dict | str]:
+    """{commit: its tasks' digests, or why it has none}, each computed once."""
+    out: dict[str, dict | str] = {}
+    for commit in sorted(commits):
+        try:
+            out[commit] = digests.digests_at(commit, ref)
+        except ValueError as exc:
+            out[commit] = str(exc)
+    return out
 
 
 def _agent_override_msg(agent: dict) -> str:
     return ", ".join(_section_overrides(agent, _AGENT_OVERRIDES))
 
 
-def run(submission: dict, *, per_trial: bool = True) -> Result:
+def run(submission: dict, *, per_trial: bool = True, ref: str = "origin/main") -> Result:
     res = Result()
-    try:
-        target = asyncio.run(resolve_target(submission))
-    except ValueError as exc:
-        res.checks.append(Check("Valid leaderboard", False, str(exc)))
-        return res
-    res.checks.append(Check("Valid leaderboard", True))
-    expected_digests = dataset_task_digests(ref=target.dataset_ref)
     sf = submission["source_filter"]
-    md = submission.get("metadata", {})
-    configs = {
-        job_uuid(link): hub_json(["job", "show", job_uuid(link)]).get("config", {})
-        for link in submission["source_jobs"]
-    }
-    agents = {uid: matching_agent(c, sf) for uid, c in configs.items()}
+    md = submission.get("metadata")
+    configs = {link: job_config(link) for link in submission["source_jobs"]}
+    agents = {link: matching_agent(c, sf) for link, c in configs.items()}
 
-    regrade_jobs = {
-        uid for uid, config in configs.items()
-        if [a.get("name") for a in config.get("agents", [])] == ["nop"]
-    }
-    ok = all(agent or uid in regrade_jobs for uid, agent in agents.items())
+    ok = all(agents.values())
     res.checks.append(
         Check("Valid source_filter", ok, "" if ok else "no matching agent in job config")
     )
 
-    missing_md = [f for f in REQUIRED_METADATA if not md.get(f)]
-    res.checks.append(
-        Check("Valid metadata", not missing_md, "missing " + ", ".join(missing_md))
+    if md is not None:  # --jobs (a check before submitting) has no metadata
+        missing_md = [f for f in REQUIRED_METADATA if not md.get(f)]
+        res.checks.append(
+            Check("Valid metadata", not missing_md, "missing " + ", ".join(missing_md))
+        )
+
+    # Each job's DAB commit, and its tasks' digests: the commit must be on main.
+    commits = {link: dab_commit(c) for link, c in configs.items()}
+    digests_at = commit_digests({c for c in commits.values() if c}, ref)
+    bad_commit = next(
+        (f"no DAB_COMMIT recorded (run DAB with harbor/run.py)" if not c else digests_at[c]
+         for c in commits.values() if not c or isinstance(digests_at[c], str)),
+        "",
     )
+    res.checks.append(Check(f"DAB commits on {ref}", not bad_commit, bad_commit))
+    expected_tasks = {
+        task for d in digests_at.values() if isinstance(d, dict) for tasks in d.values() for task in tasks
+    }
 
     tm_bad = next(
         (
@@ -313,10 +355,13 @@ def run(submission: dict, *, per_trial: bool = True) -> Result:
     )
     res.checks.append(Check("No resource overrides", not r_bad, r_bad))
 
+    x_bad = next((", ".join(extra_inputs(c)) for c in configs.values() if extra_inputs(c)), "")
+    res.checks.append(Check("No extra mounts, compose files or instructions", not x_bad, x_bad))
+
     # Fetch the bulk trials once; metrics/errors/counts derive from it (one
     # paginated call). disqualified_trials are joined in as reward 0.
-    # Dataset identity is enforced trial-side (source == DATASET) and via
-    # per-trial task digests against the target dataset — not via job config.ref.
+    # DAB identity is enforced trial-side (DAB task names) and via per-trial
+    # task digests against each job's DAB commit.
     trials = submission_trials(submission)
     by_task, res.n_disqualified = submission_by_task(trials, submission)
     for t in trials:
@@ -324,38 +369,35 @@ def run(submission: dict, *, per_trial: bool = True) -> Result:
             res.errors[t["error_type"]] += 1
 
     count_msg = ""
-    if set(by_task) != set(expected_digests):
+    if set(by_task) != expected_tasks:
         count_msg = (
-            f"{len(by_task)} tasks; missing {len(set(expected_digests) - set(by_task))}, "
-            f"unexpected {len(set(by_task) - set(expected_digests))}"
+            f"{len(by_task)} tasks; missing {len(expected_tasks - set(by_task))}, "
+            f"unexpected {len(set(by_task) - expected_tasks)}"
         )
     elif any(len(rs) < MIN_TRIALS_PER_TASK for rs in by_task.values()):
         short = sum(len(rs) < MIN_TRIALS_PER_TASK for rs in by_task.values())
         count_msg = f"{short} task(s) below {MIN_TRIALS_PER_TASK} trials"
     res.checks.append(
-        Check(f"Valid trial count ({len(expected_digests)} tasks × ≥{MIN_TRIALS_PER_TASK})", not count_msg, count_msg)
+        Check(f"Valid trial count ({len(expected_tasks)} tasks × ≥{MIN_TRIALS_PER_TASK})", not count_msg, count_msg)
     )
     res.n_trials = sum(len(rs) for rs in by_task.values())
-    res.accuracy, res.stderr = compute_metrics(by_task)
+    res.pass_at_1, res.per_dataset = compute_metrics(by_task)
     res.resources = compute_resource_metrics(trials)
 
-    # nop job configs carry no inference settings; always validate their sources.
-    if per_trial or regrade_jobs:
-        # Fetch each trial's own config + task digest in-process -- the
-        # anti-tampering the bulk data can't give: a per-trial config diverging
-        # from the clean job config (e.g. a doctored timeout_multiplier), or a
-        # trial that ran a non-canonical task version.
-        trial_ids = [t["id"] for t in trials]
-        regrade_ids = {t["id"] for t in trials if t.get("job_id") in regrade_jobs}
-        results = asyncio.run(_check_trials(trial_ids, expected_digests, sf, regrade_ids))
-        cfg_bad = [m for m, _, _ in results if m]
-        dig_bad = [m for _, m, _ in results if m]
-        traj_bad = [m for _, _, m in results if m]
+    if per_trial:
+        # Fetch each trial's own config + task digest -- the anti-tampering
+        # the bulk data can't give: a per-trial config diverging from the
+        # clean job config (e.g. a doctored timeout_multiplier), or a trial
+        # that ran a changed task.
+        results = asyncio.run(_check_trials(trials, digests_at))
+        cfg_bad = [m for m, _, _, _, _ in results if m]
+        dig_bad = [m for _, m, _, _, _ in results if m]
+        traj_bad = [m for _, _, m, _, _ in results if m]
         res.checks.append(
-            Check("Valid per-trial records", not cfg_bad, _summarize(cfg_bad, len(trial_ids)))
+            Check("Valid per-trial records", not cfg_bad, _summarize(cfg_bad, len(trials)))
         )
         res.checks.append(
-            Check("Valid task digests", not dig_bad, _summarize(dig_bad, len(trial_ids)))
+            Check("Valid task digests", not dig_bad, _summarize(dig_bad, len(trials)))
         )
         # Denominator = rewarded trials only (the ones that must be judgeable).
         n_rewarded = sum(1 for t in trials if is_success(t.get("reward")))
@@ -366,12 +408,21 @@ def run(submission: dict, *, per_trial: bool = True) -> Result:
                 _summarize(traj_bad, n_rewarded),
             )
         )
+        modes = Counter(mode for _, _, _, mode, _ in results if mode)
+        res.prompt_mode = " + ".join(f"{m} ({n})" for m, n in modes.most_common()) if len(modes) > 1 \
+            else next(iter(modes), "")
+        res.checks.append(
+            Check("Same prompt mode in all trials", len(modes) <= 1, res.prompt_mode if len(modes) > 1 else "")
+        )
+        res.n_default_judge = sum(1 for *_, default in results if default)
 
     return res
 
 
 def _footer_ran(ctx: dict) -> str:
     repo, run_id, sha = ctx["repo"], ctx["run_id"], ctx["sha"]
+    if run_id == "0":  # not in a GitHub workflow
+        return "Ran locally."
     run = f'<a href="https://github.com/{repo}/actions/runs/{run_id}">Ran</a>'
     commit = f'<a href="https://github.com/{repo}/commit/{sha}"><code>{sha[:7]}</code></a>'
     return f"{run} on {commit}."
@@ -379,16 +430,15 @@ def _footer_ran(ctx: dict) -> str:
 
 def render(result: Result, submission: dict, ctx: dict) -> str:
     sf = submission["source_filter"]
-    md = submission.get("metadata", {})
+    md = submission.get("metadata") or {}
     failing = [c for c in result.checks if not c.passed]
     passing = [c for c in result.checks if c.passed]
     out: list[str] = []
-    out.append(f"**Leaderboard:** `{submission.get('leaderboard', DEFAULT_LEADERBOARD)}`\n")
 
     if result.passed:
-        out.append("✅ **Static Analysis** [PASS]\n")
+        out.append("✅ **Static Audit** [PASS]\n")
     else:
-        out.append(f"❌ **Static Analysis** [{len(failing)} checks failed]\n")
+        out.append(f"❌ **Static Audit** [{len(failing)} checks failed]\n")
         out.append("| Check | Result |\n| --- | --- |")
         out += [f"| {c.name} | {c.message} |" for c in failing]
         out.append("")
@@ -408,36 +458,66 @@ def render(result: Result, submission: dict, ctx: dict) -> str:
 
         effort = sf.get("reasoning_effort")
         resources = " | ".join(format_resource_cells(result.resources))
+        model = link_label(md.get("model_display") or sf.get("model_name"))
+        agent = link_label(md.get("agent_display") or sf.get("agent"))
         out.append("**Submission Summary**")
-        ci95 = result.stderr * 1.96
         out.append(
-            "| Model [org] | Effort | Agent [org] | Date | Accuracy | ± 95% CI | "
+            "| Model [org] | Effort | Agent [org] | Date | Prompt mode | pass@1 | "
             + " | ".join(RESOURCE_HEADERS)
             + " |\n|" + " --- |" * (6 + len(RESOURCE_HEADERS))
         )
         out.append(
-            f"| {link_label(md.get('model_display'))} [{link_label(md.get('model_org'))}] | {effort} "
-            f"| {link_label(md.get('agent_display'))} [{link_label(md.get('agent_org'))}] | "
-            f"{md.get('date')} | {result.accuracy:.2f}% | {ci95:.2f}% "
+            f"| {model} [{link_label(md.get('model_org'))}] | {effort} "
+            f"| {agent} [{link_label(md.get('agent_org'))}] | "
+            f"{md.get('date')} | {result.prompt_mode} | {100 * result.pass_at_1:.1f}% "
             f"| {resources} |\n"
         )
+        out.append(f"<details><summary>pass@1 per dataset</summary>\n")
+        out.append("| Dataset | pass@1 |\n| --- | ---: |")
+        out += [f"| {d} | {100 * v:.1f}% |" for d, v in result.per_dataset.items()]
+        out.append("\n</details>\n")
+        rejudge = result.n_trials - result.n_default_judge
         out.append(
-            f"<sub>{ran} Errored trials count `reward 0` in the metric computation.</sub>"
+            f"<sub>{ran} pass@1 averages the datasets; errored trials count `reward 0`. "
+            f"{result.n_default_judge} trial(s) were judged by the default judge ensemble"
+            + (f"; the other {rejudge} will be re-judged with it." if rejudge else ".")
+            + "</sub>"
         )
     else:
-        workflow = (
-            f'<a href="https://github.com/{ctx["repo"]}/blob/main/'
-            '.github/workflows/leaderboard-check.yml">workflow</a>'
-        )
         out.append("**This is not a valid submission.**\n")
-        out.append(f"<sub>{ran} See {workflow}.</sub>")
+        out.append(f"<sub>{ran}</sub>")
 
     return "\n".join(out)
 
 
+def local_submission(job_dirs: list[str]) -> dict:
+    """A submission for --jobs: the local job folders, counting their one
+    agent and model, with no metadata (a check before submitting)."""
+    keys = {
+        (t.get("agent_name"), t.get("agent_version"), trial_model(t))
+        for job in job_dirs for t in local_trial_rows(Path(job))
+    }
+    if len(keys) != 1:
+        sys.exit(f"--jobs needs trials of one agent and model; found {len(keys)}: {sorted(map(str, keys))}")
+    agent, version, model = keys.pop()
+    configs = [job_config(job) for job in job_dirs]
+    effort = next((((a.get("kwargs") or {}).get("reasoning_effort")) for c in configs
+                   for a in c.get("agents", []) if a.get("name") == agent), None)
+    return {
+        "source_jobs": job_dirs,
+        "source_filter": {"agent": agent, "agent_version": version, "model_name": model,
+                          "reasoning_effort": effort},
+    }
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("path", type=Path, help="Submission JSON.")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    which = ap.add_mutually_exclusive_group(required=True)
+    which.add_argument("path", type=Path, nargs="?", help="Submission JSON.")
+    which.add_argument("--jobs", nargs="+", metavar="JOB_DIR",
+                       help="check local job folders, with no submission JSON (a check before submitting)")
+    ap.add_argument("--ref", default="origin/main",
+                    help="the branch DAB commits must be on (default: origin/main)")
     ap.add_argument("--no-per-trial", action="store_true", help="Skip the slow per-trial check.")
     ap.add_argument(
         "--write-metrics",
@@ -449,16 +529,24 @@ def main() -> None:
     )
     args = ap.parse_args()
 
-    submission = json.loads(args.path.read_text())
+    if args.jobs:
+        missing = [j for j in args.jobs if not is_local(j)]
+        if missing:
+            ap.error(f"not a job folder: {', '.join(missing)}")
+        submission = local_submission(args.jobs)
+    else:
+        submission = json.loads(args.path.read_text())
     if args.write_metrics:
+        if args.path is None:
+            ap.error("--write-metrics needs a submission JSON")
         write_submission_results(submission)
         args.path.write_text(json.dumps(submission, indent=2) + "\n")
         print(json.dumps(submission["metrics"]))
         return
 
-    result = run(submission, per_trial=not args.no_per_trial)
+    result = run(submission, per_trial=not args.no_per_trial, ref=args.ref)
     ctx = {
-        "repo": os.environ.get("GITHUB_REPOSITORY", "harbor-framework/lb-template"),
+        "repo": os.environ.get("GITHUB_REPOSITORY", "ucbepic/DataAgentBench"),
         "run_id": os.environ.get("GITHUB_RUN_ID", "0"),
         # COMMIT_SHA lets CI pass the PR head sha (GITHUB_SHA is the base on
         # pull_request_target).
