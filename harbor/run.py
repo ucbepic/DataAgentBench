@@ -94,6 +94,16 @@ def human_size(n: float) -> str:
     return f"{n:.1f} TB"
 
 
+def dab_commit() -> str:
+    """The repo's current commit, or "unknown" outside a git clone."""
+    try:
+        found = subprocess.run(["git", "-C", str(adapter.REPO_ROOT), "rev-parse", "HEAD"],
+                               capture_output=True, text=True)
+    except OSError:
+        return "unknown"
+    return found.stdout.strip() if found.returncode == 0 else "unknown"
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     # Everything after a bare -- goes to `harbor run` unchanged.
@@ -160,6 +170,9 @@ def main(argv: list[str] | None = None) -> int:
         # never appear in Harbor's records).
         for key, value in verifier_env.items():
             command += ["--ve", f"{key}={value}"]
+        # The DAB commit the tasks come from, so that the leaderboard can
+        # check each task's digest against that commit (see harbor/digests.py).
+        command += ["--ve", f"DAB_COMMIT={dab_commit()}"]
         for names, value in DEFAULTS.items():
             if option_value(harbor_extra, names) is None:
                 command += [names[0], value]
