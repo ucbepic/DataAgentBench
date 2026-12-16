@@ -2,14 +2,13 @@
 
 Harbor copies this folder to /tests after the agent finishes and runs test.sh.
 It reads the agent's answer from /app/answer.txt and judges it with one of
-two judges, chosen by harbor/run.py --judge (DAB_JUDGE in the task's
-verifier settings):
+two judges, both copied next to this file, chosen by harbor/run.py --judge
+(DAB_JUDGE in the verifier's environment, which run.py passes to `harbor run`):
 
-    llm (default)  the LLM judge ensemble, eval/eval.py, copied next to this
-                   file with the query's question; DAB_ENSEMBLE chooses
-                   the models
-    non-llm        the query's original validate.py, copied next to this
-                   file with its ground truth
+    llm (default)  the LLM judge ensemble, eval/eval.py, with the query's
+                   question; DAB_ENSEMBLE chooses the models (default: the
+                   default ensemble)
+    non-llm        the query's original validate.py, with its ground truth
 
 and writes:
 
@@ -33,10 +32,10 @@ LOGS_DIR = Path("/logs/verifier")
 
 
 def judge_llm(dataset: str, query: str, answer: str) -> dict:
-    from eval.eval import claude_auth, evaluate, parse_ensemble
+    from eval.eval import ENSEMBLE, claude_auth, evaluate, parse_ensemble
 
-    scored = evaluate([{"dataset": dataset, "query": query, "answer": answer}],
-                      os.environ["DAB_ENSEMBLE"])[0]
+    ensemble = os.environ.get("DAB_ENSEMBLE") or ENSEMBLE
+    scored = evaluate([{"dataset": dataset, "query": query, "answer": answer}], ensemble)[0]
     judges = []
     for j in scored["judges"]:
         detail = "probability" if j["judge"] == "decision" else "reply"
@@ -46,7 +45,7 @@ def judge_llm(dataset: str, query: str, answer: str) -> dict:
             trials.append({"vote": vote, "error": error} if error else {"vote": vote, detail: d})
         judges.append({"model": f"{j['judge']}/{j['model']}", "trials": trials})
     result = {"verdict": scored["verdict"], "judges": judges}
-    if any(j == "generation" and m.startswith("claude-") for j, m, _ in parse_ensemble(os.environ["DAB_ENSEMBLE"])):
+    if any(j == "generation" and m.startswith("claude-") for j, m, _ in parse_ensemble(ensemble)):
         result["claude_auth"] = claude_auth()  # subscription or api-key, from the verifier's environment
     return result
 

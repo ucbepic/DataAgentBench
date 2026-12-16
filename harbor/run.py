@@ -131,7 +131,7 @@ def main(argv: list[str] | None = None) -> int:
 
     # The judge's keys come from this shell; check them before building anything.
     try:
-        verifier_env, _ = adapter.judge_settings(args.judge, args.ensemble)
+        verifier_env = adapter.judge_settings(args.judge, args.ensemble)
     except ValueError as e:
         parser.error(str(e))
     missing = [v[2:-1] for v in verifier_env.values() if v.startswith("${") and v[2:-1] not in os.environ]
@@ -149,13 +149,17 @@ def main(argv: list[str] | None = None) -> int:
     try:
         try:
             mode = adapter.instruction_mode(args.description, args.hints)
-            tasks = adapter.generate_tasks(selection, mode, run_dir, args.agent_timeout,
-                                           ensemble=args.ensemble, judge_kind=args.judge)
+            tasks = adapter.generate_tasks(selection, mode, run_dir, args.agent_timeout)
         except ValueError as e:
             parser.error(str(e))
         print(f"generated {len(tasks)} task(s) ({mode}) in {run_dir}")
 
         command = ["harbor", "run", "-p", str(run_dir)]
+        # The judge is chosen here, not in the tasks: its settings, and its
+        # keys as "${KEY}" (filled in by Harbor from this shell, so the keys
+        # never appear in Harbor's records).
+        for key, value in verifier_env.items():
+            command += ["--ve", f"{key}={value}"]
         for names, value in DEFAULTS.items():
             if option_value(harbor_extra, names) is None:
                 command += [names[0], value]
@@ -168,7 +172,8 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         jobs_dir = Path(option_value(harbor_extra, ("-o", "--jobs-dir")) or DEFAULT_JOBS_DIR)
         before = set(jobs_dir.iterdir()) if jobs_dir.exists() else set()
-        code = subprocess.run(command).returncode
+        # docker-compose.yaml mounts the SQLite and DuckDB files from $DAB_DATA.
+        code = subprocess.run(command, env={**os.environ, "DAB_DATA": str(adapter.REPO_ROOT)}).returncode
         new_jobs = sorted(set(jobs_dir.iterdir()) - before) if jobs_dir.exists() else []
         for job in new_jobs:
             print(f"\n=== report: {job}\n")
