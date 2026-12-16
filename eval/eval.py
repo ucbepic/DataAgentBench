@@ -85,7 +85,7 @@ def load_case(qid):
 
 
 def cut_answer(qid, answer):
-    """Return (the answer's first answer_limit(qid) characters, the limit if it cut, else None).
+    """Return (the answer's first characters, the limit if it cut, else None).
 
     Both judges (this LLM ensemble and the non-LLM validate.py) see only the
     cut answer. The limit stops an agent from padding its answer with many
