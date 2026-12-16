@@ -3,13 +3,12 @@
 # (harbor/audit/LICENSE). Changed for DataAgentBench (DAB); see git history.
 """submission_prs: open one PR per submission JSON.
 
-For each submission path, runs the static audit (the same checks as the PR's
-workflow), then creates a branch off main containing only that one
+For each submission path, creates a branch off main containing only that one
 submission file, pushes it to `origin` (the submitter's fork, or DAB itself)
 and opens a PR into DAB (via `gh`). Because every branch is based on main and
 commits a single file, each PR's diff is exactly that one submission.json --
 so the PRs are independent and merge in any order. Opening the PR starts the
-leaderboard workflow.
+leaderboard workflow, whose static audit checks it.
 
 The PR body is a plain table of the submission's fields. No other files are
 included.
@@ -71,17 +70,6 @@ def require_complete_metadata(subs: list[tuple]) -> None:
         )
 
 
-def require_static_audit(subs: list[tuple], ref: str) -> None:
-    """Exit, with the report, if a submission fails the static audit."""
-    for path, content in subs:
-        print(f"  static audit of {path.name} (a few minutes)...", file=sys.stderr)
-        sub = json.loads(content)
-        result = static.run(sub, ref=ref)
-        if not result.passed:
-            print(static.render(result, sub, static.context()))
-            sys.exit(f"{path.name} failed the static audit; fix it before submitting")
-
-
 def pr_title(sub: dict) -> str:
     md = sub.get("metadata", {})
     sf = sub.get("source_filter", {})
@@ -114,8 +102,7 @@ def pr_body(sub: dict) -> str:
     )
 
 
-def open_submission_prs(paths: list[Path], base: str = "main", ref: str = "origin/main",
-                        audit: bool = True) -> tuple[list[str], list[str]]:
+def open_submission_prs(paths: list[Path], base: str = "main") -> tuple[list[str], list[str]]:
     """Open one PR per submission file, each on its own branch off `base`.
     Returns (opened, skipped) file names."""
     if run(["gh", "auth", "status"]).returncode != 0:
@@ -126,8 +113,6 @@ def open_submission_prs(paths: list[Path], base: str = "main", ref: str = "origi
     # files staying on disk between iterations.
     subs = [(p, p.read_text()) for p in paths]
     require_complete_metadata(subs)
-    if audit:
-        require_static_audit(subs, ref)
     origin_branch = current_branch()
     owner = origin_owner()
 

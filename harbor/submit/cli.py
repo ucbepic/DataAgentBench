@@ -7,7 +7,7 @@ Three steps (each also runnable on its own):
 
     python harbor/submit/cli.py filter <job-links...>   # Hub jobs -> submission JSON files
     python harbor/submit/cli.py metadata <files...>     # fill the submitter's fields
-    python harbor/submit/cli.py open-prs <files...>     # static audit, then one PR per file
+    python harbor/submit/cli.py open-prs <files...>     # one PR per file
 
 or the whole pipeline in one go on exactly the files `filter` writes:
 
@@ -43,8 +43,6 @@ def _metadata_args(ap: argparse.ArgumentParser) -> None:
 
 def _pr_args(ap: argparse.ArgumentParser) -> None:
     ap.add_argument("--base", default="main", help="Base branch each PR is branched from (default main).")
-    ap.add_argument("--ref", default="origin/main",
-                    help="the branch the static audit checks DAB commits against (default origin/main)")
 
 
 def main() -> None:
@@ -60,7 +58,7 @@ def main() -> None:
     p.add_argument("paths", nargs="+", type=Path, help="Submission JSON file(s).")
     _metadata_args(p)
 
-    p = sub.add_parser("open-prs", help="Run the static audit, then open one PR per submission file.")
+    p = sub.add_parser("open-prs", help="Open one PR per submission file.")
     p.add_argument("paths", nargs="+", type=Path, help="Submission JSON file(s).")
     _pr_args(p)
 
@@ -83,7 +81,7 @@ def main() -> None:
         _hint("\nOpen a PR for each submission by running:\n"
               f"  python harbor/submit/cli.py open-prs {' '.join(map(str, args.paths))}")
     elif args.command == "open-prs":
-        open_submission_prs(args.paths, args.base, args.ref)
+        open_submission_prs(args.paths, args.base)
     else:
         written = filter_jobs(args.links, args.submissions_dir)
         if not written:
@@ -91,7 +89,7 @@ def main() -> None:
         _hint("")
         fill_display_metadata(written, given)
         _hint("")
-        open_submission_prs(written, args.base, args.ref)
+        open_submission_prs(written, args.base)
 
 
 if __name__ == "__main__":
