@@ -428,6 +428,17 @@ def _footer_ran(ctx: dict) -> str:
     return f"{run} on {commit}."
 
 
+def context() -> dict:
+    """Where the audit runs, for the report's footer."""
+    return {
+        "repo": os.environ.get("GITHUB_REPOSITORY", "ucbepic/DataAgentBench"),
+        "run_id": os.environ.get("GITHUB_RUN_ID", "0"),
+        # COMMIT_SHA lets CI pass the PR head sha (GITHUB_SHA is the base on
+        # pull_request_target).
+        "sha": os.environ.get("COMMIT_SHA") or os.environ.get("GITHUB_SHA", "0000000"),
+    }
+
+
 def render(result: Result, submission: dict, ctx: dict) -> str:
     sf = submission["source_filter"]
     md = submission.get("metadata") or {}
@@ -545,14 +556,7 @@ def main() -> None:
         return
 
     result = run(submission, per_trial=not args.no_per_trial, ref=args.ref)
-    ctx = {
-        "repo": os.environ.get("GITHUB_REPOSITORY", "ucbepic/DataAgentBench"),
-        "run_id": os.environ.get("GITHUB_RUN_ID", "0"),
-        # COMMIT_SHA lets CI pass the PR head sha (GITHUB_SHA is the base on
-        # pull_request_target).
-        "sha": os.environ.get("COMMIT_SHA") or os.environ.get("GITHUB_SHA", "0000000"),
-    }
-    print(render(result, submission, ctx))
+    print(render(result, submission, context()))
     sys.exit(0 if result.passed else 1)
 
 

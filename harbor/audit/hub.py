@@ -151,6 +151,10 @@ def local_trial_rows(job_dir: Path) -> list[dict]:
             "task_name": r.get("task_name"),
             "source": r.get("source"),
             "reward": ((r.get("verifier_result") or {}).get("rewards") or {}).get("reward"),
+            # As the Hub's rows: each reward key under evals (DAB's verifier
+            # writes reward and unsure).
+            "evals": {k: {"metrics": [{k: v}]}
+                      for k, v in (((r.get("verifier_result") or {}).get("rewards")) or {}).items()},
             "agent_name": info.get("name"),
             "agent_version": info.get("version"),
             "model_provider": model.get("provider"),

@@ -28,6 +28,7 @@ Usage (from the repo root):
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
 import json
 import subprocess
@@ -111,11 +112,14 @@ def resolve_commit(commit: str, ref: str) -> str:
     return sha
 
 
-def digests_at(commit: str, ref: str = "origin/main") -> dict[str, dict[str, str]]:
-    """{prompt mode: {task name: digest}} for every task at commit, which must be on ref.
-    Raises ValueError if it is not, or if the commit's tasks cannot be generated."""
+@contextlib.contextmanager
+def tasks_at(commit: str, ref: str = "origin/main"):
+    """Generate every task at commit (on ref), without the large data files,
+    and yield {prompt mode: {task name: (task folder, digest)}}; the folders
+    are deleted afterwards. Raises ValueError if commit is not on ref, or if
+    its tasks cannot be generated."""
     sha = resolve_commit(commit, ref)
-    with tempfile.TemporaryDirectory(prefix="dab-digests-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="dab-tasks-") as tmp:
         repo = Path(tmp) / "repo"
         repo.mkdir()
         # The commit's files, with Git LFS files as their small pointers.
@@ -147,8 +151,16 @@ def digests_at(commit: str, ref: str = "origin/main") -> dict[str, dict[str, str
             if generated.returncode != 0:  # e.g. a commit from before Harbor tasks
                 raise ValueError(f"cannot generate the tasks of commit {sha[:12]}: "
                                  f"{(generated.stderr.strip().splitlines() or ['adapter.py failed'])[-1]}")
-            result[mode] = {t.name: task_digest(t, file_hash) for t in sorted((out / mode).iterdir())}
-        return result
+            result[mode] = {t.name: (t, task_digest(t, file_hash)) for t in sorted((out / mode).iterdir())}
+        yield result
+
+
+def digests_at(commit: str, ref: str = "origin/main") -> dict[str, dict[str, str]]:
+    """{prompt mode: {task name: digest}} for every task at commit, which must be on ref.
+    Raises ValueError if it is not, or if the commit's tasks cannot be generated."""
+    with tasks_at(commit, ref) as tasks:
+        return {mode: {name: digest for name, (_, digest) in by_name.items()}
+                for mode, by_name in tasks.items()}
 
 
 def main(argv: list[str] | None = None) -> int:
