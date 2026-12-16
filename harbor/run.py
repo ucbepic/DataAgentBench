@@ -94,14 +94,39 @@ def human_size(n: float) -> str:
     return f"{n:.1f} TB"
 
 
+DAB_REPO = "ucbepic/DataAgentBench"  # on GitHub; its main branch holds the official tasks
+
+
 def dab_commit() -> str:
-    """The repo's current commit, or "unknown" outside a git clone."""
-    try:
-        found = subprocess.run(["git", "-C", str(adapter.REPO_ROOT), "rev-parse", "HEAD"],
-                               capture_output=True, text=True)
-    except OSError:
+    """The commit of DAB's main branch that the tasks come from.
+
+    That is the repo's HEAD, or, if HEAD is not on DAB's main (say, it adds a
+    commit with your own agent code), the newest commit of DAB's main that
+    HEAD contains: the generated tasks come from DAB's files, which that
+    commit has too. DAB's main is the main branch of the remote that points to
+    DAB on GitHub, as of your last `git fetch`. "unknown" outside a git clone.
+    """
+    def git(*args: str) -> str | None:
+        try:
+            found = subprocess.run(["git", "-C", str(adapter.REPO_ROOT), *args],
+                                   capture_output=True, text=True)
+        except OSError:
+            return None
+        return found.stdout.strip() if found.returncode == 0 else None
+
+    head = git("rev-parse", "HEAD")
+    if head is None:
         return "unknown"
-    return found.stdout.strip() if found.returncode == 0 else "unknown"
+    for line in (git("remote", "-v") or "").splitlines():
+        remote, url = line.split()[:2]
+        if DAB_REPO.lower() in url.lower().removesuffix(".git"):
+            main = f"{remote}/main"
+            if git("rev-parse", "--verify", "--quiet", main) is None:
+                continue
+            if git("merge-base", "--is-ancestor", head, main) is not None:
+                return head  # HEAD is on main
+            return git("merge-base", head, main) or head
+    return head
 
 
 def main(argv: list[str] | None = None) -> int:
