@@ -18,6 +18,9 @@ The job is always uploaded as public (`harbor upload --public`), as the
 leaderboard needs: anyone can then view it on the Hub. Other options after --
 go to `harbor upload` unchanged, such as --share-org. See `harbor upload --help`.
 
+After the upload, it prints the job's Hub link and the command that submits
+it to the leaderboard (harbor/submit/cli.py).
+
 Examples (run from the repo root):
     python harbor/upload.py harbor/jobs/<job>
     python harbor/upload.py harbor/jobs/<job> \\
@@ -153,6 +156,18 @@ def copy_job(job: Path, into: Path) -> Path:
     return copy
 
 
+HUB_URL = "https://hub.harborframework.com"
+
+
+def uploaded(job: Path, returncode: int) -> int:
+    """After `harbor upload`: print the job's Hub link and how to submit it."""
+    if returncode == 0:
+        link = f"{HUB_URL}/jobs/{read(job / 'result.json')['id']}"
+        print(f"\nuploaded: {link}\nto submit it to the leaderboard, run:\n"
+              f"  python harbor/submit/cli.py submit {link}")
+    return returncode
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     harbor_extra: list[str] = []
@@ -180,7 +195,7 @@ def main(argv: list[str] | None = None) -> int:
     if not args.scores:
         command = ["harbor", "upload", str(job), *harbor_extra]
         print("running:", " ".join(command))
-        return 0 if args.dry_run else subprocess.run(command).returncode
+        return 0 if args.dry_run else uploaded(job, subprocess.run(command).returncode)
 
     try:
         verdicts = new_verdicts(job, args.scores)
@@ -199,7 +214,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.dry_run:
             print(f"kept the prepared copy: {copy}")
             return 0
-        return subprocess.run(command).returncode
+        return uploaded(job, subprocess.run(command).returncode)
     finally:
         if not args.dry_run:
             shutil.rmtree(tmp, ignore_errors=True)

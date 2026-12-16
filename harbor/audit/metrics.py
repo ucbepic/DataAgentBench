@@ -1,17 +1,14 @@
 # Copied from harbor-framework/terminal-bench, leaderboard/src/leaderboard/core/metrics.py
 # at commit 8d13a232511b6eb7ce4e2b68ec0decd53df72cc5, under the Apache License 2.0
 # (harbor/audit/LICENSE). Changed for DataAgentBench (DAB); see git history.
-"""metrics: leaderboard metric computation.
+"""metrics: a submission's numbers for the leaderboard.
 
-compute_metrics / is_success / submission_by_task are pure functions over
-per-task reward lists. DAB's metric is pass@1: the success rate of each
-dataset (over its queries x trials), averaged over datasets, as in
-harbor/report.py. compute_submission_metrics is the one
-exception: it fetches the submission's trials from the hub (via core.hub) and
-is shared by the static checker (ci.static_analysis) and /apply (ci.apply), so
-the metrics written at promote and at apply can't diverge. Also home to the
-whole-submission resource totals (tokens / cost / duration) computed from bulk
-trial metadata, and the small display helpers the comment renderers share.
+DAB's metric is pass@1: the share of correct trials in each dataset, averaged
+over the datasets, so that each dataset counts the same (as in
+harbor/report.py).
+
+compute_submission_metrics reads the submission's trials from the Hub and
+computes its numbers, with /eval's final rewards in place of the Hub's.
 """
 
 from __future__ import annotations
@@ -36,7 +33,7 @@ def compute_metrics(by_task: dict[str, list]) -> tuple[float, dict[str, float]]:
     """Return (pass@1, {dataset: pass@1}), as fractions.
 
     A dataset's pass@1 is its successful trials over all its trials (an
-    errored or disqualified trial counts as a failure); the overall pass@1
+    errored trial counts as a failure); the overall pass@1
     averages the datasets, so each dataset weighs the same, as in
     harbor/report.py.
     """
@@ -51,20 +48,16 @@ def compute_metrics(by_task: dict[str, list]) -> tuple[float, dict[str, float]]:
     return overall, per_dataset
 
 
-def submission_by_task(trials: list[dict], submission: dict) -> tuple[dict[str, list], int]:
-    """Per-task reward lists with disqualified trials joined in as reward 0
-    (the metric never mutates the hub -- disqualified_trials is the record).
-    Returns (by_task, n_disqualified)."""
-    disq = {d["trial_id"] for d in (submission.get("disqualified_trials") or [])}
+def submission_by_task(trials: list[dict], submission: dict) -> dict[str, list]:
+    """Per-task reward lists, with /eval's final rewards
+    (submission["eval"]["rewards"]: re-judged answers, and unsure answers a
+    maintainer decided) replacing the Hub's. The metric never mutates the hub
+    -- the submission JSON is the record."""
+    rewards = (submission.get("eval") or {}).get("rewards") or {}
     by_task: dict[str, list] = defaultdict(list)
-    n_disq = 0
     for t in trials:
-        if t.get("id") in disq:
-            by_task[t.get("task_name")].append(0)
-            n_disq += 1
-        else:
-            by_task[t.get("task_name")].append(t.get("reward"))
-    return by_task, n_disq
+        by_task[t.get("task_name")].append(rewards.get(t.get("id"), t.get("reward")))
+    return by_task
 
 
 # Comment-table headers for the resource totals, shared by every renderer
@@ -174,10 +167,10 @@ def compute_avg_duration_sec(trials: list[dict]) -> float:
 
 def write_submission_results(submission: dict) -> None:
     """Write the derived results into the submission (mutates it): `metrics`,
-    and -- once promotion's clone step has materialized it -- the `trials` id
+    and -- if the submission lists them -- the `trials` id
     list, refreshed from the same live trial set so the two can't diverge
     (e.g. a hub-side fix changing which attempt is "latest" updates both).
-    Shared by promote, /check, and /apply -- every step that rewrites results
+    Shared by /check and /apply -- every step that rewrites results
     writes them the same way."""
     submission["metrics"] = compute_submission_metrics(submission)
     if submission.get("trials") is not None:
@@ -185,14 +178,13 @@ def write_submission_results(submission: dict) -> None:
 
 
 def compute_submission_metrics(submission: dict) -> dict:
-    """The metrics record written into the submission JSON (promote + /apply):
+    """The metrics record written into the submission JSON (/apply):
     pass@1 (overall and per dataset), trial count, token/cost totals, and
     average trial duration, all from the bulk trial rows.
-    Honors disqualified_trials via the reward-0 join -- disqualification
-    zeroes a trial's reward (pass@1), not its resource usage.
+    Uses /eval's final rewards when the submission has them.
     """
     trials = submission_trials(submission)
-    by_task, _ = submission_by_task(trials, submission)
+    by_task = submission_by_task(trials, submission)
     pass_at_1, per_dataset = compute_metrics(by_task)
     n_trials = len(trials)
     successes = sum(1 for rs in by_task.values() for r in rs if is_success(r))

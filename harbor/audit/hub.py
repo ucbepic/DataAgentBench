@@ -111,6 +111,17 @@ def submission_trials(submission: dict) -> list[dict]:
     ]
 
 
+def download_trial(trial_id: str, into: Path) -> Path | None:
+    """Download a Hub trial (`harbor hub trial download`) into a folder of its
+    own under `into`; its folder, or None if the download failed."""
+    into.mkdir(parents=True, exist_ok=True)
+    done = subprocess.run(["harbor", "hub", "trial", "download", trial_id, "-o", str(into)],
+                          capture_output=True, text=True)
+    found = [p for p in into.iterdir() if (p / "result.json").exists()
+             and json.loads((p / "result.json").read_text()).get("id") == trial_id]
+    return found[0] if done.returncode == 0 and found else None
+
+
 def dab_commit(config: dict) -> str | None:
     """The DAB commit a job or trial config ran from (DAB_COMMIT, which
     harbor/run.py passes to the verifier), or None."""

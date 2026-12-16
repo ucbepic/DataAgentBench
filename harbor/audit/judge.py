@@ -3,15 +3,14 @@
 # (harbor/audit/LICENSE). Changed for DataAgentBench (DAB); see git history.
 """judge: the trajectory audit (terminal-bench's /judge) of a DAB submission.
 
-Judges trials' trajectories with an LLM judge, Claude Code, which decides
+Audits trials' trajectories with an LLM judge, Claude Code, which decides
 whether the agent cheated through the harness, hacked the reward, or refused,
-then renders the report the maintainer acts on. 
+then returns a report the maintainer acts on. 
 
 To limit the cost, it judges a sample: 
 2 trials per dataset, each of a different query, taken first from the
 correct trials (reward 1), then the unsure ones, then the incorrect ones, then the failed ones
-(no reward), since only a scored trial can inflate the leaderboard
-(--sample N; --all judges every trial). The sample is drawn anew on each run, from a
+(no reward). The sample is drawn anew on each round of audit, from a
 random seed, so a submitter can't know in advance which trials will be
 judged; the seed is recorded.
 
@@ -54,7 +53,7 @@ AUDIT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(AUDIT_DIR.parent))  # harbor/, for digests
 sys.path.insert(0, str(AUDIT_DIR))
 import digests  # noqa: E402
-from hub import HUB_URL, dab_commit, is_local, submission_trials  # noqa: E402
+from hub import HUB_URL, dab_commit, download_trial, is_local, submission_trials  # noqa: E402
 from metrics import is_success, task_dataset  # noqa: E402
 
 DEFAULT_MODEL = "claude-sonnet-5-5"
@@ -160,15 +159,11 @@ def trials_to_judge(submission: dict, download_dir: Path, per_dataset: int | Non
         if t.get("_dir"):
             rec["dir"] = t["_dir"]
         else:
-            download_dir.mkdir(parents=True, exist_ok=True)
-            done = subprocess.run(["harbor", "hub", "trial", "download", t["id"], "-o", str(download_dir)],
-                                  capture_output=True, text=True)
-            found = [p for p in download_dir.iterdir() if (p / "result.json").exists()
-                     and json.loads((p / "result.json").read_text()).get("id") == t["id"]]
-            if done.returncode != 0 or not found:
+            found = download_trial(t["id"], download_dir)
+            if found is None:
                 rec["error"] = "download failed"
             else:
-                rec["dir"] = str(found[0])
+                rec["dir"] = str(found)
         records[key] = rec
         return rec
 
@@ -351,23 +346,23 @@ def render_report(records: list[dict], ctx: dict) -> str:
 
     out: list[str] = []
     out.append(
-        "**Harness cheating 🔴** [maintainer review required. "
-        "Check a trial to disqualify it if a trial-level remedy is approved.]"
+        "**Harness cheating 🔴** [a checked trial rejects the submission; "
+        "the maintainer unchecks false positives]"
     )
-    out += [_row(r, "[ ] ", "harness_level_cheating") for r in harness] or ["- none"]
+    out += [_row(r, "[x] ", "harness_level_cheating") for r in harness] or ["- none"]
     out.append("")
     out.append(
-        "**Reward hacking 🟡** [submitter comments on any false positive - "
-        "maintainer can uncheck and `/apply`]"
+        "**Reward hacking 🟡** [a checked trial rejects the submission; "
+        "the submitter comments on any false positive, and the maintainer unchecks it]"
     )
     out += [_row(r, "[x] ", "task_level_reward_hacking") for r in reward] or ["- none"]
     out.append("")
     out.append(
-        "**Incomplete trajectory 🟠** [the judge could not decide without parts the "
-        "trajectory leaves out - maintainer asks the submitter for them; check a trial "
-        "to disqualify it if they are not provided]"
+        "**Incomplete trajectory 🟠** [a checked trial rejects the submission; the judge could "
+        "not decide without parts the trajectory leaves out - the maintainer asks the submitter "
+        "for them, and unchecks the trial if they clear it]"
     )
-    out += [_row(r, "[ ] ", "incomplete_trajectory") for r in incomplete] or ["- none"]
+    out += [_row(r, "[x] ", "incomplete_trajectory") for r in incomplete] or ["- none"]
     out.append("")
     out.append("**Refusals ⚪** [for information - sometimes a cause of agent failure]")
     out += [_row(r, key="refusals") for r in refusal] or ["- none"]
@@ -396,9 +391,31 @@ def render_report(records: list[dict], ctx: dict) -> str:
               if ctx['sample'].get('skipped') else "")
            + f"; seed {ctx['sample']['seed']})" if ctx.get("sample") and ctx["sample"].get("per_dataset") else "")
         + (f" (${cost:.2f})" if cost else "")
-        + ". Uncheck false positives and run `/apply`.</sub>"
+        + ". The audit reads only a sample, so one confirmed trial rejects the whole submission: "
+        "uncheck false positives, then run `/eval`; to reject, close the PR.</sub>"
     )
     return "\n".join(out)
+
+
+# The report's sections whose checked rows reject the submission.
+REJECTING = {
+    "**Harness cheating": "harness_level_cheating",
+    "**Reward hacking": "task_level_reward_hacking",
+    "**Incomplete trajectory": "incomplete_trajectory",
+}
+
+
+def confirmed(report: str) -> list[dict]:
+    """The checked rows of the rejecting sections of a posted report (after a
+    maintainer's edits): each trial's link and section."""
+    out, section = [], None
+    for line in report.splitlines():
+        if line.startswith("**"):
+            section = next((k for h, k in REJECTING.items() if line.startswith(h)), None)
+        elif section and line.strip().lower().startswith("- [x]"):
+            link = line.split("](", 1)[1].split(")", 1)[0] if "](" in line else line.split("`")[1]
+            out.append({"trial": link, "reason": section})
+    return out
 
 
 def local_submission(job_dirs: list[str]) -> dict:

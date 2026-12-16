@@ -1,31 +1,32 @@
 # Copied from harbor-framework/terminal-bench, leaderboard/src/leaderboard/flows/submission_prs.py
 # at commit 8d13a232511b6eb7ce4e2b68ec0decd53df72cc5, under the Apache License 2.0
-# (harbor/audit/LICENSE).
+# (harbor/audit/LICENSE). Changed for DataAgentBench (DAB); see git history.
 """submission_prs: open one PR per submission JSON.
 
-For each submission path, creates a branch off main containing only that one
-submission file and opens a PR for it (via `gh`). Because every branch is
-based on main and commits a single file, each PR's diff is exactly that one
-submission.json -- so the PRs are independent and merge in any order.
+For each submission path, runs the static audit (the same checks as the PR's
+workflow), then creates a branch off main containing only that one
+submission file, pushes it to `origin` (the submitter's fork, or DAB itself)
+and opens a PR into DAB (via `gh`). Because every branch is based on main and
+commits a single file, each PR's diff is exactly that one submission.json --
+so the PRs are independent and merge in any order. Opening the PR starts the
+leaderboard workflow.
 
-The PR body is a plain table of the submission's fields. No mapper or other
-files are included.
-
-Takes explicit submission paths (like the metadata flow).
-
-Invoked via the CLI:
-    uv run lb open-prs submissions/2026-05-01-*.json
+The PR body is a plain table of the submission's fields. No other files are
+included.
 """
 
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
 
-from leaderboard.core.metrics import link_label
-from leaderboard.core.targets import leaderboard_name
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "audit"))
+import static  # noqa: E402
+
+UPSTREAM = "ucbepic/DataAgentBench"
 
 
 def run(cmd: list[str], **kw) -> subprocess.CompletedProcess:
@@ -46,16 +47,13 @@ def branch_exists(branch: str) -> bool:
     )
 
 
-# Fields the leaderboard requires from the submitter.
-REQUIRED_METADATA = [
-    "agent_display",
-    "agent_org",
-    "model_display",
-    "model_org",
-    "date",
-    "display_date",
-    "reasoning_effort",
-]
+def origin_owner() -> str:
+    """The GitHub owner of `origin` (the head of the PR)."""
+    url = run(["git", "remote", "get-url", "origin"]).stdout.strip()
+    m = re.search(r"github\.com[:/]([^/]+)/", url)
+    if not m:
+        sys.exit(f"origin is not a GitHub repository: {url}")
+    return m.group(1)
 
 
 def require_complete_metadata(subs: list[tuple]) -> None:
@@ -63,23 +61,34 @@ def require_complete_metadata(subs: list[tuple]) -> None:
     problems = []
     for path, content in subs:
         md = json.loads(content).get("metadata", {})
-        missing = [f for f in REQUIRED_METADATA if not md.get(f)]
+        missing = [f for f in static.REQUIRED_METADATA if not md.get(f)]
         if missing:
             problems.append(f"  {path.name}: {', '.join(missing)}")
     if problems:
         sys.exit(
             "Submissions have unfilled required metadata "
-            "(run `lb metadata` first):\n" + "\n".join(problems)
+            "(run the `metadata` step first):\n" + "\n".join(problems)
         )
+
+
+def require_static_audit(subs: list[tuple], ref: str) -> None:
+    """Exit, with the report, if a submission fails the static audit."""
+    for path, content in subs:
+        print(f"  static audit of {path.name} (a few minutes)...", file=sys.stderr)
+        sub = json.loads(content)
+        result = static.run(sub, ref=ref)
+        if not result.passed:
+            print(static.render(result, sub, static.context()))
+            sys.exit(f"{path.name} failed the static audit; fix it before submitting")
 
 
 def pr_title(sub: dict) -> str:
     md = sub.get("metadata", {})
     sf = sub.get("source_filter", {})
-    model = link_label(md.get("model_display")) if md.get("model_display") else sf.get("model_name")
+    model = sf.get("model_name")
     effort = sf.get("reasoning_effort")
     model_part = f"{model} ({effort})" if effort else model
-    agent = link_label(md.get("agent_display")) if md.get("agent_display") else sf.get("agent")
+    agent = md.get("agent") or sf.get("agent")
     return f"Leaderboard Submission: {model_part} + {agent}"
 
 
@@ -87,8 +96,9 @@ def pr_body(sub: dict) -> str:
     md = sub.get("metadata", {})
 
     def g(key: str) -> str:
-        return link_label(md.get(key)) if md.get(key) else "-"
+        return str(md.get(key)) if md.get(key) else "-"
 
+    team = f"[{md['team']}]({md['team_url']})" if md.get("team_url") else g("team")
     jobs = (
         ", ".join(
             f"[job {i}]({url})" for i, url in enumerate(sub.get("source_jobs", []), 1)
@@ -96,18 +106,19 @@ def pr_body(sub: dict) -> str:
         or "-"
     )
     return (
-        f"**Leaderboard:** `{leaderboard_name(sub)}`\n\n"
-        "| Model [org] | Effort | Agent [org] | Date | Source jobs |\n"
+        "| Model | Effort | Agent [team] | Date | Source jobs |\n"
         "| --- | --- | --- | --- | --- |\n"
-        f"| {g('model_display')} [{g('model_org')}] | {g('reasoning_effort')} "
-        f"| {g('agent_display')} [{g('agent_org')}] | {g('date')} | {jobs} |"
+        f"| {sub['source_filter'].get('model_name')} | {sub['source_filter'].get('reasoning_effort')} "
+        f"| {g('agent')} [{team}] | {g('date')} | {jobs} |\n\n"
+        f"{g('description')}"
     )
 
 
-def open_submission_prs(paths: list[Path], base: str = "main") -> tuple[list[str], list[str]]:
+def open_submission_prs(paths: list[Path], base: str = "main", ref: str = "origin/main",
+                        audit: bool = True) -> tuple[list[str], list[str]]:
     """Open one PR per submission file, each on its own branch off `base`.
     Returns (opened, skipped) file names."""
-    if run(["gh", "--version"]).returncode != 0:
+    if run(["gh", "auth", "status"]).returncode != 0:
         sys.exit("`gh` CLI not found or not authenticated; install/login first.")
 
     # Read all contents up front: committing a file on a branch and switching
@@ -115,7 +126,10 @@ def open_submission_prs(paths: list[Path], base: str = "main") -> tuple[list[str
     # files staying on disk between iterations.
     subs = [(p, p.read_text()) for p in paths]
     require_complete_metadata(subs)
+    if audit:
+        require_static_audit(subs, ref)
     origin_branch = current_branch()
+    owner = origin_owner()
 
     opened, skipped = [], []
     try:
@@ -143,10 +157,12 @@ def open_submission_prs(paths: list[Path], base: str = "main") -> tuple[list[str
                     "gh",
                     "pr",
                     "create",
+                    "--repo",
+                    UPSTREAM,
                     "--base",
-                    base,
+                    "main",
                     "--head",
-                    branch,
+                    f"{owner}:{branch}",
                     "--title",
                     pr_title(sub),
                     "--body",

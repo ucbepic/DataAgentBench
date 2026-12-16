@@ -60,7 +60,6 @@ from metrics import (  # noqa: E402
     compute_resource_metrics,
     format_resource_cells,
     is_success,
-    link_label,
     submission_by_task,
     write_submission_results,
 )
@@ -73,12 +72,12 @@ MIN_COMMITS = json.loads((AUDIT_DIR / "min_commits.json").read_text())
 TRIAL_CONCURRENCY = 24
 MIN_TRIALS_PER_TASK = 5
 
-# Everything the leaderboard shows for a submission.
+# What the submitter writes about the submission (harbor/submit.py asks for
+# it); team_url is optional.
 REQUIRED_METADATA = (
-    "agent_display",
-    "agent_org",
-    "model_display",
-    "model_org",
+    "agent",
+    "team",
+    "description",
     "date",
 )
 
@@ -116,7 +115,6 @@ class Result:
     n_default_judge: int = 0  # trials judged by the default ensemble (the rest are re-judged)
     resources: dict = field(default_factory=dict)
     n_trials: int = 0
-    n_disqualified: int = 0
     errors: Counter = field(default_factory=Counter)
 
     @property
@@ -210,7 +208,7 @@ def _trial_msgs(
     digests_at maps each DAB commit of the submission to its tasks' digests
     ({prompt mode: {task: digest}}, from harbor/digests.py), or to the reason
     it has none (not on main). Trajectory is required only for rewarded
-    trials -- /judge can only score those, and a pass with no ATIF trajectory
+    trials -- /audit can only score those, and a pass with no ATIF trajectory
     can't be audited for reward hacking. Failed/errored trials often
     legitimately have none.
     """
@@ -359,11 +357,11 @@ def run(submission: dict, *, per_trial: bool = True, ref: str = "origin/main") -
     res.checks.append(Check("No extra mounts, compose files or instructions", not x_bad, x_bad))
 
     # Fetch the bulk trials once; metrics/errors/counts derive from it (one
-    # paginated call). disqualified_trials are joined in as reward 0.
+    # paginated call).
     # DAB identity is enforced trial-side (DAB task names) and via per-trial
     # task digests against each job's DAB commit.
     trials = submission_trials(submission)
-    by_task, res.n_disqualified = submission_by_task(trials, submission)
+    by_task = submission_by_task(trials, submission)
     for t in trials:
         if t.get("error_type") is not None:
             res.errors[t["error_type"]] += 1
@@ -469,17 +467,18 @@ def render(result: Result, submission: dict, ctx: dict) -> str:
 
         effort = sf.get("reasoning_effort")
         resources = " | ".join(format_resource_cells(result.resources))
-        model = link_label(md.get("model_display") or sf.get("model_name"))
-        agent = link_label(md.get("agent_display") or sf.get("agent"))
+        model = sf.get("model_name")
+        agent = md.get("agent") or sf.get("agent")
+        team = f"[{md['team']}]({md['team_url']})" if md.get("team_url") else (md.get("team") or "—")
         out.append("**Submission Summary**")
         out.append(
-            "| Model [org] | Effort | Agent [org] | Date | Prompt mode | pass@1 | "
+            "| Model | Effort | Agent [team] | Date | Prompt mode | pass@1 | "
             + " | ".join(RESOURCE_HEADERS)
             + " |\n|" + " --- |" * (6 + len(RESOURCE_HEADERS))
         )
         out.append(
-            f"| {model} [{link_label(md.get('model_org'))}] | {effort} "
-            f"| {agent} [{link_label(md.get('agent_org'))}] | "
+            f"| {model} | {effort} "
+            f"| {agent} [{team}] | "
             f"{md.get('date')} | {result.prompt_mode} | {100 * result.pass_at_1:.1f}% "
             f"| {resources} |\n"
         )
@@ -533,10 +532,10 @@ def main() -> None:
     ap.add_argument(
         "--write-metrics",
         action="store_true",
-        help="Recompute the derived results (metrics honoring disqualified_trials, "
+        help="Recompute the derived results (metrics with /eval's rewards, "
         "plus the materialized trial ids when present), write them into the "
         "submission JSON in place, print the metrics, and exit -- used by "
-        "promote / /check / apply.",
+        "/apply.",
     )
     args = ap.parse_args()
 

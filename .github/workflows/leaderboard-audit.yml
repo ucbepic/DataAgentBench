@@ -1,32 +1,28 @@
 # Copied from harbor-framework/terminal-bench, .github/workflows/leaderboard-judge.yml
 # at commit 8d13a232511b6eb7ce4e2b68ec0decd53df72cc5, under the Apache License 2.0
-# (harbor/audit/LICENSE).
+# (harbor/audit/LICENSE). Changed for DataAgentBench (DAB); see git history.
 name: Trajectory
 
-# Maintainer comments `/judge` on a submission PR. Judges each trial's
-# trajectory with a reward-hacking judge on hosted Harbor rollouts.
-# Gated to write-access commenters.
+# Maintainer comments `/audit` on a submission PR. Claude Code judges a
+# sample of the trials' trajectories for cheating (harbor/audit/judge.py) and
+# the report is posted as a sticky comment. Flagged trials come checked; the
+# maintainer unchecks false positives. Any trial left checked rejects the whole
+# submission (the audit reads only a sample): /eval and /apply then refuse, and
+# the maintainer closes the PR. Gated to write-access commenters;
+# runs only after a passing /check, and while the trials match the ones the
+# static audit froze.
 #
-# Optional args (same names as `harbor run` where applicable):
-#   /judge -l N              -- cap at N trials (testing; harbor -l/--n-tasks)
-#   /judge --limit N         -- same as -l
-#   /judge -n N              -- hosted rollout concurrency (default 500)
-#   /judge --n-concurrent N  -- same as -n
-#   /judge -l 20 -n 50       -- both
+# Optional args (as harbor/audit/judge.py's):
+#   /audit --sample N   -- N trials per dataset (default 2)
+#   /audit --all        -- every trial
+#   /audit --seed N     -- redraw the sample of an earlier run
 on:
   issue_comment:
     types: [created]
-  workflow_call:
-    inputs:
-      pr_number:
-        required: true
-        type: string
-      options:
-        type: string
-        default: ""
-    secrets:
-      HARBOR_API_KEY:
-        required: true
+
+concurrency:
+  group: audit-${{ github.event.issue.number }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -34,64 +30,80 @@ permissions:
   issues: write
 
 jobs:
-  judge:
-    name: Analyze
+  audit:
+    name: Audit
     if: >
-      inputs.pr_number != '' ||
-      (github.event.issue.pull_request &&
-       startsWith(github.event.comment.body, '/judge') &&
-       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))
+      github.event.issue.pull_request &&
+      startsWith(github.event.comment.body, '/audit') &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
     runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HARBOR_API_KEY: ${{ secrets.HARBOR_API_KEY }}
+      PR: ${{ github.event.issue.number }}
     steps:
+      - name: Acknowledge (👀)
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/issues/comments/${{ github.event.comment.id }}/reactions" \
+            -f content=eyes
+
+      # main = trusted scripts; full history, for the DAB commits' tasks.
       - uses: actions/checkout@v7.0.1
-
-      - uses: astral-sh/setup-uv@v10.2.0
         with:
-          python-version: "3.14"
+          fetch-depth: 0
 
-      - name: Install Harbor
-        run: uv tool install "harbor==$(< .github/harbor-version)"
+      - uses: ./.github/actions/dab-setup
+        with:
+          claude: "true"
 
-      - name: Fetch submission + resolve trials
-        id: prep
+      - name: Read the options
+        id: opts
         env:
-          GH_TOKEN: ${{ github.token }}
-          HARBOR_API_KEY: ${{ secrets.HARBOR_API_KEY }}
-          COMMENT_ID: ${{ inputs.pr_number == '' && github.event.comment.id || '' }}
-          COMMENT_BODY: ${{ inputs.pr_number != '' && format('/judge {0}', inputs.options) || github.event.comment.body }}
-          COMMENT_USER: ${{ inputs.pr_number != '' && github.actor || github.event.comment.user.login }}
-          PR_NUMBER: ${{ inputs.pr_number || github.event.issue.number }}
-        run: >-
-          uv run --project leaderboard
-          --with "harbor==$(< .github/harbor-version)"
-          python scripts/ci/hosted_task_launcher.py judge-prepare
-          --pr-number "$PR_NUMBER"
-          --output /tmp/sub
+          BODY: ${{ github.event.comment.body }}
+        run: |
+          opts=$(head -1 <<< "$BODY" | sed 's#^/audit##')
+          if ! [[ "$opts" =~ ^([[:space:]]+(--all|--sample[[:space:]]+[0-9]+|--seed[[:space:]]+[0-9]+))*[[:space:]]*$ ]]; then
+            gh pr comment "$PR" --body "❌ \`/audit\` takes only \`--sample N\`, \`--all\` and \`--seed N\`."
+            exit 1
+          fi
+          echo "opts=$opts" >> "$GITHUB_OUTPUT"
 
-      - name: Generate judge tasks
-        run: >-
-          uv run --project leaderboard
-          --with "harbor==$(< .github/harbor-version)"
-          python -m leaderboard.ci.gen_analysis_tasks
-          --trial-id-file /tmp/sub/trials.txt
-          --out-dir /tmp/analysis_tasks
+      - name: Fetch the submission and check the freeze
+        run: |
+          mkdir -p /tmp/sub
+          python .github/scripts/pr.py submission "$PR" /tmp/sub/submission.json
+          if ! python .github/scripts/pr.py unchanged "$PR" /tmp/sub/submission.json 2> /tmp/err; then
+            gh pr comment "$PR" --body "❌ \`/audit\`: $(cat /tmp/err)"
+            exit 1
+          fi
+          # The steps run in order: /check passed.
+          if ! python .github/scripts/pr.py require "$PR" check 2> /tmp/err; then
+            gh pr comment "$PR" --body "❌ \`/audit\`: $(cat /tmp/err)"
+            exit 1
+          fi
 
-      - name: Launch hosted judges
+      - name: Judge the trajectories
         env:
-          GH_TOKEN: ${{ github.token }}
-          HARBOR_API_KEY: ${{ secrets.HARBOR_API_KEY }}
-          N_CONCURRENT: ${{ steps.prep.outputs.n_concurrent }}
-          PR_NUMBER: ${{ inputs.pr_number || github.event.issue.number }}
-        run: >-
-          uv run --no-project
-          --with "harbor==$(< .github/harbor-version)"
-          python scripts/ci/hosted_task_launcher.py local
-          --pr-number "$PR_NUMBER"
-          --path /tmp/analysis_tasks
-          --task-name submission
-          --kind judge
-          --agent claude-code
-          --model anthropic/claude-sonnet-5
-          --n-concurrent "$N_CONCURRENT"
-          --max-retries 3
-          --selected-trial-file /tmp/sub/trials.txt
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          OPTS: ${{ steps.opts.outputs.opts }}
+        run: |
+          # shellcheck disable=SC2086  # OPTS is checked above: flags and digits only
+          python harbor/audit/judge.py /tmp/sub/submission.json --ref origin/main \
+            --output /tmp/sub/audit.json $OPTS > /tmp/report.md
+          { echo "**LLM Audit**"; echo; cat /tmp/report.md; echo
+            echo "<sub><a href=\"${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\">Ran</a>.</sub>"
+          } > /tmp/comment.md
+
+      - name: Save the audit results
+        uses: actions/upload-artifact@v4
+        with:
+          name: dab-audit
+          path: /tmp/sub/audit.json
+
+      - name: Post the report
+        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        with:
+          number: ${{ github.event.issue.number }}
+          header: dab-audit
+          path: /tmp/comment.md

@@ -1,112 +1,98 @@
 # Copied from harbor-framework/terminal-bench, leaderboard/src/leaderboard/cli.py
 # at commit 8d13a232511b6eb7ce4e2b68ec0decd53df72cc5, under the Apache License 2.0
-# (harbor/audit/LICENSE).
-"""lb: the user-side leaderboard submission flow as one CLI.
+# (harbor/audit/LICENSE). Changed for DataAgentBench (DAB); see git history.
+"""Submit Harbor runs of DAB to the leaderboard.
 
-Three steps (each also runnable on its own, see SUBMIT.md):
+Three steps (each also runnable on its own):
 
-    lb filter <job-links...>    # hub jobs -> submission JSON files
-    lb metadata <files...>      # fill display names/orgs
-    lb open-prs <files...>      # one PR per submission file
+    python harbor/submit/cli.py filter <job-links...>   # Hub jobs -> submission JSON files
+    python harbor/submit/cli.py metadata <files...>     # fill the submitter's fields
+    python harbor/submit/cli.py open-prs <files...>     # static audit, then one PR per file
 
 or the whole pipeline in one go on exactly the files `filter` writes:
 
-    lb submit <job-links...>
+    python harbor/submit/cli.py submit <job-links...>
 
-The CI-side counterparts (static analysis, promotion, judge, apply, merge
-submit) are not part of this CLI; they live in leaderboard/ci/ and are
-invoked by the workflows as `python -m leaderboard.ci.<module>`.
+The jobs must already be on the Harbor Hub (python harbor/upload.py <job>
+uploads one and prints its link). The submission files go in
+submissions/harbor/. Opening the PR starts the leaderboard workflow; the
+CI-side steps (/check, /audit, /eval, /apply) live in harbor/audit/ and
+.github/scripts/.
 """
 
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
-from typing import Annotated
 
-import typer
-
-from leaderboard.core.targets import DEFAULT_LEADERBOARD
-from leaderboard.flows.display_metadata import DEFAULT_MAPPING, fill_display_metadata
-from leaderboard.flows.filter import DEFAULT_DISPLAY_NAMES, filter_jobs
-from leaderboard.flows.submission_prs import open_submission_prs
-
-app = typer.Typer(
-    help="Build and submit Harbor Index leaderboard submissions.",
-    no_args_is_help=True,
-    add_completion=False,
-    pretty_exceptions_enable=False,
-)
-
-_LINKS = Annotated[list[str], typer.Argument(help="Hub job links or bare UUIDs.", show_default=False)]
-_PATHS = Annotated[list[Path], typer.Argument(help="Submission JSON file(s).", show_default=False)]
-_SUBMISSIONS_DIR = Annotated[Path, typer.Option(help="Directory the submission JSONs go into.")]
-_DISPLAY_NAMES = Annotated[Path, typer.Option(help="Display-name map JSON (agent/model -> name + org).")]
-_LEADERBOARD = Annotated[str, typer.Option(help="Target Harbor leaderboard name.")]
-_BASE = Annotated[str, typer.Option(help="Base branch each PR targets and is branched from.")]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from display_metadata import FIELDS, fill_display_metadata  # noqa: E402
+from filter import DEFAULT_SUBMISSIONS_DIR, filter_jobs  # noqa: E402
+from submission_prs import open_submission_prs  # noqa: E402
 
 
 def _hint(text: str) -> None:
     print(text, file=sys.stderr)
 
 
-@app.command(name="filter")
-def filter_cmd(
-    links: _LINKS,
-    submissions_dir: _SUBMISSIONS_DIR = Path("submissions"),
-    display_names: _DISPLAY_NAMES = DEFAULT_DISPLAY_NAMES,
-    leaderboard: _LEADERBOARD = DEFAULT_LEADERBOARD,
-) -> None:
-    """Split hub jobs into one submission JSON per (agent, agent version, model, effort)."""
-    filter_jobs(links, submissions_dir, display_names, leaderboard)
-    _hint(
-        f"\nPopulate the required display metadata by running:\n"
-        f"  uv run lb metadata "
-        f"$(git ls-files --others --exclude-standard {submissions_dir})"
-    )
+def _metadata_args(ap: argparse.ArgumentParser) -> None:
+    for field, label, _ in FIELDS:
+        ap.add_argument(f"--{field.replace('_', '-')}", help=f"{label} (asked for if not given)")
 
 
-@app.command()
-def metadata(
-    paths: _PATHS,
-    mapping: _DISPLAY_NAMES = DEFAULT_MAPPING,
-) -> None:
-    """Fill display names/orgs on submission files, prompting for new ones."""
-    fill_display_metadata(paths, mapping)
-    submissions_dir = paths[0].parent
-    _hint(
-        f"\nOpen a PR for each submission by running:\n"
-        f"  uv run lb open-prs "
-        f"$(git ls-files --others --exclude-standard {submissions_dir})"
-    )
+def _pr_args(ap: argparse.ArgumentParser) -> None:
+    ap.add_argument("--base", default="main", help="Base branch each PR is branched from (default main).")
+    ap.add_argument("--ref", default="origin/main",
+                    help="the branch the static audit checks DAB commits against (default origin/main)")
 
 
-@app.command(name="open-prs")
-def open_prs(
-    paths: _PATHS,
-    base: _BASE = "main",
-) -> None:
-    """Open one PR per submission file, each on its own branch off --base."""
-    open_submission_prs(paths, base)
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="command", required=True)
 
+    p = sub.add_parser("filter", help="Split Hub jobs into one submission JSON per (agent, agent version, model, effort).")
+    p.add_argument("links", nargs="+", help="Hub job links or bare UUIDs.")
+    p.add_argument("--submissions-dir", type=Path, default=DEFAULT_SUBMISSIONS_DIR,
+                   help="Directory the submission JSONs go into.")
 
-@app.command()
-def submit(
-    links: _LINKS,
-    submissions_dir: _SUBMISSIONS_DIR = Path("submissions"),
-    display_names: _DISPLAY_NAMES = DEFAULT_DISPLAY_NAMES,
-    base: _BASE = "main",
-    leaderboard: _LEADERBOARD = DEFAULT_LEADERBOARD,
-) -> None:
-    """Full pipeline: filter -> metadata -> open-prs, on the files filter wrote."""
-    written = filter_jobs(links, submissions_dir, display_names, leaderboard)
-    if not written:
-        raise typer.Exit(1)
-    _hint("")
-    fill_display_metadata(written, display_names)
-    _hint("")
-    open_submission_prs(written, base)
+    p = sub.add_parser("metadata", help="Fill the submitter's fields on submission files.")
+    p.add_argument("paths", nargs="+", type=Path, help="Submission JSON file(s).")
+    _metadata_args(p)
+
+    p = sub.add_parser("open-prs", help="Run the static audit, then open one PR per submission file.")
+    p.add_argument("paths", nargs="+", type=Path, help="Submission JSON file(s).")
+    _pr_args(p)
+
+    p = sub.add_parser("submit", help="Full pipeline: filter -> metadata -> open-prs, on the files filter wrote.")
+    p.add_argument("links", nargs="+", help="Hub job links or bare UUIDs.")
+    p.add_argument("--submissions-dir", type=Path, default=DEFAULT_SUBMISSIONS_DIR,
+                   help="Directory the submission JSONs go into.")
+    _metadata_args(p)
+    _pr_args(p)
+
+    args = ap.parse_args()
+    given = {f: getattr(args, f, None) for f, _, _ in FIELDS}
+
+    if args.command == "filter":
+        written = filter_jobs(args.links, args.submissions_dir)
+        _hint("\nFill the submitter's fields by running:\n"
+              f"  python harbor/submit/cli.py metadata {' '.join(map(str, written))}")
+    elif args.command == "metadata":
+        fill_display_metadata(args.paths, given)
+        _hint("\nOpen a PR for each submission by running:\n"
+              f"  python harbor/submit/cli.py open-prs {' '.join(map(str, args.paths))}")
+    elif args.command == "open-prs":
+        open_submission_prs(args.paths, args.base, args.ref)
+    else:
+        written = filter_jobs(args.links, args.submissions_dir)
+        if not written:
+            sys.exit(1)
+        _hint("")
+        fill_display_metadata(written, given)
+        _hint("")
+        open_submission_prs(written, args.base, args.ref)
 
 
 if __name__ == "__main__":
-    app()
+    main()
