@@ -313,6 +313,12 @@ $ python harbor/report.py harbor/jobs/<job>                                  # o
 $ python harbor/report.py harbor/jobs/<job>/scores_<time>.json --markdown    # re-evaluation, as Markdown
 ```
 
+When you upload a job (see [Submit to the Leaderboard](README.md#submit-to-the-leaderboard)), you can upload re-evaluation results with `--scores` to replace the original run's (the default) in `result.json`; your local job folder is not changed. 
+
+```bash
+$ python harbor/upload.py harbor/jobs/<job> --scores harbor/jobs/<job>/scores_<time>.json harbor/jobs/<job>/<trial>/scores_<time>.json    # one or more scores files; later scores overwrite earlier ones
+```
+
 
 
 <!-- To add a new dataset to DAB, you **must strictly follow the prescribed dataset and query folder structures** described above. This ensures that the benchmark can automatically locate databases, queries, and validation scripts. -->

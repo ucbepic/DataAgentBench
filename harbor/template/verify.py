@@ -32,19 +32,11 @@ LOGS_DIR = Path("/logs/verifier")
 
 
 def judge_llm(dataset: str, query: str, answer: str) -> dict:
-    from eval.eval import ENSEMBLE, claude_auth, evaluate, parse_ensemble
+    from eval.eval import ENSEMBLE, claude_auth, evaluate, parse_ensemble, verifier_judges
 
     ensemble = os.environ.get("DAB_ENSEMBLE") or ENSEMBLE
     scored = evaluate([{"dataset": dataset, "query": query, "answer": answer}], ensemble)[0]
-    judges = []
-    for j in scored["judges"]:
-        detail = "probability" if j["judge"] == "decision" else "reply"
-        details = j["probabilities"] if j["judge"] == "decision" else j["replies"]
-        trials = []
-        for vote, d, error in zip(j["votes"], details, j["errors"]):
-            trials.append({"vote": vote, "error": error} if error else {"vote": vote, detail: d})
-        judges.append({"model": f"{j['judge']}/{j['model']}", "trials": trials})
-    result = {"verdict": scored["verdict"], "judges": judges}
+    result = {"verdict": scored["verdict"], "judges": verifier_judges(scored["judges"])}
     if any(j == "generation" and m.startswith("claude-") for j, m, _ in parse_ensemble(ensemble)):
         result["claude_auth"] = claude_auth()  # subscription or api-key, from the verifier's environment
     return result

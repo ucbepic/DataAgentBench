@@ -405,6 +405,19 @@ def evaluate(records, ensemble=ENSEMBLE, workers=WORKERS, temperature=None):
             pool.shutdown(cancel_futures=True)
 
 
+def verifier_judges(judges):
+    """A scored answer's judges (from evaluate) in the form Harbor's verifier
+    saves them in verifier/result.json: each model's per-trial votes."""
+    out = []
+    for j in judges:
+        detail = "probability" if j["judge"] == "decision" else "reply"
+        details = j["probabilities"] if j["judge"] == "decision" else j["replies"]
+        trials = [{"vote": vote, "error": error} if error else {"vote": vote, detail: d}
+                  for vote, d, error in zip(j["votes"], details, j["errors"])]
+        out.append({"model": f"{j['judge']}/{j['model']}", "trials": trials})
+    return out
+
+
 def load_answers(path):
     """Records from a Harbor job folder or one of its trial folders.
 
