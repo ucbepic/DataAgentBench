@@ -7,14 +7,16 @@
 
 
 [Data Agent Benchmark (DAB)](https://github.com/ucbepic/DataAgentBench) is a benchmark designed to evaluate data agents on diverse, complex, realistic, high-quality data-oriented tasks. 
-DAB welcomes [leaderboard submissions](#submit-to-the-leaderboard), and you can [open an issue](DOCUMENTATION.md#reporting-bugs) to report bugs in any task.
+DAB welcomes [leaderboard submissions](#submit-to-the-leaderboard), and you can [open an issue](DOCUMENTATION.md#report-bugs) to report bugs in any task.
 
 
 ## News
 
 - 🔥 **2026-12-11:** Released DAB v2.0:
-  - 50 new queries in 5 new datasets: civic_unstructured, cve, imdb, krama, and usaspending
-  - DAB can run on [Harbor](#run-the-benchmark)
+  - 50 new queries in 5 new datasets: civic_unstructured, cve, imdb, krama, and usaspending.
+  - DAB now runs with [Harbor](#run-the-benchmark).
+  - Answers are now [evaluated by LLMs](DOCUMENTATION.md#evaluation) instead of code.
+  - Leaderboard submissions now go through a [standard review](DOCUMENTATION.md#the-review-workflow), with fixed audit rules.
 - **2026-03-02:** Released DAB v1.0, with 54 queries in 12 datasets.
 
 ## Datasets and Queries
@@ -72,49 +74,25 @@ $ python harbor/run.py --all --description --hints -- -a <agent> -m <provider/mo
 
 ## Submit to the Leaderboard
 
-To contribute your agent's results to the DAB leaderboard:
+After a full run (all 104 queries, at least 5 trials each), upload it to the [Harbor Hub](https://hub.harborframework.com):
 
-1. Collect results from **5 runs** on **all queries** across **all datasets**.
-2. Organize all your run results into a *single* JSON file following this structure:
-
-    ```json
-    [
-      {
-        "dataset": "<dataset_name>",   // e.g., "bookreview"
-        "query": "<query_id>",         // e.g., "1"
-        "run": "<run_number>",         // 0–4 for 5 runs
-        "answer": "<agent_generated_answer>"
-      },
-      ...
-      // Include an entry for every run of every query across all datasets
-    ]
-    ```
-
-3. Submit a **Pull Request** to this repository including:
-
-   * The JSON results file
-   * **Execution traces** for your runs (the agent's step-by-step logs/transcripts), so results can be independently verified
-   * A brief description of your agent configuration, including:
-
-      - The name of your agent
-
-      - Backbone LLM model(s) name and version
-
-      - Whether dataset hints were used
-
-      - Any additional notes or special settings you want to highlight
-
-**Important:** You must include all 5 runs for each query in your dataset, along with their execution traces. Missing runs or missing traces may result in your submission being rejected from the leaderboard.
-
-We will validate each submission — see [SUBMISSION_RUBRIC.md](SUBMISSION_RUBRIC.md), which we recommend checking locally during your runs.
+```bash
+$ python harbor/upload.py harbor/jobs/<job>                 # prints the job's Hub link
+```
 
 
-## Resources
+Then, submit it using the link (make sure [`gh`](https://cli.github.com/) is installed and you are signed in):
 
-Please refer to our [documentation](DOCUMENTATION.md) for more details, including:
+```bash
+$ python harbor/submit/cli.py submit <hub job link>
+```
 
-- [How to set up the benchmark](DOCUMENTATION.md#prerequisites)
-- [How to set up your own agents](DOCUMENTATION.md#create-your-customized-agents)
+This asks for your agent's name, your team, and a one-line description of your agent. It then creates a submission file and opens a pull request (PR) with it, and we review your submission.
+
+> Recommendation: [Audit your run locally](DOCUMENTATION.md#local-audit) before you submit it to the leaderboard.
+
+See [Submit to the Leaderboard](DOCUMENTATION.md#submit-to-the-leaderboard) for the details.
+
 
 
 ## Citation
