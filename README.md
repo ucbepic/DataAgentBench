@@ -36,33 +36,19 @@ Each dataset is deliberately messy in two ways to mirror the complexity of enter
 DAB runs on [Harbor](https://docs.harborframework.com/): each query runs in its own Docker container with its databases already loaded, and the agent has up to one hour to answer it. A full run of DAB needs ~35 GB free disk space.
 DAB currently supports running Harbor locally; it doesn't support [cloud sandboxes](https://docs.harborframework.com/sandboxes/pre-integrated-sandboxes#run-with-a-cloud-sandbox).
 
-**1. Install** [Docker](https://docs.docker.com/get-started/get-docker/), [Harbor](https://docs.harborframework.com/getting-started/installation), and PyYAML:
+**1. Install** [Docker](https://docs.docker.com/get-started/get-docker/) and [uv](https://docs.astral.sh/uv/getting-started/installation/), then clone DAB, install [Harbor](https://docs.harborframework.com/getting-started/installation) (DAB requires version 0.20.0) and PyYAML, and download the data:
 
 ```bash
-$ uv tool install harbor    # or: pip install harbor
-$ pip install pyyaml
+$ git clone https://github.com/ucbepic/DataAgentBench.git && cd DataAgentBench && uv tool install harbor==0.20.0 && pip install pyyaml && bash download.sh
 ```
 
-**2. Clone** this benchmark:
-
-```bash
-$ git clone https://github.com/ucbepic/DataAgentBench.git
-$ cd DataAgentBench
-```
-
-**3. Download** the data:
-
-```bash
-$ bash download.sh
-```
-
-**4. Choose** a local evaluation method:
+**2. Choose** a local evaluation method:
 When you [submit to the leaderboard](#submit-to-the-leaderboard), DAB v2.0 evaluates your answers with an ensemble of LLM judges (`gpt-6-luna` and `claude-sonnet-5-5`).
 Locally, you can evaluate answers in one of two ways:
 
 - **LLM as a judge.** You can set up any ensemble of LLM judges (see the [documentation](DOCUMENTATION.md#evaluation)).
 For example,
-to use the leaderboard's ensemble, you need an OpenAI API key, and either a Claude Code subscription or Anthropic API credit. Judging a full run (104 queries, 5 trials each) costs about $0.10 of OpenAI usage and $3 of Claude usage. Set the keys before you run step 5:
+to use the leaderboard's ensemble, you need an OpenAI API key, and either a Claude Code subscription or Anthropic API credit. Judging a full run (104 queries, 5 trials each) costs about $0.10 of OpenAI usage and $3 of Claude usage. Set the keys before you run step 3:
 
   ```bash
   $ export OPENAI_API_KEY=<your OpenAI key>
@@ -73,10 +59,10 @@ to use the leaderboard's ensemble, you need an OpenAI API key, and either a Clau
   $ export ANTHROPIC_API_KEY=<your Anthropic key>
   ```
 
-- **Non-LLM evaluation.** If you don't have the API credentials, or want a cheap evaluation while you debug your agent, you can add `--judge non-llm` to the command in step 5 to evaluate answers with code instead of LLMs. This method gives approximate scores.
+- **Non-LLM evaluation.** If you don't have the API credentials, or want a cheap evaluation while you debug your agent, you can add `--judge non-llm` to the command in step 3 to evaluate answers with code instead of LLMs. This method gives approximate scores.
 
 
-**5. Run** all queries, 5 trials each:
+**3. Run** all queries, 5 trials each:
 
 First connect your agent to [Harbor](https://docs.harborframework.com/agents), then run:
 

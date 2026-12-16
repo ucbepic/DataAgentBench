@@ -20,7 +20,7 @@ run can be checked before it is uploaded (only an uploaded run counts for the
 leaderboard: local files can be edited).
 
 Usage (from the repo root; Hub links need the `harbor` package, so run with
-Harbor's Python, e.g. `uv run --with harbor python ...`):
+Harbor's Python, e.g. `uv run --with harbor==0.20.0 python ...`):
     python harbor/audit/static.py submission.json
     python harbor/audit/static.py --jobs harbor/jobs/<time> [more job folders]
     python harbor/audit/static.py submission.json --ref my-branch   # testing
