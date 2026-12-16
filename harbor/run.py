@@ -37,6 +37,7 @@ go to harbor/jobs (-o harbor/jobs). Pass -n or -o after -- to change them.
 from __future__ import annotations
 
 import argparse
+import datetime
 import os
 import shutil
 import subprocess
@@ -201,6 +202,11 @@ def main(argv: list[str] | None = None) -> int:
         for names, value in DEFAULTS.items():
             if option_value(harbor_extra, names) is None:
                 command += [names[0], value]
+        # Harbor's own job name, given explicitly: Harbor 0.20 leaves a default
+        # name out of the job's config.json, so the Hub would name an uploaded
+        # job by its upload time, and `harbor hub job download` would fail.
+        if option_value(harbor_extra, ("--job-name",)) is None:
+            command += ["--job-name", datetime.datetime.now().strftime("%Y-%m-%d__%H-%M-%S")]
         command += harbor_extra
         print("running:", " ".join(command))
         if args.dry_run:
