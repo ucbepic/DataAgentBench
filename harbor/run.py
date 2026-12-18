@@ -37,6 +37,7 @@ go to harbor/jobs (-o harbor/jobs). Pass -n or -o after -- to change them.
 from __future__ import annotations
 
 import argparse
+import datetime
 import os
 import shutil
 import subprocess
@@ -94,6 +95,41 @@ def human_size(n: float) -> str:
     return f"{n:.1f} TB"
 
 
+DAB_REPO = "ucbepic/DataAgentBench"  # on GitHub; its main branch holds the official tasks
+
+
+def dab_commit() -> str:
+    """The commit of DAB's main branch that the tasks come from.
+
+    That is the repo's HEAD, or, if HEAD is not on DAB's main (say, it adds a
+    commit with your own agent code), the newest commit of DAB's main that
+    HEAD contains: the generated tasks come from DAB's files, which that
+    commit has too. DAB's main is the main branch of the remote that points to
+    DAB on GitHub, as of your last `git fetch`. "unknown" outside a git clone.
+    """
+    def git(*args: str) -> str | None:
+        try:
+            found = subprocess.run(["git", "-C", str(adapter.REPO_ROOT), *args],
+                                   capture_output=True, text=True)
+        except OSError:
+            return None
+        return found.stdout.strip() if found.returncode == 0 else None
+
+    head = git("rev-parse", "HEAD")
+    if head is None:
+        return "unknown"
+    for line in (git("remote", "-v") or "").splitlines():
+        remote, url = line.split()[:2]
+        if DAB_REPO.lower() in url.lower().removesuffix(".git"):
+            main = f"{remote}/main"
+            if git("rev-parse", "--verify", "--quiet", main) is None:
+                continue
+            if git("merge-base", "--is-ancestor", head, main) is not None:
+                return head  # HEAD is on main
+            return git("merge-base", head, main) or head
+    return head
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     # Everything after a bare -- goes to `harbor run` unchanged.
@@ -131,7 +167,7 @@ def main(argv: list[str] | None = None) -> int:
 
     # The judge's keys come from this shell; check them before building anything.
     try:
-        verifier_env, _ = adapter.judge_settings(args.judge, args.ensemble)
+        verifier_env = adapter.judge_settings(args.judge, args.ensemble)
     except ValueError as e:
         parser.error(str(e))
     missing = [v[2:-1] for v in verifier_env.values() if v.startswith("${") and v[2:-1] not in os.environ]
@@ -149,16 +185,28 @@ def main(argv: list[str] | None = None) -> int:
     try:
         try:
             mode = adapter.instruction_mode(args.description, args.hints)
-            tasks = adapter.generate_tasks(selection, mode, run_dir, args.agent_timeout,
-                                           ensemble=args.ensemble, judge_kind=args.judge)
+            tasks = adapter.generate_tasks(selection, mode, run_dir, args.agent_timeout)
         except ValueError as e:
             parser.error(str(e))
         print(f"generated {len(tasks)} task(s) ({mode}) in {run_dir}")
 
         command = ["harbor", "run", "-p", str(run_dir)]
+        # The judge is chosen here, not in the tasks: its settings, and its
+        # keys as "${KEY}" (filled in by Harbor from this shell, so the keys
+        # never appear in Harbor's records).
+        for key, value in verifier_env.items():
+            command += ["--ve", f"{key}={value}"]
+        # The DAB commit the tasks come from, so that the leaderboard can
+        # check each task's digest against that commit (see harbor/digests.py).
+        command += ["--ve", f"DAB_COMMIT={dab_commit()}"]
         for names, value in DEFAULTS.items():
             if option_value(harbor_extra, names) is None:
                 command += [names[0], value]
+        # Harbor's own job name, given explicitly: Harbor 0.20 leaves a default
+        # name out of the job's config.json, so the Hub would name an uploaded
+        # job by its upload time, and `harbor hub job download` would fail.
+        if option_value(harbor_extra, ("--job-name",)) is None:
+            command += ["--job-name", datetime.datetime.now().strftime("%Y-%m-%d__%H-%M-%S")]
         command += harbor_extra
         print("running:", " ".join(command))
         if args.dry_run:
@@ -168,7 +216,8 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         jobs_dir = Path(option_value(harbor_extra, ("-o", "--jobs-dir")) or DEFAULT_JOBS_DIR)
         before = set(jobs_dir.iterdir()) if jobs_dir.exists() else set()
-        code = subprocess.run(command).returncode
+        # docker-compose.yaml mounts the SQLite and DuckDB files from $DAB_DATA.
+        code = subprocess.run(command, env={**os.environ, "DAB_DATA": str(adapter.REPO_ROOT)}).returncode
         new_jobs = sorted(set(jobs_dir.iterdir()) - before) if jobs_dir.exists() else []
         for job in new_jobs:
             print(f"\n=== report: {job}\n")

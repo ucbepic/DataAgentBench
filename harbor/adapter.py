@@ -6,13 +6,13 @@ Each DAB query becomes one Harbor task folder:
         task.toml          Harbor settings: timeouts, network, healthcheck
         instruction.md     harbor/template/instruction.md, filled with the DAB prompt
                            (described below) and the list of databases of the query's dataset
-        environment/       Dockerfile (Postgres and MongoDB, loaded at build time) and
-                           docker-compose.yaml (SQLite and DuckDB files, mounted
-                           read-only from the repo)
-        tests/             the judge, run by Harbor only after the agent finishes:
-                           the LLM judge (eval/) and the query's question, or,
-                           with --judge non-llm, the query's unchanged
-                           validate.py and ground_truth.csv; it writes
+        environment/       Dockerfile (Postgres and MongoDB, loaded at build time;
+                           Claude Code, for answer evaluation) and docker-compose.yaml
+                           (SQLite and DuckDB files, mounted read-only from
+                           $DAB_DATA, the repo's root)
+        tests/             Answer evaluation, run by Harbor only after the agent finishes:
+                           the LLM judge (eval/), and the query's question,
+                           ground truth and unchanged validate.py; it writes
                            reward.json and result.json (see template/verify.py)
         solution/solve.sh  oracle: writes the ground-truth answer (TODO: replace with
                            code that computes it from the databases)
@@ -22,14 +22,6 @@ Two flags choose which DAB prompt the agent sees:
     --description            + db_description.txt  
     --description --hints    + db_description_withhint.txt                  
 
-More flags choose the judge:
-    --judge llm|non-llm                 the LLM judge ensemble (default; see
-                                        eval/eval.py) or the query's validate.py
-    --ensemble judge/model:trials,...   default decision/gpt-6-luna:2,generation/claude-sonnet-5-5:2
-The task passes the API keys the ensemble needs from your shell to the verifier.
-Claude models use your Claude Code subscription when CLAUDE_CODE_OAUTH_TOKEN
-is set (made once with `claude setup-token`; the image then gets Claude Code),
-or else API credit when ANTHROPIC_API_KEY is set.
 
 Nothing in the query folders is changed. All databases run inside the task
 container. Every task allows network access, as run_agent.py does.
@@ -37,7 +29,8 @@ container. Every task allows network access, as run_agent.py does.
 Usage (from the repo root):
     python harbor/adapter.py --datasets cve --description   # writes harbor/tasks/query+description/
     python harbor/adapter.py                         # all datasets, query-only DAB prompt
-    harbor run -p harbor/tasks/query+description/cve-query1 -a oracle
+    DAB_DATA=$PWD harbor run -p harbor/tasks/query+description/cve-query1 -a oracle \
+        --ve DAB_JUDGE=non-llm
 """
 
 from __future__ import annotations
@@ -224,36 +217,33 @@ def instruction_md(mode: str, query: str, db_description: str, hints: str,
     return "\n\n".join(paragraphs) + "\n"
 
 
-def judge_settings(judge_kind: str = "llm", ensemble: str = judge.ENSEMBLE) -> tuple[dict[str, str], bool]:
-    """Return (verifier environment, whether the image needs Claude Code).
+def judge_settings(judge_kind: str = "llm", ensemble: str = judge.ENSEMBLE) -> dict[str, str]:
+    """Return the verifier environment for a judge, which run.py passes to
+    `harbor run` (--ve), not written into the task.
 
-    judge_kind "non-llm" needs neither keys nor Claude Code. For "llm", the
-    environment names the ensemble and passes each key the ensemble's models
-    need from the host as "${KEY}", which Harbor fills in from your shell.
-    Claude models are paid as judge.claude_auth() decides from your shell:
-    the subscription passes only CLAUDE_CODE_OAUTH_TOKEN (and the image needs
-    Claude Code), API credit only ANTHROPIC_API_KEY, so the verifier decides
-    the same way. Raises ValueError on a bad judge or ensemble.
+    judge_kind "non-llm" needs no keys. For "llm", the environment names the
+    ensemble and passes each key the ensemble's models need as "${KEY}", which
+    Harbor fills in from your shell when the verifier runs; Harbor's records
+    (config.json) keep "${KEY}", never the key. Claude models are paid as
+    judge.claude_auth() decides from your shell: the subscription passes only
+    CLAUDE_CODE_OAUTH_TOKEN, API credit only ANTHROPIC_API_KEY, so the
+    verifier decides the same way. Raises ValueError on a bad judge or ensemble.
     """
     if judge_kind == "non-llm":
-        return {"DAB_JUDGE": "non-llm"}, False
+        return {"DAB_JUDGE": "non-llm"}
     if judge_kind != "llm":
         raise ValueError(f"unknown judge {judge_kind!r}: use llm or non-llm")
     env = {"DAB_JUDGE": "llm", "DAB_ENSEMBLE": ensemble}
-    needs_claude_code = False
     for kind, model, _ in judge.parse_ensemble(ensemble):
         url, key_env = judge.endpoint(kind, model)
         if key_env:
             env[key_env] = "${" + key_env + "}"
         if url == judge.CLAUDE_CODE:
-            needs_claude_code = True
             env["CLAUDE_CODE_OAUTH_TOKEN"] = "${CLAUDE_CODE_OAUTH_TOKEN}"
-    return env, needs_claude_code
+    return env
 
 
-def task_toml(dataset: str, query_id: int, mode: str, agent_timeout: float, used: set[str],
-              verifier_env: dict[str, str]) -> str:
-    env_lines = "\n".join(f"{k} = {json.dumps(v)}" for k, v in verifier_env.items())
+def task_toml(dataset: str, query_id: int, mode: str, agent_timeout: float, used: set[str]) -> str:
     return f"""schema_version = "1.3"
 
 [metadata]
@@ -269,10 +259,6 @@ timeout_sec = {agent_timeout:.1f}
 [verifier]
 timeout_sec = 600.0
 
-# The LLM judge's settings and keys, filled in from your shell by Harbor.
-[verifier.env]
-{env_lines}
-
 [environment]
 network_mode = "public"
 build_timeout_sec = 3600.0
@@ -285,7 +271,7 @@ retries = 3
 """
 
 
-def dockerfile(databases: list[Database], claude_code: bool = False) -> str:
+def dockerfile(databases: list[Database]) -> str:
     used = engines(databases)
     apt = ["ca-certificates", "curl", "gnupg", "unzip", "python3", "python3-venv", "sqlite3"]
     packages = list(PYTHON_PACKAGES["base"])
@@ -354,15 +340,12 @@ def dockerfile(databases: list[Database], claude_code: bool = False) -> str:
         "RUN chmod +x /opt/dab/*.sh && /opt/dab/load-dbs.sh && rm -rf /opt/dab/load",
         "",
     ]
-    if claude_code:
-        # Last, so the database layers above stay cached either way.
-        lines += [
-            "# Claude Code, for the judge's Claude models on a Claude Code subscription",
-            "RUN curl -fsSL https://claude.ai/install.sh | bash \\",
-            "    && ln -sf /root/.local/bin/claude /usr/local/bin/claude",
-            "",
-        ]
     lines += [
+        # Last, so the database layers above stay cached.
+        "# Claude Code, for the judge's Claude models on a Claude Code subscription",
+        "RUN curl -fsSL https://claude.ai/install.sh | bash \\",
+        "    && ln -sf /root/.local/bin/claude /usr/local/bin/claude",
+        "",
         "WORKDIR /app",
         "",
     ]
@@ -372,8 +355,11 @@ def dockerfile(databases: list[Database], claude_code: bool = False) -> str:
 def compose_yaml(databases: list[Database]) -> str:
     """Mount the SQLite and DuckDB files read-only at /app/data/, as run_agent.py
     opens them in place and read-only. Harbor merges this file into its own
-    docker-compose setup for the task container ("main")."""
-    mounts = [f"{db.source.resolve()}:/app/data/{db.source.name}:ro"
+    docker-compose setup for the task container ("main"). The paths start at
+    ${DAB_DATA}, the repo's root, which docker compose fills in from the shell,
+    so the file is the same on every machine."""
+    mounts = [f"${{DAB_DATA:?set DAB_DATA to the DataAgentBench repo root}}/"
+              f"{db.source.resolve().relative_to(REPO_ROOT).as_posix()}:/app/data/{db.source.name}:ro"
               for db in databases if db.db_type in ("sqlite", "duckdb")]
     return yaml.safe_dump({"services": {"main": {"volumes": mounts}}}, sort_keys=False)
 
@@ -498,8 +484,6 @@ def write_task(
     hints: str,
     agent_timeout: float,
     render_oracle,
-    verifier_env: dict[str, str],
-    claude_code: bool,
 ) -> None:
     dataset_dir = REPO_ROOT / f"query_{dataset}"
     query_dir = dataset_dir / f"query{query_id}"
@@ -510,11 +494,11 @@ def write_task(
     (task_dir / "instruction.md").write_text(
         instruction_md(mode, query, db_description, hints, databases)
     )
-    (task_dir / "task.toml").write_text(task_toml(dataset, query_id, mode, agent_timeout, used, verifier_env))
+    (task_dir / "task.toml").write_text(task_toml(dataset, query_id, mode, agent_timeout, used))
 
     env = task_dir / "environment"
     (env / "Dockerfile").parent.mkdir(parents=True)
-    (env / "Dockerfile").write_text(dockerfile(databases, claude_code))
+    (env / "Dockerfile").write_text(dockerfile(databases))
     (env / "docker-compose.yaml").write_text(compose_yaml(databases))
     for db in databases:
         if db.db_type == "postgres":
@@ -524,22 +508,25 @@ def write_task(
     write_executable(env / "dab" / "start-dbs.sh", start_dbs_sh(used))
     write_executable(env / "dab" / "load-dbs.sh", load_dbs_sh(databases))
 
+    # Both judges, so that the task is the same whichever judge runs it.
     tests = task_dir / "tests"
     tests.mkdir()
-    if verifier_env["DAB_JUDGE"] == "non-llm":
-        shutil.copy2(query_dir / "validate.py", tests / "validate.py")
-        shutil.copy2(query_dir / "ground_truth.csv", tests / "ground_truth.csv")
-        # validate.py files import the shared helper common_scaffold.validate.levenshtein.
-        helper = tests / "common_scaffold" / "validate"
-        helper.mkdir(parents=True)
-        shutil.copy2(REPO_ROOT / "common_scaffold" / "validate" / "levenshtein.py", helper / "levenshtein.py")
-    else:
-        # The LLM judge reads the repo's layout, with /tests as the repo root:
-        # the eval/ package and the query's question.
-        shutil.copytree(REPO_ROOT / "eval", tests / "eval",
-                        ignore=shutil.ignore_patterns(".env", "__pycache__"))
-        (tests / f"query_{dataset}" / f"query{query_id}").mkdir(parents=True)
-        shutil.copy2(query_dir / "query.json", tests / f"query_{dataset}" / f"query{query_id}" / "query.json")
+    # The non-LLM judge: the query's validate.py and its ground truth.
+    shutil.copy2(query_dir / "validate.py", tests / "validate.py")
+    shutil.copy2(query_dir / "ground_truth.csv", tests / "ground_truth.csv")
+    # validate.py files import the shared helper common_scaffold.validate.levenshtein.
+    helper = tests / "common_scaffold" / "validate"
+    helper.mkdir(parents=True)
+    shutil.copy2(REPO_ROOT / "common_scaffold" / "validate" / "levenshtein.py", helper / "levenshtein.py")
+    # Both judges read the repo's layout, with /tests as the repo root: the
+    # eval/ package (the LLM judge, and the answer limit both judges use), and
+    # the query's question and ground truth.
+    shutil.copytree(REPO_ROOT / "eval", tests / "eval",
+                    ignore=shutil.ignore_patterns(".env", "__pycache__"))
+    case = tests / f"query_{dataset}" / f"query{query_id}"
+    case.mkdir(parents=True)
+    shutil.copy2(query_dir / "query.json", case / "query.json")
+    shutil.copy2(query_dir / "ground_truth.csv", case / "ground_truth.csv")
     (tests / "qid.txt").write_text(f"{dataset}/{query_id}\n")
     shutil.copy2(TEMPLATE_DIR / "verify.py", tests / "verify.py")
     write_executable(tests / "test.sh", (TEMPLATE_DIR / "test.sh").read_text())
@@ -548,7 +535,7 @@ def write_task(
 
 
 def add_judge_flags(parser: argparse.ArgumentParser) -> None:
-    """--judge and --ensemble, shared by adapter.py and run.py."""
+    """--judge and --ensemble, for run.py."""
     parser.add_argument("--judge", choices=("llm", "non-llm"), default="llm",
                         help="llm: the LLM judge ensemble (default); non-llm: the query's "
                              "original validate.py, with no keys needed")
@@ -597,8 +584,6 @@ def generate_tasks(
     output_dir: Path,
     agent_timeout: float = 3600.0,
     overwrite: bool = False,
-    ensemble: str = judge.ENSEMBLE,
-    judge_kind: str = "llm",
 ) -> list[Path]:
     """Write one task folder per selected query into output_dir.
 
@@ -608,7 +593,6 @@ def generate_tasks(
     if mode not in INSTRUCTION_MODES:
         raise ValueError(f"unknown instruction mode {mode!r}. Choices: {', '.join(INSTRUCTION_MODES)}")
     render_oracle = load_oracle_renderer()
-    verifier_env, claude_code = judge_settings(judge_kind, ensemble)
     written = []
     for dataset, wanted in selection.items():
         dataset_dir = REPO_ROOT / f"query_{dataset}"
@@ -630,7 +614,7 @@ def generate_tasks(
                     continue
                 shutil.rmtree(task_dir)
             write_task(task_dir, dataset, query_id, databases, mode,
-                       db_description, hints, agent_timeout, render_oracle, verifier_env, claude_code)
+                       db_description, hints, agent_timeout, render_oracle)
             written.append(task_dir)
     return written
 
@@ -648,7 +632,6 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--queries", nargs="+", type=int, metavar="N",
                         help="only these query numbers (default: all)")
     add_instruction_flags(parser)
-    add_judge_flags(parser)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR,
                         help="tasks go to <output-dir>/<mode>/, e.g. harbor/tasks/query+description/ "
                              "(default: harbor/tasks)")
@@ -671,8 +654,7 @@ def main(argv: list[str] | None = None) -> None:
             available = query_ids(REPO_ROOT / f"query_{d}")
             selection[d] = [q for q in args.queries if q in available]
     try:
-        written = generate_tasks(selection, mode, output_dir, args.agent_timeout, args.overwrite,
-                                 args.ensemble, args.judge)
+        written = generate_tasks(selection, mode, output_dir, args.agent_timeout, args.overwrite)
     except ValueError as e:
         parser.error(str(e))
     print(f"wrote {len(written)} task(s) to {output_dir}")
