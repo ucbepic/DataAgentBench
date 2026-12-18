@@ -3,7 +3,7 @@
 
 [![Leaderboard][leaderboard-badge]][leaderboard]
 [![Documentation][docs-badge]][docs]
-[![Paper][paper-badge]][paper]
+[![Discord][discord-badge]][discord]
 
 
 [Data Agent Benchmark (DAB)](https://github.com/ucbepic/DataAgentBench) is a benchmark designed to evaluate data agents on diverse, complex, realistic, high-quality data-oriented tasks. 
@@ -14,9 +14,9 @@ DAB welcomes [leaderboard submissions](#submit-to-the-leaderboard), and you can 
 
 - 🔥 **2026-12-11:** Released DAB v2.0:
   - 50 new queries in 5 new datasets: civic_unstructured, cve, imdb, krama, and usaspending.
-  - DAB now runs with [Harbor](#run-the-benchmark).
-  - Answers are now [evaluated by LLMs](DOCUMENTATION.md#evaluation) instead of code.
-  - Leaderboard submissions now go through a [standard review](DOCUMENTATION.md#the-review-workflow), with fixed audit rules.
+  - DAB can run with [Harbor](#run-the-benchmark).
+  - Answers are [evaluated by LLMs](DOCUMENTATION.md#evaluation).
+  - Leaderboard submissions go through a [review pipeline](DOCUMENTATION.md#the-review-workflow), with fixed audit rules.
 - **2026-03-02:** Released DAB v1.0, with 54 queries in 12 datasets.
 
 ## Datasets and Queries
@@ -109,9 +109,9 @@ If you use DAB in your research, please cite our paper:
 ```
 
 <!-- Badge links. Leaderboard and Documentation icons: GitHub Octicons (MIT). -->
-[paper]: https://arxiv.org/abs/2603.20576
+[discord]: https://discord.gg/HfJU43udmX
+[discord-badge]: https://img.shields.io/badge/Discord-black?style=for-the-badge&logo=discord&logoColor=white
 [leaderboard]: https://ucbepic.github.io/DataAgentBench/
 [docs]: DOCUMENTATION.md
-[paper-badge]: https://img.shields.io/badge/Paper-black?style=for-the-badge&logo=arxiv&logoColor=white
 [leaderboard-badge]: https://img.shields.io/badge/Leaderboard-black?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTMuMjE3IDYuOTYyQTMuNzUgMy43NSAwIDAgMSAwIDMuMjV2LS41QzAgMS43ODQuNzg0IDEgMS43NSAxaDEuMzU2Yy4yMjgtLjU4NS43OTYtMSAxLjQ2Mi0xaDYuODY0Yy42NDcgMCAxLjIyNy4zOTcgMS40NjIgMWgxLjM1NmMuOTY2IDAgMS43NS43ODQgMS43NSAxLjc1di41YTMuNzUgMy43NSAwIDAgMS0zLjIxNyAzLjcxMiA1LjAxNCA1LjAxNCAwIDAgMS0yLjc3MSAzLjExN2wuMTQ0IDEuNDQ2Yy4wMDUuMDUuMDMuMTIuMTE0LjIwNC4wODYuMDg3LjIxNy4xNy4zNzMuMjI3LjI4My4xMDMuNjE4LjI3NC44OS41NjguMjg1LjMxLjQ2Ny43MjMuNDY3IDEuMjI2di43NWgxLjI1YS43NS43NSAwIDAgMSAwIDEuNUgyLjc1YS43NS43NSAwIDAgMSAwLTEuNUg0di0uNzVjMC0uNTAzLjE4Mi0uOTE2LjQ2OC0xLjIyNi4yNy0uMjk0LjYwNi0uNDY1Ljg4OS0uNTY4LjEzOS0uMDQ4LjI2Ni0uMTI2LjM3My0uMjI3LjA4NC0uMDg1LjEwOS0uMTUzLjExNC0uMjA0bC4xNDQtMS40NDZhNS4wMTUgNS4wMTUgMCAwIDEtMi43Ny0zLjExN1pNNC41IDEuNTY4VjUuNWEzLjUgMy41IDAgMSAwIDcgMFYxLjU2OGEuMDY4LjA2OCAwIDAgMC0uMDY4LS4wNjhINC41NjhhLjA2OC4wNjggMCAwIDAtLjA2OC4wNjhabTIuOTU3IDguOTAyLS4xMiAxLjIwNGMtLjA5My45MjUtLjg1OCAxLjQ3LTEuNDY3IDEuNjkxYS43NjYuNzY2IDAgMCAwLS4zLjE3NmMtLjAzNy4wNC0uMDcuMDkzLS4wNy4yMXYuNzVoNXYtLjc1YzAtLjExNy0uMDMzLS4xNy0uMDctLjIxYS43NjYuNzY2IDAgMCAwLS4zLS4xNzZjLS42MDktLjIyMS0xLjM3NC0uNzY2LTEuNDY2LTEuNjlsLS4xMi0xLjIwNGE1LjA2NCA1LjA2NCAwIDAgMS0xLjA4NyAwWk0xMyAyLjV2Mi44NzJhMi4yNSAyLjI1IDAgMCAwIDEuNS0yLjEyMnYtLjVhLjI1LjI1IDAgMCAwLS4yNS0uMjVIMTNabS0xMCAwSDEuNzVhLjI1LjI1IDAgMCAwLS4yNS4yNXYuNWMwIC45OC42MjYgMS44MTMgMS41IDIuMTIyWiIvPjwvc3ZnPg%3D%3D&logoColor=white
 [docs-badge]: https://img.shields.io/badge/Documentation-black?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTAgMS43NUEuNzUuNzUgMCAwIDEgLjc1IDFoNC4yNTNjMS4yMjcgMCAyLjMxNy41OSAzIDEuNTAxQTMuNzQzIDMuNzQzIDAgMCAxIDExLjAwNiAxaDQuMjQ1YS43NS43NSAwIDAgMSAuNzUuNzV2MTAuNWEuNzUuNzUgMCAwIDEtLjc1Ljc1aC00LjUwN2EyLjI1IDIuMjUgMCAwIDAtMS41OTEuNjU5bC0uNjIyLjYyMWEuNzUuNzUgMCAwIDEtMS4wNiAwbC0uNjIyLS42MjFBMi4yNSAyLjI1IDAgMCAwIDUuMjU4IDEzSC43NWEuNzUuNzUgMCAwIDEtLjc1LS43NVptNy4yNTEgMTAuMzI0LjAwNC01LjA3My0uMDAyLTIuMjUzQTIuMjUgMi4yNSAwIDAgMCA1LjAwMyAyLjVIMS41djloMy43NTdhMy43NSAzLjc1IDAgMCAxIDEuOTk0LjU3NFpNOC43NTUgNC43NWwtLjAwNCA3LjMyMmEzLjc1MiAzLjc1MiAwIDAgMSAxLjk5Mi0uNTcySDE0LjV2LTloLTMuNDk1YTIuMjUgMi4yNSAwIDAgMC0yLjI1IDIuMjVaIi8%2BPC9zdmc%2B&logoColor=white
