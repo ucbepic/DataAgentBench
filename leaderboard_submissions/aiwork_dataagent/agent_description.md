@@ -29,6 +29,8 @@ The two reviews have different information boundaries. **Source review** receive
 
 An objection returns control to the solver. The solver evaluates the original and proposed conclusions against the same evidence, then keeps or revises the answer. The reviewer cannot edit the answer. The runtime checks any staged text for exact agreement before delivery and records the first successful submission.
 
+See the [review prompts and message construction](review_prompts.md) and the [tool protocol and function definitions](tool_protocol.md) for the full instructions, parameter schemas and trace checks.
+
 ### Results
 
 Each dataset contributes one twelfth of the stratified score. Seven datasets passed every trial. Of the 33 failed trials, 26 came from `crmarenapro` and `agnews`.
