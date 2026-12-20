@@ -1,0 +1,16 @@
+[
+  {
+    "kid": 1,
+    "knowledge": "business_description.num_of_reviews is all-time metadata and does not equal the number of review rows. A business's average rating is the pooled mean AVG(review.rating) over its review rows joined by gmap_id.",
+    "source_qids": [
+      2
+    ]
+  },
+  {
+    "kid": 2,
+    "knowledge": "There is no category column: a business type is inferred from the description template wording. The state column is operating status (open/closed), not a US state; a US state, when present, is embedded in the description text.",
+    "source_qids": [
+      2
+    ]
+  }
+]

@@ -1,0 +1,31 @@
+[
+  {
+    "kid": 1,
+    "knowledge": "languages.language_description may list several languages per repository; the primary/main language is the one with the largest relative byte count. A repository with no row in languages has no known language information.",
+    "source_qids": [
+      1,
+      4
+    ]
+  },
+  {
+    "kid": 2,
+    "knowledge": "contents.id joins files.id (the same id key), but the overlap is sparse by construction: a blob is in the files table exactly when its id is present in files.id; absence from files reflects the stored sample's coverage, not an unrelated key. Use the join when file-level metadata (files.path/id) is required.",
+    "source_qids": [
+      2
+    ]
+  },
+  {
+    "kid": 3,
+    "knowledge": "files.path stores file paths (README files are rows whose path ends with README.md); contents.content holds the file text and is linked by files.id = contents.id. contents.sample_path is a sample locator and is not the same as files.path.",
+    "source_qids": [
+      1
+    ]
+  },
+  {
+    "kid": 4,
+    "knowledge": "commits.repo_name identifies the repository; repository-level attributes (languages, licenses) join on repo_name. Natural-language prefix/case tests are case-insensitive unless the question explicitly says case-sensitive.",
+    "source_qids": [
+      3
+    ]
+  }
+]

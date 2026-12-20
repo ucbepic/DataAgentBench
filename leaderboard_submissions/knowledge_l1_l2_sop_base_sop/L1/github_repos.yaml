@@ -1,0 +1,252 @@
+mapping_type: dlr-v2
+version: '1.0'
+scenario_name: dlr_dataagentbench_github_repos
+description: GitHub repositories — metadata (languages, licenses, watch counts) in SQLite, artifacts (file contents, commits,
+  file metadata) in DuckDB, linked by repo_name.
+source:
+  system: github_repos
+  docs: query_GITHUB_REPOS/db_description.txt
+databases:
+  metadata_database: sqlite:///DataAgentBench-main/query_GITHUB_REPOS/query_dataset/repo_metadata.db
+  artifacts_database: duckdb:///DataAgentBench-main/query_GITHUB_REPOS/query_dataset/repo_artifacts.db
+logical_entities:
+- logical_entity_id: LOGICAL.github_repos.Repository
+  biz_name: Repository
+  description: A GitHub repository in owner/repo form, with declared languages, license and watch count.
+  consensus_refs:
+  - namespace: github_repos
+    scope: le
+  capabilities:
+  - name: read_repository
+    kind: read
+    anchor:
+      param: repo_name
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.github_repos.Repository.metadata
+    kind: table
+    physical_table_id: metadata_database.repos
+    physical_table_name: repos
+    A:
+      cardinality: '1:1'
+      key: repo_name
+    R: null
+    S: one row per repository; languages and licenses are separate tables keyed by repo_name.
+    C:
+    - column: metadata_database.repos.repo_name
+      biz_name: RepoName
+      description: repository name in owner/repo format
+      public: true
+    - column: metadata_database.repos.watch_count
+      biz_name: WatchCount
+      description: number of users watching the repository
+      public: true
+  - physical_entity_id: PHYSICAL.github_repos.Repository.languages
+    kind: table
+    physical_table_id: metadata_database.languages
+    physical_table_name: languages
+    A:
+      cardinality: '1:1'
+      key: repo_name
+    R: null
+    S: one row per repository language declaration; language_description is natural language and may list several languages
+      with relative byte counts; the primary/main language is the one with the largest relative byte count. A repository with
+      no row in languages has no listed language information.
+    C:
+    - column: metadata_database.languages.repo_name
+      biz_name: RepoName
+      description: repository name in owner/repo format
+      public: true
+    - column: metadata_database.languages.language_description
+      biz_name: LanguageDescription
+      description: programming language(s) in natural language
+      public: true
+  - physical_entity_id: PHYSICAL.github_repos.Repository.licenses
+    kind: table
+    physical_table_id: metadata_database.licenses
+    physical_table_name: licenses
+    A:
+      cardinality: '1:1'
+      key: repo_name
+    R: null
+    S: one row per repository license.
+    C:
+    - column: metadata_database.licenses.repo_name
+      biz_name: RepoName
+      description: repository name in owner/repo format
+      public: true
+    - column: metadata_database.licenses.license
+      biz_name: License
+      description: license identifier (e.g., apache-2.0, mit)
+      public: true
+- logical_entity_id: LOGICAL.github_repos.FileArtifact
+  biz_name: FileArtifact
+  description: 'A file blob in a repository: content, path, ref, symlink target and a natural-language metadata description.'
+  consensus_refs:
+  - namespace: github_repos
+    scope: le
+  capabilities:
+  - name: read_file_artifacts
+    kind: read
+    anchor:
+      param: sample_repo_name
+      role: primary
+    guard: read-only; content may be truncated/placeholder for large or binary files
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.github_repos.FileArtifact.content
+    kind: table
+    physical_table_id: artifacts_database.contents
+    physical_table_name: contents
+    A:
+      cardinality: 1:N
+      key: sample_repo_name
+    R: null
+    S: one row per file blob; sample_repo_name/sample_path locate the source file. contents.id is the blob id; it joins files.id,
+      but the match is sparse (many content blobs have no corresponding files row). contents.content holds the file text;
+      files.path holds the file path (README files are rows whose path ends with README.md).
+    C:
+    - column: artifacts_database.contents.id
+      biz_name: BlobID
+      description: file blob identifier; this is the files.id key — a blob is in the files table exactly when its id is present in files.id (the overlap is sparse in the stored sample)
+      public: true
+    - column: artifacts_database.contents.content
+      biz_name: Content
+      description: file content text (may be truncated or placeholder)
+      public: true
+    - column: artifacts_database.contents.sample_repo_name
+      biz_name: RepoName
+      description: repository name in owner/repo format
+      public: true
+    - column: artifacts_database.contents.sample_path
+      biz_name: Path
+      description: path of the file within the repository
+      public: true
+    - column: artifacts_database.contents.repo_data_description
+      biz_name: RepoDataDescription
+      description: natural-language metadata derived from file attributes (size, binary, copies, mode); copy count is the
+        "seen/appearing/repeated/copied N times" prose
+      public: true
+- logical_entity_id: LOGICAL.github_repos.Commit
+  biz_name: Commit
+  description: 'A Git commit: SHA, tree, parents, author/committer, message and file changes.'
+  consensus_refs:
+  - namespace: github_repos
+    scope: le
+  capabilities:
+  - name: read_commits
+    kind: read
+    anchor:
+      param: repo_name
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.github_repos.Commit.record
+    kind: table
+    physical_table_id: artifacts_database.commits
+    physical_table_name: commits
+    A:
+      cardinality: 1:N
+      key: repo_name
+    R: null
+    S: one row per commit; commit/message/repo_name are projected (the diff and author/committer blobs are omitted). commits.repo_name
+      identifies the repository; repository-level attributes (languages, licenses) join on repo_name.
+    C:
+    - column: artifacts_database.commits.commit
+      biz_name: CommitSHA
+      description: unique commit SHA
+      public: true
+    - column: artifacts_database.commits.message
+      biz_name: Message
+      description: full commit message
+      public: true
+    - column: artifacts_database.commits.repo_name
+      biz_name: RepoName
+      description: repository name in owner/repo format
+      public: true
+- logical_entity_id: LOGICAL.github_repos.FileMetadata
+  biz_name: FileMetadata
+  description: File-level metadata (path, mode, blob id, symlink target) at a given ref.
+  consensus_refs:
+  - namespace: github_repos
+    scope: le
+  capabilities:
+  - name: read_file_metadata
+    kind: read
+    anchor:
+      param: repo_name
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.github_repos.FileMetadata.record
+    kind: table
+    physical_table_id: artifacts_database.files
+    physical_table_name: files
+    A:
+      cardinality: 1:N
+      key: repo_name
+    R: null
+    S: one row per file metadata record; only repo_name/path/id are projected.
+    C:
+    - column: artifacts_database.files.repo_name
+      biz_name: RepoName
+      description: repository name in owner/repo format
+      public: true
+    - column: artifacts_database.files.path
+      biz_name: Path
+      description: path of the file within the repository
+      public: true
+    - column: artifacts_database.files.id
+      biz_name: BlobID
+      description: identifier of the file blob
+      public: true
+pas_relations:
+- relation_id: LOGICAL.github_repos.FileArtifact_TO_LOGICAL.github_repos.Repository
+  relation_name: ArtifactOfRepository
+  P:
+    forward:
+      verb: belongs to
+      cardinality: '1:1'
+    reverse:
+      verb: has artifacts
+      cardinality: 1:N
+  A: sample_repo_name
+  S: contents.sample_repo_name joins to repos.repo_name.
+- relation_id: LOGICAL.github_repos.Commit_TO_LOGICAL.github_repos.Repository
+  relation_name: CommitOfRepository
+  P:
+    forward:
+      verb: belongs to
+      cardinality: '1:1'
+    reverse:
+      verb: has commits
+      cardinality: 1:N
+  A: repo_name
+  S: commits.repo_name joins to repos.repo_name.
+- relation_id: LOGICAL.github_repos.FileArtifact_TO_LOGICAL.github_repos.FileMetadata
+  relation_name: BlobOfFileMetadata
+  P:
+    forward:
+      verb: is the blob of
+      cardinality: 1:N
+    reverse:
+      verb: has blob
+      cardinality: '1:1'
+  A: id
+  S: contents.id joins files.id. Coverage is sparse (only a small share of contents rows have a matching files row); the join
+    provides files-level metadata (files.path/id) for matching blobs.
+- relation_id: LOGICAL.github_repos.FileMetadata_TO_LOGICAL.github_repos.Repository
+  relation_name: FileOfRepository
+  P:
+    forward:
+      verb: belongs to
+      cardinality: '1:1'
+    reverse:
+      verb: has files
+      cardinality: 1:N
+  A: repo_name
+  S: files.repo_name joins to repos.repo_name.

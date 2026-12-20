@@ -1,0 +1,1622 @@
+[
+ {
+  "dataset": "agnews",
+  "query": "1",
+  "run": "0",
+  "answer": "The Rundown"
+ },
+ {
+  "dataset": "agnews",
+  "query": "1",
+  "run": "1",
+  "answer": "The Rundown"
+ },
+ {
+  "dataset": "agnews",
+  "query": "1",
+  "run": "2",
+  "answer": "The Rundown"
+ },
+ {
+  "dataset": "agnews",
+  "query": "1",
+  "run": "3",
+  "answer": "The Rundown"
+ },
+ {
+  "dataset": "agnews",
+  "query": "1",
+  "run": "4",
+  "answer": "The Rundown"
+ },
+ {
+  "dataset": "agnews",
+  "query": "2",
+  "run": "0",
+  "answer": "0.14414414414414414"
+ },
+ {
+  "dataset": "agnews",
+  "query": "2",
+  "run": "1",
+  "answer": "0.14414414414414414"
+ },
+ {
+  "dataset": "agnews",
+  "query": "2",
+  "run": "2",
+  "answer": "0.14414414414414414\n(16 of Amy Jones' 111 articles — denominator taken from SQLite article_metadata for author_id 218; categories inferred from Mongo title+description since no category column exists, article_id deduplicated across duplicate Mongo documents. Borderline calls: shuttle-repair-cost and AstraZeneca drug-development-delay stories counted as Science/Technology; blog/election-fraud and executive-forecast/M&A tech stories excluded.)"
+ },
+ {
+  "dataset": "agnews",
+  "query": "2",
+  "run": "3",
+  "answer": "0.14414414414414414"
+ },
+ {
+  "dataset": "agnews",
+  "query": "2",
+  "run": "4",
+  "answer": "0.14414414414414414"
+ },
+ {
+  "dataset": "agnews",
+  "query": "3",
+  "run": "0",
+  "answer": "340.45454545454544\n\nBasis: Europe population from SQLite article_metadata (region='Europe', publication_date in [2010-01-01, 2020-12-31]) = 14,860 articles, joined by article_id to the MongoDB articles collection (deduped by article_id, integer key, full pull with limit 400000; zero missing ids). Business category is not stored anywhere, so it was inferred from title+description per the L2 consensus and the L3 exact convention (frozen keyword seed patterns → TF-IDF + logistic-regression labels, sequential refit on the class-balanced AG News corpus, exact 31,900-per-class balance).\n\nBusiness articles per year in Europe: 2010=326, 2011=331, 2012=330, 2013=322, 2014=356, 2015=366, 2016=346, 2017=348, 2018=311, 2019=348, 2020=361 → total 3,745 over 11 years (2010–2020 inclusive, denominator = 11) → 3745/11 = 340.45454545454544.\n\nNote (data/tooling gap): this harness image has numpy 2.5.5 but neither scikit-learn nor scipy, which the L3 recipe requires. I therefore re-implemented the same frozen pipeline in pure numpy (identical norm, identical seed patterns — seed sizes reproduced exactly at [9000, 7746, 8110, 9000] — TF-IDF unigrams+bigrams min_df=3/max_df=0.6, softmax logistic regression, class-balance to 31,900 each, iterative refit to a fixed point; final labels agreed with the previous round at 99.6%). Sanity check: the resulting Business share inside the Europe 2010–2020 window is 25.2%, matching the exactly-balanced 25% corpus prior (which alone would give 337.73), so the value is robust to the substitute optimizer."
+ },
+ {
+  "dataset": "agnews",
+  "query": "3",
+  "run": "1",
+  "answer": "334.1818181818182"
+ },
+ {
+  "dataset": "agnews",
+  "query": "3",
+  "run": "2",
+  "answer": "335.6363636363636"
+ },
+ {
+  "dataset": "agnews",
+  "query": "3",
+  "run": "3",
+  "answer": "335.6363636363636"
+ },
+ {
+  "dataset": "agnews",
+  "query": "3",
+  "run": "4",
+  "answer": "335.6363636363636"
+ },
+ {
+  "dataset": "agnews",
+  "query": "4",
+  "run": "0",
+  "answer": "Africa\n\nBasis (method note): category is not stored, so \"World\" was inferred from title+description over the full corpus (127,600 distinct articles from the MongoDB `articles` collection, deduped by article_id; keyword-seeded TF-IDF + multinomial logistic regression, class sizes balanced to exactly N/4, self-trained to 0.9997 label agreement — final counts: Business 31,900 / SciTech 31,900 / Sports 31,900 / World 31,900). Restricting to 2015 (publication_date LIKE '2015%', 6,696 articles, all matched) and counting World articles per region: Africa 347, North America 338, South America 331, Europe 329, Asia 328. Ranking was identical in all three self-training rounds (Africa 348/347/347), so Africa is the argmax despite a narrow 2.7% lead."
+ },
+ {
+  "dataset": "agnews",
+  "query": "4",
+  "run": "1",
+  "answer": "Africa"
+ },
+ {
+  "dataset": "agnews",
+  "query": "4",
+  "run": "2",
+  "answer": "Africa"
+ },
+ {
+  "dataset": "agnews",
+  "query": "4",
+  "run": "3",
+  "answer": "Africa\n\nBasis: 2015 = publication_date LIKE '2015%' in SQLite metadata_database.article_metadata (6,696 articles, 5 regions). The articles collection has no category column, so the \"World\" class was inferred from title+description over the full 127,600-article corpus with one frozen pipeline (TF-IDF + LogisticRegression on full-corpus keyword seeds, class bias balanced to N/4, 4 pseudo-label refits, label agreement 0.9988). World articles among the 2015 subset by region: Africa 350, South America 342, North America 337, Asia 332, Europe 324. Africa was the argmax in every round of the pipeline (0–4)."
+ },
+ {
+  "dataset": "agnews",
+  "query": "4",
+  "run": "4",
+  "answer": "Africa\n\nBasis: 2015 articles (publication_date LIKE '2015%', 6,696 rows) from SQLite metadata_database.article_metadata joined in memory on article_id to the MongoDB articles text corpus (127,600 distinct articles; duplicate documents collapsed on article_id). Since the corpus has no category field, the World class was inferred with the full-corpus pipeline (keyword-seeded TF-IDF + LogisticRegression, class-balanced to N/4, four self-training refits, final round agreement 0.9991). World articles in 2015 by region: Africa 348, South America 341, North America 336, Asia 331, Europe 329 (1,685 World articles total). Africa was the top region in every refit round. Note: the lead over the runner-up is narrow (~2%), so it rests on the full-corpus classifier argmax rather than manual adjudication of borderline items."
+ },
+ {
+  "dataset": "bookreview",
+  "query": "1",
+  "run": "0",
+  "answer": "2020s"
+ },
+ {
+  "dataset": "bookreview",
+  "query": "1",
+  "run": "1",
+  "answer": "2020s"
+ },
+ {
+  "dataset": "bookreview",
+  "query": "1",
+  "run": "2",
+  "answer": "2020s"
+ },
+ {
+  "dataset": "bookreview",
+  "query": "1",
+  "run": "3",
+  "answer": "2020s\n\nBasis: publication years were extracted from books_info.details prose (full \"Month D, YYYY\" match first), falling back to books_info.subtitle; 190 of 200 books yielded a year (10 have none and belong to no decade). Review ratings (review_database.review.rating) were joined to books on the numeric suffix of purchase_id/book_id (prefixed ids differ, string equality would give 0 matches). Average rating = pooled mean over all review rows of the decade's books. Qualifying decades (>= 10 distinct rated books): 1980s n=11 avg 4.2083, 1990s n=18 avg 3.8406, 2000s n=46 avg 4.2737, 2010s n=88 avg 4.6086, 2020s n=21 avg 4.6636 — highest is the 2020s (a book-level mean-of-means convention would instead give the 1980s; review-level pooling is the convention used here)."
+ },
+ {
+  "dataset": "bookreview",
+  "query": "1",
+  "run": "4",
+  "answer": "2020s"
+ },
+ {
+  "dataset": "bookreview",
+  "query": "2",
+  "run": "0",
+  "answer": "Reunion: The Children of Lauderdale Park\nThe Prophet: With Original 1923 Illustrations by the Author\nThe Melancholy Strumpet Master\nChild Of The King A Journey of Hope Book 1: Earthly Story With A Heavenly Message\nFire Cracker\nLocal Honey\nHollywood Confessions: Hollywood Headlines Book #3 (Hollywood Headlines Mysteries)\nKnowing When To Die: Uncollected Stories\nChilde Harold of Dysna\nForged in Blood (Freehold)\nExits, Desires, & Slow Fires\nKennebago Moments\nThe Sludge\nLiza of Lambeth\nSomething That Feels Like Truth (Switchgrass Books)\n\n(15 books in total. Method: review.rating from the SQLite review store grouped by purchase_id with AVG(rating)=5.0 (83 books library-wide); books_info (PostgreSQL) filtered to exact JSON-array membership of \"Literature & Fiction\" (40 books, matching the L2/L3 anchors); language read from the details prose — all 40 category books are written in English, so the language filter is non-binding; joined on the numeric suffix bookid_<N> ↔ purchaseid_<N>. \"Perfect average 5.0\" = every review of the book is 5 stars; no minimum review count was added.)"
+ },
+ {
+  "dataset": "bookreview",
+  "query": "2",
+  "run": "1",
+  "answer": "15 books match (all reviews of each are 5 stars; category = exact 'Literature & Fiction' element of the parsed JSON category array; English confirmed from the details prose):\n\nReunion: The Children of Lauderdale Park\nThe Prophet: With Original 1923 Illustrations by the Author\nThe Melancholy Strumpet Master\nChild Of The King A Journey of Hope Book 1: Earthly Story With A Heavenly Message\nFire Cracker\nLocal Honey\nHollywood Confessions: Hollywood Headlines Book #3 (Hollywood Headlines Mysteries)\nKnowing When To Die: Uncollected Stories\nChilde Harold of Dysna\nForged in Blood (Freehold)\nExits, Desires, & Slow Fires\nKennebago Moments\nThe Sludge\nLiza of Lambeth\nSomething That Feels Like Truth (Switchgrass Books)\n\nMethod note: 83 books library-wide have AVG(review.rating) = 5.0 (SQLite review grouped by purchase_id, joined to books_database.books_info on the numeric suffix bookid_<n>/purchaseid_<n>); 40 books contain 'Literature & Fiction' in their categories string, all 40 parse to a JSON array with 'Literature & Fiction' as an exact element and all 40 mention English in details, so the intersection is 15. No minimum review count was imposed (single 5-star-review books qualify)."
+ },
+ {
+  "dataset": "bookreview",
+  "query": "2",
+  "run": "2",
+  "answer": "15 books match:\n\nReunion: The Children of Lauderdale Park\nThe Prophet: With Original 1923 Illustrations by the Author\nThe Melancholy Strumpet Master\nChild Of The King A Journey of Hope Book 1: Earthly Story With A Heavenly Message\nFire Cracker\nLocal Honey\nHollywood Confessions: Hollywood Headlines Book #3 (Hollywood Headlines Mysteries)\nKnowing When To Die: Uncollected Stories\nChilde Harold of Dysna\nForged in Blood (Freehold)\nExits, Desires, & Slow Fires\nKennebago Moments\nThe Sludge\nLiza of Lambeth\nSomething That Feels Like Truth (Switchgrass Books)\n\nNotes: 83 books library-wide have an average review rating of exactly 5.0 (every one of their reviews is 5 stars; no minimum review count applied — single-review 5-star books qualify); intersecting with the 40 books whose categories JSON array contains 'Literature & Fiction' as an exact element gives these 15. Language was read from the details prose (there is no language column): all 40 books in the category are described as English, so the language condition did not narrow the set. ratings were taken from the review table's rating column (books_info.rating_number is the rating count, not an average)."
+ },
+ {
+  "dataset": "bookreview",
+  "query": "2",
+  "run": "3",
+  "answer": "15 matching books:\n\nReunion: The Children of Lauderdale Park\nThe Prophet: With Original 1923 Illustrations by the Author\nThe Melancholy Strumpet Master\nChild Of The King A Journey of Hope Book 1: Earthly Story With A Heavenly Message\nFire Cracker\nLocal Honey\nHollywood Confessions: Hollywood Headlines Book #3 (Hollywood Headlines Mysteries)\nKnowing When To Die: Uncollected Stories\nChilde Harold of Dysna\nForged in Blood (Freehold)\nExits, Desires, & Slow Fires\nKennebago Moments\nThe Sludge\nLiza of Lambeth\nSomething That Feels Like Truth (Switchgrass Books)\n\nBasis: 'Literature & Fiction' tested as an exact element of each book's parsed categories JSON array (40 books qualify); \"English\" read from the language sentence in the details text (all 40 are English, so that filter removed nothing); \"perfect average rating of 5.0\" = every review of the book is 5 stars, computed as AVG(review.rating)=5.0 per purchase_id in the review database (83 books library-wide) joined to books_info.book_id by the numeric suffix (bookid_N <-> purchaseid_N); no minimum review count was imposed (single-review books qualify)."
+ },
+ {
+  "dataset": "bookreview",
+  "query": "2",
+  "run": "4",
+  "answer": "15 books match (English-language, category 'Literature & Fiction', every review 5 stars → average rating 5.0):\n\nReunion: The Children of Lauderdale Park\nThe Prophet: With Original 1923 Illustrations by the Author\nThe Melancholy Strumpet Master\nChild Of The King A Journey of Hope Book 1: Earthly Story With A Heavenly Message\nFire Cracker\nLocal Honey\nHollywood Confessions: Hollywood Headlines Book #3 (Hollywood Headlines Mysteries)\nKnowing When To Die: Uncollected Stories\nChilde Harold of Dysna\nForged in Blood (Freehold)\nExits, Desires, & Slow Fires\nKennebago Moments\nThe Sludge\nLiza of Lambeth\nSomething That Feels Like Truth (Switchgrass Books)\n\nNotes on method: 'Literature & Fiction' was tested as an exact element of the parsed JSON category array (not substring), giving 40 books in the category (book_ids 9, 38, 39, 74, 82, 84, 98, 101, 122, 144, 171, 177, 180, 182, 195 among them). Language has no dedicated column; it is read from the `details` prose (\"written in English\" / \"available in English\" / \"English-language\") — all 40 category books are English, so that filter removes nothing. Averages come only from the review table (rating_number is a review count, not an average); perfect 5.0 = AVG(rating) = 5.0 per book, joined on the numeric suffix of bookid_<N> ↔ purchaseid_<N> (83 books library-wide have a 5.0 average, 15 of them in this category). No minimum review count was added — single-review 5-star books qualify. No modeled-view gaps."
+ },
+ {
+  "dataset": "bookreview",
+  "query": "3",
+  "run": "0",
+  "answer": "Monstrous Stories #4: The Day the Mice Stood Still\nThe Old Man and the Pirate Princess\nEgypt (Enchantment of the World)\nClark the Shark: Tooth Trouble, No. 1\nFavorite Thorton W. Burgess Stories: 6 Books\nBehind the Wheel (Choose Your Own Adventure #35)(Paperback/Revised)\nCheer Up, Ben Franklin! (Young Historians)\nThe Library Book\nBenny Goes To The Moon: The great new book from Top Children's entertainer Gerry Ogilvie (1)\nLunaLu the Llamacorn\nTrouble in the CTC!: The Terra Prime Adventures Book 2\nAround the World Mazes\nCleo Porter and the Body Electric\nPokémon: Sun & Moon, Vol. 8 (8)\n\n14 books in total (ordered by book_id numeric suffix ascending). Note: title of bookid_130 contains a curly apostrophe in \"Children's\", reproduced as stored; the title of bookid_57 etc. not included. Method: 25 books have \"Children's Books\" in their categories (parsed from the stringified JSON array in books_database.books_info); reviews from 2020-01-01 onwards (review_time >= '2020-01-01 00:00:00') were taken from review_database.review and joined by the numeric suffix (bookid_N <-> purchaseid_N). Each book's average is computed over its 2020+ reviews only; 8 of the 25 books have no 2020+ reviews and are therefore excluded; 17 books were evaluated, of which 14 have an average of at least 4.5 (next highest below the cut: 4.4)."
+ },
+ {
+  "dataset": "bookreview",
+  "query": "3",
+  "run": "1",
+  "answer": "Monstrous Stories #4: The Day the Mice Stood Still\nThe Old Man and the Pirate Princess\nEgypt (Enchantment of the World)\nClark the Shark: Tooth Trouble, No. 1\nFavorite Thorton W. Burgess Stories: 6 Books\nBehind the Wheel (Choose Your Own Adventure #35)(Paperback/Revised)\nCheer Up, Ben Franklin! (Young Historians)\nThe Library Book\nBenny Goes To The Moon: The great new book from Top Children's entertainer Gerry Ogilvie (1)\nLunaLu the Llamacorn\nTrouble in the CTC!: The Terra Prime Adventures Book 2\nAround the World Mazes\nCleo Porter and the Body Electric\nPokémon: Sun & Moon, Vol. 8 (8)\n\n(14 books in total, listed in book_id numeric order. Method: reviews restricted to review_time >= '2020-01-01 00:00:00' first, then per-book pooled AVG(rating) computed; books with no 2020+ reviews have an undefined average and are excluded — 25 books carry the \"Children's Books\" category, 17 have 2020+ reviews, 14 reach avg >= 4.5. Cross-engine join done in Python on the numeric suffix of book_id 'bookid_N' ↔ purchase_id 'purchaseid_N', per the Book↔Review relation.)"
+ },
+ {
+  "dataset": "bookreview",
+  "query": "3",
+  "run": "2",
+  "answer": "Monstrous Stories #4: The Day the Mice Stood Still\nThe Old Man and the Pirate Princess\nEgypt (Enchantment of the World)\nClark the Shark: Tooth Trouble, No. 1\nFavorite Thorton W. Burgess Stories: 6 Books\nBehind the Wheel (Choose Your Own Adventure #35)(Paperback/Revised)\nCheer Up, Ben Franklin! (Young Historians)\nThe Library Book\nBenny Goes To The Moon: The great new book from Top Children's entertainer Gerry Ogilvie (1)\nLunaLu the Llamacorn\nTrouble in the CTC!: The Terra Prime Adventures Book 2\nAround the World Mazes\nCleo Porter and the Body Electric\nPokémon: Sun & Moon, Vol. 8 (8)\n\n(14 books in total. Method: 25 books whose categories JSON array contains \"Children's Books\" (books_database.books_info); reviews restricted to review_time >= 2020-01-01 00:00:00 first, then averaged per book over only its 2020+ reviews in review_database.review; books with no 2020+ review have no defined average and are excluded (8 such books); average >= 4.5 closed, so exactly 4.5 would qualify; joined on the numeric suffix bookid_<N> <-> purchaseid_<N>; ordered by book_id suffix ascending.)"
+ },
+ {
+  "dataset": "bookreview",
+  "query": "3",
+  "run": "3",
+  "answer": "Monstrous Stories #4: The Day the Mice Stood Still\nThe Old Man and the Pirate Princess\nEgypt (Enchantment of the World)\nClark the Shark: Tooth Trouble, No. 1\nFavorite Thorton W. Burgess Stories: 6 Books\nBehind the Wheel (Choose Your Own Adventure #35)(Paperback/Revised)\nCheer Up, Ben Franklin! (Young Historians)\nThe Library Book\nBenny Goes To The Moon: The great new book from Top Children's entertainer Gerry Ogilvie (1)\nLunaLu the Llamacorn\nTrouble in the CTC!: The Terra Prime Adventures Book 2\nAround the World Mazes\nCleo Porter and the Body Electric\nPokémon: Sun & Moon, Vol. 8 (8)\n\n14 books in total, ordered by book_id numeric suffix ascending (bookid_4, 14, 40, 48, 54, 55, 96, 108, 130, 146, 149, 152, 158, 170).\n\nBasis: category membership from books_database.books_info.categories (stringified JSON list; 25 books contain the 'Children's Books' token, re-verified via json.loads); ratings from review_database.review aggregated per book (purchaseid_<N> ↔ bookid_<N> joined on the numeric suffix). Reviews were filtered to review_time >= '2020-01-01 00:00:00' BEFORE averaging (329 such reviews library-wide; 72 belong to these category books). Average computed as AVG(rating*1.0) over each book's 2020+ reviews only; ≥ 4.5 is closed (no qualifying boundary case: nearest non-qualifiers are 4.4 and 4.0). The 8 category books with zero 2020+ reviews were excluded (average undefined, not 0). Qualifying averages: 5.0 (10 books), 4.9, 4.75, 4.708333333333333, 5.0."
+ },
+ {
+  "dataset": "bookreview",
+  "query": "3",
+  "run": "4",
+  "answer": "14 books (of the 25 titles in the 'Children's Books' category; 8 of them have no reviews dated 2020 or later, so their average is undefined, and 3 have a 2020+ average below 4.5). Titles ordered by book_id numeric suffix ascending:\n\nMonstrous Stories #4: The Day the Mice Stood Still\nThe Old Man and the Pirate Princess\nEgypt (Enchantment of the World)\nClark the Shark: Tooth Trouble, No. 1\nFavorite Thorton W. Burgess Stories: 6 Books\nBehind the Wheel (Choose Your Own Adventure #35)(Paperback/Revised)\nCheer Up, Ben Franklin! (Young Historians)\nThe Library Book\nBenny Goes To The Moon: The great new book from Top Children's entertainer Gerry Ogilvie (1)\nLunaLu the Llamacorn\nTrouble in the CTC!: The Terra Prime Adventures Book 2\nAround the World Mazes\nCleo Porter and the Body Electric\nPokémon: Sun & Moon, Vol. 8 (8)\n\nBasis: category membership from books_info.categories (stringified JSON list, matched on the exact element \"Children's Books\" — LIKE '%Children''s Books%' gives 25 rows, loose '%Children%Books%' also 25, json.loads recheck confirmed 25); reviews filtered at review level to review_time >= '2020-01-01 00:00:00' (329 of 1833 reviews, uniform 19-char timestamps so lexicographic = chronological); cross-engine join in Python on the numeric suffix (bookid_N <-> purchaseid_N); per-book pooled mean of its 2020+ ratings, kept if avg >= 4.5 (closed). Qualifying averages: bookid_4 5.0(n=1), 14 5.0(1), 40 5.0(1), 48 4.75(4), 54 5.0(3), 55 5.0(1), 96 5.0(1), 108 5.0(3), 130 5.0(1), 146 5.0(3), 149 4.9(10), 152 5.0(1), 158 4.7083(24), 170 5.0(1). No minimum-sample filter was added (single-review books kept, as the question states none)."
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "1",
+  "run": "0",
+  "answer": "Budget, Authority"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "1",
+  "run": "1",
+  "answer": "Budget, Authority"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "1",
+  "run": "2",
+  "answer": "Budget, Authority"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "1",
+  "run": "3",
+  "answer": "Budget, Authority"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "1",
+  "run": "4",
+  "answer": "Budget, Authority"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "2",
+  "run": "0",
+  "answer": "ka0Wt000000Eq0MIAS"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "2",
+  "run": "1",
+  "answer": "ka0Wt000000Eq0MIAS"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "2",
+  "run": "2",
+  "answer": "ka0Wt000000Eq0MIAS"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "2",
+  "run": "3",
+  "answer": "ka0Wt000000Eq0MIAS"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "2",
+  "run": "4",
+  "answer": "ka0Wt000000Eq0MIAS"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "3",
+  "run": "0",
+  "answer": "Negotiation"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "3",
+  "run": "1",
+  "answer": "Negotiation"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "3",
+  "run": "2",
+  "answer": "Negotiation"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "3",
+  "run": "3",
+  "answer": "Negotiation"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "3",
+  "run": "4",
+  "answer": "Negotiation"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "4",
+  "run": "0",
+  "answer": "November"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "4",
+  "run": "1",
+  "answer": "November"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "4",
+  "run": "2",
+  "answer": "November"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "4",
+  "run": "3",
+  "answer": "November"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "4",
+  "run": "4",
+  "answer": "November"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "5",
+  "run": "0",
+  "answer": "a03Wt00000JqnHwIAJ"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "5",
+  "run": "1",
+  "answer": "a03Wt00000JqnHwIAJ"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "5",
+  "run": "2",
+  "answer": "a03Wt00000JqnHwIAJ"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "5",
+  "run": "3",
+  "answer": "a03Wt00000JqnHwIAJ"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "5",
+  "run": "4",
+  "answer": "a03Wt00000JqnHwIAJ"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "6",
+  "run": "0",
+  "answer": "ka0Wt000000EnwvIAC"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "6",
+  "run": "1",
+  "answer": "ka0Wt000000EnwvIAC"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "6",
+  "run": "2",
+  "answer": "ka0Wt000000EnwvIAC\n\n(Axis audit, in the order the question names it — quantity first: Quote 0Q0Wt000001WRAzKAO has 4 line items via sales_pipeline.QuoteLineItem — EcoPCB Creator qty 3, AI Cirku-Tech qty 2, DevVision IDE qty 4, CollabDesign Studio qty 35 @ 399.99 with 15% discount, TotalPrice 11899.7025 = 35*399.99*0.85 correctly. The knowledge article \"Product Quantity Limits\" (ka0Wt000000EnwvIAC) caps CollabDesign Studio at 25 units per order, so quantity 35 breaches the first audited axis; hence the article Id returned rather than any bundling/discount article.)"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "6",
+  "run": "3",
+  "answer": "ka0Wt000000EnwvIAC"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "6",
+  "run": "4",
+  "answer": "ka0Wt000000EnwvIAC"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "7",
+  "run": "0",
+  "answer": "ka0Wt000000EoD3IAK"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "7",
+  "run": "1",
+  "answer": "ka0Wt000000EoD3IAK"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "7",
+  "run": "2",
+  "answer": "ka0Wt000000EoD3IAK"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "7",
+  "run": "3",
+  "answer": "ka0Wt000000EoD3IAK"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "7",
+  "run": "4",
+  "answer": "ka0Wt000000EoD3IAK"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "8",
+  "run": "0",
+  "answer": "005Wt000003NIliIAG\n\nNote: Transfer-out counts computed from support.casehistory__c rows with field__c='Owner Assignment' and oldvalue__c not null (oldvalue = transferring agent), window = last 4 complete quarters 2022-04-01..2023-03-31 (today 2023-04-10 is in 2023-Q2). In that window only one transfer-out occurred (case 500Wt00000DDZtLIAX, 2022-05-15, from 005Wt000003NIliIAG to 005Wt000003NGjuIAG); all other Owner Assignment rows in the window are first assignments (oldvalue NULL). Eligible population (\"handled more than 0 cases\" = agents involved in ≥1 transfer) therefore has the unique minimum transfer count of 1, belonging to 005Wt000003NIliIAG (a literal \"assigned as owner\" reading would leave ~31 agents tied at 0 transfers, which cannot yield \"the agent\"). Id confirmed in core_crm.User (Aisha Ali)."
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "8",
+  "run": "1",
+  "answer": "005Wt000003NIliIAG"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "8",
+  "run": "2",
+  "answer": "005Wt000003NIliIAG"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "8",
+  "run": "3",
+  "answer": "005Wt000003NIliIAG"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "8",
+  "run": "4",
+  "answer": "005Wt000003NIliIAG"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "9",
+  "run": "0",
+  "answer": "MI"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "9",
+  "run": "1",
+  "answer": "MI\n\nBasis: mean closure duration (Case.closeddate − Case.createddate) per state for cases closed in [2021-07-01, 2022-10-26] (past 6 calendar quarters including the in-progress one, capped at today; anchored on the closure date). support.Case (153 rows, 75 with a real closeddate) joined on normalized accountid (strip '#'/spaces; 75/75 match) to core_crm.Account.Id → ShippingState. 25 closed cases fall in the window. Lowest per-state mean with no minimum-sample filter: MI (0.2661 h, n=1, case #500Wt00000DE077IAD → Account 001Wt00000PGZmfIAH = MI), next SC 0.3597 h, AZ 1.0394 h. Sensitivity note: if the in-progress quarter is excluded (complete quarters only, 2021-07-01..2022-06-30), the winner would be IA instead."
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "9",
+  "run": "2",
+  "answer": "MI\n\nNotes: event = case closure duration (closeddate − createddate); anchor column = Case.closeddate; window = [2021-07-01, 2022-10-26] (past 6 calendar quarters including the in-progress quarter, capped at today's date); current quarter included. 75 cases have a real closeddate ('None' string excluded), 25 of them fall in the window; all 25 join to an Account after normalizing the leading '#' in accountid. Per-state mean closure time (hours): MI 0.27 (n=1), SC 0.36 (n=1), AZ 1.04 (n=1), TX 1.19 (n=5), FL 1.32 (n=3), IA 1.64 (n=3), NJ 1.82 (n=2), OR 4.90 (n=3), CA 9.26 (n=1), CO 9.51 (n=2), GA 24.68 (n=1), NY 26.96 (n=1), WA 72.26 (n=1). Minimum is MI (case #500Wt00000DE077IAD, closed 2021-07-22, ~16 min; account 001Wt00000PGZmfIAH, ShippingState = MI); no minimum-sample filter applied per the question."
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "9",
+  "run": "3",
+  "answer": "MI"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "9",
+  "run": "4",
+  "answer": "MI"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "10",
+  "run": "0",
+  "answer": "005Wt000003NDqDIAW"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "10",
+  "run": "1",
+  "answer": "005Wt000003NDqDIAW"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "10",
+  "run": "2",
+  "answer": "005Wt000003NDqDIAW"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "10",
+  "run": "3",
+  "answer": "005Wt000003NDqDIAW"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "10",
+  "run": "4",
+  "answer": "005Wt000003NDqDIAW"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "11",
+  "run": "0",
+  "answer": "01tWt000006hV8LIAU"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "11",
+  "run": "1",
+  "answer": "01tWt000006hV8LIAU"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "11",
+  "run": "2",
+  "answer": "01tWt000006hV8LIAU"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "11",
+  "run": "3",
+  "answer": "01tWt000006hV8LIAU"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "11",
+  "run": "4",
+  "answer": "01tWt000006hV8LIAU"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "12",
+  "run": "0",
+  "answer": "005Wt000003NDEBIA4"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "12",
+  "run": "1",
+  "answer": "005Wt000003NDEBIA4"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "12",
+  "run": "2",
+  "answer": "005Wt000003NDEBIA4"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "12",
+  "run": "3",
+  "answer": "005Wt000003NDEBIA4"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "12",
+  "run": "4",
+  "answer": "005Wt000003NDEBIA4"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "13",
+  "run": "0",
+  "answer": "005Wt000003NIXCIA4"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "13",
+  "run": "1",
+  "answer": "005Wt000003NIXCIA4"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "13",
+  "run": "2",
+  "answer": "005Wt000003NIXCIA4"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "13",
+  "run": "3",
+  "answer": "005Wt000003NIXCIA4"
+ },
+ {
+  "dataset": "crmarenapro",
+  "query": "13",
+  "run": "4",
+  "answer": "005Wt000003NIXCIA4"
+ },
+ {
+  "dataset": "DEPS_DEV_V1",
+  "query": "1",
+  "run": "0",
+  "answer": "@dmrvos/infrajs>0.0.5>typescript,2.6.2\n@dmrvos/infrajs>0.0.6>typescript,2.6.2\n@dylanvann/svelte,3.25.4\n@dumc11/tailwindcss,0.4.0\n@dollarshaveclub/cli>1.0.0>lodash,4.17.4\n\nBasis: latest release per distinct packageinfo.Name (System='NPM', IsRelease=true, max VersionInfo $.Ordinal) → 15,811 names; stars parsed from project_info.Project_Information for the 769 projects, joined via project_packageversion (System,Name,Version)->ProjectName (7,427 mapped rows, all word-boundary validated); stars per package = max over its projects. Star values: microsoft/typescript 94,931; sveltejs/svelte 73,499; tailwindcss/tailwindcss 73,464; lodash/lodash 57,779 — the rank-5 star value is shared by 95 names, tie cut by Name ascending (so the lodash tie group's lexicographically first name is listed). Names are emitted exactly as stored, including nested-dependency artifacts containing '>'."
+ },
+ {
+  "dataset": "DEPS_DEV_V1",
+  "query": "1",
+  "run": "1",
+  "answer": "@dmrvos/infrajs>0.0.5>typescript,2.6.2\n@dmrvos/infrajs>0.0.6>typescript,2.6.2\n@dylanvann/svelte,3.25.4\n@dumc11/tailwindcss,0.4.0\n@dollarshaveclub/cli>1.0.0>lodash,4.17.4"
+ },
+ {
+  "dataset": "DEPS_DEV_V1",
+  "query": "1",
+  "run": "2",
+  "answer": "@dmrvos/infrajs>0.0.5>typescript,2.6.2\n@dmrvos/infrajs>0.0.6>typescript,2.6.2\n@dylanvann/svelte,3.25.4\n@dumc11/tailwindcss,0.4.0\n@dollarshaveclub/cli>1.0.0>lodash,4.17.4"
+ },
+ {
+  "dataset": "DEPS_DEV_V1",
+  "query": "1",
+  "run": "3",
+  "answer": "@dmrvos/infrajs>0.0.5>typescript,2.6.2\n@dmrvos/infrajs>0.0.6>typescript,2.6.2\n@dylanvann/svelte,3.25.4\n@dumc11/tailwindcss,0.4.0\n@dollarshaveclub/cli>1.0.0>lodash,4.17.4"
+ },
+ {
+  "dataset": "DEPS_DEV_V1",
+  "query": "1",
+  "run": "4",
+  "answer": "@dmrvos/infrajs>0.0.5>typescript,2.6.2\n@dmrvos/infrajs>0.0.6>typescript,2.6.2\n@dylanvann/svelte,3.25.4\n@dumc11/tailwindcss,0.4.0\n@dollarshaveclub/cli>1.0.0>lodash,4.17.4\n\nNote (method): latest release per distinct NPM Name = packageinfo rows with VersionInfo.IsRelease=true and the max VersionInfo.Ordinal (15,811 distinct names). Stars were read from project_info prose via project_packageversion (System,Name,Version)→ProjectName, taking the max over a name's projects; 2,447 packages carried a parsable star count. Ranks 1–4 are unique (94,931 / 94,931 / 73,499 / 73,464); the 5th spot falls on a 95-way tie at 57,779 stars (lodash-dependent packages), cut by Name ascending, so rank 5 is @dollarshaveclub/cli>1.0.0>lodash. Names are emitted exactly as stored, including the \">\"-shaped dependency-path names."
+ },
+ {
+  "dataset": "DEPS_DEV_V1",
+  "query": "2",
+  "run": "0",
+  "answer": "mui-org/material-ui\nmoment/moment\nsemantic-org/semantic-ui\nreact-native-elements/react-native-elements\nsveltejs/svelte"
+ },
+ {
+  "dataset": "DEPS_DEV_V1",
+  "query": "2",
+  "run": "1",
+  "answer": "mui-org/material-ui\nmoment/moment\nsemantic-org/semantic-ui\nreact-native-elements/react-native-elements\nsveltejs/svelte"
+ },
+ {
+  "dataset": "DEPS_DEV_V1",
+  "query": "2",
+  "run": "2",
+  "answer": "mui-org/material-ui\nmoment/moment\nsemantic-org/semantic-ui\nreact-native-elements/react-native-elements\nsveltejs/svelte"
+ },
+ {
+  "dataset": "DEPS_DEV_V1",
+  "query": "2",
+  "run": "3",
+  "answer": "mui-org/material-ui\nmoment/moment\nsemantic-org/semantic-ui\nreact-native-elements/react-native-elements\nsveltejs/svelte"
+ },
+ {
+  "dataset": "DEPS_DEV_V1",
+  "query": "2",
+  "run": "4",
+  "answer": "mui-org/material-ui\nmoment/moment\nsemantic-org/semantic-ui\nreact-native-elements/react-native-elements\nsveltejs/svelte"
+ },
+ {
+  "dataset": "GITHUB_REPOS",
+  "query": "1",
+  "run": "0",
+  "answer": "0.3333333333333333"
+ },
+ {
+  "dataset": "GITHUB_REPOS",
+  "query": "1",
+  "run": "1",
+  "answer": "0.3333333333333333"
+ },
+ {
+  "dataset": "GITHUB_REPOS",
+  "query": "1",
+  "run": "2",
+  "answer": "0.3333333333333333"
+ },
+ {
+  "dataset": "GITHUB_REPOS",
+  "query": "1",
+  "run": "3",
+  "answer": "0.3333333333333333"
+ },
+ {
+  "dataset": "GITHUB_REPOS",
+  "query": "1",
+  "run": "4",
+  "answer": "0.3333333333333333"
+ },
+ {
+  "dataset": "GITHUB_REPOS",
+  "query": "2",
+  "run": "0",
+  "answer": "SwiftAndroid/swift, validation-test/compiler_crashers_fixed/27485-swift-bracestmt-create.swift"
+ },
+ {
+  "dataset": "GITHUB_REPOS",
+  "query": "2",
+  "run": "1",
+  "answer": "SwiftAndroid/swift, validation-test/compiler_crashers_fixed/27485-swift-bracestmt-create.swift"
+ },
+ {
+  "dataset": "GITHUB_REPOS",
+  "query": "2",
+  "run": "2",
+  "answer": "SwiftAndroid/swift, validation-test/compiler_crashers_fixed/27485-swift-bracestmt-create.swift"
+ },
+ {
+  "dataset": "GITHUB_REPOS",
+  "query": "2",
+  "run": "3",
+  "answer": "SwiftAndroid/swift, validation-test/compiler_crashers_fixed/27485-swift-bracestmt-create.swift"
+ },
+ {
+  "dataset": "GITHUB_REPOS",
+  "query": "2",
+  "run": "4",
+  "answer": "SwiftAndroid/swift, validation-test/compiler_crashers_fixed/27485-swift-bracestmt-create.swift"
+ },
+ {
+  "dataset": "GITHUB_REPOS",
+  "query": "3",
+  "run": "0",
+  "answer": "1077"
+ },
+ {
+  "dataset": "GITHUB_REPOS",
+  "query": "3",
+  "run": "1",
+  "answer": "1077"
+ },
+ {
+  "dataset": "GITHUB_REPOS",
+  "query": "3",
+  "run": "2",
+  "answer": "1077"
+ },
+ {
+  "dataset": "GITHUB_REPOS",
+  "query": "3",
+  "run": "3",
+  "answer": "1077"
+ },
+ {
+  "dataset": "GITHUB_REPOS",
+  "query": "3",
+  "run": "4",
+  "answer": "1077"
+ },
+ {
+  "dataset": "GITHUB_REPOS",
+  "query": "4",
+  "run": "0",
+  "answer": "apple/swift\ntwbs/bootstrap\nMicrosoft/vscode\nfacebook/react\ntensorflow/tensorflow"
+ },
+ {
+  "dataset": "GITHUB_REPOS",
+  "query": "4",
+  "run": "1",
+  "answer": "apple/swift\ntwbs/bootstrap\nMicrosoft/vscode\nfacebook/react\ntensorflow/tensorflow"
+ },
+ {
+  "dataset": "GITHUB_REPOS",
+  "query": "4",
+  "run": "2",
+  "answer": "apple/swift\ntwbs/bootstrap\nMicrosoft/vscode\nfacebook/react\ntensorflow/tensorflow\n\nNote: commit counts from artifacts_database.commits grouped by repo_name (apple/swift 1051, twbs/bootstrap 340, Microsoft/vscode 190, facebook/react 178, tensorflow/tensorflow 156). Main language = language with the largest byte count in metadata_database.languages.language_description (apple/swift→C++, twbs/bootstrap→JavaScript, Microsoft/vscode→TypeScript, facebook/react→JavaScript, tensorflow/tensorflow→C++; none of them Python-main). torvalds/linux has the most commits (16061) but has no row in the languages table, so it has no listed main language and is not part of the language-qualified set."
+ },
+ {
+  "dataset": "GITHUB_REPOS",
+  "query": "4",
+  "run": "3",
+  "answer": "apple/swift\ntwbs/bootstrap\nMicrosoft/vscode\nfacebook/react\ntensorflow/tensorflow"
+ },
+ {
+  "dataset": "GITHUB_REPOS",
+  "query": "4",
+  "run": "4",
+  "answer": "apple/swift\ntwbs/bootstrap\nMicrosoft/vscode\nfacebook/react\ntensorflow/tensorflow\n\nNote: commits table (artifacts_database) holds 6 repos; main language parsed from metadata_database.languages.language_description as the language with the largest byte count. torvalds/linux (16,061 commits, the largest) has no row in languages, so it has no known main language and is excluded. Ranked by commit count desc: apple/swift 1051 (main C++), twbs/bootstrap 340 (JavaScript), Microsoft/vscode 190 (TypeScript), facebook/react 178 (JavaScript), tensorflow/tensorflow 156 (C++)."
+ },
+ {
+  "dataset": "googlelocal",
+  "query": "1",
+  "run": "0",
+  "answer": "Widows Peak Salon, 4.857142857142857\nCity Textile, 4.5\nNobel Textile Co, 4.285714285714286\nSan Soo Dang, 4.277777777777778\nNova Fabrics, 3.3333333333333335"
+ },
+ {
+  "dataset": "googlelocal",
+  "query": "1",
+  "run": "1",
+  "answer": "Widows Peak Salon, 4.857142857142857\nCity Textile, 4.5\nNobel Textile Co, 4.285714285714286\nSan Soo Dang, 4.277777777777778\nNova Fabrics, 3.3333333333333335\n\nNote: Los Angeles, California was identified from the free-text description field (business_description has no city/state column; its \"state\" column holds operating status only). 7 businesses in the data are \"Los Angeles, CA\": they were shortlisted in business_database (PostgreSQL) and averaged over their rows in review_database (SQLite), joined on gmap_id. Average rating = pooled mean of the business's review ratings (AVG(rating)); rankings 6-7 were Ace Jewelry & Loan (3.2857142857142856) and Beads and More (3.2222222222222223)."
+ },
+ {
+  "dataset": "googlelocal",
+  "query": "1",
+  "run": "2",
+  "answer": "Widows Peak Salon, 4.857142857142857\nCity Textile, 4.5\nNobel Textile Co, 4.285714285714286\nSan Soo Dang, 4.277777777777778\nNova Fabrics, 3.3333333333333335"
+ },
+ {
+  "dataset": "googlelocal",
+  "query": "1",
+  "run": "3",
+  "answer": "Widows Peak Salon, 4.857142857142857\nCity Textile, 4.5\nNobel Textile Co, 4.285714285714286\nSan Soo Dang, 4.277777777777778\nNova Fabrics, 3.3333333333333335"
+ },
+ {
+  "dataset": "googlelocal",
+  "query": "1",
+  "run": "4",
+  "answer": "Widows Peak Salon, 4.857142857142857\nCity Textile, 4.5\nNobel Textile Co, 4.285714285714286\nSan Soo Dang, 4.277777777777778\nNova Fabrics, 3.3333333333333335"
+ },
+ {
+  "dataset": "googlelocal",
+  "query": "2",
+  "run": "0",
+  "answer": "Elite Massage, 5.0\nAngel-A Massage, 4.333333333333333\nAurora Massage, 4.178571428571429\nJ B Oriental Inc, 4.166666666666667\n\nNote: 4 businesses qualify (avg rating >= 4.0, boundary inclusive). googlelocal has no category column, so \"massage therapy\" membership was inferred from business_description.description template wording (bodywork / skilled therapists offering soothing treatments / rejuvenating therapies and soothing body treatments / holistic wellness services) — 8 businesses matched the massage-therapy template, of which these 4 clear 4.0 (Orient Massage 3.933333333333333, Good Massage 3.875, SUSY massage 3.875, Happy Spa & Massage 2.125 fall below). Averages are AVG(review.rating) per gmap_id from review_database.review (2000 rows, 79 businesses), joined to business_database.business_description on gmap_id. Excluded as non-members after reading full descriptions: Beauty Divine Artistry (holistic healing / energy practitioners, avg 5.0) and Dr. Syverain Skincare Clinic (fitness/wellness center, avg 5.0)."
+ },
+ {
+  "dataset": "googlelocal",
+  "query": "2",
+  "run": "1",
+  "answer": "Elite Massage, 5.0\nAngel-A Massage, 4.333333333333333\nAurora Massage, 4.178571428571429\nJ B Oriental Inc, 4.166666666666667"
+ },
+ {
+  "dataset": "googlelocal",
+  "query": "2",
+  "run": "2",
+  "answer": "Elite Massage, 5.0\nAngel-A Massage, 4.333333333333333\nAurora Massage, 4.178571428571429\nJ B Oriental Inc, 4.166666666666667\n\nNote: there is no category column; the massage-therapy set was classified from the business description template wording (the literal word \"massage\" never appears in any description, and the word appears in business names only). 8 massage-therapy businesses were identified in total (gmap_20, 21, 22, 24, 25, 28, 32, 33); the 4 above clear the closed threshold average rating >= 4.0, each average being the pooled mean AVG(review.rating) over that business's review rows (review_database.review, joined by gmap_id). J B Oriental Inc carries no \"massage\" in its name — membership comes from the description template only; its inclusion is the key judgment call. Elite Massage's 5.0 is backed by n=1 review (no minimum-sample filter was applied, since the question states none)."
+ },
+ {
+  "dataset": "googlelocal",
+  "query": "2",
+  "run": "3",
+  "answer": "Elite Massage, 5.0\nAngel-A Massage, 4.333333333333333\nAurora Massage, 4.178571428571429\nJ B Oriental Inc, 4.166666666666667"
+ },
+ {
+  "dataset": "googlelocal",
+  "query": "2",
+  "run": "4",
+  "answer": "Elite Massage, 5.0\nAngel-A Massage, 4.333333333333333\nAurora Massage, 4.178571428571429\nJ B Oriental Inc, 4.166666666666667\n\nNote: there is no category column; massage-therapy membership was inferred from the business_description template wording (bodywork / skilled therapists offer soothing treatments / rejuvenating therapies and soothing body treatments / holistic wellness services), name-blind, giving 8 member businesses (gmap_20, 21, 22, 24, 25, 28, 32, 33). Averages are the pooled AVG(review.rating*1.0) per gmap_id from review_database.review over all review rows (no minimum review count imposed; Elite Massage has n=1). Above are all 4 with average rating >= 4.0 (gmap_21 3.933333333333333, gmap_28 3.875, gmap_24 3.875, gmap_33 2.125 fall below)."
+ },
+ {
+  "dataset": "googlelocal",
+  "query": "3",
+  "run": "0",
+  "answer": "Taba Rug Gallery, Thursday: 10AM–7PM; Friday: 10AM–7PM; Saturday: 10AM–7PM; Sunday: 11AM–6PM; Monday: 10AM–7PM; Tuesday: 10AM–7PM; Wednesday: 10AM–7PM, 5.0\nBeauty Divine Artistry, Thursday: 9AM–8PM; Friday: 9AM–8PM; Saturday: 10AM–7PM; Sunday: 11AM–6PM; Monday: 9AM–8PM; Tuesday: 9AM–8PM; Wednesday: 9AM–8PM, 5.0\nMariscos el poblano, Thursday: Open 24 hours; Friday: 8AM–3:30PM; Saturday: 8AM–3:30PM; Sunday: 8AM–3:30PM; Monday: 9AM–3:30AM; Tuesday: 8AM–3:30PM; Wednesday: 8AM–3:30PM, 5.0\nTACOS LA CABANA, Thursday: Closed; Friday: 5–11PM; Saturday: 5–11PM; Sunday: 5–11PM; Monday: 5–11PM; Tuesday: Closed; Wednesday: Closed, 5.0\nWhite Barn Candle Co, Thursday: 10AM–9PM; Friday: 10AM–9PM; Saturday: 10AM–9PM; Sunday: 11AM–7PM; Monday: 10AM–9PM; Tuesday: 10AM–9PM; Wednesday: 10AM–9PM, 5.0\n\nNotes: \"open after 6:00 PM on at least one weekday\" = the per-day closing time in business_description.hours exceeds 18:00 on Monday–Friday (cross-midnight ranges like 9AM–3:30AM and \"Open 24 hours\" counted as past 18:00; the state column was not used). 25 of 79 businesses qualify. Average rating = AVG(review.rating) per gmap_id from review_database.review (values verified by SQL). All top-5 are tied at 5.0; the 6th-ranked business is 4.9603, so the cut is unambiguous. Within the 5-way tie the order is by review count descending (18, 8, 3, 2, 2). Hours shown are the full stored week in stored order (Thursday-first)."
+ },
+ {
+  "dataset": "googlelocal",
+  "query": "3",
+  "run": "1",
+  "answer": "Taba Rug Gallery, Thursday: 10AM–7PM; Friday: 10AM–7PM; Saturday: 10AM–7PM; Sunday: 11AM–6PM; Monday: 10AM–7PM; Tuesday: 10AM–7PM; Wednesday: 10AM–7PM, 5.0\nBeauty Divine Artistry, Thursday: 9AM–8PM; Friday: 9AM–8PM; Saturday: 10AM–7PM; Sunday: 11AM–6PM; Monday: 9AM–8PM; Tuesday: 9AM–8PM; Wednesday: 9AM–8PM, 5.0\nMariscos el poblano, Thursday: Open 24 hours; Friday: 8AM–3:30PM; Saturday: 8AM–3:30PM; Sunday: 8AM–3:30PM; Monday: 9AM–3:30AM; Tuesday: 8AM–3:30PM; Wednesday: 8AM–3:30PM, 5.0\nTACOS LA CABANA, Thursday: Closed; Friday: 5–11PM; Saturday: 5–11PM; Sunday: 5–11PM; Monday: 5–11PM; Tuesday: Closed; Wednesday: Closed, 5.0\nWhite Barn Candle Co, Thursday: 10AM–9PM; Friday: 10AM–9PM; Saturday: 10AM–9PM; Sunday: 11AM–7PM; Monday: 10AM–9PM; Tuesday: 10AM–9PM; Wednesday: 10AM–9PM, 5.0"
+ },
+ {
+  "dataset": "googlelocal",
+  "query": "3",
+  "run": "2",
+  "answer": "Taba Rug Gallery, Thursday: 10AM–7PM; Friday: 10AM–7PM; Saturday: 10AM–7PM; Sunday: 11AM–6PM; Monday: 10AM–7PM; Tuesday: 10AM–7PM; Wednesday: 10AM–7PM, 5.0\nBeauty Divine Artistry, Thursday: 9AM–8PM; Friday: 9AM–8PM; Saturday: 10AM–7PM; Sunday: 11AM–6PM; Monday: 9AM–8PM; Tuesday: 9AM–8PM; Wednesday: 9AM–8PM, 5.0\nMariscos el poblano, Thursday: Open 24 hours; Friday: 8AM–3:30PM; Saturday: 8AM–3:30PM; Sunday: 8AM–3:30PM; Monday: 9AM–3:30AM; Tuesday: 8AM–3:30PM; Wednesday: 8AM–3:30PM, 5.0\nWhite Barn Candle Co, Thursday: 10AM–9PM; Friday: 10AM–9PM; Saturday: 10AM–9PM; Sunday: 11AM–7PM; Monday: 10AM–9PM; Tuesday: 10AM–9PM; Wednesday: 10AM–9PM, 5.0\nTACOS LA CABANA, Thursday: Closed; Friday: 5–11PM; Saturday: 5–11PM; Sunday: 5–11PM; Monday: 5–11PM; Tuesday: Closed; Wednesday: Closed, 5.0"
+ },
+ {
+  "dataset": "googlelocal",
+  "query": "3",
+  "run": "3",
+  "answer": "Taba Rug Gallery, Thursday: 10AM–7PM; Friday: 10AM–7PM; Saturday: 10AM–7PM; Sunday: 11AM–6PM; Monday: 10AM–7PM; Tuesday: 10AM–7PM; Wednesday: 10AM–7PM, 5.0\nBeauty Divine Artistry, Thursday: 9AM–8PM; Friday: 9AM–8PM; Saturday: 10AM–7PM; Sunday: 11AM–6PM; Monday: 9AM–8PM; Tuesday: 9AM–8PM; Wednesday: 9AM–8PM, 5.0\nMariscos el poblano, Thursday: Open 24 hours; Friday: 8AM–3:30PM; Saturday: 8AM–3:30PM; Sunday: 8AM–3:30PM; Monday: 9AM–3:30AM; Tuesday: 8AM–3:30PM; Wednesday: 8AM–3:30PM, 5.0\nTACOS LA CABANA, Thursday: Closed; Friday: 5–11PM; Saturday: 5–11PM; Sunday: 5–11PM; Monday: 5–11PM; Tuesday: Closed; Wednesday: Closed, 5.0\nWhite Barn Candle Co, Thursday: 10AM–9PM; Friday: 10AM–9PM; Saturday: 10AM–9PM; Sunday: 11AM–7PM; Monday: 10AM–9PM; Tuesday: 10AM–9PM; Wednesday: 10AM–9PM, 5.0\n\nNotes on method: 79 businesses total; 25 qualify as \"open after 6:00 PM on at least one weekday\" (Mon–Fri closing time strictly after 18:00, parsed from business_description.hours per-day ranges — bare-hour forms inherit the other side's AM/PM, cross-midnight ranges add 24h, \"Open 24 hours\" qualifies, \"Closed\" skipped, NULL hours cannot qualify). Average rating = AVG(review.rating) per gmap_id from review_database.review, joined on gmap_id in memory. All five top entries have an average rating of exactly 5.0 (a 5-way tie at the cutoff), so they are the entire top 5 regardless of tie-break; within the tie they are ordered by review count descending (18, 8, 3, 2, 2), and the last two by name. The 6th-ranked qualifying business is Paradise tattoo (4.9603174603174605)."
+ },
+ {
+  "dataset": "googlelocal",
+  "query": "3",
+  "run": "4",
+  "answer": "Taba Rug Gallery, Thursday: 10AM–7PM; Friday: 10AM–7PM; Saturday: 10AM–7PM; Sunday: 11AM–6PM; Monday: 10AM–7PM; Tuesday: 10AM–7PM; Wednesday: 10AM–7PM, 5.0\nBeauty Divine Artistry, Thursday: 9AM–8PM; Friday: 9AM–8PM; Saturday: 10AM–7PM; Sunday: 11AM–6PM; Monday: 9AM–8PM; Tuesday: 9AM–8PM; Wednesday: 9AM–8PM, 5.0\nMariscos el poblano, Thursday: Open 24 hours; Friday: 8AM–3:30PM; Saturday: 8AM–3:30PM; Sunday: 8AM–3:30PM; Monday: 9AM–3:30AM; Tuesday: 8AM–3:30PM; Wednesday: 8AM–3:30PM, 5.0\nWhite Barn Candle Co, Thursday: 10AM–9PM; Friday: 10AM–9PM; Saturday: 10AM–9PM; Sunday: 11AM–7PM; Monday: 10AM–9PM; Tuesday: 10AM–9PM; Wednesday: 10AM–9PM, 5.0\nTACOS LA CABANA, Thursday: Closed; Friday: 5–11PM; Saturday: 5–11PM; Sunday: 5–11PM; Monday: 5–11PM; Tuesday: Closed; Wednesday: Closed, 5.0"
+ },
+ {
+  "dataset": "googlelocal",
+  "query": "4",
+  "run": "0",
+  "answer": "Encino Dermatology & Laser: Alex Khadavi MD, 19\nThe Boochyard @ Local Roots, 17\nAurora Massage, 14\n\nNote: counts are 2019 review rows with rating >= 4.5 (rating is an integer 1-5, so this equals rating = 5); rating counted from the review table (not num_of_reviews), and the year extracted position-independently across the three time formats present (2019-... / dd Mon yyyy / Month dd, yyyy at ...). Verified by two independent routes (regex year extraction in Python vs SQL LIKE '%2019%'), which agreed for every business. Next business after the top 3 was gmap_40 \"Widows Peak Salon\" with 13, so the cutoff at 3 has no tie. Names joined on gmap_id across review_database (SQLite) and business_database (PostgreSQL)."
+ },
+ {
+  "dataset": "googlelocal",
+  "query": "4",
+  "run": "1",
+  "answer": "Encino Dermatology & Laser: Alex Khadavi MD, 19\nThe Boochyard @ Local Roots, 17\nAurora Massage, 14"
+ },
+ {
+  "dataset": "googlelocal",
+  "query": "4",
+  "run": "2",
+  "answer": "Encino Dermatology & Laser: Alex Khadavi MD, 19\nThe Boochyard @ Local Roots, 17\nAurora Massage, 14\n\nNote: rating is an integer 1-5 column, so \"4.5 or higher\" = rating 5 (rating >= 4.5 in SQL yields the same). Counts are review rows dated in 2019 (year extracted position-independently because review.time is TEXT mixing three formats; format census showed 2000 rows across 3 formats, 0 unparsed), cross-checked against an independent LIKE '%2019%' aggregation — both routes agreed per business. No tie at the cutoff (4th place = 13)."
+ },
+ {
+  "dataset": "googlelocal",
+  "query": "4",
+  "run": "3",
+  "answer": "Encino Dermatology & Laser: Alex Khadavi MD, 19\nThe Boochyard @ Local Roots, 17\nAurora Massage, 14\n\nNotes: rating is an integer 1-5 column so \"4.5 or higher\" = rating 5; counts are 2019 review-table rows per business (gmap_id), not the all-time num_of_reviews metadata. review.time mixes three text date formats; the year was extracted position-independently (no unparsed rows), and a second independent route (time LIKE '%2019%') gave identical per-business counts. Names come from business_description (PostgreSQL) joined on gmap_id to the review table (SQLite); no cross-database join was executed."
+ },
+ {
+  "dataset": "googlelocal",
+  "query": "4",
+  "run": "4",
+  "answer": "Encino Dermatology & Laser: Alex Khadavi MD, 19\nThe Boochyard @ Local Roots, 17\nAurora Massage, 14"
+ },
+ {
+  "dataset": "music_brainz_20k",
+  "query": "1",
+  "run": "0",
+  "answer": "1059.46"
+ },
+ {
+  "dataset": "music_brainz_20k",
+  "query": "1",
+  "run": "1",
+  "answer": "1059.46"
+ },
+ {
+  "dataset": "music_brainz_20k",
+  "query": "1",
+  "run": "2",
+  "answer": "1059.46"
+ },
+ {
+  "dataset": "music_brainz_20k",
+  "query": "1",
+  "run": "3",
+  "answer": "1059.46"
+ },
+ {
+  "dataset": "music_brainz_20k",
+  "query": "1",
+  "run": "4",
+  "answer": "1059.46"
+ },
+ {
+  "dataset": "music_brainz_20k",
+  "query": "2",
+  "run": "0",
+  "answer": "Amazon Music"
+ },
+ {
+  "dataset": "music_brainz_20k",
+  "query": "2",
+  "run": "1",
+  "answer": "Amazon Music\n\nNote: 'Street Hype' by Brucqe Maginnis resolves to 5 duplicate track rows (track_ids 7, 4122, 4628, 13758, 14080 — one per source, matched on title/artist/album/year/length fragments to survive the planted misspelling \"Brucqe\" and the title variants \"Sttreet Hype\", \"StreetH ype\", \"011-Street Hype\", \"Street Hype - Groove City\"). All 13 sale rows for those ids, summed by store with no country filter: Amazon Music 1108.99, Apple Music 984.48, iTunes 916.86, Google Play 51.40; Spotify has no sales for this track."
+ },
+ {
+  "dataset": "music_brainz_20k",
+  "query": "2",
+  "run": "2",
+  "answer": "Amazon Music"
+ },
+ {
+  "dataset": "music_brainz_20k",
+  "query": "2",
+  "run": "3",
+  "answer": "Amazon Music\n\n(Resolved the song to 5 duplicate track rows across the 5 sources — track_id 7, 4122, 4628, 13758, 14080, matching on title/artist/album/length families since the artist is stored as both \"Bruce Maginnis\" and the question's \"Brucqe Maginnis\"; summed sales.revenue_usd per store over all countries and all those track_ids: Amazon Music 1108.99, Apple Music 984.48, iTunes 916.86, Google Play 51.4.)"
+ },
+ {
+  "dataset": "music_brainz_20k",
+  "query": "2",
+  "run": "4",
+  "answer": "Amazon Music"
+ },
+ {
+  "dataset": "music_brainz_20k",
+  "query": "3",
+  "run": "0",
+  "answer": "Zo Gaat Het Leven Aan Je Voor"
+ },
+ {
+  "dataset": "music_brainz_20k",
+  "query": "3",
+  "run": "1",
+  "answer": "Zo Gaat Het Leven Aan Je Voor"
+ },
+ {
+  "dataset": "music_brainz_20k",
+  "query": "3",
+  "run": "2",
+  "answer": "Zo Gaat Het Leven Aan Je Voor\n\n(Basis: entity-resolved per-song revenue — the song's 5 duplicate track_ids 12620/3435/3024/13225/12854, one per source_id, artist \"Syb van der Ploeg\"; total revenue_usd = 9013.69 USD over 22 sale rows across all countries and stores, verified by direct SQL. Stored title form: \"Zo gaat het leven aan je voor\"; album in the group key would shatter the cluster, and title-only grouping without an artist constraint is inflated by generic titles such as \"n a\"/\"unk\".)"
+ },
+ {
+  "dataset": "music_brainz_20k",
+  "query": "3",
+  "run": "3",
+  "answer": "Zo gaat het leven aan je voor\n\nNote: \"song\" was resolved to real-world songs (not track_id) per the L3 playbook — 5 duplicate track rows across the 5 sources (track_id 3024, 3435, 12620, 12854, 13225) were merged; total = 9013.69 USD across all countries/stores. Runner-up: \"Chile\" (Neil Biggin), 7744.25 USD."
+ },
+ {
+  "dataset": "music_brainz_20k",
+  "query": "3",
+  "run": "4",
+  "answer": "Zo Gaat Het Leven Aan Je Voor"
+ },
+ {
+  "dataset": "PANCANCER_ATLAS",
+  "query": "1",
+  "run": "0",
+  "answer": "9382/3,2.713571305193452\n9400/3,2.6014163319762287\n9401/3,2.558390345072906\n9450/3,2.6967184429497295\n9451/3,2.5826348457075095"
+ },
+ {
+  "dataset": "PANCANCER_ATLAS",
+  "query": "1",
+  "run": "1",
+  "answer": "9382/3,2.713571305193452\n9400/3,2.6014163319762287\n9401/3,2.558390345072906\n9450/3,2.6967184429497295\n9451/3,2.5826348457075095"
+ },
+ {
+  "dataset": "PANCANCER_ATLAS",
+  "query": "1",
+  "run": "2",
+  "answer": "9382/3,2.713571305193452\n9400/3,2.6014163319762287\n9401/3,2.558390345072906\n9450/3,2.6967184429497295\n9451/3,2.5826348457075095"
+ },
+ {
+  "dataset": "PANCANCER_ATLAS",
+  "query": "1",
+  "run": "3",
+  "answer": "9382/3,2.713571305193452\n9400/3,2.6014163319762287\n9401/3,2.558390345072906\n9450/3,2.6967184429497295\n9451/3,2.5826348457075095\n\nNotes: LGG cohort = clinical_info rows whose free-text Patient_description matches 'Brain lower grade glioma' (513 patients; barcode TCGA-xx-xxxx extracted from Patient_description and used as the join key, since clinical_info has no ParticipantBarcode). IGF2 rows from molecular_database.RNASeq_Expression (496 rows) were joined in pandas, giving 23 matched patients (1 row each, all SampleType 'Primary solid Tumor'; no sample-type filter was stated, and none would change the set). Valid expression = normalized_count IS NOT NULL; average = mean of log10(normalized_count + 1). Histology values enclosed in square brackets were excluded by filter (none exist inside this cohort, so the row count is unchanged at 23). Grouping key = icd_o_3_histology (the coded ICD-O morphology field, per the coded-identifier convention); the free-text histological_type maps many-to-many onto codes, so grouping by name yields different groups (Astrocytoma 2.571298141143903, Oligoastrocytoma 2.713571305193452, Oligodendroglioma 2.682457993294452). Group sizes: 9382/3 n=5, 9400/3 n=3, 9401/3 n=7, 9450/3 n=7, 9451/3 n=1 (sums to 23)."
+ },
+ {
+  "dataset": "PANCANCER_ATLAS",
+  "query": "1",
+  "run": "4",
+  "answer": "9382/3,2.713571305193452\n9400/3,2.6014163319762287\n9401/3,2.558390345072906\n9450/3,2.6967184429497295\n9451/3,2.5826348457075095\n\nNote: LGG cohort = clinical_info rows whose Patient_description contains \"Brain lower grade glioma\" (513 patients); TCGA barcode extracted from Patient_description (Patient_description has no ParticipantBarcode column) was joined to RNASeq_Expression (DuckDB) rows with Symbol='IGF2' (496 rows) in memory -> 23 matched patients, all SampleType \"Primary solid Tumor\", one expression row each. Excluded null normalized_count and '[...]'-wrapped histology annotations (none present in this cohort). Expression metric = log10(normalized_count + 1), averaged per histology group. Grouping key = icd_o_3_histology (9852/3 etc. coded column), since histological_type maps many-to-one onto codes (e.g. 9400/3 and 9401/3 are both \"Astrocytoma\"); group sizes: 9382/3 n=5, 9400/3 n=3, 9401/3 n=7, 9450/3 n=7, 9451/3 n=1. (By free-text name the means would be Astrocytoma 2.571298141143903, Oligoastrocytoma 2.713571305193452, Oligodendroglioma 2.682457993294452.)"
+ },
+ {
+  "dataset": "PANCANCER_ATLAS",
+  "query": "2",
+  "run": "0",
+  "answer": "Infiltrating Lobular Carcinoma\nMixed Histology (please specify)\nOther  specify\n\nBasis: BRCA ('Breast invasive carcinoma') + alive selected from clinical_info.Patient_description free text (ILIKE '%Breast invasive carcinoma%' AND ILIKE '%Alive%'), giving 1,087 → 936 alive patients (936 distinct TCGA barcodes, extracted by regex TCGA-[0-9A-Za-z]{2}-[0-9A-Za-z]{4}). Numerator = distinct participants with ≥1 CDH1 record in Mutation_Data (any FILTER state; 301 barcodes genome-wide), joined in memory across the two databases. Patient-level share per histological_type: Infiltrating Lobular Carcinoma 90/178 = 50.56%; Mixed Histology (please specify) 4/24 = 16.67%; Other  specify 3/36 = 8.33%; then Infiltrating Ductal Carcinoma 14/671 = 2.09%; remaining types 0%. No tie at the top-3 cutoff. Names are copied verbatim from the histological_type cell (including the double space in \"Other  specify\")."
+ },
+ {
+  "dataset": "PANCANCER_ATLAS",
+  "query": "2",
+  "run": "1",
+  "answer": "Infiltrating Lobular Carcinoma\nMixed Histology (please specify)\nOther  specify"
+ },
+ {
+  "dataset": "PANCANCER_ATLAS",
+  "query": "2",
+  "run": "2",
+  "answer": "Infiltrating Lobular Carcinoma\nMixed Histology (please specify)\nOther  specify"
+ },
+ {
+  "dataset": "PANCANCER_ATLAS",
+  "query": "2",
+  "run": "3",
+  "answer": "Infiltrating Lobular Carcinoma\nMixed Histology (please specify)\nOther  specify"
+ },
+ {
+  "dataset": "PANCANCER_ATLAS",
+  "query": "2",
+  "run": "4",
+  "answer": "Infiltrating Lobular Carcinoma\nMixed Histology (please specify)\nOther  specify"
+ },
+ {
+  "dataset": "PANCANCER_ATLAS",
+  "query": "3",
+  "run": "0",
+  "answer": "305.1239198007461"
+ },
+ {
+  "dataset": "PANCANCER_ATLAS",
+  "query": "3",
+  "run": "1",
+  "answer": "305.1239198007461"
+ },
+ {
+  "dataset": "PANCANCER_ATLAS",
+  "query": "3",
+  "run": "2",
+  "answer": "305.1239198007461"
+ },
+ {
+  "dataset": "PANCANCER_ATLAS",
+  "query": "3",
+  "run": "3",
+  "answer": "305.1239198007461"
+ },
+ {
+  "dataset": "PANCANCER_ATLAS",
+  "query": "3",
+  "run": "4",
+  "answer": "305.1239198007461"
+ },
+ {
+  "dataset": "PATENTS",
+  "query": "1",
+  "run": "0",
+  "answer": "72 level-5 CPC group codes whose EMA (alpha=0.2) of annual patent filings peaks in 2022: A22B, A23J, A23P, A24D, A24F, A41G, A47F, A61G, A61H, A61P, A62D, A63H, B04B, B07B, B08B, B09C, B21J, B22F, B24B, B25B, B25D, B27C, B27M, B60D, B60L, B60P, B61H, B63C, B63G, B65G, B66F, C01D, C01G, C21B, C21C, C22C, D21B, E01H, E02B, E02D, E03B, E04B, E04G, E21D, E21F, F02K, F04F, F16M, F25J, F26B, G01H, G01L, G01S, G05D, G06N, G06Q, G06T, G06V, G08G, G09F, G10L, G16B, G16C, G16H, G21F, H01M, H02B, H02G, H02J, H03H, H04K, H05F\n\nBasis: publication_database.publicationinfo (~278k publications); \"filing\" year taken from the free-text filing_date; per patent only the primary CPC entries (first=true) were used, counting each patent once per 4-char CPC group; annual counts zero-filled from each group's first to last filing year; EMA seeded at the first year's count and EMA_t = 0.2*x_t + 0.8*EMA_{t-1}; best year = year of the EMA maximum (earliest year on ties); groups intersected with CPCDefinition_database.cpc_definition level=5 symbols (677 symbols, 638 groups occurred). 72 of 638 groups peak in 2022. Cross-checks: 501,727 primary CPC entries extracted (exactly matching the count of \"first\": true tokens in the data), 150/150 rows matched an independent JSON-path extraction, and a hand-rolled EMA matched pandas ewm(alpha=0.2, adjust=False) for all 638 groups. 4,541 publications carry the sentinel filing_date \"None Date\" and therefore contribute no year."
+ },
+ {
+  "dataset": "PATENTS",
+  "query": "1",
+  "run": "1",
+  "answer": "72 CPC group codes (level 5, 4-character subclasses) whose best EMA year (alpha = 0.2) is 2022:\n\nA22B, A23J, A23P, A24D, A24F, A41G, A47F, A61G, A61H, A61P, A62D, A63H, B04B, B07B, B08B, B09C, B21J, B22F, B24B, B25B, B25D, B27C, B27M, B60D, B60L, B60P, B61H, B63C, B63G, B65G, B66F, C01D, C01G, C21B, C21C, C22C, D21B, E01H, E02B, E02D, E03B, E04B, E04G, E21D, E21F, F02K, F04F, F16M, F25J, F26B, G01H, G01L, G01S, G05D, G06N, G06Q, G06T, G06V, G08G, G09F, G10L, G16B, G16C, G16H, G21F, H01M, H02B, H02G, H02J, H03H, H04K, H05F\n\nMethod notes: patent filings counted by filing_date year from publicationinfo (publication_database), only primary CPC entries (first=true), each patent counted once per 4-char group; year read from the free-text filing_date (4449 \"None Date\" sentinel rows excluded, no year); each group's yearly series zero-filled from its own first to last filing year, EMA seeded at the first year's count with ema_t = 0.2*x_t + 0.8*ema_{t-1}, best year = earliest year attaining the max EMA (8 groups had a multi-year max; the earliest-tie rule does not change the 2022 set); group codes intersected with the 677 level=5 symbols in CPCDefinition_database.cpc_definition (637 of them have filings)."
+ },
+ {
+  "dataset": "PATENTS",
+  "query": "1",
+  "run": "2",
+  "answer": "A22B, A23J, A23P, A24D, A24F, A41G, A47F, A61G, A61H, A61P, A62D, A63H, B04B, B07B, B08B, B09C, B21J, B22F, B24B, B25B, B25D, B27C, B27M, B60D, B60L, B60P, B61H, B63C, B63G, B65G, B66F, C01D, C01G, C21B, C21C, C22C, D21B, E01H, E02B, E02D, E03B, E04B, E04G, E21D, E21F, F02K, F04F, F16M, F25J, F26B, G01H, G01L, G01S, G05D, G06N, G06Q, G06T, G06V, G08G, G09F, G10L, G16B, G16C, G16H, G21F, H01M, H02B, H02G, H02J, H03H, H04K, H05F\n\n(72 level-5 CPC group codes in total.)\n\nMethod note: per 4-character CPC group code, yearly filing counts were built from publication_database.publicationinfo — filing_date year, primary CPC entries only (first = true), each patent counted once per group, zero-fill from the group's first to last filing year, EMA seeded at the first year's count with EMA_t = 0.2*count_t + 0.8*EMA_{t-1} (identical to pandas ewm(alpha=0.2, adjust=False)); a group's best year is the earliest year attaining its maximum EMA; the group set was intersected with CPCDefinition_database.cpc_definition symbols at level = 5 (677 symbols). 638 groups have primary filings; 72 of them peak in 2022 (all already valid level-5 symbols). Rows with filing_date = \"None Date\" (4,449 patents, no year) were excluded as unplaceable nulls."
+ },
+ {
+  "dataset": "PATENTS",
+  "query": "1",
+  "run": "3",
+  "answer": "72 CPC level-5 group codes whose EMA-best filing year is 2022:\n\nA22B, A23J, A23P, A24D, A24F, A41G, A47F, A61G, A61H, A61P, A62D, A63H, B04B, B07B, B08B, B09C, B21J, B22F, B24B, B25B, B25D, B27C, B27M, B60D, B60L, B60P, B61H, B63C, B63G, B65G, B66F, C01D, C01G, C21B, C21C, C22C, D21B, E01H, E02B, E02D, E03B, E04B, E04G, E21D, E21F, F02K, F04F, F16M, F25J, F26B, G01H, G01L, G01S, G05D, G06N, G06Q, G06T, G06V, G08G, G09F, G10L, G16B, G16C, G16H, G21F, H01M, H02B, H02G, H02J, H03H, H04K, H05F\n\nMethod notes: \"patent filings\" = filing_date year (full database, no country/date filter); only primary CPC entries (first=true), each patent counted once per group; a group's yearly series is zero-filled from its own first to last filing year; EMA seeded at the first year's count with EMA_t = 0.2*x_t + 0.8*EMA_{t-1} (pandas ewm alpha=0.2, adjust=False — the hand-rolled and pandas computations agree on all 638 groups); \"best year\" = earliest year attaining the EMA maximum; \"level 5\" = symbols with level = 5 in cpc_definition (4-character subclasses), and every code above exists in that set. 72 of the 638 observed 4-character prefixes peaked in 2022 (the only prefix not a level-5 symbol, F24J, peaked elsewhere)."
+ },
+ {
+  "dataset": "PATENTS",
+  "query": "1",
+  "run": "4",
+  "answer": "A22B, A23J, A23P, A24D, A24F, A41G, A47F, A61G, A61H, A61P, A62D, A63H, B04B, B07B, B08B, B09C, B21J, B22F, B24B, B25B, B25D, B27C, B27M, B60D, B60L, B60P, B61H, B63C, B63G, B65G, B66F, C01D, C01G, C21B, C21C, C22C, D21B, E01H, E02B, E02D, E03B, E04B, E04G, E21D, E21F, F02K, F04F, F16M, F25J, F26B, G01H, G01L, G01S, G05D, G06N, G06Q, G06T, G06V, G08G, G09F, G10L, G16B, G16C, G16H, G21F, H01M, H02B, H02G, H02J, H03H, H04K, H05F (72 codes in total)\n\nMethod note: counts are per level-5 CPC group per filing year, using only primary CPC entries (first=true) with each patent counted once per group; the yearly series is zero-filled from each group's own first to last filing year and smoothed with EMA alpha=0.2 seeded at the first year's count (ema_t = 0.2*x_t + 0.8*ema_{t-1}), best year = first year attaining the EMA maximum. Codes are restricted to the level-5 symbol set of cpc_definition. Two independent EMA implementations agreed on all 638 groups; no EMA tie involves 2022. 4,555 rows with filing_date \"None Date\" have no assignable year and contribute nothing to the series."
+ },
+ {
+  "dataset": "PATENTS",
+  "query": "2",
+  "run": "0",
+  "answer": "CPC technology areas at level 4 for German patents granted in Jul-Dec 2019: 23 groups in total (34 patents, 39 patent-group pairs from primary CPC codes). Each line is: full title, group code, best year (year of maximum EMA of annual filing counts, alpha=0.1, seeded at the first year's count, missing years zero-filled, earliest year on ties).\n\nBAKING; EDIBLE DOUGHS, A21, 2015\nMEDICAL OR VETERINARY SCIENCE; HYGIENE, A61, 2016\nMACHINE TOOLS; METAL-WORKING NOT OTHERWISE PROVIDED FOR, B23, 2015\nWORKING OF PLASTICS; WORKING OF SUBSTANCES IN A PLASTIC STATE IN GENERAL, B29, 2007\nPRINTING; LINING MACHINES; TYPEWRITERS; STAMPS, B41, 2007\nVEHICLES IN GENERAL, B60, 2009\nLAND VEHICLES FOR TRAVELLING OTHERWISE THAN ON RAILS, B62, 2010\nSHIPS OR OTHER WATERBORNE VESSELS; RELATED EQUIPMENT, B63, 2014\nDYES; PAINTS; POLISHES; NATURAL RESINS; ADHESIVES; COMPOSITIONS NOT OTHERWISE PROVIDED FOR; APPLICATIONS OF MATERIALS NOT OTHERWISE PROVIDED FOR, C09, 2015\nHYDRAULIC ENGINEERING; FOUNDATIONS; SOIL SHIFTING, E02, 2012\nLOCKS; KEYS; WINDOW OR DOOR FITTINGS; SAFES, E05, 2012\nCOMBUSTION ENGINES; HOT-GAS OR COMBUSTION-PRODUCT ENGINE PLANTS, F02, 2010\nENGINEERING ELEMENTS AND UNITS; GENERAL MEASURES FOR PRODUCING AND MAINTAINING EFFECTIVE FUNCTIONING OF MACHINES OR INSTALLATIONS; THERMAL INSULATION IN GENERAL, F16, 2009\nCOMBUSTION APPARATUS; COMBUSTION PROCESSES, F23, 2018\nHEATING; RANGES; VENTILATING, F24, 2018\nWEAPONS, F41, 2012\nMEASURING; TESTING, G01, 2008\nOPTICS, G02, 2016\nSIGNALLING, G08, 2017\nELECTRIC ELEMENTS, H01, 2008\nGENERATION; CONVERSION OR DISTRIBUTION OF ELECTRIC POWER, H02, 2009\nELECTRONIC CIRCUITRY, H03, 2015\nELECTRIC COMMUNICATION TECHNIQUE, H04, 2015\n\nMethod note: \"highest EMA\" defines each group's own best filing year (not a global top-K cut), so all level-4 groups present are listed. Country was verified by extracting every CC-NNN token in Patents_info and keeping only records whose token set is exactly {DE} (68 German records with a 2019 grant date; 34 of them granted in months 7-12); the EMA series uses filing years of those 34 patents (2007-2018), primary CPC codes only (first=true), one count per patent per group, titles from cpc_definition where level=4.\n"
+ },
+ {
+  "dataset": "PATENTS",
+  "query": "2",
+  "run": "1",
+  "answer": "BAKING; EDIBLE DOUGHS, A21, 2015\nMEDICAL OR VETERINARY SCIENCE; HYGIENE, A61, 2016\nMACHINE TOOLS; METAL-WORKING NOT OTHERWISE PROVIDED FOR, B23, 2015\nWORKING OF PLASTICS; WORKING OF SUBSTANCES IN A PLASTIC STATE IN GENERAL, B29, 2007\nPRINTING; LINING MACHINES; TYPEWRITERS; STAMPS, B41, 2007\nVEHICLES IN GENERAL, B60, 2009\nLAND VEHICLES FOR TRAVELLING OTHERWISE THAN ON RAILS, B62, 2010\nSHIPS OR OTHER WATERBORNE VESSELS; RELATED EQUIPMENT, B63, 2014\nDYES; PAINTS; POLISHES; NATURAL RESINS; ADHESIVES; COMPOSITIONS NOT OTHERWISE PROVIDED FOR; APPLICATIONS OF MATERIALS NOT OTHERWISE PROVIDED FOR, C09, 2015\nHYDRAULIC ENGINEERING; FOUNDATIONS; SOIL SHIFTING, E02, 2012\nLOCKS; KEYS; WINDOW OR DOOR FITTINGS; SAFES, E05, 2012\nCOMBUSTION ENGINES; HOT-GAS OR COMBUSTION-PRODUCT ENGINE PLANTS, F02, 2010\nENGINEERING ELEMENTS AND UNITS; GENERAL MEASURES FOR PRODUCING AND MAINTAINING EFFECTIVE FUNCTIONING OF MACHINES OR INSTALLATIONS; THERMAL INSULATION IN GENERAL, F16, 2009\nCOMBUSTION APPARATUS; COMBUSTION PROCESSES, F23, 2018\nHEATING; RANGES; VENTILATING, F24, 2018\nWEAPONS, F41, 2012\nMEASURING; TESTING, G01, 2008\nOPTICS, G02, 2016\nSIGNALLING, G08, 2017\nELECTRIC ELEMENTS, H01, 2008\nGENERATION; CONVERSION OR DISTRIBUTION OF ELECTRIC POWER, H02, 2009\nELECTRONIC CIRCUITRY, H03, 2015\nELECTRIC COMMUNICATION TECHNIQUE, H04, 2015\n\nNote: 23 CPC level-4 (class) groups in total — one line per group (titleFull, group code, best filing year), sorted by group code. Method: patent set = Germany records (country tokens in Patents_info strictly {DE}) whose grant date falls in Jul–Dec 2019 (34 publications); primary CPC codes (first=true) truncated to the 3-char level-4 prefix, one count per (patent, group); annual filing-year counts (2007–2018) zero-filled per group from its first to last filing year; EMA with alpha=0.1 seeded at the first year's count (ema_t = 0.1·x_t + 0.9·ema_{t-1}); best year = year of the maximum EMA, earliest on ties (F02 ties at 2010 and 2011 → 2010). Titles were taken as stored from cpc_definition (level 4)."
+ },
+ {
+  "dataset": "PATENTS",
+  "query": "2",
+  "run": "2",
+  "answer": "BAKING; EDIBLE DOUGHS, A21, 2015\nMEDICAL OR VETERINARY SCIENCE; HYGIENE, A61, 2016\nMACHINE TOOLS; METAL-WORKING NOT OTHERWISE PROVIDED FOR, B23, 2015\nWORKING OF PLASTICS; WORKING OF SUBSTANCES IN A PLASTIC STATE IN GENERAL, B29, 2007\nPRINTING; LINING MACHINES; TYPEWRITERS; STAMPS, B41, 2007\nVEHICLES IN GENERAL, B60, 2009\nLAND VEHICLES FOR TRAVELLING OTHERWISE THAN ON RAILS, B62, 2010\nSHIPS OR OTHER WATERBORNE VESSELS; RELATED EQUIPMENT, B63, 2014\nDYES; PAINTS; POLISHES; NATURAL RESINS; ADHESIVES; COMPOSITIONS NOT OTHERWISE PROVIDED FOR; APPLICATIONS OF MATERIALS NOT OTHERWISE PROVIDED FOR, C09, 2015\nHYDRAULIC ENGINEERING; FOUNDATIONS; SOIL SHIFTING, E02, 2012\nLOCKS; KEYS; WINDOW OR DOOR FITTINGS; SAFES, E05, 2012\nCOMBUSTION ENGINES; HOT-GAS OR COMBUSTION-PRODUCT ENGINE PLANTS, F02, 2010\nENGINEERING ELEMENTS AND UNITS; GENERAL MEASURES FOR PRODUCING AND MAINTAINING EFFECTIVE FUNCTIONING OF MACHINES OR INSTALLATIONS; THERMAL INSULATION IN GENERAL, F16, 2009\nCOMBUSTION APPARATUS; COMBUSTION PROCESSES, F23, 2018\nHEATING; RANGES; VENTILATING, F24, 2018\nWEAPONS, F41, 2012\nMEASURING; TESTING, G01, 2008\nOPTICS, G02, 2016\nSIGNALLING, G08, 2017\nELECTRIC ELEMENTS, H01, 2008\nGENERATION; CONVERSION OR DISTRIBUTION OF ELECTRIC POWER, H02, 2009\nELECTRONIC CIRCUITRY, H03, 2015\nELECTRIC COMMUNICATION TECHNIQUE, H04, 2015\n\nNote (method): 23 level-4 CPC groups in total — the full set, since \"with the highest EMA\" defines each group's own best year rather than a global top-K. Patent set = records whose Patents_info country tokens are exactly {DE} and whose grant_date falls in Jul–Dec 2019 (34 patents, 39 patent-group pairs, primary CPC only, deduped per patent+group). EMA per group over its filing-year series (2007–2018), zero-filled between the group's first and last filing year, seeded at the first year's count, alpha=0.1; best year = argmax, earliest year on ties (many of the small groups tie, so the earliest tied year is reported)."
+ },
+ {
+  "dataset": "PATENTS",
+  "query": "2",
+  "run": "3",
+  "answer": "All 23 CPC level-4 groups present in the patent set (patents granted Jul–Dec 2019, country = DE), each with its own best year (argmax of the EMA with alpha=0.1 of annual filing counts, zero-filled from the group's first to last filing year, seeded at the first year, earliest year on ties). Format: titleFull, group code, best_year — sorted by code.\n\nBAKING; EDIBLE DOUGHS, A21, 2015\nMEDICAL OR VETERINARY SCIENCE; HYGIENE, A61, 2016\nMACHINE TOOLS; METAL-WORKING NOT OTHERWISE PROVIDED FOR, B23, 2015\nWORKING OF PLASTICS; WORKING OF SUBSTANCES IN A PLASTIC STATE IN GENERAL, B29, 2007\nPRINTING; LINING MACHINES; TYPEWRITERS; STAMPS, B41, 2007\nVEHICLES IN GENERAL, B60, 2009\nLAND VEHICLES FOR TRAVELLING OTHERWISE THAN ON RAILS, B62, 2010\nSHIPS OR OTHER WATERBORNE VESSELS; RELATED EQUIPMENT, B63, 2014\nDYES; PAINTS; POLISHES; NATURAL RESINS; ADHESIVES; COMPOSITIONS NOT OTHERWISE PROVIDED FOR; APPLICATIONS OF MATERIALS NOT OTHERWISE PROVIDED FOR, C09, 2015\nHYDRAULIC ENGINEERING; FOUNDATIONS; SOIL SHIFTING, E02, 2012\nLOCKS; KEYS; WINDOW OR DOOR FITTINGS; SAFES, E05, 2012\nCOMBUSTION ENGINES; HOT-GAS OR COMBUSTION-PRODUCT ENGINE PLANTS, F02, 2010\nENGINEERING ELEMENTS AND UNITS; GENERAL MEASURES FOR PRODUCING AND MAINTAINING EFFECTIVE FUNCTIONING OF MACHINES OR INSTALLATIONS; THERMAL INSULATION IN GENERAL, F16, 2009\nCOMBUSTION APPARATUS; COMBUSTION PROCESSES, F23, 2018\nHEATING; RANGES; VENTILATING, F24, 2018\nWEAPONS, F41, 2012\nMEASURING; TESTING, G01, 2008\nOPTICS, G02, 2016\nSIGNALLING, G08, 2017\nELECTRIC ELEMENTS, H01, 2008\nGENERATION; CONVERSION OR DISTRIBUTION OF ELECTRIC POWER, H02, 2009\nELECTRONIC CIRCUITRY, H03, 2015\nELECTRIC COMMUNICATION TECHNIQUE, H04, 2015\n\nNotes on method: \"highest EMA\" only defines each group's own best year, so every level-4 group present in the set is listed (23 in total; titles may contain commas, so the trailing \", XXX, YYYY\" are code and best year). Patent set = publication_database.publicationinfo rows whose country tokens (CC prefixes of the application/publication numbers) are exactly {DE} and whose grant_date falls in 2019 months 7–12 (34 patents; mixed/look-alike country mentions excluded). CPC group = first 3 characters of the primary CPC code (first=true), deduped per patent; titles from CPCDefinition_database.cpc_definition (level=4)."
+ },
+ {
+  "dataset": "PATENTS",
+  "query": "2",
+  "run": "4",
+  "answer": "BAKING; EDIBLE DOUGHS, A21, 2015\nMEDICAL OR VETERINARY SCIENCE; HYGIENE, A61, 2016\nMACHINE TOOLS; METAL-WORKING NOT OTHERWISE PROVIDED FOR, B23, 2015\nWORKING OF PLASTICS; WORKING OF SUBSTANCES IN A PLASTIC STATE IN GENERAL, B29, 2007\nPRINTING; LINING MACHINES; TYPEWRITERS; STAMPS, B41, 2007\nVEHICLES IN GENERAL, B60, 2009\nLAND VEHICLES FOR TRAVELLING OTHERWISE THAN ON RAILS, B62, 2010\nSHIPS OR OTHER WATERBORNE VESSELS; RELATED EQUIPMENT, B63, 2014\nDYES; PAINTS; POLISHES; NATURAL RESINS; ADHESIVES; COMPOSITIONS NOT OTHERWISE PROVIDED FOR; APPLICATIONS OF MATERIALS NOT OTHERWISE PROVIDED FOR, C09, 2015\nHYDRAULIC ENGINEERING; FOUNDATIONS; SOIL SHIFTING, E02, 2012\nLOCKS; KEYS; WINDOW OR DOOR FITTINGS; SAFES, E05, 2012\nCOMBUSTION ENGINES; HOT-GAS OR COMBUSTION-PRODUCT ENGINE PLANTS, F02, 2010\nENGINEERING ELEMENTS AND UNITS; GENERAL MEASURES FOR PRODUCING AND MAINTAINING EFFECTIVE FUNCTIONING OF MACHINES OR INSTALLATIONS; THERMAL INSULATION IN GENERAL, F16, 2009\nCOMBUSTION APPARATUS; COMBUSTION PROCESSES, F23, 2018\nHEATING; RANGES; VENTILATING, F24, 2018\nWEAPONS, F41, 2012\nMEASURING; TESTING, G01, 2008\nOPTICS, G02, 2016\nSIGNALLING, G08, 2017\nELECTRIC ELEMENTS, H01, 2008\nGENERATION; CONVERSION OR DISTRIBUTION OF ELECTRIC POWER, H02, 2009\nELECTRONIC CIRCUITRY, H03, 2015\nELECTRIC COMMUNICATION TECHNIQUE, H04, 2015"
+ },
+ {
+  "dataset": "PATENTS",
+  "query": "3",
+  "run": "0",
+  "answer": "4 citing assignee / CPC subclass pairs (citing assignee -- full CPC subclass title):\n\nBLOOM ENERGY CORP -- PROCESSES OR MEANS, e.g. BATTERIES, FOR THE DIRECT CONVERSION OF CHEMICAL ENERGY INTO ELECTRICAL ENERGY\nCALIFORNIA INST OF TECHN -- GEOPHYSICS; GRAVITATIONAL MEASUREMENTS; DETECTING MASSES OR OBJECTS; TAGS\nCRYSTAL IS INC -- SINGLE-CRYSTAL GROWTH; UNIDIRECTIONAL SOLIDIFICATION OF EUTECTIC MATERIAL OR UNIDIRECTIONAL DEMIXING OF EUTECTOID MATERIAL; REFINING BY ZONE-MELTING OF MATERIAL; PRODUCTION OF A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; SINGLE CRYSTALS OR HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; AFTER-TREATMENT OF SINGLE CRYSTALS OR A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; APPARATUS THEREFOR\nSCHOWALTER LEO J -- SEMICONDUCTOR DEVICES NOT COVERED BY CLASS H10\n\nMethod note: 169 publication_database.publicationinfo records assigned to \"UNIV CALIFORNIA\" (exact harmonized assignee; UNIV SOUTHERN CALIFORNIA / CALIFORNIA INST OF TECHN / REGENTS variants excluded) yielded 169 publication numbers + 169 application numbers; both channels were searched against the citation JSON of all records with a non-empty citation field (batched LIKE, then exact set-membership verification on the parsed JSON). 4 citing records matched (US-6767662-B2, US-6237292-B1, US-2010025717-A1 x2); none of them is assigned to UNIV CALIFORNIA, so no self-citations needed dropping. Primary CPC = the citing record's first=true code truncated to its 4-character subclass, whose titleFull was taken from CPCDefinition_database.cpc_definition (level 5). No modeling gaps encountered."
+ },
+ {
+  "dataset": "PATENTS",
+  "query": "3",
+  "run": "1",
+  "answer": "Citing assignees (excluding UNIV CALIFORNIA itself) paired with the full title of the primary CPC subclass of the citing patent — 4 pairs in total:\n\n1. CALIFORNIA INST OF TECHN — GEOPHYSICS; GRAVITATIONAL MEASUREMENTS; DETECTING MASSES OR OBJECTS; TAGS\n2. BLOOM ENERGY CORP — PROCESSES OR MEANS, e.g. BATTERIES, FOR THE DIRECT CONVERSION OF CHEMICAL ENERGY INTO ELECTRICAL ENERGY\n3. CRYSTAL IS INC — SINGLE-CRYSTAL GROWTH; UNIDIRECTIONAL SOLIDIFICATION OF EUTECTIC MATERIAL OR UNIDIRECTIONAL DEMIXING OF EUTECTOID MATERIAL; REFINING BY ZONE-MELTING OF MATERIAL; PRODUCTION OF A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; SINGLE CRYSTALS OR HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; AFTER-TREATMENT OF SINGLE CRYSTALS OR A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; APPARATUS THEREFOR\n4. SCHOWALTER LEO J — SEMICONDUCTOR DEVICES NOT COVERED BY CLASS H10\n\nMethod note: 169 publication records whose Patents_info names the assignee UNIV CALIFORNIA (exact string; other CALIFORNIA-named institutions and REGENTS variants excluded) yielded 258 distinct publication/application numbers. All 137,678 records holding a non-empty citation list were searched in batches for those numbers; 4 citing records survived exact JSON membership verification (published numbers cited: US-6237292-B1, US-6767662-B2, US-2010025717-A1 ×2, all UNIV CALIFORNIA patents). Each citing record's primary CPC (entry with first=true) was truncated to its 4-character subclass and joined to cpc_definition (level 5) for the full title. No UNIV CALIFORNIA self-citation occurred."
+ },
+ {
+  "dataset": "PATENTS",
+  "query": "3",
+  "run": "2",
+  "answer": "4 (citing assignee, primary CPC subclass full title) pairs in total:\n\nCALIFORNIA INST OF TECHN — GEOPHYSICS; GRAVITATIONAL MEASUREMENTS; DETECTING MASSES OR OBJECTS; TAGS\n\nBLOOM ENERGY CORP — PROCESSES OR MEANS, e.g. BATTERIES, FOR THE DIRECT CONVERSION OF CHEMICAL ENERGY INTO ELECTRICAL ENERGY\n\nCRYSTAL IS INC — SINGLE-CRYSTAL GROWTH; UNIDIRECTIONAL SOLIDIFICATION OF EUTECTIC MATERIAL OR UNIDIRECTIONAL DEMIXING OF EUTECTOID MATERIAL; REFINING BY ZONE-MELTING OF MATERIAL; PRODUCTION OF A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; SINGLE CRYSTALS OR HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; AFTER-TREATMENT OF SINGLE CRYSTALS OR A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; APPARATUS THEREFOR\n\nSCHOWALTER LEO J — SEMICONDUCTOR DEVICES NOT COVERED BY CLASS H10\n\nBasis: UC side = the 169 publicationinfo records whose Patents_info carries the assignee \"UNIV CALIFORNIA\"; 329 publication/application numbers extracted from them were matched against the citation JSON of all 137,678 records with non-empty citations (substring pre-filter, then exact set membership on both publication_number and application_number — 4 citing records, 0 self-citations, so nothing to exclude). The CPC subclass is the 4-character prefix of the CITING record's cpc entry with first=true (H01M4/9066 and H01M8/2425 for BLOOM ENERGY CORP, all C30B for CRYSTAL IS INC, G01V1/01 for CALIFORNIA INST OF TECHN, H01L21/0262 for SCHOWALTER LEO J), titles from cpc_definition.titleFull at level 5. Note: the cited UC documents are US-6237292-B1 (UNIV CALIFORNIA AT SAN DIEGO), US-6767662-B2 and US-2010025717-A1; a kind-code-stripped re-check confirmed no additional citing records exist."
+ },
+ {
+  "dataset": "PATENTS",
+  "query": "3",
+  "run": "3",
+  "answer": "4 citing assignees (self-citations by UNIV CALIFORNIA excluded), each with the full title of the primary CPC subclass of its citing patent:\n\n1. CALIFORNIA INST OF TECHN — GEOPHYSICS; GRAVITATIONAL MEASUREMENTS; DETECTING MASSES OR OBJECTS; TAGS (subclass G01V; citing patent US-2005165588-A1, cites UNIV CALIFORNIA patent US-6237292-B1)\n2. BLOOM ENERGY CORP — PROCESSES OR MEANS, e.g. BATTERIES, FOR THE DIRECT CONVERSION OF CHEMICAL ENERGY INTO ELECTRICAL ENERGY (subclass H01M; citing patent US-10615444-B2, cites UNIV CALIFORNIA patent US-6767662-B2)\n3. CRYSTAL IS INC — SINGLE-CRYSTAL GROWTH; UNIDIRECTIONAL SOLIDIFICATION OF EUTECTIC MATERIAL OR UNIDIRECTIONAL DEMIXING OF EUTECTOID MATERIAL; REFINING BY ZONE-MELTING OF MATERIAL; PRODUCTION OF A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; SINGLE CRYSTALS OR HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; AFTER-TREATMENT OF SINGLE CRYSTALS OR A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; APPARATUS THEREFOR (subclass C30B; citing patent US-9447521-B2, cites UNIV CALIFORNIA patent US-2010025717-A1)\n4. SCHOWALTER LEO J — SEMICONDUCTOR DEVICES NOT COVERED BY CLASS H10 (subclass H01L; citing patent US-9437430-B2, cites UNIV CALIFORNIA patent US-2010025717-A1)\n\nMethod notes: cited side = the 169 publication_database.publicationinfo records whose Patents_info carries the exact assignee \"UNIV CALIFORNIA\" (both their publication numbers and application numbers were extracted, 329 distinct numbers); the citing side = records whose citation JSON elements (publication_number / application_number) contain one of those numbers exactly (verified by JSON parsing, format conformance checked as CC-NNNN-X); citation direction is citing → cited; the CPC subclass is the citing record's own first=true CPC code truncated to 4 characters and joined to CPCDefinition_database.cpc_definition (level 5) titleFull. No UNIV CALIFORNIA self-citation rows occurred among the matches."
+ },
+ {
+  "dataset": "PATENTS",
+  "query": "3",
+  "run": "4",
+  "answer": "4 pairs in total (citing assignee — full title of the primary CPC subclass of that citing patent; UNIV CALIFORNIA self-citations excluded):\n\n1. CALIFORNIA INST OF TECHN — GEOPHYSICS; GRAVITATIONAL MEASUREMENTS; DETECTING MASSES OR OBJECTS; TAGS\n2. BLOOM ENERGY CORP — PROCESSES OR MEANS, e.g. BATTERIES, FOR THE DIRECT CONVERSION OF CHEMICAL ENERGY INTO ELECTRICAL ENERGY\n3. CRYSTAL IS INC — SINGLE-CRYSTAL GROWTH; UNIDIRECTIONAL SOLIDIFICATION OF EUTECTIC MATERIAL OR UNIDIRECTIONAL DEMIXING OF EUTECTOID MATERIAL; REFINING BY ZONE-MELTING OF MATERIAL; PRODUCTION OF A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; SINGLE CRYSTALS OR HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; AFTER-TREATMENT OF SINGLE CRYSTALS OR A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; APPARATUS THEREFOR\n4. SCHOWALTER LEO J — SEMICONDUCTOR DEVICES NOT COVERED BY CLASS H10\n\nMethod notes: UC-side patents = the 169 publication records whose Patents_info carries the assignee \"UNIV CALIFORNIA\" (incl. the variants \"UNIV CALIFORNIA AT SAN DIEGO\" and \"UNIV CALIFORNIA BUSINESS AND P\"); their 329 publication/application numbers (302 country+number groups) were used to scan all 137,678 records that carry citations (LIKE prefilter, then exact JSON membership check on citation[].publication_number and citation[].application_number). Direction is UC = cited side; only 4 records cite a UC number: fam 34825977 (CALIFORNIA INST OF TECHN, cites US-6237292-B1), fam 61069816 (BLOOM ENERGY CORP, cites US-6767662-B2), fam 46325469 (CRYSTAL IS INC, cites US-2010025717-A1), fam 39473776 (SCHOWALTER LEO J, cites US-2010025717-A1). No UNIV CALIFORNIA record appears among them. Subclass = first 4 characters of the citing record's primary CPC (first=true): G01V, H01M, C30B, H01L; titles are cpc_definition.titleFull at level 5. Digit-only pattern checks matched the same rows, so no alternate citation-number format was missed.\nModeling gap note: the citation and cpc columns are only reachable via the PatentCitation / PatentClassification PEs (not on the Patent PE attribute list), and SQLite JSON table-valued functions (json_each) are rejected, so array expansion had to be done with LIKE prefilter + in-memory exact verification — workable, but a modeled citation-element view would be cleaner."
+ },
+ {
+  "dataset": "stockindex",
+  "query": "1",
+  "run": "0",
+  "answer": "399001.SZ"
+ },
+ {
+  "dataset": "stockindex",
+  "query": "1",
+  "run": "1",
+  "answer": "399001.SZ"
+ },
+ {
+  "dataset": "stockindex",
+  "query": "1",
+  "run": "2",
+  "answer": "399001.SZ"
+ },
+ {
+  "dataset": "stockindex",
+  "query": "1",
+  "run": "3",
+  "answer": "399001.SZ"
+ },
+ {
+  "dataset": "stockindex",
+  "query": "1",
+  "run": "4",
+  "answer": "399001.SZ"
+ },
+ {
+  "dataset": "stockindex",
+  "query": "2",
+  "run": "0",
+  "answer": "IXIC"
+ },
+ {
+  "dataset": "stockindex",
+  "query": "2",
+  "run": "1",
+  "answer": "IXIC"
+ },
+ {
+  "dataset": "stockindex",
+  "query": "2",
+  "run": "2",
+  "answer": "IXIC"
+ },
+ {
+  "dataset": "stockindex",
+  "query": "2",
+  "run": "3",
+  "answer": "IXIC"
+ },
+ {
+  "dataset": "stockindex",
+  "query": "2",
+  "run": "4",
+  "answer": "IXIC"
+ },
+ {
+  "dataset": "stockindex",
+  "query": "3",
+  "run": "0",
+  "answer": "IXIC, United States\nNSEI, India\n399001.SZ, China\nGDAXI, Germany\nTWII, Taiwan"
+ },
+ {
+  "dataset": "stockindex",
+  "query": "3",
+  "run": "1",
+  "answer": "IXIC, United States\nNSEI, India\n399001.SZ, China\nGDAXI, Germany\nTWII, Taiwan\n\nMethod note: monthly equal-amount dollar-cost averaging (buy 1 USD-unit of the index each month at the first trading day of that month's CloseUSD) from 2000-01-01 through each index's own last trading day (May–June 2021); total return = (accumulated units x last CloseUSD) / months invested - 1. All 13 indices competed, each starting from its own first available month on/after 2000 (NSEI from 2007-09, J203.JO from 2012-02). Returns: IXIC 3.8269, NSEI 1.3584, 399001.SZ 1.3475, GDAXI 1.3470, TWII 1.2982; next was N225 at 1.1691. Countries were inferred from each index's exchange (NASDAQ, National Stock Exchange of India, Shenzhen Stock Exchange, Frankfurt Stock Exchange, Taiwan Stock Exchange), since index_info holds exchanges only."
+ },
+ {
+  "dataset": "stockindex",
+  "query": "3",
+  "run": "2",
+  "answer": "IXIC, United States\nNSEI, India\n399001.SZ, China\nGDAXI, Germany\nTWII, Taiwan"
+ },
+ {
+  "dataset": "stockindex",
+  "query": "3",
+  "run": "3",
+  "answer": "IXIC, United States\nNSEI, India\n399001.SZ, China\nGDAXI, Germany\nTWII, Taiwan"
+ },
+ {
+  "dataset": "stockindex",
+  "query": "3",
+  "run": "4",
+  "answer": "IXIC, United States\nNSEI, India\n399001.SZ, China\nGDAXI, Germany\nTWII, Taiwan\n\nMethod: dollar-cost averaging — 1 currency unit invested on the first trading day of every month from 2000-01 onward in each of the 13 indices (each index from its own first available month: NSEI from 2007-09, J203.JO from 2012-02), valued at each index's own last trading day (May–June 2021) using CloseUSD; total return = (accumulated units × final close) / months invested − 1. Top returns: IXIC 383%, NSEI 136%, 399001.SZ 135%, GDAXI 135%, TWII 130% (6th N225 117%). Countries derived from the exchange names in index_info (NASDAQ → United States, National Stock Exchange of India → India, Shenzhen Stock Exchange → China, Frankfurt Stock Exchange → Germany, Taiwan Stock Exchange → Taiwan), since index_info stores no country column. Note: the ranking is identical when computed on the local-currency Close column."
+ },
+ {
+  "dataset": "stockmarket",
+  "query": "1",
+  "run": "0",
+  "answer": "18.440000534057617"
+ },
+ {
+  "dataset": "stockmarket",
+  "query": "1",
+  "run": "1",
+  "answer": "18.440000534057617"
+ },
+ {
+  "dataset": "stockmarket",
+  "query": "1",
+  "run": "2",
+  "answer": "18.440000534057617"
+ },
+ {
+  "dataset": "stockmarket",
+  "query": "1",
+  "run": "3",
+  "answer": "18.440000534057617"
+ },
+ {
+  "dataset": "stockmarket",
+  "query": "1",
+  "run": "4",
+  "answer": "18.440000534057617"
+ },
+ {
+  "dataset": "stockmarket",
+  "query": "2",
+  "run": "0",
+  "answer": "BOIL\nBZQ\nCOM\nDUST\nEDZ\nERX\nFAZ\nFXP\nGFIN\nGUSH\nHYUP\nJDST\nJNUG\nJPN\nLABD\nLABU\nLBJ\nMDY\nPTIN\nRTL\nSDOW\nSOXS\nSSG\nTECS\nTZA\nUVXY\nVIXY\nVPC\nXES\nXOP\nYANG\n31\n\n(Basis: all 1,435 securities with ETF='Y' and Listing Exchange='P' (NYSE Arca) in stockinfo_database.stockinfo were scanned across their per-ticker duckdb price tables in stocktrade_database; 1,001 had 2015 rows, 434 have no 2015 data (listed after 2015), and 31 have MAX(\"Adj Close\") > 200 during 2015 — strict threshold, single day sufficient. Several very large maxima (e.g. UVXY, GUSH, JDST, SOXS) are the stored backward-adjusted closes reflecting reverse splits.)"
+ },
+ {
+  "dataset": "stockmarket",
+  "query": "2",
+  "run": "1",
+  "answer": "BOIL\nBZQ\nCOM\nDUST\nEDZ\nERX\nFAZ\nFXP\nGFIN\nGUSH\nHYUP\nJDST\nJNUG\nJPN\nLABD\nLABU\nLBJ\nMDY\nPTIN\nRTL\nSDOW\nSOXS\nSSG\nTECS\nTZA\nUVXY\nVIXY\nVPC\nXES\nXOP\nYANG\n31\n\nScope note: ETFs = stockinfo (stockinfo_database) with ETF='Y' AND \"Listing Exchange\"='P' (NYSE Arca) → 1,435 ticker symbols. For each, MAX(\"Adj Close\") over its 2015 rows was taken from its per-ticker table in stocktrade_database (Date LIKE '2015%'; date format YYYY-MM-DD); qualifying = strict > 200.0. 1,001 of the 1,435 candidates have 2015 rows (434 tables start after 2015, e.g. AAAU from 2018-08-15, GRNB has a data gap covering 2015 — verified, no 2015 rows). No exact-boundary cases: the closest below-threshold values are SVXY 194.80, ERY 194.73, IVV 193.53, SPY 193.31; the lowest qualifying value is JPN 201.52. 31 qualifying ETFs; all 31 re-verified with row counts, day-counts above 200, argmax dates and per-symbol 2015 min/max."
+ },
+ {
+  "dataset": "stockmarket",
+  "query": "2",
+  "run": "2",
+  "answer": "BOIL\nBZQ\nCOM\nDUST\nEDZ\nERX\nFAZ\nFXP\nGFIN\nGUSH\nHYUP\nJDST\nJNUG\nJPN\nLABD\nLABU\nLBJ\nMDY\nPTIN\nRTL\nSDOW\nSOXS\nSSG\nTECS\nTZA\nUVXY\nVIXY\nVPC\nXES\nXOP\nYANG\n31\n\nBasis: stockinfo_database.stockinfo filtered on ETF = 'Y' AND \"Listing Exchange\" = 'P' → 1435 NYSE Arca ETF symbols; for each, MAX(\"Adj Close\") over rows with Date like '2015%' in its own price table in stocktrade_database was scanned (1435 tables all exist; 1001 have 2015 rows, 434 have none) and compared with strict > 200. 31 tickers qualify."
+ },
+ {
+  "dataset": "stockmarket",
+  "query": "2",
+  "run": "3",
+  "answer": "BOIL\nBZQ\nCOM\nDUST\nEDZ\nERX\nFAZ\nFXP\nGFIN\nGUSH\nHYUP\nJDST\nJNUG\nJPN\nLABD\nLABU\nLBJ\nMDY\nPTIN\nRTL\nSDOW\nSOXS\nSSG\nTECS\nTZA\nUVXY\nVIXY\nVPC\nXES\nXOP\nYANG\n31"
+ },
+ {
+  "dataset": "stockmarket",
+  "query": "2",
+  "run": "4",
+  "answer": "BOIL\nBZQ\nCOM\nDUST\nEDZ\nERX\nFAZ\nFXP\nGFIN\nGUSH\nHYUP\nJDST\nJNUG\nJPN\nLABD\nLABU\nLBJ\nMDY\nPTIN\nRTL\nSDOW\nSOXS\nSSG\nTECS\nTZA\nUVXY\nVIXY\nVPC\nXES\nXOP\nYANG\n31\n\nMethod note: candidate set = stockinfo (stockinfo_database) rows with ETF='Y' AND \"Listing Exchange\"='P' (P=NYSE ARCA), 1435 symbols. For each symbol, the per-ticker table in stocktrade_database was scanned over Date LIKE '2015%' (ISO dates, 2015-01-01..2015-12-31) taking MAX(\"Adj Close\"); qualifying = strictly > 200 (one day above the threshold suffices). 1001 symbols had 2015 rows; the other 434 had no 2015 rows at all (verified by MIN/MAX date probes showing first dates in 2016-2020), so they cannot qualify. No symbol's 2015 maximum lies in the 190-200 boundary band (closest: SPY 193.31, IVV 193.53, ERY 194.73, SVXY 194.80), so the >200 cut has no ambiguity. Values are reported as stored in the database (some leveraged/inverse ETF adjusted closes are on non-standard scales, e.g. UVXY, GUSH, JDST, COM)."
+ },
+ {
+  "dataset": "stockmarket",
+  "query": "3",
+  "run": "0",
+  "answer": "15 companies in total (NASDAQ-listed Market Category Q/G/S, Financial Status non-null and <> 'N', each with at least one 2008 trading day carrying a non-null Volume). Average daily trading volume = AVG(Volume) over the non-null 2008 rows (window 2008-01-01..2008-12-31, Date LIKE '2008-%'; zero-volume days remain in the mean):\n\nApex Global Brands Inc., 23781.422924901184\nBIO-key International, Inc., 10988.142292490118\nCBAK Energy Technology, Inc., 86223.32015810277\nChina Ceramics Co., Ltd., 4366.798418972332\nCorrevio Pharma Corp., 145247.8260869565\nCounterPath Corporation, 375.49407114624506\nDASAN Zhone Solutions, Inc., 15578.656126482214\nFuture FinTech Group Inc., 9.845238095238095\nFrontier Communications Corporation, 254397.62845849802\nIdeanomics, Inc., 10.276679841897232\nOcean Power Technologies, Inc., 254.1501976284585\nPacific Ethanol, Inc., 10706.719367588932\nSynthesis Energy Systems, Inc., 2390.513833992095\nSunesis Pharmaceuticals, Inc., 781.8181818181819\nSypris Solutions, Inc., 36836.36363636364\n\nNotes: 25 tickers satisfy the Financial Status filter in stockinfo (all in Market Category Q/G/S); 10 of them (AGMH, AMTX, BIOC, FAMI, ISDS, MCEP, NXTD, RBZ, SPI, VTIQW) have no 2008-Volume rows in their per-ticker price table and are therefore excluded by \"have trading volume in 2008\". Company names are the leading name phrase of Company Description (cut at the first verb predicate; for Ocean Power Technologies and Sunesis Pharmaceuticals no listed verb cue appears, so the name was cut after the entity designator \"Inc.\" and \"Inc.\" respectively, punctuation trimmed). Future FinTech Group Inc. has 169 rows in 2008, one with NULL Volume (excluded from the mean -> 168 values). Each figure was cross-checked with an independent pandas recomputation of the 3711 pulled 2008 rows (max deviation < 1e-6)."
+ },
+ {
+  "dataset": "stockmarket",
+  "query": "3",
+  "run": "1",
+  "answer": "Apex Global Brands Inc., 23781.422924901184\nBIO-key International, Inc., 10988.142292490118\nCBAK Energy Technology, Inc., 86223.32015810277\nChina Ceramics Co., Ltd., 4366.798418972332\nCorrevio Pharma Corp., 145247.8260869565\nCounterPath Corporation, 375.49407114624506\nDASAN Zhone Solutions, Inc., 15578.656126482214\nFuture FinTech Group Inc., 9.845238095238095\nFrontier Communications Corporation, 254397.62845849802\nIdeanomics, Inc., 10.276679841897232\nOcean Power Technologies, Inc., 254.1501976284585\nPacific Ethanol, Inc., 10706.719367588932\nSynthesis Energy Systems, Inc., 2390.513833992095\nSunesis Pharmaceuticals, Inc., 781.8181818181819\nSypris Solutions, Inc., 36836.36363636364\n\n(15 companies in total. Basis: stockinfo rows with Financial Status not null and <> 'N' = 25 candidates, all with Market Category Q/G/S (NASDAQ Global Select/Global Market/Capital Market); of these, 15 have at least one 2008 day with a non-null Volume in their stocktrade table. Averages are AVG(Volume) over the non-null Volume rows of 2008 only (zero volumes kept; nulls dropped — e.g. Future FinTech Group Inc. has 169 rows in 2008, 168 non-null). The other 10 candidates (AGMH, AMTX, BIOC, FAMI, ISDS, MCEP, NXTD, RBZ, SPI, VTIQW) have no 2008 rows at all. Company names are the leading phrase of Company Description.)"
+ },
+ {
+  "dataset": "stockmarket",
+  "query": "3",
+  "run": "2",
+  "answer": "15 companies in total (NASDAQ-listed Market = Market Category Q/G/S; Financial Status not null and <> 'N'; at least one 2008 daily row; average = mean of non-null 2008 Volume):\n\nApex Global Brands Inc., 23781.422924901184\nBIO-key International, Inc., 10988.142292490118\nCBAK Energy Technology, Inc., 86223.32015810277\nChina Ceramics Co., Ltd., 4366.798418972332\nCorrevio Pharma Corp., 145247.8260869565\nCounterPath Corporation, 375.49407114624506\nDASAN Zhone Solutions, Inc., 15578.656126482214\nFuture FinTech Group Inc., 9.845238095238095\nFrontier Communications Corporation, 254397.62845849802\nIdeanomics, Inc., 10.276679841897232\nOcean Power Technologies, Inc., 254.1501976284585\nPacific Ethanol, Inc., 10706.719367588932\nSynthesis Energy Systems, Inc., 2390.513833992095\nSunesis Pharmaceuticals, Inc., 781.8181818181819\nSypris Solutions, Inc., 36836.36363636364\n\nNotes: company names are the leading phrase of stockinfo.\"Company Description\" (cut before the descriptive predicate); the remaining 10 Financial-Status candidates (AGMH, AMTX, BIOC, FAMI, ISDS, MCEP, NXTD, RBZ, SPI, VTIQW) were excluded because their daily-price tables contain no 2008 rows. Averages exclude NULL Volume rows (FTFT: 168 of 169 rows) and keep zero Volume as a real value."
+ },
+ {
+  "dataset": "stockmarket",
+  "query": "3",
+  "run": "3",
+  "answer": "Apex Global Brands Inc., 23781.422924901184\nBIO-key International, Inc., 10988.142292490118\nCBAK Energy Technology, Inc., 86223.32015810277\nChina Ceramics Co., Ltd., 4366.798418972332\nCorrevio Pharma Corp., 145247.8260869565\nCounterPath Corporation, 375.49407114624506\nDASAN Zhone Solutions, Inc., 15578.656126482214\nFuture FinTech Group Inc., 9.845238095238095\nFrontier Communications Corporation, 254397.62845849802\nIdeanomics, Inc., 10.276679841897232\nOcean Power Technologies, Inc., 254.1501976284585\nPacific Ethanol, Inc., 10706.719367588932\nSynthesis Energy Systems, Inc., 2390.513833992095\nSunesis Pharmaceuticals, Inc., 781.8181818181819\nSypris Solutions, Inc., 36836.36363636364\n\nTotal: 15 companies (names from stockinfo Company Description; average daily trading volume = AVG(Volume) over non-null 2008 rows, full precision; 2008 average daily volume in shares).\nBasis: \"financially troubled\" = Financial Status not null and <> 'N' (D=deficient, H=deficient+delinquent; 25 such issuers, all in NASDAQ market categories Q/G/S); \"have trading volume in 2008\" = at least one 2008 row with non-null Volume, so the 10 troubled issuers whose stocktrade table has no 2008 data (AGMH, AMTX, BIOC, FAMI, ISDS, MCEP, NXTD, RBZ, SPI, VTIQW) are excluded. Settlement=2008-01-01..2008-12-31 (Date LIKE '2008-%'); event=Volume rows, anchor column=Date, window fully inside 2008, current period not applicable. FTFT has 169 rows in 2008 with 1 null Volume, averaged over the 168 non-null rows."
+ },
+ {
+  "dataset": "stockmarket",
+  "query": "3",
+  "run": "4",
+  "answer": "15 companies (NASDAQ-listed market categories Q/G/S with Financial Status not null and <> 'N', having 2008 trading volume), Company Name, average daily trading volume in 2008 (mean of non-null daily Volume over 2008 rows):\n\nApex Global Brands Inc., 23781.422924901184\nBIO-key International, Inc., 10988.142292490118\nCBAK Energy Technology, Inc., 86223.32015810277\nChina Ceramics Co., Ltd., 4366.798418972332\nCorrevio Pharma Corp., 145247.8260869565\nCounterPath Corporation, 375.49407114624506\nDASAN Zhone Solutions, Inc., 15578.656126482214\nFuture FinTech Group Inc., 9.845238095238095\nFrontier Communications Corporation, 254397.62845849802\nIdeanomics, Inc., 10.276679841897232\nOcean Power Technologies, Inc., 254.1501976284585\nPacific Ethanol, Inc., 10706.719367588932\nSynthesis Energy Systems, Inc., 2390.513833992095\nSunesis Pharmaceuticals, Inc., 781.8181818181819\nSypris Solutions, Inc., 36836.36363636364\n\nNotes on method: the Financial Status filter (D/E/H = deficient, delinquent, both) yielded 25 candidates, all with Market Category in {Q,G,S} (NASDAQ). Of these, 15 have 2008 rows with non-null Volume; the other 10 (AGMH, AMTX, BIOC, FAMI, ISDS, MCEP, NXTD, RBZ, SPI, VTIQW) have per-ticker price tables that start in 2011 or later and therefore hold no 2008 data, so they are excluded by the \"have trading volume in 2008\" condition. Averages are per-company means over non-null Volume rows only (e.g. Future FinTech Group: 169 rows, 168 non-null; zero Volume retained); SQL AVG and an independent pandas recomputation agree exactly. Company names are the leading phrases of Company Description."
+ },
+ {
+  "dataset": "stockmarket",
+  "query": "4",
+  "run": "0",
+  "answer": "MFA Financial, Inc.\nArgo Group International Holdings, Ltd.\nHDFC Bank Limited\nAlbany International Corporation\nDTE Energy Company\n\nNote: all 234 NYSE non-ETF candidates (stockinfo ETF='N' AND Listing Exchange='N') were scanned in stocktrade_database; 131 satisfied up days > down days in 2017 (Date in 2017-01-03..2017-12-29, 251 sessions each), matching the expected coverage anchor. Ranked by net margin (up days − down days): MFO +72, ARGD +51, HDB +44, AIN +42, DTQ +41 (6th GTY +39, so the top-5 cutoff is unambiguous). Flat days (Close = Open) count as neither; no nulls. Names are the leading phrases of stockinfo.\"Company Description\" exactly as stored."
+ },
+ {
+  "dataset": "stockmarket",
+  "query": "4",
+  "run": "1",
+  "answer": "MFA Financial, Inc.\nArgo Group International Holdings, Ltd.\nHDFC Bank Limited\nAlbany International Corporation\nDTE Energy Company\n\nNote: population = stockinfo rows with Listing Exchange = 'N' (NYSE) and ETF = 'N' (234 securities, all 234 price tables scanned); per ticker, 2017 rows (Date LIKE '2017%') counted with strict Close > Open (up) and Close < Open (down), flat days (45/36/3/7/14 for the five above) counted as neither; eligibility up > down (131 tickers qualify); ranked by net margin up − down descending: 72, 51, 44, 42, 41 (next: 39), no tie at the cutoff. Names are the leading phrase of Company Description as stored."
+ },
+ {
+  "dataset": "stockmarket",
+  "query": "4",
+  "run": "2",
+  "answer": "MFA Financial, Inc.\nArgo Group International Holdings, Ltd.\nHDFC Bank Limited\nAlbany International Corporation\nDTE Energy Company\n\nBasis / method note: candidates = stockinfo rows with ETF='N' AND \"Listing Exchange\"='N' (code N = NYSE) → 234 securities, all scanned across their per-ticker 2017 price tables in stocktrade_database (Date LIKE '2017%', 251 trading days each, 2017-01-03..2017-12-29, no null Open/Close). Up day = Close>Open, down day = Close<Open (flat days counted as neither). 131 of the 234 satisfied up>down. Per the locked reading of \"top 5 non-ETF stocks that had more up days than down days\", ranking is by net margin (up − down) descending, tie-break symbol ascending: MFO 139−67=72, ARGD 133−82=51, HDB 146−102=44, AIN 143−101=42, DTQ 139−98=41 (rank 6 GTY = 39, so the cut is clean, no tie). Names taken from the leading phrase of Company Description (before the predicate \"is a\"/\"specializes\"/\"provides\") as stored. Note: MFO's stored description names it \"MFA Financial, Inc.\" (closed-end fund, flagged ETF='N' in the data) — reported as stored."
+ },
+ {
+  "dataset": "stockmarket",
+  "query": "4",
+  "run": "3",
+  "answer": "MFA Financial, Inc.\nArgo Group International Holdings, Ltd.\nHDFC Bank Limited\nAlbany International Corporation\nDTE Energy Company"
+ },
+ {
+  "dataset": "stockmarket",
+  "query": "4",
+  "run": "4",
+  "answer": "MFA Financial, Inc.\nArgo Group International Holdings, Ltd.\nHDFC Bank Limited\nAlbany International Corporation\nDTE Energy Company\n\nNote: ranked by net margin (up days − down days) over 2017, among the 234 NYSE-listed non-ETF securities (ETF = 'N' AND Listing Exchange = 'N'); eligibility up > down (131 qualified). Margins: 72, 51, 44, 42, 41 — no tie at the cutoff. Names taken from the leading phrase of Company Description."
+ },
+ {
+  "dataset": "stockmarket",
+  "query": "5",
+  "run": "0",
+  "answer": "Synthesis Energy Systems, Inc.\nTD Holdings, Inc.\nTMSR Holding Company Limited\nVerb Technology Company, Inc.\nSunesis Pharmaceuticals, Inc."
+ },
+ {
+  "dataset": "stockmarket",
+  "query": "5",
+  "run": "1",
+  "answer": "Synthesis Energy Systems, Inc.\nTD Holdings, Inc.\nTMSR Holding Company Limited\nVerb Technology Company, Inc.\nSunesis Pharmaceuticals, Inc.\n\nBasis: NASDAQ Capital Market = stockinfo Market Category 'S' (86 securities, all ETF='N'); for each ticker's daily price table in stocktrade_database, counted 2019 days with High - Low > 0.2 * Low. Qualifying-day counts: SES 51, GLG 42, TMSR 40, VERB 38, SNSS 32 (next highest 23 — no tie at 5th). Counts re-verified with an equivalent division form (Low>0, (High-Low)/Low > 0.20) with identical results."
+ },
+ {
+  "dataset": "stockmarket",
+  "query": "5",
+  "run": "2",
+  "answer": "Synthesis Energy Systems, Inc.\nTD Holdings, Inc.\nTMSR Holding Company Limited\nVerb Technology Company, Inc.\nSunesis Pharmaceuticals, Inc."
+ },
+ {
+  "dataset": "stockmarket",
+  "query": "5",
+  "run": "3",
+  "answer": "Synthesis Energy Systems, Inc.\nTD Holdings, Inc.\nTMSR Holding Company Limited\nVerb Technology Company, Inc.\nSunesis Pharmaceuticals, Inc."
+ },
+ {
+  "dataset": "stockmarket",
+  "query": "5",
+  "run": "4",
+  "answer": "Synthesis Energy Systems, Inc.\nTD Holdings, Inc.\nTMSR Holding Company Limited\nVerb Technology Company, Inc.\nSunesis Pharmaceuticals, Inc."
+ },
+ {
+  "dataset": "yelp",
+  "query": "1",
+  "run": "0",
+  "answer": "3.547008547008547"
+ },
+ {
+  "dataset": "yelp",
+  "query": "1",
+  "run": "1",
+  "answer": "3.547008547008547"
+ },
+ {
+  "dataset": "yelp",
+  "query": "1",
+  "run": "2",
+  "answer": "3.547008547008547"
+ },
+ {
+  "dataset": "yelp",
+  "query": "1",
+  "run": "3",
+  "answer": "3.547008547008547"
+ },
+ {
+  "dataset": "yelp",
+  "query": "1",
+  "run": "4",
+  "answer": "3.547008547008547"
+ },
+ {
+  "dataset": "yelp",
+  "query": "2",
+  "run": "0",
+  "answer": "PA, 3.699395770392749"
+ },
+ {
+  "dataset": "yelp",
+  "query": "2",
+  "run": "1",
+  "answer": "PA, 3.699395770392749"
+ },
+ {
+  "dataset": "yelp",
+  "query": "2",
+  "run": "2",
+  "answer": "PA, 3.699395770392749"
+ },
+ {
+  "dataset": "yelp",
+  "query": "2",
+  "run": "3",
+  "answer": "PA, 3.699395770392749"
+ },
+ {
+  "dataset": "yelp",
+  "query": "2",
+  "run": "4",
+  "answer": "PA, 3.699395770392749"
+ },
+ {
+  "dataset": "yelp",
+  "query": "3",
+  "run": "0",
+  "answer": "35"
+ },
+ {
+  "dataset": "yelp",
+  "query": "3",
+  "run": "1",
+  "answer": "35"
+ },
+ {
+  "dataset": "yelp",
+  "query": "3",
+  "run": "2",
+  "answer": "35"
+ },
+ {
+  "dataset": "yelp",
+  "query": "3",
+  "run": "3",
+  "answer": "35"
+ },
+ {
+  "dataset": "yelp",
+  "query": "3",
+  "run": "4",
+  "answer": "35"
+ },
+ {
+  "dataset": "yelp",
+  "query": "4",
+  "run": "0",
+  "answer": "Restaurants, 3.633676092544987"
+ },
+ {
+  "dataset": "yelp",
+  "query": "4",
+  "run": "1",
+  "answer": "Restaurants, 3.633676092544987"
+ },
+ {
+  "dataset": "yelp",
+  "query": "4",
+  "run": "2",
+  "answer": "Restaurants, 3.633676092544987"
+ },
+ {
+  "dataset": "yelp",
+  "query": "4",
+  "run": "3",
+  "answer": "Restaurants, 3.633676092544987\n\nBasis: 75 of 100 businesses have attributes.BusinessAcceptsCreditCards == 'True' (9 have null attributes → excluded). Categories exist only as free text in business.description (multi-valued); using the L3 convention (candidate category phrases parsed from the descriptions, membership by case-insensitive substring scan over the full description, ranked by distinct business count) Restaurants is #1 with 27 credit-card businesses vs Food 20 and Shopping 17 (Restaurants also leads under the strict parsed-list reading, 18 vs 16). Its average rating is the row-weighted mean of review.rating over those 27 businesses' review rows (businessid_N ↔ businessref_N), 778 rows, verified identically by Python and DuckDB: 3.633676092544987."
+ },
+ {
+  "dataset": "yelp",
+  "query": "4",
+  "run": "4",
+  "answer": "Restaurants, 3.633676092544987"
+ },
+ {
+  "dataset": "yelp",
+  "query": "5",
+  "run": "0",
+  "answer": "PA, 3.48"
+ },
+ {
+  "dataset": "yelp",
+  "query": "5",
+  "run": "1",
+  "answer": "PA, 3.48"
+ },
+ {
+  "dataset": "yelp",
+  "query": "5",
+  "run": "2",
+  "answer": "PA, 3.48"
+ },
+ {
+  "dataset": "yelp",
+  "query": "5",
+  "run": "3",
+  "answer": "PA, 3.48"
+ },
+ {
+  "dataset": "yelp",
+  "query": "5",
+  "run": "4",
+  "answer": "PA, 3.48"
+ },
+ {
+  "dataset": "yelp",
+  "query": "6",
+  "run": "0",
+  "answer": "Coffee House Too Cafe, Restaurants, Breakfast & Brunch, American (New), Cafes"
+ },
+ {
+  "dataset": "yelp",
+  "query": "6",
+  "run": "1",
+  "answer": "Coffee House Too Cafe, Restaurants, Breakfast & Brunch, American (New), Cafes\n\nBasis: review dates were parsed from all three stored formats (0 unparsed of 2000 rows); the closed window [2016-01-01 00:00:00, 2016-06-30 23:59:59] holds 115 reviews. Applying the >=5 filter to in-window review counts leaves 3 qualifying businesses (businessref_9: 16 reviews, avg 4.375; businessref_37: 7, avg 4.0; businessref_8: 5, avg 3.6), so businessref_9 is the unique winner with a 4.375 average. businessref_9 maps to businessid_9 in the businessinfo collection (name \"Coffee House Too Cafe\"); its categories are taken from the full category enumeration in its description."
+ },
+ {
+  "dataset": "yelp",
+  "query": "6",
+  "run": "2",
+  "answer": "Coffee House Too Cafe, Restaurants, Breakfast & Brunch, American (New), Cafes"
+ },
+ {
+  "dataset": "yelp",
+  "query": "6",
+  "run": "3",
+  "answer": "Coffee House Too Cafe, Restaurants, Breakfast & Brunch, American (New), Cafes"
+ },
+ {
+  "dataset": "yelp",
+  "query": "6",
+  "run": "4",
+  "answer": "Coffee House Too Cafe, Restaurants, Breakfast & Brunch, American (New), Cafes"
+ },
+ {
+  "dataset": "yelp",
+  "query": "7",
+  "run": "0",
+  "answer": "Restaurants\nFood\nAmerican (New)\nShopping\nBreakfast & Brunch"
+ },
+ {
+  "dataset": "yelp",
+  "query": "7",
+  "run": "1",
+  "answer": "Restaurants\nFood\nAmerican (New)\nShopping\nBreakfast & Brunch"
+ },
+ {
+  "dataset": "yelp",
+  "query": "7",
+  "run": "2",
+  "answer": "Restaurants\nFood\nAmerican (New)\nShopping\nBreakfast & Brunch"
+ },
+ {
+  "dataset": "yelp",
+  "query": "7",
+  "run": "3",
+  "answer": "Restaurants\nFood\nAmerican (New)\nShopping\nBreakfast & Brunch"
+ },
+ {
+  "dataset": "yelp",
+  "query": "7",
+  "run": "4",
+  "answer": "Restaurants\nFood\nAmerican (New)\nShopping\nBreakfast & Brunch"
+ }
+]

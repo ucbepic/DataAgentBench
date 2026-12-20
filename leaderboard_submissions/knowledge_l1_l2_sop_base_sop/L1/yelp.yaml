@@ -1,0 +1,336 @@
+mapping_type: dlr-v2
+version: '1.0'
+scenario_name: dlr_dataagentbench_yelp
+description: Yelp businesses, check-ins, reviews, tips and users — business/check-in data in MongoDB, review/tip/user data
+  in DuckDB, linked by business_id / user_id.
+source:
+  system: yelp
+  docs: query_yelp/db_description.txt
+databases:
+  businessinfo_database: mongodb://yelp_db
+  user_database: duckdb:///DataAgentBench-main/query_yelp/query_dataset/yelp_user.db
+logical_entities:
+- logical_entity_id: LOGICAL.yelp.Business
+  biz_name: Business
+  description: 'A Yelp business listing: name, review count, open flag, attributes, hours and a description that carries both
+    location (city, US state) and the business categories.'
+  consensus_refs:
+  - namespace: yelp
+    scope: le
+  capabilities:
+  - name: read_businesses
+    kind: read
+    anchor:
+      param: business_id
+      role: primary
+    guard: read-only; MongoDB collection query
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.yelp.Business.record
+    kind: table
+    physical_table_id: businessinfo_database.business
+    physical_table_name: business
+    A:
+      cardinality: '1:1'
+      key: business_id
+    R: null
+    S: 'MongoDB collection; attributes is a dict or null of string values with varying keys (e.g. service flags, parking,
+      WiFi; values are stored as strings ''True''/''False''; BusinessParking is a stringified dict). hours is a dict or null
+      keyed by weekday with ''H:MM-H:MM'' ranges; ''0:0-0:0'' means closed. There is no state column and no categories column:
+      both are free text inside description; description also carries location (city, US state) and category names.'
+    C:
+    - field: business_id
+      biz_name: BusinessID
+      description: unique business identifier
+      public: true
+    - field: name
+      biz_name: Name
+      description: business name
+      public: true
+    - field: review_count
+      biz_name: ReviewCount
+      description: all-time review count metadata; does NOT equal the number of rows in the review table
+      public: true
+    - field: is_open
+      biz_name: IsOpen
+      description: whether the business is currently open (1=open, 0=closed)
+      public: true
+    - field: attributes
+      biz_name: Attributes
+      description: dict of string-valued flags; key set varies. Includes service flags (BusinessAcceptsBitcoin, BusinessAcceptsCreditCards,
+        WiFi), BikeParking ("True"/"False"), BusinessParking (stringified dict with garage/street/validated/lot/valet booleans),
+        ByAppointmentOnly, GoodForKids, RestaurantsPriceRange2
+      public: true
+    - field: hours
+      biz_name: Hours
+      description: dict keyed by weekday with "H:MM-H:MM" ranges; "0:0-0:0" means closed that day
+      public: true
+    - field: description
+      biz_name: Description
+      description: free text carrying the address (city, US state) and the business categories
+      public: true
+    - name: description.state
+      biz_name: State
+      description: US state two-letter code parsed from description prose; no state column exists
+      derived: true
+      public: true
+    - name: description.categories
+      biz_name: Categories
+      description: business categories parsed from description prose (varied lead-ins, comma-separated, case-insensitive);
+        no categories column exists
+      derived: true
+      public: true
+- logical_entity_id: LOGICAL.yelp.Checkin
+  biz_name: Checkin
+  description: Timestamped check-in log for a business.
+  consensus_refs:
+  - namespace: yelp
+    scope: le
+  capabilities:
+  - name: read_checkins
+    kind: read
+    anchor:
+      param: business_id
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.yelp.Checkin.record
+    kind: table
+    physical_table_id: businessinfo_database.checkin
+    physical_table_name: checkin
+    A:
+      cardinality: 1:N
+      key: business_id
+    R: null
+    S: one document per business; date is a list of check-in timestamps.
+    C:
+    - field: business_id
+      biz_name: BusinessID
+      description: business identifier linking to the business collection
+      public: true
+    - field: date
+      biz_name: Date
+      description: list of check-in timestamps
+      public: true
+- logical_entity_id: LOGICAL.yelp.Review
+  biz_name: Review
+  description: 'A user review of a business: rating, text, votes and date.'
+  consensus_refs:
+  - namespace: yelp
+    scope: le
+  capabilities:
+  - name: read_reviews
+    kind: read
+    anchor:
+      param: business_ref
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.yelp.Review.record
+    kind: table
+    physical_table_id: user_database.review
+    physical_table_name: review
+    A:
+      cardinality: 1:N
+      key: business_ref
+    R: null
+    S: one row per review; business_ref joins business.business_id and user_id joins user.user_id. business_id uses the prefix
+      businessid_, business_ref uses businessref_ (businessid_1 <-> businessref_1).
+    C:
+    - column: user_database.review.review_id
+      biz_name: ReviewID
+      description: unique review identifier
+      public: true
+    - column: user_database.review.user_id
+      biz_name: UserID
+      description: user identifier
+      public: true
+    - column: user_database.review.business_ref
+      biz_name: BusinessRef
+      description: business identifier linking to the business collection
+      public: true
+    - column: user_database.review.rating
+      biz_name: Rating
+      description: rating score (1-5)
+      public: true
+    - column: user_database.review.useful
+      biz_name: Useful
+      description: useful votes received
+      public: true
+    - column: user_database.review.funny
+      biz_name: Funny
+      description: funny votes received
+      public: true
+    - column: user_database.review.cool
+      biz_name: Cool
+      description: cool votes received
+      public: true
+    - column: user_database.review.text
+      biz_name: Text
+      description: review text content
+      public: true
+    - column: user_database.review.date
+      biz_name: Date
+      description: review date
+      public: true
+- logical_entity_id: LOGICAL.yelp.Tip
+  biz_name: Tip
+  description: A short user tip about a business.
+  consensus_refs:
+  - namespace: yelp
+    scope: le
+  capabilities:
+  - name: read_tips
+    kind: read
+    anchor:
+      param: business_ref
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.yelp.Tip.record
+    kind: table
+    physical_table_id: user_database.tip
+    physical_table_name: tip
+    A:
+      cardinality: 1:N
+      key: business_ref
+    R: null
+    S: 'one row per tip; business_ref joins to business.business_id. Values differ only by prefix: business_id uses businessid_,
+      business_ref uses businessref_ (businessid_1 <-> businessref_1).'
+    C:
+    - column: user_database.tip.user_id
+      biz_name: UserID
+      description: user identifier
+      public: true
+    - column: user_database.tip.business_ref
+      biz_name: BusinessRef
+      description: business identifier linking to the business collection
+      public: true
+    - column: user_database.tip.text
+      biz_name: Text
+      description: tip text content
+      public: true
+    - column: user_database.tip.date
+      biz_name: Date
+      description: tip date
+      public: true
+    - column: user_database.tip.compliment_count
+      biz_name: ComplimentCount
+      description: number of compliments received
+      public: true
+- logical_entity_id: LOGICAL.yelp.User
+  biz_name: User
+  description: A Yelp user profile with activity statistics and elite membership history.
+  consensus_refs:
+  - namespace: yelp
+    scope: le
+  capabilities:
+  - name: read_users
+    kind: read
+    anchor:
+      param: user_id
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.yelp.User.record
+    kind: table
+    physical_table_id: user_database.user
+    physical_table_name: user
+    A:
+      cardinality: '1:1'
+      key: user_id
+    R: null
+    S: one row per user.
+    C:
+    - column: user_database.user.user_id
+      biz_name: UserID
+      description: unique user identifier
+      public: true
+    - column: user_database.user.name
+      biz_name: Name
+      description: user name
+      public: true
+    - column: user_database.user.review_count
+      biz_name: ReviewCount
+      description: total reviews written by the user
+      public: true
+    - column: user_database.user.yelping_since
+      biz_name: YelpingSince
+      description: registration date
+      public: true
+    - column: user_database.user.useful
+      biz_name: Useful
+      description: total useful votes received
+      public: true
+    - column: user_database.user.funny
+      biz_name: Funny
+      description: total funny votes received
+      public: true
+    - column: user_database.user.cool
+      biz_name: Cool
+      description: total cool votes received
+      public: true
+    - column: user_database.user.elite
+      biz_name: Elite
+      description: elite status years
+      public: true
+pas_relations:
+- relation_id: LOGICAL.yelp.Review_TO_LOGICAL.yelp.Business
+  relation_name: ReviewOfBusiness
+  P:
+    forward:
+      verb: reviews
+      cardinality: '1:1'
+    reverse:
+      verb: is reviewed by
+      cardinality: 1:N
+  A: business_ref
+  S: 'review.business_ref joins to business.business_id after normalizing the prefix: businessid_ <-> businessref_.'
+- relation_id: LOGICAL.yelp.Tip_TO_LOGICAL.yelp.Business
+  relation_name: TipOfBusiness
+  P:
+    forward:
+      verb: is about
+      cardinality: '1:1'
+    reverse:
+      verb: has tips
+      cardinality: 1:N
+  A: business_ref
+  S: 'tip.business_ref joins to business.business_id after normalizing the prefix: businessid_ <-> businessref_.'
+- relation_id: LOGICAL.yelp.Checkin_TO_LOGICAL.yelp.Business
+  relation_name: CheckinOfBusiness
+  P:
+    forward:
+      verb: is at
+      cardinality: '1:1'
+    reverse:
+      verb: has checkins
+      cardinality: 1:N
+  A: business_id
+  S: checkin.business_id joins to business.business_id.
+- relation_id: LOGICAL.yelp.Review_TO_LOGICAL.yelp.User
+  relation_name: ReviewByUser
+  P:
+    forward:
+      verb: is written by
+      cardinality: '1:1'
+    reverse:
+      verb: writes
+      cardinality: 1:N
+  A: user_id
+  S: review.user_id joins to user.user_id.
+- relation_id: LOGICAL.yelp.Tip_TO_LOGICAL.yelp.User
+  relation_name: TipOfUser
+  P:
+    forward:
+      verb: is written by
+      cardinality: '1:1'
+    reverse:
+      verb: has tips
+      cardinality: 1:N
+  A: user_id
+  S: tip.user_id joins to user.user_id.

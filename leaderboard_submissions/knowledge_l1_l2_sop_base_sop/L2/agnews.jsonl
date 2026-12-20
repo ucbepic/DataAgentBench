@@ -1,0 +1,12 @@
+[
+  {
+    "kid": 1,
+    "knowledge": "Articles have no category column. An article's category (World, Sports, Business, Science-Technology) is implicit and must be inferred from the meaning of its title and description.",
+    "source_qids": [
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+]

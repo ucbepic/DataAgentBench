@@ -1,0 +1,150 @@
+mapping_type: dlr-v2
+version: '1.0'
+scenario_name: dlr_dataagentbench_agnews
+description: News articles — article title/description in MongoDB, author and publication metadata in SQLite, linked by article_id.
+source:
+  system: agnews
+  docs: query_agnews/db_description.txt
+databases:
+  articles_database: mongodb://articles_db
+  metadata_database: sqlite:///DataAgentBench-main/query_agnews/query_dataset/metadata.db
+logical_entities:
+- logical_entity_id: LOGICAL.agnews.Article
+  biz_name: Article
+  description: 'A news article with a title and description. The article text lives in the MongoDB articles collection; metadata
+    lives in SQLite. There is no category column: an article''s category (World / Sports / Business / Science-Technology)
+    is implicit and must be inferred from the meaning of title and description.'
+  consensus_refs:
+  - namespace: agnews
+    scope: le
+  capabilities:
+  - name: read_articles
+    kind: read
+    anchor:
+      param: article_id
+      role: primary
+    guard: read-only; MongoDB collection query
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.agnews.Article.content
+    kind: table
+    physical_table_id: articles_database.articles
+    physical_table_name: articles
+    A:
+      cardinality: '1:1'
+      key: article_id
+    R: null
+    S: MongoDB collection articles; fields article_id (integer), title, description. Multiple documents can share the same
+      article_id; article_id is the entity key. title is not unique across distinct articles. Query with a MongoDB JSON filter
+      on these fields.
+    C:
+    - field: article_id
+      biz_name: ArticleID
+      description: integer identifier of the article; a single article_id may appear on multiple documents.
+      public: true
+    - field: title
+      biz_name: Title
+      description: title of the news article; different article_ids can share the same title.
+      public: true
+    - field: description
+      biz_name: Description
+      description: description of the news article
+      public: true
+- logical_entity_id: LOGICAL.agnews.ArticleMetadata
+  biz_name: ArticleMetadata
+  description: 'Publication metadata for an article: author, region and publication date. Links to Article by article_id.'
+  consensus_refs:
+  - namespace: agnews
+    scope: le
+  capabilities:
+  - name: read_article_metadata
+    kind: read
+    anchor:
+      param: article_id
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.agnews.ArticleMetadata.record
+    kind: table
+    physical_table_id: metadata_database.article_metadata
+    physical_table_name: article_metadata
+    A:
+      cardinality: '1:1'
+      key: article_id
+    R: null
+    S: one row per article; author_id joins to authors.author_id.
+    C:
+    - column: metadata_database.article_metadata.article_id
+      biz_name: ArticleID
+      description: article identifier linking to the articles collection
+      public: true
+    - column: metadata_database.article_metadata.author_id
+      biz_name: AuthorID
+      description: author identifier linking to authors
+      public: true
+    - column: metadata_database.article_metadata.region
+      biz_name: Region
+      description: geographic region where the article was published; stored values are Asia, North America, South America,
+        Europe, Africa
+      public: true
+    - column: metadata_database.article_metadata.publication_date
+      biz_name: PublicationDate
+      description: publication date in YYYY-MM-DD
+      public: true
+- logical_entity_id: LOGICAL.agnews.Author
+  biz_name: Author
+  description: An author who contributed articles.
+  consensus_refs:
+  - namespace: agnews
+    scope: le
+  capabilities:
+  - name: read_authors
+    kind: read
+    anchor:
+      param: author_id
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.agnews.Author.record
+    kind: table
+    physical_table_id: metadata_database.authors
+    physical_table_name: authors
+    A:
+      cardinality: '1:1'
+      key: author_id
+    R: null
+    S: one row per author.
+    C:
+    - column: metadata_database.authors.author_id
+      biz_name: AuthorID
+      description: unique identifier for the author
+      public: true
+    - column: metadata_database.authors.name
+      biz_name: Name
+      description: full name of the author
+      public: true
+pas_relations:
+- relation_id: LOGICAL.agnews.ArticleMetadata_TO_LOGICAL.agnews.Article
+  relation_name: MetadataOfArticle
+  P:
+    forward:
+      verb: describes
+      cardinality: '1:1'
+    reverse:
+      verb: has metadata
+      cardinality: '1:1'
+  A: article_id
+  S: article_metadata.article_id joins to articles.article_id.
+- relation_id: LOGICAL.agnews.ArticleMetadata_TO_LOGICAL.agnews.Author
+  relation_name: AuthoredBy
+  P:
+    forward:
+      verb: is authored by
+      cardinality: '1:1'
+    reverse:
+      verb: authors
+      cardinality: 1:N
+  A: author_id
+  S: article_metadata.author_id joins to authors.author_id.

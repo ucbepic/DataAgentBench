@@ -1,0 +1,20 @@
+[
+  {
+    "kid": 1,
+    "knowledge": "tracks may contain duplicate rows for the same real-world track with different track_id and minor title/artist/album/year variations; resolve entities on those attributes before joining or aggregating sales.",
+    "source_qids": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "kid": 2,
+    "knowledge": "tracks.title formatting and artist/album population vary by source_id; duplicates across sources can differ in surface form and should be matched on normalized title and compatible artist/album/year.",
+    "source_qids": [
+      1,
+      2,
+      3
+    ]
+  }
+]

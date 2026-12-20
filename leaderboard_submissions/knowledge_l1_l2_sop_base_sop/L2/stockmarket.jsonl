@@ -1,0 +1,30 @@
+[
+  {
+    "kid": 1,
+    "knowledge": "A company is financially troubled if its Financial Status is deficient, delinquent, or both (including the combined codes).",
+    "source_qids": [
+      3
+    ]
+  },
+  {
+    "kid": 2,
+    "knowledge": "An up day has close greater than open; a down day has close less than open.",
+    "source_qids": [
+      4
+    ]
+  },
+  {
+    "kid": 3,
+    "knowledge": "Intraday price range is the relative range within a day, (High - Low) / Low (equivalently High / Low - 1); compare computed ranges against the percentage threshold the question states.",
+    "source_qids": [
+      5
+    ]
+  },
+  {
+    "kid": 5,
+    "knowledge": "Stockinfo Listing Exchange codes: P = NYSE ARCA, N = NYSE, A = NYSE MKT, Z = BATS, V = IEXG, Q = NASDAQ Global Select. The ETF column uses Y/N. Each ticker's daily price table in stocktrade_database is named after its Symbol; the set of ticker tables is not necessarily identical to stockinfo.Symbol.",
+    "source_qids": [
+      2
+    ]
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "kid": 1,
+    "knowledge": "Average log10-transformed expression is the mean of log10(normalized_count + 1) across samples.",
+    "source_qids": [
+      1
+    ]
+  },
+  {
+    "kid": 2,
+    "knowledge": "Chi-square statistic: chi2 = sum over cells of (Oij - Eij)^2 / Eij, where Eij = (row_total * col_total) / grand_total.",
+    "source_qids": [
+      3
+    ]
+  },
+  {
+    "kid": 4,
+    "knowledge": "clinical_info has no ParticipantBarcode column. Join clinical patients to Mutation_Data / RNASeq_Expression by extracting the TCGA barcode (format TCGA-xx-xxxx) from Patient_description, not by patient_id. Cancer type, gender and vital status are free text in Patient_description.",
+    "source_qids": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "kid": 5,
+    "knowledge": "clinical_info carries two histology columns: icd_o_3_histology is the ICD-O morphology code (format NNNN/N) and histological_type is the free-text name; the mapping is many-to-one, so grouping by name and by code can produce different groups.",
+    "source_qids": [
+      1,
+      2
+    ]
+  },
+  {
+    "kid": 6,
+    "knowledge": "Cancer-type abbreviations in the clinical text: LGG = Brain lower grade glioma; BRCA = Breast Invasive Carcinoma.",
+    "source_qids": [
+      1,
+      2,
+      3
+    ]
+  }
+]

@@ -1,0 +1,55 @@
+[
+  {
+    "kid": 1,
+    "knowledge": "Lead qualification uses four BANT factors: Budget, Authority, Need, Timeline.",
+    "source_qids": [
+      1
+    ]
+  },
+  {
+    "kid": 2,
+    "knowledge": "Knowledge articles are company policy records; a quote, product configuration, or case handling can be compared against the text of the relevant knowledge article.",
+    "source_qids": [
+      2,
+      6,
+      7
+    ]
+  },
+  {
+    "kid": 3,
+    "knowledge": "Opportunity stages are Qualification, Discovery, Quote, Negotiation, Closed; the stage describes the tasks performed on the opportunity.",
+    "source_qids": [
+      3
+    ]
+  },
+  {
+    "kid": 4,
+    "knowledge": "An opportunity is closed when its Contract.CompanySignedDate is set; Opportunity.CloseDate is the expected close date while Contract.CompanySignedDate is the actual signing date. ContractID__c may be the string 'None' when no contract exists.",
+    "source_qids": [
+      12
+    ]
+  },
+  {
+    "kid": 5,
+    "knowledge": "products_orders.Order and OrderItem are sales order tables; sales_pipeline.Opportunity and QuoteLineItem are sales pipeline tables. OrderItem.Quantity and UnitPrice are stored as text; cast them before arithmetic. Sales amount = SUM(OrderItem.Quantity * OrderItem.UnitPrice); Order.OwnerId is the owning agent.",
+    "source_qids": [
+      13
+    ]
+  },
+  {
+    "kid": 6,
+    "knowledge": "casehistory__c records Case field changes; rows with field__c='Owner Assignment' record ownership assignments. oldvalue__c='None' marks the first assignment; otherwise oldvalue__c is the previous owner and newvalue__c is the receiving agent. Case.ownerid is the current owner only.",
+    "source_qids": [
+      8,
+      10
+    ]
+  },
+  {
+    "kid": 7,
+    "knowledge": "Case.closeddate and Case.createddate are case timestamp fields; Case.accountid links to core_crm.Account.Id (normalize any leading '#' prefix); Account.ShippingState is the account's state.",
+    "source_qids": [
+      9,
+      10
+    ]
+  }
+]
