@@ -1,0 +1,216 @@
+mapping_type: dlr-v2
+version: '1.0'
+scenario_name: dlr_dataagentbench_patents
+description: Published patents and CPC classification definitions — patent publications in SQLite, CPC hierarchy/definitions
+  in PostgreSQL, linked through CPC codes. The wide publication table is split into three business facets (publication, classification,
+  citation) that share the same physical table.
+source:
+  system: patents
+  docs: query_PATENTS/db_description.txt
+databases:
+  publication_database: sqlite:///DataAgentBench-main/query_PATENTS/query_dataset/patent_publication.db
+  CPCDefinition_database: postgresql://patent_CPCDefinition
+logical_entities:
+- logical_entity_id: LOGICAL.patents.Patent
+  biz_name: Patent
+  description: 'A published patent publication: identity, assignee/country summary and publication/filing/grant dates. Classification
+    codes and citations are separate business facets (PatentClassification, PatentCitation) on the same physical table.'
+  consensus_refs:
+  - namespace: patents
+    scope: le
+  capabilities:
+  - name: read_patent_publications
+    kind: read
+    anchor:
+      param: family_id
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.patents.Patent.record
+    kind: table
+    physical_table_id: publication_database.publicationinfo
+    physical_table_name: publicationinfo
+    A:
+      cardinality: '1:1'
+      key: family_id
+    R: null
+    S: one row per patent publication (~278k rows in a large SQLite file); Patents_info is a natural-language summary carrying
+      the assignee and country; dates are natural-language strings. PatentClassification and PatentCitation are facets of
+      the same physical table.
+    C:
+    - column: publication_database.publicationinfo.Patents_info
+      biz_name: PatentsInfo
+      description: natural-language summary including application_number, publication_number, assignee_harmonized and country_code
+      public: true
+    - column: publication_database.publicationinfo.family_id
+      biz_name: FamilyID
+      description: identifier linking related patents in the same family
+      public: true
+    - column: publication_database.publicationinfo.publication_date
+      biz_name: PublicationDate
+      description: publication date in free text; formats vary (e.g. "May 14th, 2019", "14th May 2019", "2019, May 14th",
+        "July 14th, 2019", "14th May 2019", "2019 on Apr 14th")
+      public: true
+    - column: publication_database.publicationinfo.filing_date
+      biz_name: FilingDate
+      description: filing date in free text; formats vary (e.g. "May 14th, 2019", "14th Dec 2019", "2019, March 14th", "14th
+        of March, 2019", "dated 14th May 2019", "2019 on Apr 14th")
+      public: true
+    - column: publication_database.publicationinfo.grant_date
+      biz_name: GrantDate
+      description: grant date in free text; same format family as filing_date; missing values are the sentinel text "None
+        Date" (treat as null, not a year)
+      public: true
+- logical_entity_id: LOGICAL.patents.PatentClassification
+  biz_name: PatentClassification
+  description: 'The CPC classification facet of a patent: the CPC codes (with first=true marking the primary code) assigned
+    to a publication.'
+  consensus_refs:
+  - namespace: patents
+    scope: le
+  capabilities:
+  - name: read_patent_classification
+    kind: read
+    anchor:
+      param: family_id
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.patents.PatentClassification.record
+    kind: table
+    physical_table_id: publication_database.publicationinfo
+    physical_table_name: publicationinfo
+    A:
+      cardinality: 1:N
+      key: family_id
+    R: null
+    S: one row per publication; cpc is a JSON-like list of {code, first, inventive} entries; primary CPC entries have first=true.
+      CPC codes are full symbols (e.g. C01B33/00); cpc_definition holds symbol/titleFull/level.
+    C:
+    - column: publication_database.publicationinfo.family_id
+      biz_name: FamilyID
+      description: identifier linking related patents in the same family
+      public: true
+    - column: publication_database.publicationinfo.cpc
+      biz_name: CPC
+      description: JSON-like list of CPC entries with code and metadata; primary entries have first=true
+      public: true
+- logical_entity_id: LOGICAL.patents.PatentCitation
+  biz_name: PatentCitation
+  description: 'The citation facet of a patent: the patents and non-patent literature cited by a publication.'
+  consensus_refs:
+  - namespace: patents
+    scope: le
+  capabilities:
+  - name: read_patent_citations
+    kind: read
+    anchor:
+      param: family_id
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.patents.PatentCitation.record
+    kind: table
+    physical_table_id: publication_database.publicationinfo
+    physical_table_name: publicationinfo
+    A:
+      cardinality: 1:N
+      key: family_id
+    R: null
+    S: one row per publication; citation is a JSON-like list of cited patents and non-patent literature. Shares the physical
+      table with Patent — join on family_id.
+    C:
+    - column: publication_database.publicationinfo.family_id
+      biz_name: FamilyID
+      description: identifier linking related patents in the same family
+      public: true
+    - column: publication_database.publicationinfo.citation
+      biz_name: Citation
+      description: cited patents and non-patent literature
+      public: true
+- logical_entity_id: LOGICAL.patents.CPCDefinition
+  biz_name: CPCDefinition
+  description: 'A Cooperative Patent Classification symbol with its title and hierarchy level: level 4 = class (3-character
+    prefix, e.g. A21), level 5 = subclass (4-character prefix, e.g. A21C).'
+  consensus_refs:
+  - namespace: patents
+    scope: le
+  capabilities:
+  - name: read_cpc_definitions
+    kind: read
+    anchor:
+      param: symbol
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.patents.CPCDefinition.record
+    kind: table
+    physical_table_id: CPCDefinition_database.cpc_definition
+    physical_table_name: cpc_definition
+    A:
+      cardinality: '1:1'
+      key: symbol
+    R: null
+    S: one row per CPC symbol; only symbol/titleFull/level are projected.
+    C:
+    - column: CPCDefinition_database.cpc_definition.symbol
+      biz_name: Symbol
+      description: CPC classification code symbol
+      public: true
+    - column: CPCDefinition_database.cpc_definition.titleFull
+      biz_name: TitleFull
+      description: full descriptive title
+      public: true
+    - column: CPCDefinition_database.cpc_definition.level
+      biz_name: Level
+      description: hierarchical level of the symbol (4 = class, 5 = subclass)
+      public: true
+pas_relations:
+- relation_id: LOGICAL.patents.Patent_TO_LOGICAL.patents.PatentClassification
+  relation_name: HasClassification
+  P:
+    forward:
+      verb: has classification
+      cardinality: 1:N
+    reverse:
+      verb: classifies
+      cardinality: '1:1'
+  A: family_id
+  S: Patent and PatentClassification are the same physical table; join on family_id.
+- relation_id: LOGICAL.patents.Patent_TO_LOGICAL.patents.PatentCitation
+  relation_name: HasCitation
+  P:
+    forward:
+      verb: has citation
+      cardinality: 1:N
+    reverse:
+      verb: cites
+      cardinality: '1:1'
+  A: family_id
+  S: Patent and PatentCitation are the same physical table; join on family_id.
+- relation_id: LOGICAL.patents.PatentClassification_TO_LOGICAL.patents.CPCDefinition
+  relation_name: ClassifiedByCPC
+  P:
+    forward:
+      verb: is classified by
+      cardinality: 1:N
+    reverse:
+      verb: classifies
+      cardinality: 1:N
+  A: symbol
+  S: Extract the code from the JSON-like cpc field, truncate to the level prefix, and join to cpc_definition.symbol.
+- relation_id: LOGICAL.patents.PatentCitation_TO_LOGICAL.patents.Patent
+  relation_name: CitesPatent
+  P:
+    forward:
+      verb: cites
+      cardinality: 1:N
+    reverse:
+      verb: is cited by
+      cardinality: 1:N
+  A: family_id
+  S: citation lists cited publication numbers; match them to the cited patent publication_number inside Patents_info.

@@ -1,0 +1,152 @@
+mapping_type: dlr-v2
+version: '1.0'
+scenario_name: dlr_dataagentbench_bookreview
+description: Amazon books and their reviews — book metadata/description/price in PostgreSQL, review ratings/text/votes in
+  SQLite, linked by purchase_id = book_id.
+source:
+  system: bookreview
+  docs: query_bookreview/db_description.txt
+databases:
+  books_database: postgresql://bookreview_db
+  review_database: sqlite:///DataAgentBench-main/query_bookreview/query_dataset/review_query.db
+logical_entities:
+- logical_entity_id: LOGICAL.bookreview.Book
+  biz_name: Book
+  description: An Amazon book title with metadata, price, categories and description. Book identity is book_id; the books_info
+    table stores list/dict-like fields as strings.
+  consensus_refs:
+  - namespace: bookreview
+    scope: le
+  capabilities:
+  - name: read_book_catalog
+    kind: read
+    anchor:
+      param: book_id
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.bookreview.Book.record
+    kind: table
+    physical_table_id: books_database.books_info
+    physical_table_name: books_info
+    A:
+      cardinality: '1:1'
+      key: book_id
+    R: null
+    S: one row per book; features/description/categories/details are string representations of list/dict and need parsing.
+      book_id is stored as bookid_<N>; review.purchase_id is purchaseid_<N> — join by the numeric suffix, not by string equality.
+    C:
+    - column: books_database.books_info.book_id
+      biz_name: BookID
+      description: unique book identifier
+      public: true
+    - column: books_database.books_info.title
+      biz_name: Title
+      description: book title
+      public: true
+    - column: books_database.books_info.subtitle
+      biz_name: Subtitle
+      description: book subtitle
+      public: true
+    - column: books_database.books_info.author
+      biz_name: Author
+      description: book author(s)
+      public: true
+    - column: books_database.books_info.rating_number
+      biz_name: RatingNumber
+      description: total number of ratings received
+      public: true
+    - column: books_database.books_info.features
+      biz_name: Features
+      description: features, stored as a string representation of list/dict
+      public: true
+    - column: books_database.books_info.description
+      biz_name: Description
+      description: book description, stored as a string representation of list/dict
+      public: true
+    - column: books_database.books_info.price
+      biz_name: Price
+      description: book price
+      public: true
+    - column: books_database.books_info.store
+      biz_name: Store
+      description: store information
+      public: true
+    - column: books_database.books_info.categories
+      biz_name: Categories
+      description: categories, stored as a string representation of list/dict
+      public: true
+    - column: books_database.books_info.details
+      biz_name: Details
+      description: additional book details, stored as a string representation of dict; publication date and language are typically
+        carried here
+      public: true
+- logical_entity_id: LOGICAL.bookreview.Review
+  biz_name: Review
+  description: 'An Amazon review of a book: rating, text, helpful votes, verified purchase and review time. Links to Book
+    by purchase_id = book_id.'
+  consensus_refs:
+  - namespace: bookreview
+    scope: le
+  capabilities:
+  - name: read_reviews
+    kind: read
+    anchor:
+      param: purchase_id
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.bookreview.Review.record
+    kind: table
+    physical_table_id: review_database.review
+    physical_table_name: review
+    A:
+      cardinality: 1:N
+      key: purchase_id
+    R: null
+    S: review.purchase_id (purchaseid_<N>) joins to books_info.book_id (bookid_<N>) by the numeric suffix N — the prefixes
+      differ, so join on the integer N rather than exact string equality.
+    C:
+    - column: review_database.review.purchase_id
+      biz_name: PurchaseID
+      description: links to books_info.book_id
+      public: true
+    - column: review_database.review.rating
+      biz_name: Rating
+      description: rating on a 1.0-5.0 scale
+      public: true
+    - column: review_database.review.title
+      biz_name: ReviewTitle
+      description: review title
+      public: true
+    - column: review_database.review.text
+      biz_name: ReviewText
+      description: review text content
+      public: true
+    - column: review_database.review.review_time
+      biz_name: ReviewTime
+      description: timestamp when the review was posted
+      public: true
+    - column: review_database.review.helpful_vote
+      biz_name: HelpfulVote
+      description: number of helpful votes
+      public: true
+    - column: review_database.review.verified_purchase
+      biz_name: VerifiedPurchase
+      description: whether the purchase was verified
+      public: true
+pas_relations:
+- relation_id: LOGICAL.bookreview.Review_TO_LOGICAL.bookreview.Book
+  relation_name: ReviewOfBook
+  P:
+    forward:
+      verb: reviews
+      cardinality: '1:1'
+    reverse:
+      verb: is reviewed by
+      cardinality: 1:N
+  A: purchase_id
+  S: books_info.book_id (bookid_<N>) and review.purchase_id (purchaseid_<N>) refer to the same book entities; join on the
+    numeric suffix N rather than exact string equality.

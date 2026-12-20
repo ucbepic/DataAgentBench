@@ -1,0 +1,1892 @@
+mapping_type: dlr-v2
+version: '1.0'
+scenario_name: dlr_dataagentbench_crmarenapro
+description: 'Salesforce-style CRM — core users/accounts/contacts in SQLite, sales pipeline in DuckDB, support cases/knowledge/communications
+  in PostgreSQL, product catalog and orders in SQLite, activities in DuckDB, and territory assignments in SQLite. Data quality:
+  ~25% of ID-like fields may carry a leading # and ~20% of text fields may have trailing whitespace; corruption may appear
+  in Id, AccountId, ContactId, Name, FirstName, LastName, Email, Subject and Status — strip before joins. Dates are stored
+  as text in mixed formats: ISO-like "YYYY-MM-DDTHH:MM:SS.000+0000" (Case.createddate/closeddate, Opportunity.CreatedDate)
+  and plain "YYYY-MM-DD" (Opportunity.CloseDate, Contract.CompanySignedDate); Case.closeddate may be an empty string rather
+  than NULL. Cast or slice to the date part before comparing dates or computing durations.'
+source:
+  system: crmarenapro
+  docs: query_CRMarenapro/db_description.txt
+databases:
+  core_crm: sqlite:///DataAgentBench-main/query_CRMarenapro/query_dataset/core_crm.db
+  sales_pipeline: duckdb:///DataAgentBench-main/query_CRMarenapro/query_dataset/sales_pipeline.duckdb
+  support: postgresql://crm_support
+  products_orders: sqlite:///DataAgentBench-main/query_CRMarenapro/query_dataset/products_orders.db
+  activities: duckdb:///DataAgentBench-main/query_CRMarenapro/query_dataset/activities.duckdb
+  territory: sqlite:///DataAgentBench-main/query_CRMarenapro/query_dataset/territory.db
+logical_entities:
+- logical_entity_id: LOGICAL.crmarenapro.User
+  biz_name: User
+  description: A sales team member (internal user) with name, email, phone, locale and timezone settings.
+  consensus_refs:
+  - namespace: crmarenapro
+    scope: le
+  capabilities:
+  - name: read_users
+    kind: read
+    anchor:
+      param: Id
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.crmarenapro.User.record
+    kind: table
+    physical_table_id: core_crm.User
+    physical_table_name: User
+    A:
+      cardinality: '1:1'
+      key: Id
+    R: null
+    S: 'one row per user; Id-like fields may carry a leading # and text fields may have trailing whitespace — strip before
+      joins.'
+    C:
+    - column: core_crm.User.Id
+      biz_name: Id
+      description: 'unique user identifier; may carry a leading #'
+      public: true
+    - column: core_crm.User.FirstName
+      biz_name: FirstName
+      description: given name
+      public: true
+    - column: core_crm.User.LastName
+      biz_name: LastName
+      description: family name
+      public: true
+    - column: core_crm.User.Email
+      biz_name: Email
+      description: email address
+      public: true
+    - column: core_crm.User.Phone
+      biz_name: Phone
+      description: phone number
+      public: true
+- logical_entity_id: LOGICAL.crmarenapro.Account
+  biz_name: Account
+  description: 'A company/customer account: name, phone, industry, description, employee count and shipping state.'
+  consensus_refs:
+  - namespace: crmarenapro
+    scope: le
+  capabilities:
+  - name: read_accounts
+    kind: read
+    anchor:
+      param: Id
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.crmarenapro.Account.record
+    kind: table
+    physical_table_id: core_crm.Account
+    physical_table_name: Account
+    A:
+      cardinality: '1:1'
+      key: Id
+    R: null
+    S: 'one row per account; Id and Name may carry a leading # or trailing whitespace — strip before joins.'
+    C:
+    - column: core_crm.Account.Id
+      biz_name: Id
+      description: 'unique account identifier; may carry a leading #'
+      public: true
+    - column: core_crm.Account.Name
+      biz_name: Name
+      description: company name; may have trailing whitespace
+      public: true
+    - column: core_crm.Account.Phone
+      biz_name: Phone
+      description: company phone
+      public: true
+    - column: core_crm.Account.Industry
+      biz_name: Industry
+      description: industry sector
+      public: true
+    - column: core_crm.Account.Description
+      biz_name: Description
+      description: account description
+      public: true
+    - column: core_crm.Account.NumberOfEmployees
+      biz_name: NumberOfEmployees
+      description: employee count
+      public: true
+    - column: core_crm.Account.ShippingState
+      biz_name: ShippingState
+      description: shipping state
+      public: true
+- logical_entity_id: LOGICAL.crmarenapro.Contact
+  biz_name: Contact
+  description: 'An individual contact belonging to an account. A contact has no direct order link: a contact''s purchases
+    are reached through Contact.AccountId -> Order.AccountId.'
+  consensus_refs:
+  - namespace: crmarenapro
+    scope: le
+  capabilities:
+  - name: read_contacts
+    kind: read
+    anchor:
+      param: Id
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.crmarenapro.Contact.record
+    kind: table
+    physical_table_id: core_crm.Contact
+    physical_table_name: Contact
+    A:
+      cardinality: '1:1'
+      key: Id
+    R: null
+    S: 'one row per contact; AccountId joins to Account.Id. Id/AccountId may carry a leading # and names/emails may have trailing
+      whitespace — strip before joins.'
+    C:
+    - column: core_crm.Contact.Id
+      biz_name: Id
+      description: unique contact identifier
+      public: true
+    - column: core_crm.Contact.FirstName
+      biz_name: FirstName
+      description: given name
+      public: true
+    - column: core_crm.Contact.LastName
+      biz_name: LastName
+      description: family name
+      public: true
+    - column: core_crm.Contact.Email
+      biz_name: Email
+      description: email address
+      public: true
+    - column: core_crm.Contact.AccountId
+      biz_name: AccountId
+      description: owning account identifier
+      public: true
+- logical_entity_id: LOGICAL.crmarenapro.Contract
+  biz_name: Contract
+  description: A signed contract for an account, with status, signature dates and term.
+  consensus_refs:
+  - namespace: crmarenapro
+    scope: le
+  capabilities:
+  - name: read_contracts
+    kind: read
+    anchor:
+      param: Id
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.crmarenapro.Contract.record
+    kind: table
+    physical_table_id: sales_pipeline.Contract
+    physical_table_name: Contract
+    A:
+      cardinality: '1:1'
+      key: Id
+    R: null
+    S: one row per contract; AccountId joins to Account.Id.
+    C:
+    - column: sales_pipeline.Contract.Id
+      biz_name: Id
+      description: unique contract identifier
+      public: true
+    - column: sales_pipeline.Contract.AccountId
+      biz_name: AccountId
+      description: account identifier
+      public: true
+    - column: sales_pipeline.Contract.Status
+      biz_name: Status
+      description: contract status
+      public: true
+    - column: sales_pipeline.Contract.StartDate
+      biz_name: StartDate
+      description: contract start date
+      public: true
+    - column: sales_pipeline.Contract.CustomerSignedDate
+      biz_name: CustomerSignedDate
+      description: date signed by customer
+      public: true
+    - column: sales_pipeline.Contract.CompanySignedDate
+      biz_name: CompanySignedDate
+      description: date signed by company
+      public: true
+    - column: sales_pipeline.Contract.Description
+      biz_name: Description
+      description: contract description
+      public: true
+    - column: sales_pipeline.Contract.ContractTerm
+      biz_name: ContractTerm
+      description: contract term in months
+      public: true
+- logical_entity_id: LOGICAL.crmarenapro.Lead
+  biz_name: Lead
+  description: 'A sales lead: contact details, company, status, owner and conversion outcome.'
+  consensus_refs:
+  - namespace: crmarenapro
+    scope: le
+  capabilities:
+  - name: read_leads
+    kind: read
+    anchor:
+      param: Id
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.crmarenapro.Lead.record
+    kind: table
+    physical_table_id: sales_pipeline.Lead
+    physical_table_name: Lead
+    A:
+      cardinality: '1:1'
+      key: Id
+    R: null
+    S: 'one row per lead; ConvertedContactId/ConvertedAccountId point at the conversion targets. Id-like fields may carry
+      a leading # and text fields may have trailing whitespace — strip before joins.'
+    C:
+    - column: sales_pipeline.Lead.Id
+      biz_name: Id
+      description: unique lead identifier
+      public: true
+    - column: sales_pipeline.Lead.FirstName
+      biz_name: FirstName
+      description: given name
+      public: true
+    - column: sales_pipeline.Lead.LastName
+      biz_name: LastName
+      description: family name
+      public: true
+    - column: sales_pipeline.Lead.Email
+      biz_name: Email
+      description: email address
+      public: true
+    - column: sales_pipeline.Lead.Phone
+      biz_name: Phone
+      description: phone number
+      public: true
+    - column: sales_pipeline.Lead.Company
+      biz_name: Company
+      description: company name
+      public: true
+    - column: sales_pipeline.Lead.Status
+      biz_name: Status
+      description: lead status
+      public: true
+    - column: sales_pipeline.Lead.ConvertedContactId
+      biz_name: ConvertedContactId
+      description: contact created on conversion
+      public: true
+    - column: sales_pipeline.Lead.ConvertedAccountId
+      biz_name: ConvertedAccountId
+      description: account created on conversion
+      public: true
+    - column: sales_pipeline.Lead.Title
+      biz_name: Title
+      description: job title
+      public: true
+    - column: sales_pipeline.Lead.CreatedDate
+      biz_name: CreatedDate
+      description: creation date
+      public: true
+    - column: sales_pipeline.Lead.ConvertedDate
+      biz_name: ConvertedDate
+      description: conversion date
+      public: true
+    - column: sales_pipeline.Lead.IsConverted
+      biz_name: IsConverted
+      description: whether the lead was converted
+      public: true
+    - column: sales_pipeline.Lead.OwnerId
+      biz_name: OwnerId
+      description: owner user identifier
+      public: true
+- logical_entity_id: LOGICAL.crmarenapro.Opportunity
+  biz_name: Opportunity
+  description: 'A sales deal: amount, probability, stage, owner, account/contact and close date.'
+  consensus_refs:
+  - namespace: crmarenapro
+    scope: le
+  capabilities:
+  - name: read_opportunities
+    kind: read
+    anchor:
+      param: Id
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.crmarenapro.Opportunity.record
+    kind: table
+    physical_table_id: sales_pipeline.Opportunity
+    physical_table_name: Opportunity
+    A:
+      cardinality: '1:1'
+      key: Id
+    R: null
+    S: one row per opportunity; ContractID__c joins to Contract.Id.
+    C:
+    - column: sales_pipeline.Opportunity.Id
+      biz_name: Id
+      description: unique opportunity identifier
+      public: true
+    - column: sales_pipeline.Opportunity.ContractID__c
+      biz_name: ContractId
+      description: related contract identifier
+      public: true
+    - column: sales_pipeline.Opportunity.AccountId
+      biz_name: AccountId
+      description: account identifier
+      public: true
+    - column: sales_pipeline.Opportunity.ContactId
+      biz_name: ContactId
+      description: primary contact identifier
+      public: true
+    - column: sales_pipeline.Opportunity.OwnerId
+      biz_name: OwnerId
+      description: owner user identifier
+      public: true
+    - column: sales_pipeline.Opportunity.Probability
+      biz_name: Probability
+      description: win probability
+      public: true
+    - column: sales_pipeline.Opportunity.Amount
+      biz_name: Amount
+      description: deal amount
+      public: true
+    - column: sales_pipeline.Opportunity.StageName
+      biz_name: StageName
+      description: sales stage
+      public: true
+    - column: sales_pipeline.Opportunity.Name
+      biz_name: Name
+      description: opportunity name
+      public: true
+    - column: sales_pipeline.Opportunity.Description
+      biz_name: Description
+      description: opportunity description
+      public: true
+    - column: sales_pipeline.Opportunity.CreatedDate
+      biz_name: CreatedDate
+      description: creation date
+      public: true
+    - column: sales_pipeline.Opportunity.CloseDate
+      biz_name: CloseDate
+      description: expected close date
+      public: true
+- logical_entity_id: LOGICAL.crmarenapro.OpportunityLineItem
+  biz_name: OpportunityLineItem
+  description: 'A line item on an opportunity: product, pricebook entry, quantity and total price.'
+  consensus_refs:
+  - namespace: crmarenapro
+    scope: le
+  capabilities:
+  - name: read_opportunity_line_items
+    kind: read
+    anchor:
+      param: OpportunityId
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.crmarenapro.OpportunityLineItem.record
+    kind: table
+    physical_table_id: sales_pipeline.OpportunityLineItem
+    physical_table_name: OpportunityLineItem
+    A:
+      cardinality: 1:N
+      key: OpportunityId
+    R: null
+    S: one row per line item; Product2Id joins to Product2.Id, PricebookEntryId to PricebookEntry.Id.
+    C:
+    - column: sales_pipeline.OpportunityLineItem.Id
+      biz_name: Id
+      description: unique line item identifier
+      public: true
+    - column: sales_pipeline.OpportunityLineItem.OpportunityId
+      biz_name: OpportunityId
+      description: parent opportunity identifier
+      public: true
+    - column: sales_pipeline.OpportunityLineItem.Product2Id
+      biz_name: Product2Id
+      description: product identifier
+      public: true
+    - column: sales_pipeline.OpportunityLineItem.PricebookEntryId
+      biz_name: PricebookEntryId
+      description: pricebook entry identifier
+      public: true
+    - column: sales_pipeline.OpportunityLineItem.Quantity
+      biz_name: Quantity
+      description: quantity
+      public: true
+    - column: sales_pipeline.OpportunityLineItem.TotalPrice
+      biz_name: TotalPrice
+      description: total line price
+      public: true
+- logical_entity_id: LOGICAL.crmarenapro.Quote
+  biz_name: Quote
+  description: A price quote for an opportunity, with status, dates and description.
+  consensus_refs:
+  - namespace: crmarenapro
+    scope: le
+  capabilities:
+  - name: read_quotes
+    kind: read
+    anchor:
+      param: Id
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.crmarenapro.Quote.record
+    kind: table
+    physical_table_id: sales_pipeline.Quote
+    physical_table_name: Quote
+    A:
+      cardinality: '1:1'
+      key: Id
+    R: null
+    S: one row per quote.
+    C:
+    - column: sales_pipeline.Quote.Id
+      biz_name: Id
+      description: unique quote identifier
+      public: true
+    - column: sales_pipeline.Quote.OpportunityId
+      biz_name: OpportunityId
+      description: parent opportunity identifier
+      public: true
+    - column: sales_pipeline.Quote.AccountId
+      biz_name: AccountId
+      description: account identifier
+      public: true
+    - column: sales_pipeline.Quote.ContactId
+      biz_name: ContactId
+      description: contact identifier
+      public: true
+    - column: sales_pipeline.Quote.Name
+      biz_name: Name
+      description: quote name
+      public: true
+    - column: sales_pipeline.Quote.Description
+      biz_name: Description
+      description: quote description
+      public: true
+    - column: sales_pipeline.Quote.Status
+      biz_name: Status
+      description: quote status
+      public: true
+    - column: sales_pipeline.Quote.CreatedDate
+      biz_name: CreatedDate
+      description: creation date
+      public: true
+    - column: sales_pipeline.Quote.ExpirationDate
+      biz_name: ExpirationDate
+      description: expiration date
+      public: true
+- logical_entity_id: LOGICAL.crmarenapro.QuoteLineItem
+  biz_name: QuoteLineItem
+  description: 'A line item on a quote: product, pricebook entry, quantity, unit price, discount and total price.'
+  consensus_refs:
+  - namespace: crmarenapro
+    scope: le
+  capabilities:
+  - name: read_quote_line_items
+    kind: read
+    anchor:
+      param: QuoteId
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.crmarenapro.QuoteLineItem.record
+    kind: table
+    physical_table_id: sales_pipeline.QuoteLineItem
+    physical_table_name: QuoteLineItem
+    A:
+      cardinality: 1:N
+      key: QuoteId
+    R: null
+    S: one row per quote line item.
+    C:
+    - column: sales_pipeline.QuoteLineItem.Id
+      biz_name: Id
+      description: unique quote line item identifier
+      public: true
+    - column: sales_pipeline.QuoteLineItem.QuoteId
+      biz_name: QuoteId
+      description: parent quote identifier
+      public: true
+    - column: sales_pipeline.QuoteLineItem.OpportunityLineItemId
+      biz_name: OpportunityLineItemId
+      description: related opportunity line item identifier
+      public: true
+    - column: sales_pipeline.QuoteLineItem.Product2Id
+      biz_name: Product2Id
+      description: product identifier
+      public: true
+    - column: sales_pipeline.QuoteLineItem.PricebookEntryId
+      biz_name: PricebookEntryId
+      description: pricebook entry identifier
+      public: true
+    - column: sales_pipeline.QuoteLineItem.Quantity
+      biz_name: Quantity
+      description: quantity
+      public: true
+    - column: sales_pipeline.QuoteLineItem.UnitPrice
+      biz_name: UnitPrice
+      description: unit price
+      public: true
+    - column: sales_pipeline.QuoteLineItem.Discount
+      biz_name: Discount
+      description: discount applied
+      public: true
+    - column: sales_pipeline.QuoteLineItem.TotalPrice
+      biz_name: TotalPrice
+      description: total line price
+      public: true
+- logical_entity_id: LOGICAL.crmarenapro.Case
+  biz_name: Case
+  description: 'A customer support case: priority, subject, description, status, related contact/account/order item/issue
+    and owner.'
+  consensus_refs:
+  - namespace: crmarenapro
+    scope: le
+  capabilities:
+  - name: read_cases
+    kind: read
+    anchor:
+      param: id
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.crmarenapro.Case.record
+    kind: table
+    physical_table_id: support.Case
+    physical_table_name: Case
+    A:
+      cardinality: '1:1'
+      key: id
+    R: null
+    S: 'one row per case; PostgreSQL table is named Case. orderitemid__c joins OrderItem.Id, issueid__c joins issue__c.id.
+      Id-like fields (Id, AccountId, ContactId, Subject, Status) may carry a leading # or trailing whitespace; normalize before
+      joins. A case connects to a product through OrderItem (orderitemid__c -> OrderItem.Id -> OrderItem.Product2Id); there
+      is no direct product column on Case. ownerid is the current owner; casehistory__c records ownership assignments and
+      changes.'
+    C:
+    - column: support.Case.id
+      biz_name: Id
+      description: unique case identifier
+      public: true
+    - column: support.Case.priority
+      biz_name: Priority
+      description: case priority
+      public: true
+    - column: support.Case.subject
+      biz_name: Subject
+      description: case subject
+      public: true
+    - column: support.Case.description
+      biz_name: Description
+      description: case description
+      public: true
+    - column: support.Case.status
+      biz_name: Status
+      description: case status
+      public: true
+    - column: support.Case.contactid
+      biz_name: ContactId
+      description: related contact identifier
+      public: true
+    - column: support.Case.createddate
+      biz_name: CreatedDate
+      description: creation date
+      public: true
+    - column: support.Case.closeddate
+      biz_name: ClosedDate
+      description: close date
+      public: true
+    - column: support.Case.orderitemid__c
+      biz_name: OrderItemId
+      description: related order item identifier
+      public: true
+    - column: support.Case.issueid__c
+      biz_name: IssueId
+      description: related issue identifier
+      public: true
+    - column: support.Case.accountid
+      biz_name: AccountId
+      description: related account identifier
+      public: true
+    - column: support.Case.ownerid
+      biz_name: OwnerId
+      description: owner user identifier
+      public: true
+- logical_entity_id: LOGICAL.crmarenapro.KnowledgeArticle
+  biz_name: KnowledgeArticle
+  description: A knowledge article with title, FAQ answer, summary and URL name.
+  consensus_refs:
+  - namespace: crmarenapro
+    scope: le
+  capabilities:
+  - name: read_knowledge_articles
+    kind: read
+    anchor:
+      param: id
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.crmarenapro.KnowledgeArticle.record
+    kind: table
+    physical_table_id: support.knowledge__kav
+    physical_table_name: knowledge__kav
+    A:
+      cardinality: '1:1'
+      key: id
+    R: null
+    S: one row per knowledge article version.
+    C:
+    - column: support.knowledge__kav.id
+      biz_name: Id
+      description: unique article identifier
+      public: true
+    - column: support.knowledge__kav.title
+      biz_name: Title
+      description: article title
+      public: true
+    - column: support.knowledge__kav.faq_answer__c
+      biz_name: FaqAnswer
+      description: FAQ answer text
+      public: true
+    - column: support.knowledge__kav.summary
+      biz_name: Summary
+      description: article summary
+      public: true
+    - column: support.knowledge__kav.urlname
+      biz_name: UrlName
+      description: URL-friendly name
+      public: true
+- logical_entity_id: LOGICAL.crmarenapro.Issue
+  biz_name: Issue
+  description: A custom issue record with name and description.
+  consensus_refs:
+  - namespace: crmarenapro
+    scope: le
+  capabilities:
+  - name: read_issues
+    kind: read
+    anchor:
+      param: id
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.crmarenapro.Issue.record
+    kind: table
+    physical_table_id: support.issue__c
+    physical_table_name: issue__c
+    A:
+      cardinality: '1:1'
+      key: id
+    R: null
+    S: one row per issue.
+    C:
+    - column: support.issue__c.id
+      biz_name: Id
+      description: unique issue identifier
+      public: true
+    - column: support.issue__c.name
+      biz_name: Name
+      description: issue name
+      public: true
+    - column: support.issue__c.description__c
+      biz_name: Description
+      description: issue description
+      public: true
+- logical_entity_id: LOGICAL.crmarenapro.CaseHistory
+  biz_name: CaseHistory
+  description: 'A change-history record for a case: field changed, old value, new value and timestamp.'
+  consensus_refs:
+  - namespace: crmarenapro
+    scope: le
+  capabilities:
+  - name: read_case_history
+    kind: read
+    anchor:
+      param: caseid__c
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.crmarenapro.CaseHistory.record
+    kind: table
+    physical_table_id: support.casehistory__c
+    physical_table_name: casehistory__c
+    A:
+      cardinality: 1:N
+      key: caseid__c
+    R: null
+    S: 'one row per case field change; caseid__c joins Case.id. Owner Assignment rows record ownership changes: the initial
+      assignment has oldvalue__c=''None''; subsequent assignments have oldvalue__c = previous owner and newvalue__c = new
+      owner.'
+    C:
+    - column: support.casehistory__c.id
+      biz_name: Id
+      description: unique history record identifier
+      public: true
+    - column: support.casehistory__c.caseid__c
+      biz_name: CaseId
+      description: related case identifier
+      public: true
+    - column: support.casehistory__c.oldvalue__c
+      biz_name: OldValue
+      description: previous field value
+      public: true
+    - column: support.casehistory__c.newvalue__c
+      biz_name: NewValue
+      description: new field value
+      public: true
+    - column: support.casehistory__c.createddate
+      biz_name: CreatedDate
+      description: change timestamp
+      public: true
+    - column: support.casehistory__c.field__c
+      biz_name: Field
+      description: name of the changed field
+      public: true
+- logical_entity_id: LOGICAL.crmarenapro.EmailMessage
+  biz_name: EmailMessage
+  description: 'An email communication: subject, body, sender, recipients, message date and the record it relates to.'
+  consensus_refs:
+  - namespace: crmarenapro
+    scope: le
+  capabilities:
+  - name: read_email_messages
+    kind: read
+    anchor:
+      param: relatedtoid
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.crmarenapro.EmailMessage.record
+    kind: table
+    physical_table_id: support.emailmessage
+    physical_table_name: emailmessage
+    A:
+      cardinality: 1:N
+      key: relatedtoid
+    R: null
+    S: one row per email; relatedtoid is polymorphic (commonly a Case id), parentid is the parent email.
+    C:
+    - column: support.emailmessage.id
+      biz_name: Id
+      description: unique email identifier
+      public: true
+    - column: support.emailmessage.subject
+      biz_name: Subject
+      description: email subject
+      public: true
+    - column: support.emailmessage.textbody
+      biz_name: TextBody
+      description: email body text
+      public: true
+    - column: support.emailmessage.parentid
+      biz_name: ParentId
+      description: parent email identifier
+      public: true
+    - column: support.emailmessage.fromaddress
+      biz_name: FromAddress
+      description: sender address
+      public: true
+    - column: support.emailmessage.toids
+      biz_name: ToIds
+      description: recipient identifiers
+      public: true
+    - column: support.emailmessage.messagedate
+      biz_name: MessageDate
+      description: message date
+      public: true
+    - column: support.emailmessage.relatedtoid
+      biz_name: RelatedToId
+      description: id of the related record (polymorphic)
+      public: true
+- logical_entity_id: LOGICAL.crmarenapro.LiveChatTranscript
+  biz_name: LiveChatTranscript
+  description: A live chat transcript linked to a case, account, contact and owner.
+  consensus_refs:
+  - namespace: crmarenapro
+    scope: le
+  capabilities:
+  - name: read_live_chat_transcripts
+    kind: read
+    anchor:
+      param: caseid
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.crmarenapro.LiveChatTranscript.record
+    kind: table
+    physical_table_id: support.livechattranscript
+    physical_table_name: livechattranscript
+    A:
+      cardinality: 1:N
+      key: caseid
+    R: null
+    S: one row per chat transcript.
+    C:
+    - column: support.livechattranscript.id
+      biz_name: Id
+      description: unique transcript identifier
+      public: true
+    - column: support.livechattranscript.caseid
+      biz_name: CaseId
+      description: related case identifier
+      public: true
+    - column: support.livechattranscript.accountid
+      biz_name: AccountId
+      description: related account identifier
+      public: true
+    - column: support.livechattranscript.ownerid
+      biz_name: OwnerId
+      description: owner user identifier
+      public: true
+    - column: support.livechattranscript.body
+      biz_name: Body
+      description: chat transcript body
+      public: true
+    - column: support.livechattranscript.endtime
+      biz_name: EndTime
+      description: chat end time
+      public: true
+    - column: support.livechattranscript.livechatvisitorid
+      biz_name: LiveChatVisitorId
+      description: visitor identifier
+      public: true
+    - column: support.livechattranscript.contactid
+      biz_name: ContactId
+      description: related contact identifier
+      public: true
+- logical_entity_id: LOGICAL.crmarenapro.Product
+  biz_name: Product
+  description: 'A product in the catalog: name, description, active flag and external id.'
+  consensus_refs:
+  - namespace: crmarenapro
+    scope: le
+  capabilities:
+  - name: read_products
+    kind: read
+    anchor:
+      param: Id
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.crmarenapro.Product.record
+    kind: table
+    physical_table_id: products_orders.Product2
+    physical_table_name: Product2
+    A:
+      cardinality: '1:1'
+      key: Id
+    R: null
+    S: one row per product; the physical table is Product2.
+    C:
+    - column: products_orders.Product2.Id
+      biz_name: Id
+      description: unique product identifier
+      public: true
+    - column: products_orders.Product2.Name
+      biz_name: Name
+      description: product name
+      public: true
+    - column: products_orders.Product2.Description
+      biz_name: Description
+      description: product description
+      public: true
+    - column: products_orders.Product2.IsActive
+      biz_name: IsActive
+      description: whether the product is active
+      public: true
+    - column: products_orders.Product2.External_ID__c
+      biz_name: ExternalId
+      description: external product identifier
+      public: true
+- logical_entity_id: LOGICAL.crmarenapro.ProductCategory
+  biz_name: ProductCategory
+  description: A product category and its memberships linking categories to products.
+  consensus_refs:
+  - namespace: crmarenapro
+    scope: le
+  capabilities:
+  - name: read_product_categories
+    kind: read
+    anchor:
+      param: Id
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.crmarenapro.ProductCategory.record
+    kind: table
+    physical_table_id: products_orders.ProductCategory
+    physical_table_name: ProductCategory
+    A:
+      cardinality: '1:1'
+      key: Id
+    R: null
+    S: one row per category.
+    C:
+    - column: products_orders.ProductCategory.Id
+      biz_name: Id
+      description: unique category identifier
+      public: true
+    - column: products_orders.ProductCategory.Name
+      biz_name: Name
+      description: category name
+      public: true
+    - column: products_orders.ProductCategory.CatalogId
+      biz_name: CatalogId
+      description: catalog identifier
+      public: true
+  - physical_entity_id: PHYSICAL.crmarenapro.ProductCategory.mapping
+    kind: table
+    physical_table_id: products_orders.ProductCategoryProduct
+    physical_table_name: ProductCategoryProduct
+    A:
+      cardinality: 1:N
+      key: ProductCategoryId
+    R: null
+    S: one row per category-product membership; ProductCategoryId joins to ProductCategory.Id, ProductId to Product2.Id.
+    C:
+    - column: products_orders.ProductCategoryProduct.Id
+      biz_name: MembershipId
+      description: unique membership identifier
+      public: true
+    - column: products_orders.ProductCategoryProduct.ProductCategoryId
+      biz_name: ProductCategoryId
+      description: category identifier
+      public: true
+    - column: products_orders.ProductCategoryProduct.ProductId
+      biz_name: ProductId
+      description: product identifier
+      public: true
+- logical_entity_id: LOGICAL.crmarenapro.Pricebook
+  biz_name: Pricebook
+  description: 'A pricebook: name, description, active flag and validity window.'
+  consensus_refs:
+  - namespace: crmarenapro
+    scope: le
+  capabilities:
+  - name: read_pricebooks
+    kind: read
+    anchor:
+      param: Id
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.crmarenapro.Pricebook.record
+    kind: table
+    physical_table_id: products_orders.Pricebook2
+    physical_table_name: Pricebook2
+    A:
+      cardinality: '1:1'
+      key: Id
+    R: null
+    S: one row per pricebook; the physical table is Pricebook2.
+    C:
+    - column: products_orders.Pricebook2.Id
+      biz_name: Id
+      description: unique pricebook identifier
+      public: true
+    - column: products_orders.Pricebook2.Name
+      biz_name: Name
+      description: pricebook name
+      public: true
+    - column: products_orders.Pricebook2.Description
+      biz_name: Description
+      description: pricebook description
+      public: true
+    - column: products_orders.Pricebook2.IsActive
+      biz_name: IsActive
+      description: whether the pricebook is active
+      public: true
+    - column: products_orders.Pricebook2.ValidFrom
+      biz_name: ValidFrom
+      description: validity start date
+      public: true
+    - column: products_orders.Pricebook2.ValidTo
+      biz_name: ValidTo
+      description: validity end date
+      public: true
+- logical_entity_id: LOGICAL.crmarenapro.PricebookEntry
+  biz_name: PricebookEntry
+  description: A product price within a pricebook.
+  consensus_refs:
+  - namespace: crmarenapro
+    scope: le
+  capabilities:
+  - name: read_pricebook_entries
+    kind: read
+    anchor:
+      param: Id
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.crmarenapro.PricebookEntry.record
+    kind: table
+    physical_table_id: products_orders.PricebookEntry
+    physical_table_name: PricebookEntry
+    A:
+      cardinality: '1:1'
+      key: Id
+    R: null
+    S: one row per pricebook entry; Pricebook2Id joins to Pricebook2.Id, Product2Id to Product2.Id.
+    C:
+    - column: products_orders.PricebookEntry.Id
+      biz_name: Id
+      description: unique pricebook entry identifier
+      public: true
+    - column: products_orders.PricebookEntry.Pricebook2Id
+      biz_name: Pricebook2Id
+      description: pricebook identifier
+      public: true
+    - column: products_orders.PricebookEntry.Product2Id
+      biz_name: Product2Id
+      description: product identifier
+      public: true
+    - column: products_orders.PricebookEntry.UnitPrice
+      biz_name: UnitPrice
+      description: unit price
+      public: true
+- logical_entity_id: LOGICAL.crmarenapro.Order
+  biz_name: Order
+  description: 'A customer order in products_orders (SQLite): account, status, effective date, pricebook and owner. Distinguish
+    it from sales_pipeline.Opportunity/Quote, which are sales pipeline objects. Orders link to accounts (not contacts).'
+  consensus_refs:
+  - namespace: crmarenapro
+    scope: le
+  capabilities:
+  - name: read_orders
+    kind: read
+    anchor:
+      param: Id
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.crmarenapro.Order.record
+    kind: table
+    physical_table_id: products_orders.Order
+    physical_table_name: Order
+    A:
+      cardinality: '1:1'
+      key: Id
+    R: null
+    S: one row per order; EffectiveDate is the order date (YYYY-MM-DD); OwnerId is the owning agent.
+    C:
+    - column: products_orders.Order.Id
+      biz_name: Id
+      description: unique order identifier
+      public: true
+    - column: products_orders.Order.AccountId
+      biz_name: AccountId
+      description: account identifier
+      public: true
+    - column: products_orders.Order.Status
+      biz_name: Status
+      description: order status
+      public: true
+    - column: products_orders.Order.EffectiveDate
+      biz_name: EffectiveDate
+      description: effective date
+      public: true
+    - column: products_orders.Order.Pricebook2Id
+      biz_name: Pricebook2Id
+      description: pricebook identifier
+      public: true
+    - column: products_orders.Order.OwnerId
+      biz_name: OwnerId
+      description: owner user identifier
+      public: true
+- logical_entity_id: LOGICAL.crmarenapro.OrderItem
+  biz_name: OrderItem
+  description: 'A line item on products_orders.Order (SQLite): product, pricebook entry, quantity and unit price. Quantity
+    and UnitPrice are stored as text; cast before arithmetic. Sales amount = SUM(Quantity * UnitPrice) over order lines.'
+  consensus_refs:
+  - namespace: crmarenapro
+    scope: le
+  capabilities:
+  - name: read_order_items
+    kind: read
+    anchor:
+      param: OrderId
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.crmarenapro.OrderItem.record
+    kind: table
+    physical_table_id: products_orders.OrderItem
+    physical_table_name: OrderItem
+    A:
+      cardinality: 1:N
+      key: OrderId
+    R: null
+    S: one row per order line item; Quantity and UnitPrice are text — cast before arithmetic; sales amount = SUM(Quantity
+      * UnitPrice).
+    C:
+    - column: products_orders.OrderItem.Id
+      biz_name: Id
+      description: unique order item identifier
+      public: true
+    - column: products_orders.OrderItem.OrderId
+      biz_name: OrderId
+      description: parent order identifier
+      public: true
+    - column: products_orders.OrderItem.Product2Id
+      biz_name: Product2Id
+      description: product identifier
+      public: true
+    - column: products_orders.OrderItem.Quantity
+      biz_name: Quantity
+      description: quantity
+      public: true
+    - column: products_orders.OrderItem.UnitPrice
+      biz_name: UnitPrice
+      description: unit price
+      public: true
+    - column: products_orders.OrderItem.PriceBookEntryId
+      biz_name: PricebookEntryId
+      description: pricebook entry identifier
+      public: true
+- logical_entity_id: LOGICAL.crmarenapro.Event
+  biz_name: Event
+  description: 'A calendar event: subject, description, owner, start time, duration, location and related record (WhatId).'
+  consensus_refs:
+  - namespace: crmarenapro
+    scope: le
+  capabilities:
+  - name: read_events
+    kind: read
+    anchor:
+      param: WhatId
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.crmarenapro.Event.record
+    kind: table
+    physical_table_id: activities.Event
+    physical_table_name: Event
+    A:
+      cardinality: 1:N
+      key: WhatId
+    R: null
+    S: one row per event; WhatId is polymorphic (opportunity/account/etc.).
+    C:
+    - column: activities.Event.Id
+      biz_name: Id
+      description: unique event identifier
+      public: true
+    - column: activities.Event.WhatId
+      biz_name: WhatId
+      description: id of the related record (polymorphic)
+      public: true
+    - column: activities.Event.OwnerId
+      biz_name: OwnerId
+      description: owner user identifier
+      public: true
+    - column: activities.Event.StartDateTime
+      biz_name: StartDateTime
+      description: start date and time
+      public: true
+    - column: activities.Event.Subject
+      biz_name: Subject
+      description: event subject
+      public: true
+    - column: activities.Event.Description
+      biz_name: Description
+      description: event description
+      public: true
+    - column: activities.Event.DurationInMinutes
+      biz_name: DurationInMinutes
+      description: duration in minutes
+      public: true
+    - column: activities.Event.Location
+      biz_name: Location
+      description: event location
+      public: true
+    - column: activities.Event.IsAllDayEvent
+      biz_name: IsAllDayEvent
+      description: whether it is an all-day event
+      public: true
+- logical_entity_id: LOGICAL.crmarenapro.Task
+  biz_name: Task
+  description: 'A task/activity: subject, description, owner, priority, status, activity date and related record (WhatId).'
+  consensus_refs:
+  - namespace: crmarenapro
+    scope: le
+  capabilities:
+  - name: read_tasks
+    kind: read
+    anchor:
+      param: WhatId
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.crmarenapro.Task.record
+    kind: table
+    physical_table_id: activities.Task
+    physical_table_name: Task
+    A:
+      cardinality: 1:N
+      key: WhatId
+    R: null
+    S: one row per task; WhatId is polymorphic.
+    C:
+    - column: activities.Task.Id
+      biz_name: Id
+      description: unique task identifier
+      public: true
+    - column: activities.Task.WhatId
+      biz_name: WhatId
+      description: id of the related record (polymorphic)
+      public: true
+    - column: activities.Task.OwnerId
+      biz_name: OwnerId
+      description: owner user identifier
+      public: true
+    - column: activities.Task.Priority
+      biz_name: Priority
+      description: task priority
+      public: true
+    - column: activities.Task.Status
+      biz_name: Status
+      description: task status
+      public: true
+    - column: activities.Task.ActivityDate
+      biz_name: ActivityDate
+      description: activity date
+      public: true
+    - column: activities.Task.Subject
+      biz_name: Subject
+      description: task subject
+      public: true
+    - column: activities.Task.Description
+      biz_name: Description
+      description: task description
+      public: true
+- logical_entity_id: LOGICAL.crmarenapro.VoiceCallTranscript
+  biz_name: VoiceCallTranscript
+  description: A voice call record linked to an opportunity or lead, with transcript body and timing.
+  consensus_refs:
+  - namespace: crmarenapro
+    scope: le
+  capabilities:
+  - name: read_voice_call_transcripts
+    kind: read
+    anchor:
+      param: OpportunityId__c
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.crmarenapro.VoiceCallTranscript.record
+    kind: table
+    physical_table_id: activities.VoiceCallTranscript__c
+    physical_table_name: VoiceCallTranscript__c
+    A:
+      cardinality: 1:N
+      key: OpportunityId__c
+    R: null
+    S: one row per call; OpportunityId__c joins to Opportunity.Id, LeadId__c to Lead.Id.
+    C:
+    - column: activities.VoiceCallTranscript__c.Id
+      biz_name: Id
+      description: unique call identifier
+      public: true
+    - column: activities.VoiceCallTranscript__c.OpportunityId__c
+      biz_name: OpportunityId
+      description: related opportunity identifier
+      public: true
+    - column: activities.VoiceCallTranscript__c.LeadId__c
+      biz_name: LeadId
+      description: related lead identifier
+      public: true
+    - column: activities.VoiceCallTranscript__c.Body__c
+      biz_name: Body
+      description: call transcript body
+      public: true
+    - column: activities.VoiceCallTranscript__c.CreatedDate
+      biz_name: CreatedDate
+      description: creation date
+      public: true
+    - column: activities.VoiceCallTranscript__c.EndTime__c
+      biz_name: EndTime
+      description: call end time
+      public: true
+- logical_entity_id: LOGICAL.crmarenapro.Territory
+  biz_name: Territory
+  description: A sales territory with name and description, plus user assignments.
+  consensus_refs:
+  - namespace: crmarenapro
+    scope: le
+  capabilities:
+  - name: read_territories
+    kind: read
+    anchor:
+      param: Id
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.crmarenapro.Territory.record
+    kind: table
+    physical_table_id: territory.Territory2
+    physical_table_name: Territory2
+    A:
+      cardinality: '1:1'
+      key: Id
+    R: null
+    S: one row per territory; the physical table is Territory2.
+    C:
+    - column: territory.Territory2.Id
+      biz_name: Id
+      description: unique territory identifier
+      public: true
+    - column: territory.Territory2.Name
+      biz_name: Name
+      description: territory name
+      public: true
+    - column: territory.Territory2.Description
+      biz_name: Description
+      description: territory description
+      public: true
+  - physical_entity_id: PHYSICAL.crmarenapro.Territory.assignment
+    kind: table
+    physical_table_id: territory.UserTerritory2Association
+    physical_table_name: UserTerritory2Association
+    A:
+      cardinality: 1:N
+      key: Territory2Id
+    R: null
+    S: one row per user-territory assignment; UserId joins to User.Id, Territory2Id to Territory2.Id.
+    C:
+    - column: territory.UserTerritory2Association.Id
+      biz_name: AssociationId
+      description: unique association identifier
+      public: true
+    - column: territory.UserTerritory2Association.UserId
+      biz_name: UserId
+      description: user identifier
+      public: true
+    - column: territory.UserTerritory2Association.Territory2Id
+      biz_name: Territory2Id
+      description: territory identifier
+      public: true
+pas_relations:
+- relation_id: LOGICAL.crmarenapro.Contact_TO_LOGICAL.crmarenapro.Account
+  relation_name: ContactOfAccount
+  P:
+    forward:
+      verb: belongs to
+      cardinality: '1:1'
+    reverse:
+      verb: has contacts
+      cardinality: 1:N
+  A: AccountId
+  S: Contact.AccountId joins to Account.Id.
+- relation_id: LOGICAL.crmarenapro.Contract_TO_LOGICAL.crmarenapro.Account
+  relation_name: ContractOfAccount
+  P:
+    forward:
+      verb: belongs to
+      cardinality: '1:1'
+    reverse:
+      verb: has contracts
+      cardinality: 1:N
+  A: AccountId
+  S: Contract.AccountId joins to Account.Id.
+- relation_id: LOGICAL.crmarenapro.Lead_TO_LOGICAL.crmarenapro.Contact
+  relation_name: ConvertedToContact
+  P:
+    forward:
+      verb: converts to
+      cardinality: '1:1'
+    reverse:
+      verb: converted from
+      cardinality: '1:1'
+  A: ConvertedContactId
+  S: Lead.ConvertedContactId joins to Contact.Id.
+- relation_id: LOGICAL.crmarenapro.Opportunity_TO_LOGICAL.crmarenapro.Account
+  relation_name: OpportunityOfAccount
+  P:
+    forward:
+      verb: belongs to
+      cardinality: '1:1'
+    reverse:
+      verb: has opportunities
+      cardinality: 1:N
+  A: AccountId
+  S: Opportunity.AccountId joins to Account.Id.
+- relation_id: LOGICAL.crmarenapro.Opportunity_TO_LOGICAL.crmarenapro.Contact
+  relation_name: OpportunityOfContact
+  P:
+    forward:
+      verb: involves
+      cardinality: '1:1'
+    reverse:
+      verb: has opportunities
+      cardinality: 1:N
+  A: ContactId
+  S: Opportunity.ContactId joins to Contact.Id.
+- relation_id: LOGICAL.crmarenapro.Opportunity_TO_LOGICAL.crmarenapro.Contract
+  relation_name: OpportunityOfContract
+  P:
+    forward:
+      verb: is under
+      cardinality: '1:1'
+    reverse:
+      verb: has opportunities
+      cardinality: 1:N
+  A: ContractID__c
+  S: Opportunity.ContractID__c joins to Contract.Id.
+- relation_id: LOGICAL.crmarenapro.OpportunityLineItem_TO_LOGICAL.crmarenapro.Opportunity
+  relation_name: LineItemOfOpportunity
+  P:
+    forward:
+      verb: belongs to
+      cardinality: '1:1'
+    reverse:
+      verb: has line items
+      cardinality: 1:N
+  A: OpportunityId
+  S: OpportunityLineItem.OpportunityId joins to Opportunity.Id.
+- relation_id: LOGICAL.crmarenapro.OpportunityLineItem_TO_LOGICAL.crmarenapro.Product
+  relation_name: LineItemOfProduct
+  P:
+    forward:
+      verb: refers to
+      cardinality: '1:1'
+    reverse:
+      verb: has opportunity line items
+      cardinality: 1:N
+  A: Product2Id
+  S: OpportunityLineItem.Product2Id joins to Product2.Id.
+- relation_id: LOGICAL.crmarenapro.Quote_TO_LOGICAL.crmarenapro.Opportunity
+  relation_name: QuoteOfOpportunity
+  P:
+    forward:
+      verb: quotes
+      cardinality: '1:1'
+    reverse:
+      verb: has quotes
+      cardinality: 1:N
+  A: OpportunityId
+  S: Quote.OpportunityId joins to Opportunity.Id.
+- relation_id: LOGICAL.crmarenapro.QuoteLineItem_TO_LOGICAL.crmarenapro.Quote
+  relation_name: LineItemOfQuote
+  P:
+    forward:
+      verb: belongs to
+      cardinality: '1:1'
+    reverse:
+      verb: has line items
+      cardinality: 1:N
+  A: QuoteId
+  S: QuoteLineItem.QuoteId joins to Quote.Id.
+- relation_id: LOGICAL.crmarenapro.QuoteLineItem_TO_LOGICAL.crmarenapro.OpportunityLineItem
+  relation_name: QuoteLineItemOfOpportunityLineItem
+  P:
+    forward:
+      verb: corresponds to
+      cardinality: '1:1'
+    reverse:
+      verb: has quote line items
+      cardinality: 1:N
+  A: OpportunityLineItemId
+  S: QuoteLineItem.OpportunityLineItemId joins to OpportunityLineItem.Id.
+- relation_id: LOGICAL.crmarenapro.Case_TO_LOGICAL.crmarenapro.Contact
+  relation_name: CaseOfContact
+  P:
+    forward:
+      verb: involves
+      cardinality: '1:1'
+    reverse:
+      verb: has cases
+      cardinality: 1:N
+  A: contactid
+  S: Case.contactid joins to Contact.Id.
+- relation_id: LOGICAL.crmarenapro.Case_TO_LOGICAL.crmarenapro.Account
+  relation_name: CaseOfAccount
+  P:
+    forward:
+      verb: belongs to
+      cardinality: '1:1'
+    reverse:
+      verb: has cases
+      cardinality: 1:N
+  A: accountid
+  S: Case.accountid joins to Account.Id.
+- relation_id: LOGICAL.crmarenapro.Case_TO_LOGICAL.crmarenapro.OrderItem
+  relation_name: CaseOfOrderItem
+  P:
+    forward:
+      verb: concerns
+      cardinality: '1:1'
+    reverse:
+      verb: has cases
+      cardinality: 1:N
+  A: orderitemid__c
+  S: Case.orderitemid__c joins to OrderItem.Id.
+- relation_id: LOGICAL.crmarenapro.Case_TO_LOGICAL.crmarenapro.Issue
+  relation_name: CaseOfIssue
+  P:
+    forward:
+      verb: is about
+      cardinality: '1:1'
+    reverse:
+      verb: has cases
+      cardinality: 1:N
+  A: issueid__c
+  S: Case.issueid__c joins to issue__c.id.
+- relation_id: LOGICAL.crmarenapro.CaseHistory_TO_LOGICAL.crmarenapro.Case
+  relation_name: HistoryOfCase
+  P:
+    forward:
+      verb: records change to
+      cardinality: '1:1'
+    reverse:
+      verb: has history
+      cardinality: 1:N
+  A: caseid__c
+  S: casehistory__c.caseid__c joins to Case.id.
+- relation_id: LOGICAL.crmarenapro.EmailMessage_TO_LOGICAL.crmarenapro.Case
+  relation_name: EmailOfCase
+  P:
+    forward:
+      verb: relates to
+      cardinality: '1:1'
+    reverse:
+      verb: has emails
+      cardinality: 1:N
+  A: relatedtoid
+  S: emailmessage.relatedtoid is polymorphic; for cases it joins to Case.id.
+- relation_id: LOGICAL.crmarenapro.LiveChatTranscript_TO_LOGICAL.crmarenapro.Case
+  relation_name: ChatOfCase
+  P:
+    forward:
+      verb: relates to
+      cardinality: '1:1'
+    reverse:
+      verb: has chats
+      cardinality: 1:N
+  A: caseid
+  S: livechattranscript.caseid joins to Case.id.
+- relation_id: LOGICAL.crmarenapro.ProductCategory_TO_LOGICAL.crmarenapro.Product
+  relation_name: CategoryOfProduct
+  P:
+    forward:
+      verb: contains
+      cardinality: 1:N
+    reverse:
+      verb: belongs to categories
+      cardinality: 1:N
+  A: ProductId
+  S: ProductCategoryProduct links ProductCategory.Id and Product2.Id; join through the mapping table.
+- relation_id: LOGICAL.crmarenapro.PricebookEntry_TO_LOGICAL.crmarenapro.Pricebook
+  relation_name: EntryOfPricebook
+  P:
+    forward:
+      verb: belongs to
+      cardinality: '1:1'
+    reverse:
+      verb: has entries
+      cardinality: 1:N
+  A: Pricebook2Id
+  S: PricebookEntry.Pricebook2Id joins to Pricebook2.Id.
+- relation_id: LOGICAL.crmarenapro.PricebookEntry_TO_LOGICAL.crmarenapro.Product
+  relation_name: EntryOfProduct
+  P:
+    forward:
+      verb: prices
+      cardinality: '1:1'
+    reverse:
+      verb: has pricebook entries
+      cardinality: 1:N
+  A: Product2Id
+  S: PricebookEntry.Product2Id joins to Product2.Id.
+- relation_id: LOGICAL.crmarenapro.Order_TO_LOGICAL.crmarenapro.Account
+  relation_name: OrderOfAccount
+  P:
+    forward:
+      verb: belongs to
+      cardinality: '1:1'
+    reverse:
+      verb: has orders
+      cardinality: 1:N
+  A: AccountId
+  S: Order.AccountId joins to Account.Id.
+- relation_id: LOGICAL.crmarenapro.OrderItem_TO_LOGICAL.crmarenapro.Order
+  relation_name: LineItemOfOrder
+  P:
+    forward:
+      verb: belongs to
+      cardinality: '1:1'
+    reverse:
+      verb: has line items
+      cardinality: 1:N
+  A: OrderId
+  S: OrderItem.OrderId joins to Order.Id.
+- relation_id: LOGICAL.crmarenapro.OrderItem_TO_LOGICAL.crmarenapro.Product
+  relation_name: LineItemOfProduct
+  P:
+    forward:
+      verb: refers to
+      cardinality: '1:1'
+    reverse:
+      verb: has order line items
+      cardinality: 1:N
+  A: Product2Id
+  S: OrderItem.Product2Id joins to Product2.Id.
+- relation_id: LOGICAL.crmarenapro.Event_TO_LOGICAL.crmarenapro.Opportunity
+  relation_name: EventOfOpportunity
+  P:
+    forward:
+      verb: relates to
+      cardinality: '1:1'
+    reverse:
+      verb: has events
+      cardinality: 1:N
+  A: WhatId
+  S: Event.WhatId is polymorphic; when it holds an opportunity id it joins to Opportunity.Id.
+- relation_id: LOGICAL.crmarenapro.Task_TO_LOGICAL.crmarenapro.Opportunity
+  relation_name: TaskOfOpportunity
+  P:
+    forward:
+      verb: relates to
+      cardinality: '1:1'
+    reverse:
+      verb: has tasks
+      cardinality: 1:N
+  A: WhatId
+  S: Task.WhatId is polymorphic; when it holds an opportunity id it joins to Opportunity.Id.
+- relation_id: LOGICAL.crmarenapro.VoiceCallTranscript_TO_LOGICAL.crmarenapro.Opportunity
+  relation_name: CallOfOpportunity
+  P:
+    forward:
+      verb: relates to
+      cardinality: '1:1'
+    reverse:
+      verb: has calls
+      cardinality: 1:N
+  A: OpportunityId__c
+  S: VoiceCallTranscript__c.OpportunityId__c joins to Opportunity.Id.
+- relation_id: LOGICAL.crmarenapro.VoiceCallTranscript_TO_LOGICAL.crmarenapro.Lead
+  relation_name: CallOfLead
+  P:
+    forward:
+      verb: relates to
+      cardinality: '1:1'
+    reverse:
+      verb: has calls
+      cardinality: 1:N
+  A: LeadId__c
+  S: VoiceCallTranscript__c.LeadId__c joins to Lead.Id.
+- relation_id: LOGICAL.crmarenapro.Territory_TO_LOGICAL.crmarenapro.User
+  relation_name: TerritoryOfUser
+  P:
+    forward:
+      verb: is assigned to
+      cardinality: 1:N
+    reverse:
+      verb: covers territories
+      cardinality: 1:N
+  A: UserId
+  S: UserTerritory2Association links User.Id and Territory2.Id; join through the association table.
+- relation_id: LOGICAL.crmarenapro.Lead_TO_LOGICAL.crmarenapro.User
+  relation_name: OwnerOfLead
+  P:
+    forward:
+      verb: is owned by
+      cardinality: '1:1'
+    reverse:
+      verb: owns leads
+      cardinality: 1:N
+  A: OwnerId
+  S: Lead.OwnerId joins to User.Id.
+- relation_id: LOGICAL.crmarenapro.Opportunity_TO_LOGICAL.crmarenapro.User
+  relation_name: OwnerOfOpportunity
+  P:
+    forward:
+      verb: is owned by
+      cardinality: '1:1'
+    reverse:
+      verb: owns opportunities
+      cardinality: 1:N
+  A: OwnerId
+  S: Opportunity.OwnerId joins to User.Id.
+- relation_id: LOGICAL.crmarenapro.Case_TO_LOGICAL.crmarenapro.User
+  relation_name: OwnerOfCase
+  P:
+    forward:
+      verb: is owned by
+      cardinality: '1:1'
+    reverse:
+      verb: owns cases
+      cardinality: 1:N
+  A: ownerid
+  S: Case.ownerid joins to User.Id.
+- relation_id: LOGICAL.crmarenapro.LiveChatTranscript_TO_LOGICAL.crmarenapro.User
+  relation_name: OwnerOfChatTranscript
+  P:
+    forward:
+      verb: is owned by
+      cardinality: '1:1'
+    reverse:
+      verb: owns chat transcripts
+      cardinality: 1:N
+  A: ownerid
+  S: livechattranscript.ownerid joins to User.Id.
+- relation_id: LOGICAL.crmarenapro.Order_TO_LOGICAL.crmarenapro.User
+  relation_name: OwnerOfOrder
+  P:
+    forward:
+      verb: is owned by
+      cardinality: '1:1'
+    reverse:
+      verb: owns orders
+      cardinality: 1:N
+  A: OwnerId
+  S: Order.OwnerId joins to User.Id.
+- relation_id: LOGICAL.crmarenapro.Event_TO_LOGICAL.crmarenapro.User
+  relation_name: OwnerOfEvent
+  P:
+    forward:
+      verb: is owned by
+      cardinality: '1:1'
+    reverse:
+      verb: owns events
+      cardinality: 1:N
+  A: OwnerId
+  S: Event.OwnerId joins to User.Id.
+- relation_id: LOGICAL.crmarenapro.Task_TO_LOGICAL.crmarenapro.User
+  relation_name: OwnerOfTask
+  P:
+    forward:
+      verb: is owned by
+      cardinality: '1:1'
+    reverse:
+      verb: owns tasks
+      cardinality: 1:N
+  A: OwnerId
+  S: Task.OwnerId joins to User.Id.
+- relation_id: LOGICAL.crmarenapro.Quote_TO_LOGICAL.crmarenapro.Account
+  relation_name: QuoteOfAccount
+  P:
+    forward:
+      verb: belongs to
+      cardinality: '1:1'
+    reverse:
+      verb: has quotes
+      cardinality: 1:N
+  A: AccountId
+  S: Quote.AccountId joins to Account.Id.
+- relation_id: LOGICAL.crmarenapro.Quote_TO_LOGICAL.crmarenapro.Contact
+  relation_name: QuoteOfContact
+  P:
+    forward:
+      verb: belongs to
+      cardinality: '1:1'
+    reverse:
+      verb: has quotes
+      cardinality: 1:N
+  A: ContactId
+  S: Quote.ContactId joins to Contact.Id.
+- relation_id: LOGICAL.crmarenapro.Order_TO_LOGICAL.crmarenapro.Pricebook
+  relation_name: OrderOfPricebook
+  P:
+    forward:
+      verb: uses
+      cardinality: '1:1'
+    reverse:
+      verb: has orders
+      cardinality: 1:N
+  A: Pricebook2Id
+  S: Order.Pricebook2Id joins to Pricebook2.Id.
+- relation_id: LOGICAL.crmarenapro.OrderItem_TO_LOGICAL.crmarenapro.PricebookEntry
+  relation_name: LineItemOfPricebookEntry
+  P:
+    forward:
+      verb: uses
+      cardinality: '1:1'
+    reverse:
+      verb: has order line items
+      cardinality: 1:N
+  A: PricebookEntryId
+  S: OrderItem.PricebookEntryId joins to PricebookEntry.Id.
+- relation_id: LOGICAL.crmarenapro.QuoteLineItem_TO_LOGICAL.crmarenapro.PricebookEntry
+  relation_name: QuoteLineOfPricebookEntry
+  P:
+    forward:
+      verb: uses
+      cardinality: '1:1'
+    reverse:
+      verb: has quote line items
+      cardinality: 1:N
+  A: PricebookEntryId
+  S: QuoteLineItem.PricebookEntryId joins to PricebookEntry.Id.
+- relation_id: LOGICAL.crmarenapro.OpportunityLineItem_TO_LOGICAL.crmarenapro.PricebookEntry
+  relation_name: OpportunityLineOfPricebookEntry
+  P:
+    forward:
+      verb: uses
+      cardinality: '1:1'
+    reverse:
+      verb: has opportunity line items
+      cardinality: 1:N
+  A: PricebookEntryId
+  S: OpportunityLineItem.PricebookEntryId joins to PricebookEntry.Id.
+- relation_id: LOGICAL.crmarenapro.QuoteLineItem_TO_LOGICAL.crmarenapro.Product
+  relation_name: QuoteLineOfProduct
+  P:
+    forward:
+      verb: refers to
+      cardinality: '1:1'
+    reverse:
+      verb: has quote line items
+      cardinality: 1:N
+  A: Product2Id
+  S: QuoteLineItem.Product2Id joins to Product2.Id.
+- relation_id: LOGICAL.crmarenapro.LiveChatTranscript_TO_LOGICAL.crmarenapro.Account
+  relation_name: ChatTranscriptOfAccount
+  P:
+    forward:
+      verb: belongs to
+      cardinality: '1:1'
+    reverse:
+      verb: has chat transcripts
+      cardinality: 1:N
+  A: accountid
+  S: livechattranscript.accountid joins to Account.Id.
+- relation_id: LOGICAL.crmarenapro.LiveChatTranscript_TO_LOGICAL.crmarenapro.Contact
+  relation_name: ChatTranscriptOfContact
+  P:
+    forward:
+      verb: belongs to
+      cardinality: '1:1'
+    reverse:
+      verb: has chat transcripts
+      cardinality: 1:N
+  A: contactid
+  S: livechattranscript.contactid joins to Contact.Id.

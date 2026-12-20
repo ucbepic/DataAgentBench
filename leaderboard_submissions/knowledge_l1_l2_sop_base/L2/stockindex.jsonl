@@ -1,0 +1,34 @@
+[
+  {
+    "kid": 1,
+    "knowledge": "The region (Asia, Europe, North America, Africa) is not stored; infer it from the exchange/index using geographic knowledge.",
+    "source_qids": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "kid": 2,
+    "knowledge": "Exchange holds full exchange names and Index holds abbreviated symbols; there is no direct key, so match exchange names to their major index symbols.",
+    "source_qids": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "kid": 3,
+    "knowledge": "An up day is a trading day with close greater than open; a down day has close lower than open.",
+    "source_qids": [
+      2
+    ]
+  },
+  {
+    "kid": 4,
+    "knowledge": "Average intraday volatility is the mean over days of (High - Low) / Open.",
+    "source_qids": [
+      1
+    ]
+  }
+]

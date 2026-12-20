@@ -1,0 +1,46 @@
+[
+  {
+    "kid": 1,
+    "knowledge": "project_info.Project_Information is free text containing the GitHub project name (owner/repo) plus star and fork counts in variable phrasings (e.g. 'N stars', 'N forks', 'forked N times'). project_info has no dedicated project-name column; the project maps to project_packageversion.ProjectName.",
+    "source_qids": [
+      1,
+      2
+    ]
+  },
+  {
+    "kid": 2,
+    "knowledge": "For a package, the latest release version is the version with IsRelease=true in VersionInfo that has the maximum Ordinal. UpstreamPublishedAt is an upstream release timestamp and may be NULL.",
+    "source_qids": [
+      1
+    ]
+  },
+  {
+    "kid": 3,
+    "knowledge": "packageinfo.Name stores the package name as published. Dependency-path artifact names containing '>' (shape @scope/pkg>x.y.z>dep) are ordinary distinct Name values in the table. Star and fork counts belong to the project mapped through project_packageversion.ProjectName for (System, Name, Version); one project can be referenced by several Names.",
+    "source_qids": [
+      1
+    ]
+  },
+  {
+    "kid": 4,
+    "knowledge": "Licenses exists on two tables: project_info.Licenses (project-level license metadata) and packageinfo.Licenses (package-level license metadata), both JSON-like arrays stored as text. The project-level and package-level license values can differ.",
+    "source_qids": [
+      2
+    ]
+  },
+  {
+    "kid": 5,
+    "knowledge": "Release status is a property of package versions (VersionInfo.IsRelease), not of projects; a project has no release attribute of its own.",
+    "source_qids": [
+      2
+    ]
+  },
+  {
+    "kid": 6,
+    "knowledge": "VersionInfo is JSON text whose release flag is stored as '\"IsRelease\": true' (with a space after the colon) and whose version ordinal is '$.Ordinal' (integer). SQLite and DuckDB differ in available functions (e.g. SQLite lacks chr()/regexp_extract()/TRY_CAST); use engine-specific SQL.",
+    "source_qids": [
+      1,
+      2
+    ]
+  }
+]

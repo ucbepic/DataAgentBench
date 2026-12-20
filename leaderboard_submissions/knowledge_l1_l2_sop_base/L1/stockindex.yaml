@@ -1,0 +1,130 @@
+mapping_type: dlr-v2
+version: '1.0'
+scenario_name: dlr_dataagentbench_stockindex
+description: Global stock-market indices — exchange/currency metadata in SQLite, daily OHLC prices in DuckDB, linked by index
+  symbol.
+source:
+  system: stockindex
+  docs: query_stockindex/db_description.txt
+databases:
+  indexinfo_database: sqlite:///DataAgentBench-main/query_stockindex/query_dataset/indexInfo_query.db
+  indextrade_database: duckdb:///DataAgentBench-main/query_stockindex/query_dataset/indextrade_query.db
+logical_entities:
+- logical_entity_id: LOGICAL.stockindex.Index
+  biz_name: Index
+  description: A stock-market index tracking an exchange; identified by its abbreviated symbol. Metadata covers the exchange
+    and trading currency. The region (Asia/Europe/North America) is not stored and must be inferred from the exchange.
+  consensus_refs:
+  - namespace: stockindex
+    scope: le
+  capabilities:
+  - name: read_index_info
+    kind: read
+    anchor:
+      param: Exchange
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.stockindex.Index.info
+    kind: table
+    physical_table_id: indexinfo_database.index_info
+    physical_table_name: index_info
+    A:
+      cardinality: '1:1'
+      key: Exchange
+    R: null
+    S: one row per exchange; columns are Exchange (full exchange name) and Currency. There is no Index column in index_info;
+      index symbols live only in index_trade.Index. Match symbols to exchanges by domain knowledge (e.g. N225 → Tokyo Stock
+      Exchange, HSI → Hong Kong Stock Exchange); region and country must be inferred from the exchange.
+    C:
+    - column: indexinfo_database.index_info.Exchange
+      biz_name: Exchange
+      description: full name of the stock exchange
+      public: true
+    - column: indexinfo_database.index_info.Currency
+      biz_name: Currency
+      description: trading currency of the exchange
+      public: true
+- logical_entity_id: LOGICAL.stockindex.IndexDailyPrice
+  biz_name: IndexDailyPrice
+  description: Daily OHLC price series for an index. Each row is one trading day for one index symbol.
+  consensus_refs:
+  - namespace: stockindex
+    scope: le
+  capabilities:
+  - name: read_index_prices
+    kind: read
+    anchor:
+      param: Index
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.stockindex.IndexDailyPrice.record
+    kind: table
+    physical_table_id: indextrade_database.index_trade
+    physical_table_name: index_trade
+    A:
+      cardinality: 1:N
+      key: Index
+    R: null
+    S: one row per index per trading day; Adj Close and CloseUSD are adjusted/USD close values. Index is a reserved word —
+      quote it as "Index". Date is a string with mixed formats (ISO, DD Mon YYYY, Month DD YYYY ...).
+    C:
+    - column: indextrade_database.index_trade.Index
+      biz_name: Index
+      description: abbreviated index symbol
+      public: true
+    - column: indextrade_database.index_trade.Date
+      biz_name: Date
+      description: trading date
+      public: true
+      observed:
+        type: VARCHAR
+        format_families: 3
+        formats:
+        - YYYY-MM-DD
+        - Month DD, YYYY
+        - DD Mon YYYY
+        nulls: 0
+        distinct: 37311
+        lexicographic_risk: true
+    - column: indextrade_database.index_trade.Open
+      biz_name: Open
+      description: opening price
+      public: true
+    - column: indextrade_database.index_trade.High
+      biz_name: High
+      description: highest price during the day
+      public: true
+    - column: indextrade_database.index_trade.Low
+      biz_name: Low
+      description: lowest price during the day
+      public: true
+    - column: indextrade_database.index_trade.Close
+      biz_name: Close
+      description: closing price
+      public: true
+    - column: indextrade_database.index_trade.Adj Close
+      biz_name: AdjClose
+      description: adjusted closing price
+      public: true
+    - column: indextrade_database.index_trade.CloseUSD
+      biz_name: CloseUSD
+      description: closing price in USD
+      public: true
+pas_relations:
+- relation_id: LOGICAL.stockindex.IndexDailyPrice_TO_LOGICAL.stockindex.Index
+  relation_name: PriceOfIndex
+  P:
+    forward:
+      verb: is a daily price of
+      cardinality: '1:1'
+    reverse:
+      verb: has daily prices
+      cardinality: 1:N
+  A: Index
+  S: index_info has NO Index column (only Exchange/Currency); index_trade.Index is the only place the symbol exists. There
+    is no join key — map each symbol to its exchange by the symbol→exchange list in the Index.info PE, then use index_info
+    for the exchange/currency metadata.

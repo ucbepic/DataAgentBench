@@ -1,0 +1,183 @@
+mapping_type: dlr-v2
+version: '1.0'
+scenario_name: dlr_dataagentbench_pancancer_atlas
+description: PanCancer Atlas patients — clinical annotations in PostgreSQL, mutation and RNA-seq molecular profiles in DuckDB,
+  linked by ParticipantBarcode.
+source:
+  system: pancancer_atlas
+  docs: query_PANCANCER_ATLAS/db_description.txt
+databases:
+  clinical_database: postgresql://pancancer_clinical
+  molecular_database: duckdb:///DataAgentBench-main/query_PANCANCER_ATLAS/query_dataset/pancancer_molecular.db
+logical_entities:
+- logical_entity_id: LOGICAL.pancancer_atlas.Patient
+  biz_name: Patient
+  description: 'A PanCancer Atlas patient with clinical annotations: identifiers, cancer type, demographics, diagnosis, treatment
+    outcomes and survival status. clinical_info has over one hundred attributes.'
+  consensus_refs:
+  - namespace: pancancer_atlas
+    scope: le
+  capabilities:
+  - name: read_patient_clinical
+    kind: read
+    anchor:
+      param: patient_id
+      role: primary
+    guard: read-only; clinical_info has 100+ columns, only key anchors are listed here
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.pancancer_atlas.Patient.clinical
+    kind: table
+    physical_table_id: clinical_database.clinical_info
+    physical_table_name: clinical_info
+    A:
+      cardinality: '1:1'
+      key: patient_id
+    R: null
+    S: 'one row per patient; the table has ~99 clinical attributes (selected columns are projected). There is no ParticipantBarcode
+      column: patient_id is a short local id, and the TCGA participant barcode (TCGA-xx-xxxx) is embedded in Patient_description
+      free text. Patient_description also carries cancer type, gender and vital status as free text. Molecular tables join
+      via the TCGA barcode extracted from Patient_description. icd_10 holds the ICD-10 site code; histology has two columns,
+      icd_o_3_histology (ICD-O code, format NNNN/N) and histological_type (free-text name).'
+    C:
+    - column: clinical_database.clinical_info.patient_id
+      biz_name: PatientID
+      description: short local patient id (NOT the TCGA barcode); use it only as the primary key of this table
+      public: true
+    - column: clinical_database.clinical_info.Patient_description
+      biz_name: PatientDescription
+      description: patient summary containing uuid, TCGA barcode (TCGA-xx-xxxx), cancer type, gender and vital status (free
+        text); extract the barcode from here to join molecular tables
+      public: true
+    - column: clinical_database.clinical_info.icd_10
+      biz_name: Icd10
+      description: ICD-10 site code
+      public: true
+    - column: clinical_database.clinical_info.icd_o_3_histology
+      biz_name: IcdO3Histology
+      description: histology as an ICD-O-3 morphology code (format NNNN/N); this is the coded histology field
+      public: true
+    - column: clinical_database.clinical_info.histological_type
+      biz_name: HistologicalType
+      description: histology as a free-text pathology label; the coded form is icd_o_3_histology
+      public: true
+- logical_entity_id: LOGICAL.pancancer_atlas.Mutation
+  biz_name: Mutation
+  description: 'A somatic mutation observed in a patient tumor sample: gene, protein/coding annotation, variant classification
+    and filter status.'
+  consensus_refs:
+  - namespace: pancancer_atlas
+    scope: le
+  capabilities:
+  - name: read_mutations
+    kind: read
+    anchor:
+      param: ParticipantBarcode
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.pancancer_atlas.Mutation.record
+    kind: table
+    physical_table_id: molecular_database.Mutation_Data
+    physical_table_name: Mutation_Data
+    A:
+      cardinality: 1:N
+      key: ParticipantBarcode
+    R: null
+    S: one row per mutation call; FILTER=PASS marks reliable calls.
+    C:
+    - column: molecular_database.Mutation_Data.ParticipantBarcode
+      biz_name: ParticipantBarcode
+      description: patient identifier
+      public: true
+    - column: molecular_database.Mutation_Data.Hugo_Symbol
+      biz_name: HugoSymbol
+      description: gene symbol of the mutation
+      public: true
+    - column: molecular_database.Mutation_Data.Variant_Classification
+      biz_name: VariantClassification
+      description: mutation classification (e.g., Missense_Mutation)
+      public: true
+    - column: molecular_database.Mutation_Data.FILTER
+      biz_name: Filter
+      description: mutation filter status (PASS = reliable)
+      public: true
+- logical_entity_id: LOGICAL.pancancer_atlas.RNASeqExpression
+  biz_name: RNASeqExpression
+  description: Normalized RNA expression for a gene in a patient sample.
+  consensus_refs:
+  - namespace: pancancer_atlas
+    scope: le
+  capabilities:
+  - name: read_expression
+    kind: read
+    anchor:
+      param: ParticipantBarcode
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.pancancer_atlas.RNASeqExpression.record
+    kind: table
+    physical_table_id: molecular_database.RNASeq_Expression
+    physical_table_name: RNASeq_Expression
+    A:
+      cardinality: 1:N
+      key: ParticipantBarcode
+    R: null
+    S: one row per patient-sample-gene expression value.
+    C:
+    - column: molecular_database.RNASeq_Expression.ParticipantBarcode
+      biz_name: ParticipantBarcode
+      description: patient identifier
+      public: true
+    - column: molecular_database.RNASeq_Expression.SampleType
+      biz_name: SampleType
+      description: sample type; stored values include "Primary solid Tumor", "Solid Tissue Normal", "Metastatic", "Recurrent
+        Solid Tumor"
+      public: true
+    - column: molecular_database.RNASeq_Expression.Symbol
+      biz_name: Symbol
+      description: gene symbol
+      public: true
+    - column: molecular_database.RNASeq_Expression.normalized_count
+      biz_name: NormalizedCount
+      description: normalized RNA expression value
+      public: true
+pas_relations:
+- relation_id: LOGICAL.pancancer_atlas.Mutation_TO_LOGICAL.pancancer_atlas.Patient
+  relation_name: MutationOfPatient
+  P:
+    forward:
+      verb: belongs to
+      cardinality: '1:1'
+    reverse:
+      verb: has mutations
+      cardinality: 1:N
+  A: ParticipantBarcode
+  S: Mutation_Data.ParticipantBarcode joins to the TCGA barcode extracted from clinical_info.Patient_description (regex TCGA-[A-Z0-9]{2}-[A-Z0-9]{4});
+    clinical_info has no ParticipantBarcode column and patient_id is not the barcode.
+- relation_id: LOGICAL.pancancer_atlas.RNASeqExpression_TO_LOGICAL.pancancer_atlas.Patient
+  relation_name: ExpressionOfPatient
+  P:
+    forward:
+      verb: belongs to
+      cardinality: '1:1'
+    reverse:
+      verb: has expression profiles
+      cardinality: 1:N
+  A: ParticipantBarcode
+  S: RNASeq_Expression.ParticipantBarcode joins to the TCGA barcode extracted from clinical_info.Patient_description (regex
+    TCGA-[A-Z0-9]{2}-[A-Z0-9]{4}); patient_id is not the barcode.
+- relation_id: LOGICAL.pancancer_atlas.Mutation_TO_LOGICAL.pancancer_atlas.RNASeqExpression
+  relation_name: MutationAndExpressionOfPatient
+  P:
+    forward:
+      verb: co-occurs with
+      cardinality: 1:N
+    reverse:
+      verb: co-occurs with
+      cardinality: 1:N
+  A: ParticipantBarcode
+  S: Mutation_Data.ParticipantBarcode joins to RNASeq_Expression.ParticipantBarcode.

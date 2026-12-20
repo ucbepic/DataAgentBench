@@ -1,0 +1,87 @@
+# DataAgentBench · music_brainz_20k · L1（dlr-v2：统一 PE 锚定模型）
+#
+# 结构：
+#   LE = 业务对象（Track / Sale），挂 consensus_refs + capabilities。
+#   PE = 取数面：kind=table（physical_table_id + attributes.column）。
+#   ARCS：A 从 LE 视角写（1:1 身份/属性面；1:N 明细/事件面），R=null，S=语义补注。
+# 边界：只写 schema 级事实；不写实例值、不写答案。
+
+mapping_type: dlr-v2
+version: '1.0'
+scenario_name: dlr_dataagentbench_music_brainz_20k
+description: MusicBrainz 20k — tracks across sources (with duplicate rows) and per-track sales across countries/stores.
+
+source:
+  system: music_brainz_20k
+  docs: query_music_brainz_20k/db_description.txt
+
+databases:
+  tracks_database: sqlite:///DataAgentBench-main/query_music_brainz_20k/query_dataset/tracks.db
+  sales_database: duckdb:///DataAgentBench-main/query_music_brainz_20k/query_dataset/sales.duckdb
+
+logical_entities:
+- logical_entity_id: LOGICAL.music_brainz_20k.Track
+  biz_name: Track
+  description: 'A real-world music track. The tracks table contains all the tracks, including potential duplicates generated from different sources; different track_ids can represent the same real-world track, and duplicates may differ in year format or minor attributes.'
+  consensus_refs:
+  - {namespace: music_brainz_20k, scope: le}
+  capabilities:
+  - name: read_track_catalog
+    kind: read
+    anchor: {param: track_id, role: primary}
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.music_brainz_20k.Track.record
+    kind: table
+    physical_table_id: tracks_database.tracks
+    physical_table_name: tracks
+    A: {cardinality: '1:N', key: track_id}
+    R: null
+    S: 'one row per source record; duplicates of the same real-world track are expected. Resolve entities on title/artist/album/year before joining sales.'
+    C:
+    - {column: tracks_database.tracks.track_id, biz_name: TrackID, description: 'row-level track identifier', public: true}
+    - {column: tracks_database.tracks.source_id, biz_name: SourceID, description: 'source that supplied this record', public: false}
+    - {column: tracks_database.tracks.source_track_id, biz_name: SourceTrackID, description: 'original identifier in the source; uniqueness is not guaranteed', public: false}
+    - {column: tracks_database.tracks.title, biz_name: Title, description: 'track title', public: true}
+    - {column: tracks_database.tracks.artist, biz_name: Artist, description: 'artist or band', public: true}
+    - {column: tracks_database.tracks.album, biz_name: Album, description: 'album name', public: true}
+    - {column: tracks_database.tracks.year, biz_name: Year, description: 'year of publication (string, may vary in format)', public: true}
+    - {column: tracks_database.tracks.length, biz_name: Length, description: 'track length (seconds or formatted string)', public: true}
+    - {column: tracks_database.tracks.language, biz_name: Language, description: 'track language', public: true}
+
+- logical_entity_id: LOGICAL.music_brainz_20k.Sale
+  biz_name: Sale
+  description: 'A sales transaction for a track in a country and store. Sales link to the tracks table by track_id. Sales record five countries (USA, UK, Canada, Germany, France) and five stores (iTunes, Spotify, Apple Music, Amazon Music, Google Play).'
+  consensus_refs:
+  - {namespace: music_brainz_20k, scope: le}
+  capabilities:
+  - name: read_sales
+    kind: read
+    anchor: {param: track_id, role: secondary}
+    guard: read-only; join to tracks by track_id
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.music_brainz_20k.Sale.record
+    kind: table
+    physical_table_id: sales_database.sales
+    physical_table_name: sales
+    A: {cardinality: '1:N', key: track_id}
+    R: null
+    S: 'one row per sale transaction; units_sold and revenue_usd are per transaction.'
+    C:
+    - {column: sales_database.sales.sale_id, biz_name: SaleID, description: 'sale record identifier', public: false}
+    - {column: sales_database.sales.track_id, biz_name: TrackID, description: 'links to tracks.track_id', public: true}
+    - {column: sales_database.sales.country, biz_name: Country, description: 'country of sale (USA, UK, Canada, Germany, France)', public: true}
+    - {column: sales_database.sales.store, biz_name: Store, description: 'store or platform of sale (iTunes, Spotify, Apple Music, Amazon Music, Google Play)', public: true}
+    - {column: sales_database.sales.units_sold, biz_name: UnitsSold, description: 'units sold in this transaction', public: true}
+    - {column: sales_database.sales.revenue_usd, biz_name: RevenueUSD, description: 'revenue in USD from this transaction', public: true}
+
+pas_relations:
+- relation_id: LOGICAL.music_brainz_20k.Sale_TO_LOGICAL.music_brainz_20k.Track
+  relation_name: SaleRefersToTrack
+  P:
+    forward: {verb: refers to, cardinality: '1:1'}
+    reverse: {verb: is sold in, cardinality: '1:N'}
+  A: track_id
+  S: 'sales link to tracks by track_id; because tracks may be duplicated, sales must be attributed to the resolved real-world track.'

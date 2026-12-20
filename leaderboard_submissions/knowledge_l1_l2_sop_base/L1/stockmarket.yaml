@@ -1,0 +1,144 @@
+mapping_type: dlr-v2
+version: '1.0'
+scenario_name: dlr_dataagentbench_stockmarket
+description: US-listed stocks and ETFs — ticker metadata in SQLite, daily OHLCV prices in DuckDB where each ticker is its
+  own table.
+source:
+  system: stockmarket
+  docs: query_stockmarket/db_description.txt
+databases:
+  stockinfo_database: sqlite:///DataAgentBench-main/query_stockmarket/query_dataset/stockinfo_query.db
+  stocktrade_database: duckdb:///DataAgentBench-main/query_stockmarket/query_dataset/stocktrade_query.db
+logical_entities:
+- logical_entity_id: LOGICAL.stockmarket.Stock
+  biz_name: Stock
+  description: A publicly traded stock or ETF listed on a US exchange. Symbol is the ticker; metadata covers exchange, market
+    category, ETF flag and company description.
+  consensus_refs:
+  - namespace: stockmarket
+    scope: le
+  capabilities:
+  - name: read_stock_info
+    kind: read
+    anchor:
+      param: Symbol
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.stockmarket.Stock.info
+    kind: table
+    physical_table_id: stockinfo_database.stockinfo
+    physical_table_name: stockinfo
+    A:
+      cardinality: '1:1'
+      key: Symbol
+    R: null
+    S: one row per security; Symbol is the ticker used to name the per-ticker price table in stocktrade_database.
+    C:
+    - column: stockinfo_database.stockinfo.Symbol
+      biz_name: Symbol
+      description: stock ticker symbol
+      public: true
+    - column: stockinfo_database.stockinfo.Nasdaq Traded
+      biz_name: NasdaqTraded
+      description: whether the stock is traded on NASDAQ
+      public: true
+    - column: stockinfo_database.stockinfo.Listing Exchange
+      biz_name: ListingExchange
+      description: 'exchange code: A=NYSE MKT, N=NYSE, P=NYSE ARCA, Z=BATS, V=IEXG, Q=NASDAQ Global Select Market'
+      public: true
+    - column: stockinfo_database.stockinfo.Market Category
+      biz_name: MarketCategory
+      description: 'market category code: Q=NASDAQ Global Select, G=NASDAQ Global Market, S=NASDAQ Capital Market'
+      public: true
+    - column: stockinfo_database.stockinfo.ETF
+      biz_name: ETF
+      description: whether the security is an ETF
+      public: true
+    - column: stockinfo_database.stockinfo.Round Lot Size
+      biz_name: RoundLotSize
+      description: standard trading unit size
+      public: true
+    - column: stockinfo_database.stockinfo.Financial Status
+      biz_name: FinancialStatus
+      description: 'status code: N=normal, D=deficient, E=delinquent, Q=bankrupt, G=deficient+bankrupt, H=deficient+delinquent,
+        J=delinquent+bankrupt, K=all three'
+      public: true
+    - column: stockinfo_database.stockinfo.Company Description
+      biz_name: CompanyDescription
+      description: company name followed by a prose description; the name is the leading phrase before a predicate such as
+        'is a', 'is an', 'specializes in', 'provides', 'offers', 'operates' or 'based in'
+      public: true
+- logical_entity_id: LOGICAL.stockmarket.StockDailyPrice
+  biz_name: StockDailyPrice
+  description: Daily OHLCV price series for a stock. In stocktrade_database each ticker symbol is a separate table; the table
+    name equals Stock.Symbol.
+  consensus_refs:
+  - namespace: stockmarket
+    scope: le
+  capabilities:
+  - name: read_stock_prices
+    kind: read
+    anchor:
+      param: Symbol
+      role: primary
+    guard: read-only; price tables in stocktrade_database are named by ticker symbol
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.stockmarket.StockDailyPrice.record
+    kind: table
+    physical_table_id: stocktrade_database.<ticker>
+    physical_table_name: <ticker>
+    A:
+      cardinality: 1:N
+      key: Symbol
+    R: null
+    S: one table per ticker, named after the ticker symbol; one row per trading day; columns Date, Open, High, Low, Close,
+      Adj Close, Volume. stocktrade_database holds one table per ticker; the table set is not necessarily identical to stockinfo.Symbol
+      (some symbols have no price table).
+    C:
+    - field: Date
+      biz_name: Date
+      description: trading date
+      observed:
+        type: VARCHAR
+        formats:
+        - YYYY-MM-DD
+      public: true
+    - field: Open
+      biz_name: Open
+      description: opening price
+      public: true
+    - field: High
+      biz_name: High
+      description: highest price during the day
+      public: true
+    - field: Low
+      biz_name: Low
+      description: lowest price during the day
+      public: true
+    - field: Close
+      biz_name: Close
+      description: closing price
+      public: true
+    - field: Adj Close
+      biz_name: AdjClose
+      description: adjusted closing price
+      public: true
+    - field: Volume
+      biz_name: Volume
+      description: number of shares traded
+      public: true
+pas_relations:
+- relation_id: LOGICAL.stockmarket.StockDailyPrice_TO_LOGICAL.stockmarket.Stock
+  relation_name: PriceOfStock
+  P:
+    forward:
+      verb: is a daily price of
+      cardinality: '1:1'
+    reverse:
+      verb: has daily prices
+      cardinality: 1:N
+  A: Symbol
+  S: price table name = stockinfo.Symbol.

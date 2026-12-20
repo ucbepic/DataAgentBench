@@ -1,0 +1,208 @@
+mapping_type: dlr-v2
+version: '1.0'
+scenario_name: dlr_dataagentbench_deps_dev_v1
+description: Software package metadata and the GitHub projects that publish them — packageinfo in SQLite, project/package
+  mappings in DuckDB.
+source:
+  system: deps_dev_v1
+  docs: query_DEPS_DEV_V1/db_description.txt
+databases:
+  package_database: sqlite:///DataAgentBench-main/query_DEPS_DEV_V1/query_dataset/package_query.db
+  project_database: duckdb:///DataAgentBench-main/query_DEPS_DEV_V1/query_dataset/project_query.db
+logical_entities:
+- logical_entity_id: LOGICAL.deps_dev_v1.Package
+  biz_name: Package
+  description: A software package version in an ecosystem (NPM, Maven, ...). Identity is (System, Name, Version); metadata
+    includes licenses, links, advisories, hashes and upstream release time.
+  consensus_refs:
+  - namespace: deps_dev_v1
+    scope: le
+  capabilities:
+  - name: read_package
+    kind: read
+    anchor:
+      param: Name
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.deps_dev_v1.Package.record
+    kind: table
+    physical_table_id: package_database.packageinfo
+    physical_table_name: packageinfo
+    A:
+      cardinality: '1:1'
+      key: Name
+    R: null
+    S: one row per package version; selected columns are projected. VersionInfo is a JSON-like string with fields including
+      IsRelease (true/false) and Ordinal; Licenses is a JSON-like array. Name is the package name as published; it may contain
+      nested-dependency segments joined by '>' (e.g. @scope/pkg>1.2.3>dep).
+    C:
+    - column: package_database.packageinfo.System
+      biz_name: System
+      description: package ecosystem (e.g., NPM, Maven)
+      public: true
+    - column: package_database.packageinfo.Name
+      biz_name: Name
+      description: package name; may carry nested-dependency segments joined by ">"
+      observed:
+        type: TEXT
+        format_families: 2
+        formats:
+        - '@scope/pkg'
+        - pkg>ver>dep
+        nulls: 0
+        distinct: 16614
+      public: true
+    - column: package_database.packageinfo.Version
+      biz_name: Version
+      description: version string of the package
+      public: true
+    - column: package_database.packageinfo.Licenses
+      biz_name: Licenses
+      description: license(s), stored as a JSON-like array
+      public: true
+    - column: package_database.packageinfo.VersionInfo
+      biz_name: VersionInfo
+      description: JSON-like release metadata (IsRelease, Ordinal)
+      public: true
+    - column: package_database.packageinfo.UpstreamPublishedAt
+      biz_name: UpstreamPublishedAt
+      description: Unix timestamp (ms) of upstream release
+      public: true
+- logical_entity_id: LOGICAL.deps_dev_v1.Project
+  biz_name: Project
+  description: A GitHub project (owner/repo) with descriptive information, licenses, homepage and OSSFuzz status.
+  consensus_refs:
+  - namespace: deps_dev_v1
+    scope: le
+  capabilities:
+  - name: read_project
+    kind: read
+    anchor:
+      param: ProjectName
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.deps_dev_v1.Project.record
+    kind: table
+    physical_table_id: project_database.project_info
+    physical_table_name: project_info
+    A:
+      cardinality: '1:1'
+      key: ProjectName
+    R: null
+    S: one row per project; project_info has no dedicated id/name column. Project_Information is free text containing the
+      GitHub project name (owner/repo) plus star and fork counts and other descriptive details; the project name links to
+      project_packageversion.ProjectName.
+    C:
+    - column: project_database.project_info.Project_Information
+      biz_name: ProjectInformation
+      description: textual description of the project; starts with the project name (owner/repo) and states GitHub stars/forks
+        in variable phrasings (before or after the word stars/forks)
+      observed:
+        type: TEXT
+        format_families: 5
+        formats:
+        - N stars
+        - a stars count of N
+        - a total of N stars
+        - N forks
+        - forked N times
+        nulls: 0
+        distinct: 770
+      public: true
+    - column: project_database.project_info.Licenses
+      biz_name: Licenses
+      description: project-level license(s), stored as a JSON-like array of strings; distinct from packageinfo.Licenses
+      public: true
+- logical_entity_id: LOGICAL.deps_dev_v1.ProjectPackageVersion
+  biz_name: ProjectPackageVersion
+  description: Mapping between a GitHub project and the package versions it publishes. Carries System/Name/Version plus ProjectName
+    and relation provenance.
+  consensus_refs:
+  - namespace: deps_dev_v1
+    scope: le
+  capabilities:
+  - name: read_project_package_versions
+    kind: read
+    anchor:
+      param: ProjectName
+      role: primary
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.deps_dev_v1.ProjectPackageVersion.record
+    kind: table
+    physical_table_id: project_database.project_packageversion
+    physical_table_name: project_packageversion
+    A:
+      cardinality: 1:N
+      key: ProjectName
+    R: null
+    S: one row per project-package-version relation; ProjectName is the GitHub project (owner/repo), and RelationType/RelationProvenance/ProjectType
+      describe the relation source. The same (System, Name, Version) can appear in multiple relation rows.
+    C:
+    - column: project_database.project_packageversion.System
+      biz_name: System
+      description: package ecosystem
+      public: true
+    - column: project_database.project_packageversion.Name
+      biz_name: Name
+      description: package name; may carry nested-dependency segments joined by ">"
+      observed:
+        type: TEXT
+        format_families: 2
+        formats:
+        - '@scope/pkg'
+        - pkg>ver>dep
+        nulls: 0
+        distinct: 16614
+      public: true
+    - column: project_database.project_packageversion.Version
+      biz_name: Version
+      description: package version string
+      observed:
+        type: TEXT
+        format_families: 1
+        formats:
+        - semver-like
+        nulls: 0
+        distinct: 33548
+      public: true
+    - column: project_database.project_packageversion.ProjectName
+      biz_name: ProjectName
+      description: repository path in owner/repo format
+      observed:
+        type: TEXT
+        format_families: 1
+        formats:
+        - owner/repo
+        nulls: 0
+        distinct: 8381
+      public: true
+pas_relations:
+- relation_id: LOGICAL.deps_dev_v1.ProjectPackageVersion_TO_LOGICAL.deps_dev_v1.Package
+  relation_name: VersionOfPackage
+  P:
+    forward:
+      verb: is a version of
+      cardinality: '1:1'
+    reverse:
+      verb: has project versions
+      cardinality: 1:N
+  A: Name
+  S: join on (System, Name, Version) between project_packageversion and packageinfo; then take ProjectName to project_info.
+- relation_id: LOGICAL.deps_dev_v1.ProjectPackageVersion_TO_LOGICAL.deps_dev_v1.Project
+  relation_name: PublishedByProject
+  P:
+    forward:
+      verb: is published by
+      cardinality: '1:1'
+    reverse:
+      verb: publishes
+      cardinality: 1:N
+  A: ProjectName
+  S: project_packageversion.ProjectName identifies the project; project_info has no key column, so the owner/repo name is
+    extracted from Project_Information and joined on equality to ProjectName.

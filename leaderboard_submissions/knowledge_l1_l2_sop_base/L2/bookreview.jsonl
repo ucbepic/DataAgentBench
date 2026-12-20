@@ -1,0 +1,11 @@
+[
+  {
+    "kid": 1,
+    "knowledge": "books_info.book_id and review.purchase_id refer to the same book entities under different names: book_id is stored as 'bookid_<N>' and purchase_id as 'purchaseid_<N>'. Join them by the numeric suffix N (strip the prefixes and compare the integer), not by exact string equality.",
+    "source_qids": [
+      1,
+      2,
+      3
+    ]
+  }
+]

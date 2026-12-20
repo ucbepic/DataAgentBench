@@ -1,0 +1,77 @@
+mapping_type: dlr-v2
+version: '1.0'
+scenario_name: dlr_dataagentbench_googlelocal
+description: Google Maps local businesses and their reviews (US, up to Sep 2021) — business metadata in PostgreSQL, reviews in SQLite, linked by gmap_id.
+
+source:
+  system: googlelocal
+  docs: query_googlelocal/db_description.txt
+
+databases:
+  business_database: postgresql://googlelocal_db
+  review_database: sqlite:///DataAgentBench-main/query_googlelocal/query_dataset/review_query.db
+
+logical_entities:
+- logical_entity_id: LOGICAL.googlelocal.Business
+  biz_name: Business
+  description: 'A Google Maps business listing: name, description, review count, operating hours, miscellaneous attributes and operating status.'
+  consensus_refs:
+  - {namespace: googlelocal, scope: le}
+  capabilities:
+  - name: read_business
+    kind: read
+    anchor: {param: gmap_id, role: primary}
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.googlelocal.Business.record
+    kind: table
+    physical_table_id: business_database.business_description
+    physical_table_name: business_description
+    A: {cardinality: '1:1', key: gmap_id}
+    R: null
+    S: 'one row per business; hours is a serialized JSON list of [day, range] pairs (day order starts Thursday); MISC is a dict. The state column is operating status, not a US state.'
+    C:
+    - {column: business_database.business_description.gmap_id, biz_name: GmapID, description: 'Google Maps business identifier', public: true}
+    - {column: business_database.business_description.name, biz_name: Name, description: 'business name', public: true}
+    - {column: business_database.business_description.description, biz_name: Description, description: 'business description; carries location (city/state) and, for some templates, the category wording', public: true}
+    - {column: business_database.business_description.num_of_reviews, biz_name: NumOfReviews, description: 'all-time review count metadata; does NOT equal the number of rows in the review table', public: true}
+    - {column: business_database.business_description.hours, biz_name: Hours, description: 'operating hours as a JSON list of [day, range] pairs; range forms include EN-DASH "9AM–6PM", bare-hour "7–10PM" (the bare side inherits the other side meridiem), and cross-midnight "10AM–2AM"', observed: {type: TEXT, format_families: 3, formats: ['hAM–hPM', 'h–hPM', 'hAM–hAM(cross-midnight)']}, public: true}
+    - {column: business_database.business_description.MISC, biz_name: MISC, description: 'additional miscellaneous business information; includes services/attributes', public: true}
+    - {name: description.category, biz_name: Category, description: 'business category inferred from the description template wording; there is no category column', derived: true, public: true}
+    - {column: business_database.business_description.state, biz_name: State, description: 'operating status (open, closed, temporarily closed)', public: true}
+
+- logical_entity_id: LOGICAL.googlelocal.Review
+  biz_name: Review
+  description: 'A Google Maps review: reviewer name, time, rating, text, linked to Business by gmap_id.'
+  consensus_refs:
+  - {namespace: googlelocal, scope: le}
+  capabilities:
+  - name: read_reviews
+    kind: read
+    anchor: {param: gmap_id, role: primary}
+    guard: read-only
+    source: db_description
+  physical_entities:
+  - physical_entity_id: PHYSICAL.googlelocal.Review.record
+    kind: table
+    physical_table_id: review_database.review
+    physical_table_name: review
+    A: {cardinality: '1:N', key: gmap_id}
+    R: null
+    S: 'one row per review; gmap_id joins to business_description.gmap_id.'
+    C:
+    - {column: review_database.review.gmap_id, biz_name: GmapID, description: 'links to business_description.gmap_id', public: true}
+    - {column: review_database.review.name, biz_name: ReviewerName, description: 'name of the reviewer', public: true}
+    - {column: review_database.review.time, biz_name: Time, description: 'timestamp of the review; three formats coexist, so extract the year position-independently', observed: {type: TEXT, format_families: 3, formats: ['YYYY-MM-DD HH:MM:SS', 'DD Mon YYYY, HH:MM', 'Month DD, YYYY at HH:MM AM/PM']}, public: true}
+    - {column: review_database.review.rating, biz_name: Rating, description: 'rating on a 1-5 scale', public: true}
+    - {column: review_database.review.text, biz_name: Text, description: 'review text content', public: true}
+
+pas_relations:
+- relation_id: LOGICAL.googlelocal.Review_TO_LOGICAL.googlelocal.Business
+  relation_name: ReviewOfBusiness
+  P:
+    forward: {verb: reviews, cardinality: '1:1'}
+    reverse: {verb: is reviewed by, cardinality: '1:N'}
+  A: gmap_id
+  S: 'review.gmap_id joins to business_description.gmap_id.'
