@@ -1,5 +1,8 @@
 # DAB: Data Agent Benchmark
 
+> [!NOTE]
+> **We no longer accept submissions that are tuned to the benchmark. Full details will be provided in the next version of DAB.**
+
 
 > 🌐 **Website & Leaderboard: [ucbepic.github.io/DataAgentBench](https://ucbepic.github.io/DataAgentBench/)**
 >
