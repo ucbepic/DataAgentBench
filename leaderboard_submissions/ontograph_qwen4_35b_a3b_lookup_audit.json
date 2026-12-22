@@ -1,0 +1,27 @@
+{
+  "matched_pairs": 270,
+  "arms": {
+    "catalog": {
+      "trials": 270,
+      "answers": 270,
+      "verified_catalog_deliveries": 270,
+      "lookups_with_lexical_match": 270,
+      "episodes_with_successful_queries": 270,
+      "query_errors": 222,
+      "duckdb_timeouts": 5,
+      "median_episode_seconds": 320.6575,
+      "completion_tokens": 589091
+    },
+    "baseline": {
+      "trials": 270,
+      "answers": 270,
+      "verified_catalog_deliveries": 0,
+      "lookups_with_lexical_match": 0,
+      "episodes_with_successful_queries": 270,
+      "query_errors": 198,
+      "duckdb_timeouts": 5,
+      "median_episode_seconds": 303.9765,
+      "completion_tokens": 543800
+    }
+  }
+}
