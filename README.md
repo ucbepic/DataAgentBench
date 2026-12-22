@@ -19,7 +19,7 @@ DAB welcomes [leaderboard submissions](#how-to-submit-to-the-leaderboard), and y
 ## Datasets and Queries
 
 DAB has 17 datasets and 104 queries from various domains.
-Each dataset stores its data in 2-4 different database systems.
+Each dataset stores its data in 2-4 different DBMSes.
 To answer a query, an agent has to combine data from multiple databases and uses domain knowledge.
 
 <p align="center"><img src="docs/dataset_treemap.svg" alt="DAB datasets grouped by domain. Tile area shows the number of queries; chips show the database systems each dataset uses." width="820"/></p>

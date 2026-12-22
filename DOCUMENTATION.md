@@ -376,7 +376,7 @@ DAB allows you to **implement and run your own agents** while leveraging built-i
 
 If you find a bug in a task, please [open an issue](https://github.com/ucbepic/DataAgentBench/issues/new).
 
-**Title.** The place of the bug, in the form `dataset/query/place`. The place is one of:
+**Title.** The place of the bug, in the form `<dataset_folder>/<query_folder>/<file>`. The place is one of:
 
 - the question in `query.json`
 - the expected answer in `ground_truth.csv`

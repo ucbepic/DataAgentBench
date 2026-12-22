@@ -1,5 +1,8 @@
 # DAB Leaderboard (v1.0)
 
+> [!NOTE]
+> **We no longer accept submissions that are tuned to the benchmark. Full details will be provided in the next version of DAB.**
+
 The live leaderboard is on the [website](https://ucbepic.github.io/DataAgentBench/).
 
 <sub>**Tuned prompt** ✓ = the up-front prompt is DAB-specific, built from a close study of DAB's task conventions (domain rules, parsing and interpretation choices, and expected answer shapes).</sub>

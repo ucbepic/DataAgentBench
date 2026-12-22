@@ -98,7 +98,7 @@ Restating a hint that is already in `db_description_withhint.txt` is allowed.
 
 ## 3. Coverage and consistency
 
-- **5 runs per query**, for every query in every dataset (270 trials total).
+- **5 runs per query**, for every query in every dataset (520 trials total).
 - **Per-run execution traces are required.** Without traces we cannot assess leakage and
   the submission cannot be scored.
 - The answers in your submission JSON should **match** the answers in the corresponding
