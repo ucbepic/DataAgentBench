@@ -43,7 +43,7 @@ REPO = HERE.parents[1]
 sys.path.insert(0, str(HERE.parents[1] / "harbor" / "audit"))  # the audit's shared modules: hub, static, judge, metrics
 sys.path.insert(0, str(REPO))
 
-from eval.eval import ENSEMBLE, evaluate  # noqa: E402
+from eval.eval import ENSEMBLE, cut_answer, evaluate  # noqa: E402
 from hub import download_trial, is_local, job_config, submission_trials  # noqa: E402
 from judge import _trial_url, trial_kind  # noqa: E402
 from static import local_submission, uses_default_judge  # noqa: E402
@@ -115,7 +115,9 @@ def run(submission: dict, download_dir: Path, workers: int = 10, rejudge_all: bo
         cases = []
         for rec in recs:
             dataset, _, query = rec["task_name"].rpartition("-query")
-            cases.append({"dataset": spelling.get(dataset, dataset), "query": query, "answer": rec["answer"]})
+            dataset = spelling.get(dataset, dataset)
+            cases.append({"dataset": dataset, "query": query,
+                          "answer": cut_answer(f"{dataset}/{query}", rec["answer"])[0]})
         for rec, scored in zip(recs, evaluate(cases, workers=workers)):
             rec.update(source="rejudged", verdict=scored["verdict"], votes=scored["votes"])
 
@@ -177,7 +179,7 @@ def render(records: list[dict], spot: dict) -> str:
         out.append("The judges could not agree on these answers. For each one, check **correct** or "
                    "**incorrect**; `/apply` runs only when every answer has exactly one checked.\n")
         for r in sorted(unsure, key=lambda r: r["task_name"]):
-            answer = (r.get("answer") or "").replace("`", "'").replace("\n", " ")
+            answer = " ".join((r.get("answer") or "").split()).replace("`", "'").replace("<!--", "< !--")
             if len(answer) > ANSWER_SHOWN:
                 answer = answer[:ANSWER_SHOWN] + "…"
             line = f"- {_link(r)} · {r['task_name']}"

@@ -73,8 +73,10 @@ def _bot_comments(pr: str) -> list[dict]:
 
 
 def frozen(pr: str) -> str | None:
-    """The fingerprint the static audit froze (from the workflows' own comments only)."""
-    found = [f for c in _bot_comments(pr) if (f := find(c.get("body") or ""))]
+    """The fingerprint the static audit froze (from the dab-check sticky comment only)."""
+    marker = f"Sticky Pull Request Comment{HEADERS['check']}"
+    found = [f for c in _bot_comments(pr)
+             if marker in (body := c.get("body") or "") and (f := find(body))]
     return found[-1] if found else None
 
 

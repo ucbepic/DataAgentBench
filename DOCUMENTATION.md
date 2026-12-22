@@ -1,6 +1,6 @@
 # DAB Documentation
 
-This document proivdes more details about DAB. 
+This document provides more details about DAB. 
 
 ## Table of Contents
 

@@ -288,14 +288,38 @@ def _agent_override_msg(agent: dict) -> str:
     return ", ".join(_section_overrides(agent, _AGENT_OVERRIDES))
 
 
-def run(submission: dict, *, per_trial: bool = True, ref: str = "origin/main") -> Result:
+class _LocalSubmission(dict):
+    """Submission built by local_submission() for --jobs (never from JSON)."""
+
+
+def run(
+    submission: dict,
+    *,
+    per_trial: bool = True,
+    ref: str = "origin/main",
+    allow_local: bool = False,
+) -> Result:
     res = Result()
     sf = submission["source_filter"]
     md = submission.get("metadata")
-    configs = {link: job_config(link) for link in submission["source_jobs"]}
+    jobs = submission.get("source_jobs")
+    allow = allow_local or isinstance(submission, _LocalSubmission)
+    if not isinstance(jobs, list) or not jobs:
+        jobs_msg = "source_jobs is empty"
+    elif any(not isinstance(link, str) or not link.strip() for link in jobs):
+        jobs_msg = "source_jobs must contain non-empty job links"
+    elif not allow and (local := [link for link in jobs if is_local(link)]):
+        jobs_msg = f"local path(s) not allowed in submission: {', '.join(local)}"
+    else:
+        jobs_msg = ""
+    res.checks.append(Check("Valid source_jobs", not jobs_msg, jobs_msg))
+    if jobs_msg:
+        return res
+
+    configs = {link: job_config(link) for link in jobs}
     agents = {link: matching_agent(c, sf) for link, c in configs.items()}
 
-    ok = all(agents.values())
+    ok = bool(agents) and all(agents.values())
     res.checks.append(
         Check("Valid source_filter", ok, "" if ok else "no matching agent in job config")
     )
@@ -367,7 +391,9 @@ def run(submission: dict, *, per_trial: bool = True, ref: str = "origin/main") -
             res.errors[t["error_type"]] += 1
 
     count_msg = ""
-    if set(by_task) != expected_tasks:
+    if not expected_tasks or not by_task:
+        count_msg = f"{len(by_task)} tasks; expected {len(expected_tasks)}"
+    elif set(by_task) != expected_tasks:
         count_msg = (
             f"{len(by_task)} tasks; missing {len(expected_tasks - set(by_task))}, "
             f"unexpected {len(set(by_task) - expected_tasks)}"
@@ -513,11 +539,11 @@ def local_submission(job_dirs: list[str]) -> dict:
     configs = [job_config(job) for job in job_dirs]
     effort = next((((a.get("kwargs") or {}).get("reasoning_effort")) for c in configs
                    for a in c.get("agents", []) if a.get("name") == agent), None)
-    return {
+    return _LocalSubmission({
         "source_jobs": job_dirs,
         "source_filter": {"agent": agent, "agent_version": version, "model_name": model,
                           "reasoning_effort": effort},
-    }
+    })
 
 
 def main() -> None:
@@ -554,7 +580,7 @@ def main() -> None:
         print(json.dumps(submission["metrics"]))
         return
 
-    result = run(submission, per_trial=not args.no_per_trial, ref=args.ref)
+    result = run(submission, per_trial=not args.no_per_trial, ref=args.ref, allow_local=bool(args.jobs))
     print(render(result, submission, context()))
     sys.exit(0 if result.passed else 1)
 

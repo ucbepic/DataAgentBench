@@ -1,7 +1,7 @@
 # Copied from harbor-framework/terminal-bench, .github/workflows/leaderboard-apply.yml
 # at commit 8d13a232511b6eb7ce4e2b68ec0decd53df72cc5, under the Apache License 2.0
 # (harbor/audit/LICENSE). Changed for DataAgentBench (DAB); see git history.
-name: Disqualifications
+name: Apply
 
 # Maintainer comments `/apply` on a submission PR after reviewing the /audit
 # and /eval reports. Reads the decided unsure answers of the /eval report,
