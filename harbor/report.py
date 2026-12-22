@@ -27,13 +27,13 @@ from collections import defaultdict
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-MARKDOWN_CELL = 1000
+MARKDOWN_CELL = 1000  # only very long cells, such as a long table, are cut in Markdown
 # ANSI colors for the terminal report
-BOLD, DIM, RED, GREEN, YELLOW, CYAN = "1", "2", "31", "32", "33", "36"  # only very long cells, such as a long table, are cut in Markdown
+BOLD, DIM, RED, GREEN, YELLOW, CYAN = "1", "2", "31", "32", "33", "36"
 
 
 def read_trials(job_dir: Path) -> list[dict]:
-    """One dict per trial: dataset, query, run, reward, unsure, answer (None if it failed)."""
+    """One dict per trial: dataset, query, run, trial, reward, unsure, answer (None if it failed)."""
     trials = []
     for trial_dir in sorted(p for p in job_dir.iterdir() if (p / "result.json").exists()):
         name = json.loads((trial_dir / "result.json").read_text())["task_name"]  # e.g. agnews-query2
@@ -44,7 +44,7 @@ def read_trials(job_dir: Path) -> list[dict]:
         reward = json.loads((verifier / "reward.json").read_text()) if (verifier / "reward.json").exists() else None
         result = json.loads((verifier / "result.json").read_text()) if (verifier / "result.json").exists() else {}
         trials.append({"dataset": dataset, "query": number, "run": trial_dir.name.rpartition("__")[2],
-                       "reward": reward, "answer": result.get("answer")})
+                       "trial": trial_dir.name, "reward": reward, "answer": result.get("answer")})
     return trials
 
 
@@ -65,7 +65,7 @@ def read_scores(scores_file: Path) -> tuple[list[dict], str]:
     verdicts = {(a["dataset"], a["query"], a["run"]): a for a in data["answers"]}
     trials = []
     for t in read_trials(job_dir):
-        if is_trial(judged) and t["run"] != judged.name.rpartition("__")[2]:
+        if is_trial(judged) and t["trial"] != judged.name:
             continue
         scored = verdicts.get((t["dataset"], t["query"], t["run"]))
         t["reward"] = None if scored is None else {"reward": int(scored["verdict"] == "correct"),

@@ -135,7 +135,7 @@ def main(argv: list[str] | None = None) -> int:
         verifier_env, _ = adapter.judge_settings(args.judge, args.ensemble)
     except ValueError as e:
         parser.error(str(e))
-    missing = [v[2:-1] for v in verifier_env.values() if v.startswith("${") and v[2:-1] not in os.environ]
+    missing = [v[2:-1] for v in verifier_env.values() if v.startswith("${") and not os.environ.get(v[2:-1])]
     if missing:
         missing = [m if m != "CLAUDE_CODE_OAUTH_TOKEN" else
                    "CLAUDE_CODE_OAUTH_TOKEN (made once with `claude setup-token`) or ANTHROPIC_API_KEY"
@@ -169,10 +169,10 @@ def main(argv: list[str] | None = None) -> int:
             print("harbor is not installed or not on PATH", file=sys.stderr)
             return 1
         jobs_dir = Path(option_value(harbor_extra, ("-o", "--jobs-dir")) or DEFAULT_JOBS_DIR)
-        before = set(jobs_dir.iterdir()) if jobs_dir.exists() else set()
+        before = {p for p in jobs_dir.iterdir() if p.is_dir()} if jobs_dir.exists() else set()
         ran = True
         code = subprocess.run(command).returncode
-        new_jobs = sorted(set(jobs_dir.iterdir()) - before) if jobs_dir.exists() else []
+        new_jobs = sorted({p for p in jobs_dir.iterdir() if p.is_dir()} - before) if jobs_dir.exists() else []
         for job in new_jobs:
             print(f"\n=== report: {job}\n")
             print(report.report(job))

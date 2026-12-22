@@ -33,6 +33,7 @@ import json
 import threading
 from concurrent.futures import ThreadPoolExecutor
 import os
+import random
 import subprocess
 import sys
 import tempfile
@@ -321,6 +322,7 @@ def make_trial(judge, model, temperature=None, retries=5):
     def call_once(request):
         unclear = None
         for attempt in range(retries):
+            delay = 2 ** attempt
             try:
                 return send(request)
             except UnclearReply as e:
@@ -329,11 +331,20 @@ def make_trial(judge, model, temperature=None, retries=5):
                 _note_http_error(e.code)
                 if e.code not in (429, 500, 502, 503, 504) or attempt == retries - 1:
                     raise RuntimeError(f"{model} HTTP {e.code}: {e.read()[:500]!r}") from e
+                retry_after = e.headers.get("Retry-After") if e.headers else None
+                if retry_after is not None:
+                    try:
+                        val = float(retry_after)
+                    except ValueError:
+                        val = -1.0
+                    if val >= 0:
+                        delay = min(val, 60.0)
+                e.close()
             except (urllib.error.URLError, TimeoutError, subprocess.TimeoutExpired):
                 if attempt == retries - 1:
                     raise
             if attempt < retries - 1:
-                time.sleep(2 ** attempt)
+                time.sleep(delay + random.uniform(0, 1))
         raise RuntimeError(f"no 1/0 reply after {retries} tries; last: {unclear}")
 
     def trial(qid, agent_answer):
@@ -369,15 +380,24 @@ def evaluate(records, ensemble=ENSEMBLE, workers=WORKERS, temperature=None):
                probabilities (decision) or replies (generation)
     """
     members = parse_ensemble(ensemble)
+    non_empty = [bool((rec["answer"] or "").strip()) for rec in records]
+    if not any(non_empty):
+        return [{**rec, "verdict": "incorrect", "score": 0, "votes": [], "judges": []} for rec in records]
     trials = [make_trial(judge, model, temperature) for judge, model, _ in members]
     pools = [ThreadPoolExecutor(max_workers=workers) for _ in members]
     try:
         # Queue every call first, so all the models' pools work at once.
-        futures = [[[pool.submit(trial, f"{r['dataset']}/{r['query']}", r["answer"]) for _ in range(n)]
-                    for r in records]
-                   for pool, trial, (_, _, n) in zip(pools, trials, members)]
+        futures = [
+            [[pool.submit(trial, f"{r['dataset']}/{r['query']}", r["answer"]) for _ in range(n)]
+             if ok else None
+             for r, ok in zip(records, non_empty)]
+            for pool, trial, (_, _, n) in zip(pools, trials, members)
+        ]
         scored = []
         for i, rec in enumerate(records):
+            if not non_empty[i]:
+                scored.append({**rec, "verdict": "incorrect", "score": 0, "votes": [], "judges": []})
+                continue
             votes, judges = [], []
             for (judge, model, _), per_record in zip(members, futures):
                 results = [f.result() for f in per_record[i]]
