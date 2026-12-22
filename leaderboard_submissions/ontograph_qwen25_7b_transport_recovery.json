@@ -1,0 +1,8 @@
+{
+  "checkpoint": 243,
+  "previous_source_sha256": "62520aae519ded03f5179673a5ce236627a539bde043aa69636b913c4d85909b",
+  "current_source_sha256": "c9765bc04947d0511e297ebe0620cda7ebd0dfc79898cae313af32a17a3fa383",
+  "previous_client_timeout_seconds": 95,
+  "current_client_timeout_seconds": 600,
+  "scope": "Local HTTP client timeout only. Inference request parameters and execution budget are unchanged. Existing completed trials are retained."
+}
