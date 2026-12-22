@@ -520,6 +520,18 @@
     },
     {
       "rank": 44,
+      "agent": "Changan DDM-DAB v3.0-Pure (Qwen4-35B-A3B, 4-tool)",
+      "trials": 5,
+      "passAt1": 0.7241,
+      "promptGroup": "general-purpose",
+      "team": "Changan Auto",
+      "teamUrl": "https://github.com/ucbepic/DataAgentBench/pull/175",
+      "prUrl": "https://github.com/ucbepic/DataAgentBench/pull/175",
+      "date": "2026-12-18",
+      "note": "Changan DDM-DAB v3.0-Pure on Qwen4-35B-A3B (thinking enabled): one tool-calling agent per trial with only the four scaffold-style tools (list_databases, query_db, execute_python, return_answer) and network-isolated Python; no helper tools and no data profile. One six-rule general system prompt, byte-identical across all 270 trials; no dataset or query is named in it. The first message holds only the official database description, the db_description_withhint.txt hints and the question. Trace audit over all 270 trials found no web access, no reads of ground truth or validators, and no reuse of other trials' files. Twelve trials pass through validator leniency. Six give a wrong main answer while the gold value appears elsewhere in their text (crmarenapro q7 runs 0 and 1, agnews q4 runs 0 and 3, yelp q3 run 4, yelp q5 run 0); without them the score is 0.7085. Six list extra items besides the correct ones (crmarenapro q1 runs 0, 1 and 3, stockindex q2 run 2, PATENTS q3 run 4, yelp q7 run 3); without all twelve the score is 0.6911. Independently re-validated: 204/270, stratified 0.7241, matching the submitter's score. Full execution traces provided for all 270 trials."
+    },
+    {
+      "rank": 45,
       "agent": "Changan DDM-DAB (Qwen3.8-27B, thinking)",
       "trials": 5,
       "passAt1": 0.71,
@@ -531,7 +543,7 @@
       "note": "Changan DDM-DAB on Qwen3.8-27B (thinking enabled): one tool-calling agent per trial with read-only database queries, network-isolated Python, a question-blind profile of the provided stores, and general helper tools for join checks, table-family scans, text classification and fuzzy duplicate clustering. All queries share one base system prompt, followed by short syntax notes for the database engines in use; no dataset or query is named in it. Uses db_description_withhint.txt hints. Each trial has a 600-second limit; two trials ended without an answer and fail. Trace audit over all 270 trials found no web access, no reads of ground truth or validators, and no reuse of other trials' files. Four trials pass through validator leniency: agnews q4 runs 0 and 4 answer North America and South America while the gold value Africa appears elsewhere in their text, and crmarenapro q1 runs 3 and 4 name extra BANT factors besides Authority; without them the score is 0.6991. Independently re-validated: 194/270, stratified 0.7100, matching the submitter's score. Full execution traces provided for all 270 trials."
     },
     {
-      "rank": 45,
+      "rank": 46,
       "agent": "Qwen3.8-Flash-Next ReAct",
       "trials": 5,
       "passAt1": 0.7087,
@@ -543,7 +555,7 @@
       "note": "Unmodified built-in DAB DataAgent scaffold (query_db, list_db, execute_python, return_answer) on a self-hosted Qwen3.8-Flash-Next served with vLLM on 8 L40S GPUs; thinking enabled, up to 300 iterations. System and user prompts are byte-identical to common_scaffold/prompts/prompt_builder.py across all 270 trials, the Qwen dispatch branch reusing the existing locals()[storage_key] tool-result instruction: no tuned prompt and no query-specific tools. Uses db_description_withhint.txt hints. Five trials (agnews q4 runs 1-4, music_brainz_20k q3 run 2) exhausted the 262144-token context and are retained as empty non-passes. Submitter disclosed that the DuckDB executor's host filesystem access is not structurally restricted; in stockmarket q2 runs 0, 2 and 4 the agent used glob() to enumerate repository filenames, including ground_truth.csv names, but no gold or validator contents were read and all three answers are derived from the sanctioned stores. Independently re-validated: 201/270, stratified 0.7087, zero disagreements with the submitter's per-trial scores."
     },
     {
-      "rank": 46,
+      "rank": 47,
       "agent": "fabric-rlm (GPT-5.6 Luna Max)",
       "trials": 5,
       "passAt1": 0.6956,
@@ -555,7 +567,7 @@
       "note": "Notebook-importable Recursive Language Model library (PyPI fabric-rlm), not an agent CLI: per trial the dataset's sanctioned stores are consolidated into one DuckDB file and solved twice in fresh contexts, with a code-based agreement check and a reconciler on disagreement. Uses db_description_withhint.txt hints. 8 of 270 agnews records counted as non-passes: q3 trial 1 and q4 trials 1, 2 and 5 loaded the external HuggingFace ag_news gold labels, and q3 trials 2-5 submitted the gold value with no derivation anywhere in the supplied traces. No off-limits filesystem access anywhere in the run, no gold values in prompts, no per-dataset rules or validator references. Traces cover the winning ensemble stage only, one per trial."
     },
     {
-      "rank": 47,
+      "rank": 48,
       "agent": "Altimate Code + Claude Sonnet 4.6",
       "trials": 5,
       "passAt1": 0.6822,
@@ -566,7 +578,7 @@
       "date": "2026-05-10"
     },
     {
-      "rank": 48,
+      "rank": 49,
       "agent": "Spacedock (Recce) + Claude Opus 4.8",
       "trials": 5,
       "passAt1": 0.6804,
@@ -577,7 +589,7 @@
       "date": "2026-06-08"
     },
     {
-      "rank": 49,
+      "rank": 50,
       "agent": "MinusX + Claude Sonnet 4.6 + GPT-5.5-mini + Claude Haiku 4.5",
       "trials": 5,
       "passAt1": 0.6601,
@@ -588,7 +600,7 @@
       "date": "2026-05-21"
     },
     {
-      "rank": 50,
+      "rank": 51,
       "agent": "Genius Lab 0.0.30 (Qwen 3.8 27B)",
       "trials": 5,
       "passAt1": 0.6533,
@@ -600,7 +612,7 @@
       "note": "Genius Lab 0.0.30 desktop agent (DIGITS PGEO) on a local Qwen 3.8 27B (reasoning effort xhigh), run headless with a bash shell, file tools and auto-approved permissions on a Windows host. One prompt template across all 270 trials: the benchmark question, db_description.txt and db_description_withhint.txt, store locations, and general answer-format and exploration guidance (the key-cleaning advice restates the crmarenapro hint). Self-labelled as tuned by the submitter, but listed as untuned because it adds no query-specific content. Hints used. In the first submission all trials of a dataset shared one scratch folder, and 120 trials read or re-ran files left by other trials of the same query. Those 120 trials were rerun in fresh per-trial workspaces with a longer time limit (up to 111 minutes, against a 30-minute cap in the original run); the other 150 trials are byte-identical to the first submission. 12 reruns went past 30 minutes and 2 of them pass; they are counted as they are. The submitter disclosed that an early agnews q3 trial read ground_truth.csv; it was discarded and rerun, and all 5 agnews q3 trials in the bundle fail. Trace audit over all 270 trials found no external fetches, no reads of ground truth, validators or other submissions, no cross-trial reads in the reruns, and every passing answer derived in the trial's own tool outputs. Independently re-validated: 185/270, stratified 0.6533. The submitter reported 0.5405; the difference is 9 queries (GITHUB_REPOS q2 and q4, PANCANCER_ATLAS q2, PATENTS q3, stockmarket q2 to q5, googlelocal q3) that fail under the submitter's local validators and pass under the current ones. Full execution traces provided for all 270 trials."
     },
     {
-      "rank": 51,
+      "rank": 52,
       "agent": "DataBridge + GLM-5.2",
       "trials": 6,
       "passAt1": 0.6137,
@@ -612,7 +624,7 @@
       "note": "6-run average; only 1 run includes open-source execution traces; runs on a large system prompt that hard-codes dataset-specific handling rules (e.g. bracket-notation null codes, weighted decade-averaging, diacritic/parenthetical normalization)"
     },
     {
-      "rank": 52,
+      "rank": 53,
       "agent": "Pi Coding Agent + Claude Opus 4.6",
       "trials": 5,
       "passAt1": 0.6103,
@@ -623,7 +635,7 @@
       "date": "2026-04-21"
     },
     {
-      "rank": 53,
+      "rank": 54,
       "agent": "LabRat (Claude Sonnet 4.6 + Cartographer)",
       "trials": 5,
       "passAt1": 0.6088,
@@ -634,7 +646,7 @@
       "date": "2026-06-24"
     },
     {
-      "rank": 54,
+      "rank": 55,
       "agent": "PromptQL + Gemini 3.1 Pro",
       "trials": 5,
       "passAt1": 0.6,
@@ -645,7 +657,7 @@
       "date": "2026-03-18"
     },
     {
-      "rank": 55,
+      "rank": 56,
       "agent": "PromptQL + Claude Opus 4.6",
       "trials": 5,
       "passAt1": 0.5933,
@@ -656,7 +668,7 @@
       "date": "2026-03-02"
     },
     {
-      "rank": 56,
+      "rank": 57,
       "agent": "Spacedock (Recce) + Claude Opus 4.6",
       "trials": 5,
       "passAt1": 0.5828,
@@ -667,7 +679,7 @@
       "date": "2026-05-08"
     },
     {
-      "rank": 57,
+      "rank": 58,
       "agent": "Claude Opus 4.6 ReAct",
       "trials": 5,
       "passAt1": 0.5551,
@@ -678,7 +690,7 @@
       "date": "2026-03-18"
     },
     {
-      "rank": 58,
+      "rank": 59,
       "agent": "LabRat (Claude Sonnet 4.6)",
       "trials": 5,
       "passAt1": 0.5138,
@@ -689,7 +701,7 @@
       "date": "2026-06-01"
     },
     {
-      "rank": 59,
+      "rank": 60,
       "agent": "Oracle Forge (Team PaLM) + Gemini 3.1 Pro Preview",
       "trials": 5,
       "passAt1": 0.4721,
@@ -700,7 +712,7 @@
       "date": "2026-04-19"
     },
     {
-      "rank": 60,
+      "rank": 61,
       "agent": "Gemini-3-Pro ReAct",
       "trials": 50,
       "passAt1": 0.4663,
@@ -710,7 +722,7 @@
       "date": "2026-03-02"
     },
     {
-      "rank": 61,
+      "rank": 62,
       "agent": "nQuery (gpt-oss-safeguard-120b)",
       "trials": 5,
       "passAt1": 0.4547,
@@ -722,7 +734,7 @@
       "note": "Uses the sanctioned db_description_withhint.txt files (hints used), despite the PR's 'Hint: No' label."
     },
     {
-      "rank": 62,
+      "rank": 63,
       "agent": "Oracle Forge (Tenacious Intelligence) + Claude Sonnet 4.6",
       "trials": 5,
       "passAt1": 0.4464,
@@ -733,7 +745,7 @@
       "date": "2026-04-21"
     },
     {
-      "rank": 63,
+      "rank": 64,
       "agent": "GPT-5-mini ReAct",
       "trials": 50,
       "passAt1": 0.3663,
@@ -743,7 +755,7 @@
       "date": "2026-03-02"
     },
     {
-      "rank": 64,
+      "rank": 65,
       "agent": "GPT-5.2 ReAct",
       "trials": 50,
       "passAt1": 0.2991,
@@ -753,7 +765,7 @@
       "date": "2026-03-02"
     },
     {
-      "rank": 65,
+      "rank": 66,
       "agent": "Kimi-K2 ReAct",
       "trials": 50,
       "passAt1": 0.2925,
@@ -763,7 +775,7 @@
       "date": "2026-03-02"
     },
     {
-      "rank": 66,
+      "rank": 67,
       "agent": "Oracle Forge (Team Cohere) + Gemini 2.0 Flash",
       "trials": 5,
       "passAt1": 0.1671,
@@ -774,7 +786,7 @@
       "date": "2026-04-21"
     },
     {
-      "rank": 67,
+      "rank": 68,
       "agent": "Gemini-2.5-Flash ReAct",
       "trials": 50,
       "passAt1": 0.1049,
