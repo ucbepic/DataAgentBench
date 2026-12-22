@@ -39,6 +39,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import os
+import shlex
 import shutil
 import subprocess
 import sys
@@ -170,7 +171,7 @@ def main(argv: list[str] | None = None) -> int:
         verifier_env = adapter.judge_settings(args.judge, args.ensemble)
     except ValueError as e:
         parser.error(str(e))
-    missing = [v[2:-1] for v in verifier_env.values() if v.startswith("${") and v[2:-1] not in os.environ]
+    missing = [v[2:-1] for v in verifier_env.values() if v.startswith("${") and not os.environ.get(v[2:-1])]
     if missing:
         missing = [m if m != "CLAUDE_CODE_OAUTH_TOKEN" else
                    "CLAUDE_CODE_OAUTH_TOKEN (made once with `claude setup-token`) or ANTHROPIC_API_KEY"
@@ -182,6 +183,7 @@ def main(argv: list[str] | None = None) -> int:
 
     RUNS_DIR.mkdir(parents=True, exist_ok=True)
     run_dir = Path(tempfile.mkdtemp(prefix="run-", dir=RUNS_DIR))
+    ran = False
     try:
         try:
             mode = adapter.instruction_mode(args.description, args.hints)
@@ -208,28 +210,30 @@ def main(argv: list[str] | None = None) -> int:
         if option_value(harbor_extra, ("--job-name",)) is None:
             command += ["--job-name", datetime.datetime.now().strftime("%Y-%m-%d__%H-%M-%S")]
         command += harbor_extra
-        print("running:", " ".join(command))
+        print("running:", shlex.join(command))
         if args.dry_run:
             return 0
         if shutil.which("harbor") is None:
             print("harbor is not installed or not on PATH", file=sys.stderr)
             return 1
         jobs_dir = Path(option_value(harbor_extra, ("-o", "--jobs-dir")) or DEFAULT_JOBS_DIR)
-        before = set(jobs_dir.iterdir()) if jobs_dir.exists() else set()
+        before = {p for p in jobs_dir.iterdir() if p.is_dir()} if jobs_dir.exists() else set()
+        ran = True
         # docker-compose.yaml mounts the SQLite and DuckDB files from $DAB_DATA.
         code = subprocess.run(command, env={**os.environ, "DAB_DATA": str(adapter.REPO_ROOT)}).returncode
-        new_jobs = sorted(set(jobs_dir.iterdir()) - before) if jobs_dir.exists() else []
+        new_jobs = sorted({p for p in jobs_dir.iterdir() if p.is_dir()} - before) if jobs_dir.exists() else []
         for job in new_jobs:
             print(f"\n=== report: {job}\n")
             print(report.report(job))
         return code
     finally:
-        if args.keep_tasks:
+        if args.keep_tasks or args.dry_run:
             print(f"kept the generated tasks in {run_dir}")
         else:
             shutil.rmtree(run_dir, ignore_errors=True)
-        print(f"results: {option_value(harbor_extra, ('-o', '--jobs-dir')) or DEFAULT_JOBS_DIR}")
-        print("tip: `docker builder prune -f` clears Docker's build cache after runs")
+        if ran:
+            print(f"results: {option_value(harbor_extra, ('-o', '--jobs-dir')) or DEFAULT_JOBS_DIR}")
+            print("tip: `docker builder prune -f` clears Docker's build cache after runs")
 
 
 if __name__ == "__main__":
