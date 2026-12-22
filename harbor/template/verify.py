@@ -2,14 +2,13 @@
 
 Harbor copies this folder to /tests after the agent finishes and runs test.sh.
 It reads the agent's answer from /app/answer.txt and judges it with one of
-two judges, chosen by harbor/run.py --judge (DAB_JUDGE in the task's
-verifier settings):
+two judges, both copied next to this file, chosen by harbor/run.py --judge
+(DAB_JUDGE in the verifier's environment, which run.py passes to `harbor run`):
 
-    llm (default)  the LLM judge ensemble, eval/eval.py, copied next to this
-                   file with the query's question; DAB_ENSEMBLE chooses
-                   the models
-    non-llm        the query's original validate.py, copied next to this
-                   file with its ground truth
+    llm (default)  the LLM judge ensemble, eval/eval.py, with the query's
+                   question; DAB_ENSEMBLE chooses the models (default: the
+                   default ensemble)
+    non-llm        the query's original validate.py, with its ground truth
 
 and writes:
 
@@ -33,20 +32,12 @@ LOGS_DIR = Path("/logs/verifier")
 
 
 def judge_llm(dataset: str, query: str, answer: str) -> dict:
-    from eval.eval import claude_auth, evaluate, parse_ensemble
+    from eval.eval import ENSEMBLE, claude_auth, evaluate, parse_ensemble, verifier_judges
 
-    scored = evaluate([{"dataset": dataset, "query": query, "answer": answer}],
-                      os.environ["DAB_ENSEMBLE"])[0]
-    judges = []
-    for j in scored["judges"]:
-        detail = "probability" if j["judge"] == "decision" else "reply"
-        details = j["probabilities"] if j["judge"] == "decision" else j["replies"]
-        trials = []
-        for vote, d, error in zip(j["votes"], details, j["errors"]):
-            trials.append({"vote": vote, "error": error} if error else {"vote": vote, detail: d})
-        judges.append({"model": f"{j['judge']}/{j['model']}", "trials": trials})
-    result = {"verdict": scored["verdict"], "answer": answer, "judges": judges}
-    if any(j == "generation" and m.startswith("claude-") for j, m, _ in parse_ensemble(os.environ["DAB_ENSEMBLE"])):
+    ensemble = os.environ.get("DAB_ENSEMBLE") or ENSEMBLE
+    scored = evaluate([{"dataset": dataset, "query": query, "answer": answer}], ensemble)[0]
+    result = {"verdict": scored["verdict"], "judges": verifier_judges(scored["judges"])}
+    if any(j == "generation" and m.startswith("claude-") for j, m, _ in parse_ensemble(ensemble)):
         result["claude_auth"] = claude_auth()  # subscription or api-key, from the verifier's environment
     return result
 
@@ -62,7 +53,7 @@ def judge_validator(answer: str) -> dict:
             if isinstance(result, tuple) else (bool(result), "")
     except Exception as e:
         is_valid, reason = False, f"validator raised {type(e).__name__}: {e}"
-    return {"verdict": "correct" if is_valid else "incorrect", "answer": answer, "reason": reason}
+    return {"verdict": "correct" if is_valid else "incorrect", "reason": reason}
 
 
 def main() -> None:
@@ -71,12 +62,18 @@ def main() -> None:
     # Drop trailing whitespace only, such as the newline `echo` adds.
     answer = ANSWER_PATH.read_text(encoding="utf-8", errors="replace").rstrip() if ANSWER_PATH.exists() else ""
 
+    from eval.eval import cut_answer
+
+    judged, limit = cut_answer(f"{dataset}/{query}", answer)
     if answer == "":  # no answer to judge
-        result = {"verdict": "incorrect", "answer": answer}
+        result = {"verdict": "incorrect"}
     elif os.environ.get("DAB_JUDGE", "llm") == "non-llm":
-        result = judge_validator(answer)
+        result = judge_validator(judged)
     else:
-        result = judge_llm(dataset, query, answer)
+        result = judge_llm(dataset, query, judged)
+    # The full answer, so that a re-evaluation (eval/eval.py) can cut it the same way.
+    result = {"verdict": result.pop("verdict"), "answer": answer,
+              **({"truncated_to": limit} if limit else {}), **result}
 
     verdict = result["verdict"]
     (LOGS_DIR / "reward.json").write_text(json.dumps(

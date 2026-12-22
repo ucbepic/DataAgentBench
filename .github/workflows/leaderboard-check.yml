@@ -1,0 +1,131 @@
+# Copied from harbor-framework/terminal-bench, .github/workflows/leaderboard-check.yml
+# at commit 8d13a232511b6eb7ce4e2b68ec0decd53df72cc5, under the Apache License 2.0
+# (harbor/audit/LICENSE). Changed for DataAgentBench (DAB); see git history.
+name: Leaderboard
+
+# Runs on submission PRs (the PR harbor/submit/cli.py opens), and when a
+# maintainer comments `/check`. Uses pull_request_target so it has the
+# HARBOR_API_KEY secret on fork PRs -- but it only READS the submission JSON
+# as data and runs the trusted scripts from main (never PR-provided code).
+#
+# Runs the static audit (harbor/audit/static.py) and posts the sticky comment.
+# On the first pass it freezes the trials: the comment records a fingerprint
+# of the submission's Hub trials (.github/scripts/freeze.py), and /audit, /eval
+# and /apply run only while the trials still match it.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "submissions/harbor/**"
+  issue_comment:
+    types: [created]
+
+concurrency:
+  group: static-audit-${{ github.event.pull_request.number || github.event.issue.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  static-audit:
+    name: Static audit
+    if: >
+      github.event_name == 'pull_request_target' ||
+      (github.event.issue.pull_request &&
+       startsWith(github.event.comment.body, '/check') &&
+       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HARBOR_API_KEY: ${{ secrets.HARBOR_API_KEY }}
+      PR: ${{ github.event.pull_request.number || github.event.issue.number }}
+    steps:
+      # main = trusted scripts; full history, for the DAB commits' task digests.
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - uses: ./.github/actions/dab-setup
+
+      - name: Fetch the submission (data only) from the PR head
+        id: fetch
+        run: |
+          mkdir -p /tmp/sub
+          if path=$(python .github/scripts/pr.py submission "$PR" /tmp/sub/submission.json 2> /tmp/fetch.err); then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            echo "path=$path" >> "$GITHUB_OUTPUT"
+          else
+            { echo "❌ **Static Audit** [invalid submission layout]"; echo; cat /tmp/fetch.err; } > /tmp/comment.md
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Title the PR
+        if: steps.fetch.outputs.found == 'true' && github.event_name == 'pull_request_target'
+        run: |
+          t=$(python -c "import json; s=json.load(open('/tmp/sub/submission.json')); md=s.get('metadata') or {}; g=s.get('source_filter') or {}; m=g.get('model_name'); e=g.get('reasoning_effort'); m=f'{m} ({e})' if e else m; print(f\"Leaderboard Submission: {m} + {md.get('agent') or g.get('agent')}\")")
+          gh pr edit "$PR" --title "$t"
+
+      - name: Label as lb-submission
+        run: |
+          gh pr edit "$PR" --add-label lb-submission \
+            || echo "::warning::could not add the lb-submission label (create it once in the repo's labels)"
+
+      - name: Run the static audit
+        id: check
+        if: steps.fetch.outputs.found == 'true'
+        continue-on-error: true
+        env:
+          COMMIT_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python harbor/audit/static.py /tmp/sub/submission.json --ref origin/main > /tmp/comment.md
+
+      # The first pass freezes the trials. Every later run keeps the frozen
+      # value in the rewritten comment (pass or fail), and fails if the Hub
+      # trials no longer match it.
+      - name: Freeze the trials
+        id: freeze
+        if: steps.fetch.outputs.found == 'true'
+        env:
+          STATIC: ${{ steps.check.outcome }}
+        run: |
+          frozen=$(python .github/scripts/pr.py frozen "$PR")
+          if [ -n "$frozen" ]; then
+            now=$(python .github/scripts/freeze.py /tmp/sub/submission.json)
+            if [ "$frozen" = "$now" ]; then
+              printf '\n<sub>The Hub trials still match the ones frozen at the first passing check.</sub>\n' >> /tmp/comment.md
+            else
+              printf '\n❌ **The trials changed on the Hub after they were frozen.** Open a new submission PR.\n' >> /tmp/comment.md
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+            fi
+          elif [ "$STATIC" = success ]; then
+            frozen=$(python .github/scripts/freeze.py /tmp/sub/submission.json)
+            printf '\n<sub>Trials frozen at this check: `/audit`, `/eval` and `/apply` run only while the Hub trials stay the same.</sub>\n' >> /tmp/comment.md
+          fi
+          if [ -n "$frozen" ]; then
+            printf '<!-- dab-freeze: %s -->\n' "$frozen" >> /tmp/comment.md
+            echo "$frozen" > /tmp/freeze.txt
+            echo "frozen=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save the frozen fingerprint
+        if: steps.freeze.outputs.frozen == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dab-freeze
+          path: /tmp/freeze.txt
+
+      - name: Post result comment
+        if: always()
+        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        with:
+          number: ${{ github.event.pull_request.number || github.event.issue.number }}
+          header: dab-check
+          path: /tmp/comment.md
+
+      - name: Fail if checks failed
+        if: steps.fetch.outputs.found != 'true' || steps.check.outcome == 'failure' || steps.freeze.outputs.changed == 'true'
+        run: |
+          echo "static audit reported failures"; exit 1
