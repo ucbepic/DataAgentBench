@@ -57,6 +57,7 @@ h3 { margin: 0 0 0.4rem; font-size: 0.95rem; font-weight: 700; color: var(--blue
 }
 
 .stats-row.stats-row-2col { grid-template-columns: repeat(2, 1fr); }
+.stats-row.stats-row-3col { grid-template-columns: repeat(3, 1fr); }
 
 /* ── Header ──────────────────────────────────────────── */
 .page-header {

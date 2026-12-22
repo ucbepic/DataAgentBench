@@ -268,5 +268,255 @@
     "dataset": "yelp",
     "queryId": "query7",
     "text": "Among users who registered on Yelp in 2016, which 5 business categories have received the most total reviews from those users since 2016?"
+  },
+  {
+    "dataset": "civic_unstructured",
+    "queryId": "query1",
+    "text": "As of 2023-01-01, list all projects whose most recent report (dated on or before 2023-01-01) records both a type of 'capital' and a status of 'design' and that have accumulated total funding of more than $500,000. Accumulated total funding means the sum of all funding amounts granted to that project on or before 2023-01-01."
+  },
+  {
+    "dataset": "civic_unstructured",
+    "queryId": "query2",
+    "text": "As of 2023-01-01, among all projects whose most recent report (dated on or before 2023-01-01) records a status of 'completed', which project has the highest accumulated total funding, and what is that funding amount in USD? Accumulated total funding means the sum of all funding amounts granted to that project on or before 2023-01-01."
+  },
+  {
+    "dataset": "civic_unstructured",
+    "queryId": "query3",
+    "text": "As of 2022-08-01, list all funding sources where at least 25% of the distinct projects they have funded on or before that date have a status of 'completed' in their most recent report dated on or before 2022-08-01."
+  },
+  {
+    "dataset": "civic_unstructured",
+    "queryId": "query4",
+    "text": "What is the ratio of total funding amount granted to capital projects versus disaster projects between 2021-06-01 and 2022-06-01 (inclusive)? For each funding record, use the project's type (capital or disaster) as of the date that funding was granted, determined by the project's most recent report dated on or before that grant date. A project whose type changes within the period may contribute amounts to both types. Express the answer as a single decimal number rounded to 2 decimal places (capital_total / disaster_total)."
+  },
+  {
+    "dataset": "civic_unstructured",
+    "queryId": "query5",
+    "text": "Between 2021-06-01 and 2023-01-01, for all projects that underwent at least one status change (i.e., there exist at least two reports within this period that record different statuses for that project), what is the average total funding received per project during this period? A project's total funding for this period is the sum of all funding amounts granted to it between 2021-06-01 and 2023-01-01 (inclusive). Report the average in USD, rounded to 2 decimal places."
+  },
+  {
+    "dataset": "civic_unstructured",
+    "queryId": "query6",
+    "text": "Across all years in the funding records, which year did capital projects receive the highest total funding amount? For each funding record, the project's type (capital or disaster) is determined by its most recent report dated on or before the date that funding was granted. Report the year and the total funding amount in USD."
+  },
+  {
+    "dataset": "civic_unstructured",
+    "queryId": "query7",
+    "text": "As of 2022-11-01, list all projects whose most recent report (dated on or before 2022-11-01) records both a type of 'disaster' and a status of 'not started' and that have accumulated total funding of more than $1,000,000. Accumulated total funding means the sum of all funding amounts granted to that project on or before 2022-11-01."
+  },
+  {
+    "dataset": "civic_unstructured",
+    "queryId": "query8",
+    "text": "As of 2022-06-01, among all projects whose most recent report (dated on or before 2022-06-01) records a type of 'capital' and a status of 'construction', which project has the lowest accumulated total funding, and what is that funding amount in USD? Accumulated total funding means the sum of all funding amounts granted to that project on or before 2022-06-01."
+  },
+  {
+    "dataset": "civic_unstructured",
+    "queryId": "query9",
+    "text": "As of 2022-11-01, list all funding sources where more than 55% of the distinct projects they have funded on or before that date have a type of 'disaster' in their most recent report dated on or before 2022-11-01."
+  },
+  {
+    "dataset": "civic_unstructured",
+    "queryId": "query10",
+    "text": "What is the ratio of total funding granted to projects with a status of 'completed' versus projects with a status of 'not started' between 2021-09-01 and 2022-09-01 (inclusive)? For each funding record, the project's status is determined by its most recent report dated on or before the date that funding was granted. A project whose status changes within the period may contribute amounts to both categories. Express the answer as a single decimal number rounded to 2 decimal places (completed_total / not_started_total)."
+  },
+  {
+    "dataset": "cve",
+    "queryId": "query1",
+    "text": "How many distinct CVEs published in 2023 are listed in CISA's Known Exploited Vulnerabilities (KEV) catalog AND have at least one vulnerable Apache product configuration?"
+  },
+  {
+    "dataset": "cve",
+    "queryId": "query2",
+    "text": "Among CVEs in CISA's Known Exploited Vulnerabilities (KEV) catalog flagged as having known ransomware-campaign use, identify the canonical vendor (lowercase, using kev_vendor_aliases to resolve KEV vendor_project surface forms) whose CVEs include the most CRITICAL-severity entries (consider only vendors with at least 3 KEV-ransomware-flagged CVEs). Return the vendor name as a single lowercase word."
+  },
+  {
+    "dataset": "cve",
+    "queryId": "query3",
+    "text": "How many entries in CISA's Known Exploited Vulnerabilities (KEV) catalog reference a CVE identifier for which there is NO matching record in the NVD vulnerability database (vulns_db)?"
+  },
+  {
+    "dataset": "cve",
+    "queryId": "query4",
+    "text": "For each canonical vendor (using kev_vendor_aliases to resolve KEV vendor_project surface forms) that has at least 10 distinct CVEs which are BOTH listed in CISA's Known Exploited Vulnerabilities (KEV) catalog AND have at least one vulnerable CPE configuration, compute the share of those CVEs whose CVSS v3 base score is 9.0 or higher. Return the canonical vendor (lowercase) with the HIGHEST share. Break ties alphabetically."
+  },
+  {
+    "dataset": "cve",
+    "queryId": "query5",
+    "text": "Among CVEs in CISA's Known Exploited Vulnerabilities (KEV) catalog that affect Apache Tomcat (canonical vendor 'apache', canonical product 'tomcat' per the CPE match list), how many distinct affected version strings are recorded, excluding wildcard ('*') and null values? Treat versions that differ only in encoding as the SAME version (e.g. '9.0.71', '9,0,71', and 'v9_0_71' are all the same version)."
+  },
+  {
+    "dataset": "cve",
+    "queryId": "query6",
+    "text": "How many distinct CVEs have NO English-language description, DO have at least one non-English description, AND are listed in CISA's Known Exploited Vulnerabilities (KEV) catalog?"
+  },
+  {
+    "dataset": "cve",
+    "queryId": "query7",
+    "text": "Among CPE match entries flagged as vulnerable AND whose CVE is listed in CISA's Known Exploited Vulnerabilities (KEV) catalog, which canonical (vendor, product) pair has the highest count of rows? Return as a single string in the form 'vendor:product' (both lowercase)."
+  },
+  {
+    "dataset": "cve",
+    "queryId": "query8",
+    "text": "How many distinct CVEs are listed in CISA's KEV catalog AND have at least one vulnerable Microsoft product configuration AND have a CVSS v3 base score of 7.0 or higher? Use the exact numeric score encoded as the first numeric token in vulns_db.cvss_metadata.score_text."
+  },
+  {
+    "dataset": "cve",
+    "queryId": "query9",
+    "text": "How many distinct CVEs satisfy ALL of the following: they appear in MORE THAN ONE row of the cves table in vulns_db with conflicting cvss3_attack_vector values, AND they are listed in CISA's Known Exploited Vulnerabilities (KEV) catalog?"
+  },
+  {
+    "dataset": "cve",
+    "queryId": "query10",
+    "text": "Among the products listed in CISA's Known Exploited Vulnerabilities (KEV) catalog whose canonical vendor is Microsoft (using kev_vendor_aliases to resolve KEV vendor_project surface forms), how many distinct products have at least one associated CVE with a CVSS v3 base score of 9.0 or higher? Use the exact numeric score encoded as the first numeric token in vulns_db.cvss_metadata.score_text. Split any rows whose product field contains comma-separated lists into individual products, and count case-insensitively."
+  },
+  {
+    "dataset": "usaspending",
+    "queryId": "query1",
+    "text": "How many distinct contract awards from the Department of Defense have an award amount greater than $1,000,000?"
+  },
+  {
+    "dataset": "usaspending",
+    "queryId": "query2",
+    "text": "How many contract awards went to recipients located in California with an award amount greater than $1,000,000?"
+  },
+  {
+    "dataset": "usaspending",
+    "queryId": "query3",
+    "text": "How many distinct recipient UEIs are associated with contracts in NAICS sector 33?"
+  },
+  {
+    "dataset": "usaspending",
+    "queryId": "query4",
+    "text": "Among awarding agencies that have issued at least 10 contracts, which agency has the highest proportion of contracts with an award amount greater than $1,000,000? Return the agency name, breaking ties alphabetically."
+  },
+  {
+    "dataset": "usaspending",
+    "queryId": "query5",
+    "text": "How many distinct 2-digit NAICS sectors are represented among contracts with an award amount of at least $10,000,000?"
+  },
+  {
+    "dataset": "usaspending",
+    "queryId": "query6",
+    "text": "How many distinct recipients in the recipients database are each associated with more than one UEI?"
+  },
+  {
+    "dataset": "usaspending",
+    "queryId": "query7",
+    "text": "Among contracts with an award amount of at least $10,000,000, which 2-digit NAICS sector has the most contracts? Return the 2-digit sector code, breaking ties by the smaller code."
+  },
+  {
+    "dataset": "usaspending",
+    "queryId": "query8",
+    "text": "How many contract awards were made to Lockheed Martin by the Department of Defense with an award amount greater than $1,000,000?"
+  },
+  {
+    "dataset": "usaspending",
+    "queryId": "query9",
+    "text": "How many contracts have no English-language description and an award amount greater than $1,000,000?"
+  },
+  {
+    "dataset": "usaspending",
+    "queryId": "query10",
+    "text": "Among the top 10 most active contract recipients by total number of contracts, how many of their contracts have a superseded amount entry on record?"
+  },
+  {
+    "dataset": "krama",
+    "queryId": "query1",
+    "text": "According to NIFC, among the regions that have a corresponding NIFC Geographic Area Coordination Center, which GACC accumulated the most human-caused wildfire acres from 2020 to 2023 (inclusive at both ends)? Use the latest report (by reported date) within each year. Give the GACC abbreviation."
+  },
+  {
+    "dataset": "krama",
+    "queryId": "query2",
+    "text": "According NIFC, from 2014 to 2024 (inclusive at both ends), which US state has the highest total number of lightning-caused wildfires across all NIFC Geographic Area Coordination Centers whose geographic boundaries intersect with that state? Use the latest report (by reported date) within each year. Give the full name of the state."
+  },
+  {
+    "dataset": "krama",
+    "queryId": "query3",
+    "text": "What is the average number of reported identity thefts, as reported in 2024, across all US metropolitan statistical areas with a 2023 population exceeding one million? Estimate each MSA's 2023 population by linearly interpolating between its 2020 census count and 2024 estimate. Only include MSAs that appear in both the population source and the identity theft source. Round to 4 decimal places."
+  },
+  {
+    "dataset": "krama",
+    "queryId": "query4",
+    "text": "What is the absolute population change (in number of people) from 2020 to 2024 of the metropolitan statistical area with the highest reported identity theft rate per 100K population in the 2024 report?"
+  },
+  {
+    "dataset": "krama",
+    "queryId": "query5",
+    "text": "From 2012 to 2018 (inclusive at both ends), what is the average water temperature (in °C) of the beach that had the most water samples that failed to meet bacterial water quality requirements? Consider only temperature readings collected within the same period. Round to 2 decimal places."
+  },
+  {
+    "dataset": "krama",
+    "queryId": "query6",
+    "text": "From 2008 to 2016 (inclusive at both ends), what is the bacterial exceedance rate (as a percentage, rounded to 2 decimal places) of the beach with the lowest average water temperature among all temperature readings collected in that period?"
+  },
+  {
+    "dataset": "krama",
+    "queryId": "query7",
+    "text": "Among patients recorded in the UCEC_CPTAC3_meta_table_V2.1 sheet, what is the average age of patients whose hyperactivated protein is CDK12? Round to 2 decimal places."
+  },
+  {
+    "dataset": "krama",
+    "queryId": "query8",
+    "text": "Among patients recorded in the UCEC_CPTAC3_meta_table_V2.1 sheet with Serous histologic type who were not excluded from the study, what is the hyperactivated protein of the oldest patient?"
+  },
+  {
+    "dataset": "krama",
+    "queryId": "query9",
+    "text": "What is the mean Kp index, according to the 2024 OMNI2 low-resolution hourly data, for the calendar month in 2024 during which Swarm-B recorded its highest mean thermospheric density? Round to 4 decimal places."
+  },
+  {
+    "dataset": "krama",
+    "queryId": "query10",
+    "text": "During the geomagnetic storm period captured in the space-track orbital observations for satellite NORAD 58214, what is the mean BSTAR drag coefficient of satellite NORAD 43180 as recorded in its TLE data? Round to 6 decimal places."
+  },
+  {
+    "dataset": "imdb",
+    "queryId": "query1",
+    "text": "Among movies, TV movies, video movies, and video games produced after 1990 that are tagged with at least one keyword, are associated with a US company, have a US internet release date recorded in the 1990s or 2000s, and have a complete and verified cast listing — what is the alphabetically first title, and what type of title is it?"
+  },
+  {
+    "dataset": "imdb",
+    "queryId": "query2",
+    "text": "Among writers who have a registered pseudonym and are credited on titles associated with a US company, what is the alphabetically first pseudonym and the alphabetically first title?"
+  },
+  {
+    "dataset": "imdb",
+    "queryId": "query3",
+    "text": "Among female actresses credited with a voice role — including general voice, uncredited voice, Japanese dubbed version, or English dubbed version — in titles produced after 2000 that are associated with a US company and have a release date on record, where the actress has a registered alternate name and played a named character, what is the alphabetically first actress name and the alphabetically first title?"
+  },
+  {
+    "dataset": "imdb",
+    "queryId": "query4",
+    "text": "Among cast and crew members whose name starts with 'Z' and who are credited in movies tagged with the keyword 'character-name-in-title' — indicating the movie's title contains a character's name — that are associated with at least one company, what is the alphabetically first name?"
+  },
+  {
+    "dataset": "imdb",
+    "queryId": "query5",
+    "text": "Among titles of kind 'movie' (excluding TV movies, video movies, and other title types) that have a release date and a rating on record and are associated with a US production company, what are the alphabetically first company name, the alphabetically first rating value, and the alphabetically first title?"
+  },
+  {
+    "dataset": "imdb",
+    "queryId": "query6",
+    "text": "Among female actresses whose name contains 'An', who have a registered alternate name, played a named character, and have trivia on record, and who are credited with a voice role (general, uncredited, Japanese version, or English version) in a computer-animated film produced between 2000 and 2010 with a Japan or USA release in the 2000s, associated with a US company, and with a complete and verified cast listing — what are the alphabetically first character name, the alphabetically first actress name, and the alphabetically first title?"
+  },
+  {
+    "dataset": "imdb",
+    "queryId": "query7",
+    "text": "Among cast and crew members who have a registered pseudonym and are credited in movies tagged with the keyword 'character-name-in-title' — indicating the movie's title contains a character's name — that are associated with a US company, what are the alphabetically first pseudonym and the alphabetically first title?"
+  },
+  {
+    "dataset": "imdb",
+    "queryId": "query8",
+    "text": "Among female actresses credited with a voice role — including general voice, uncredited voice, Japanese version, or English version — who have a registered alternate name (with the alternate name belonging to the same person holding the credit) and played a named character, in movies associated with a US company, what are the alphabetically first alternate name, the alphabetically first character name, the alphabetically first actress name, and the alphabetically first title?"
+  },
+  {
+    "dataset": "imdb",
+    "queryId": "query9",
+    "text": "Among male writers credited in a writing role — writer, head writer, written by, story, or story editor — on Horror or Thriller movies that are tagged with at least one of the keywords 'murder', 'violence', 'blood', 'gore', 'death', 'female-nudity', or 'hospital', have a vote count on record, and are associated with a Lionsgate company, where the genre, vote count, keyword, company, and writer credit all refer to the same movie — what are the alphabetically first genre, the alphabetically first vote count, the alphabetically first writer name, and the alphabetically first title?"
+  },
+  {
+    "dataset": "imdb",
+    "queryId": "query10",
+    "text": "Among cast members who played a character whose name is not null and contains 'man' or 'Man', in titles of kind 'movie' produced after 2000, tagged with at least one of the keywords 'superhero', 'marvel-comics', 'based-on-comic', 'tv-special', 'fight', 'violence', 'magnet', 'web', 'claw', or 'laser', and with a cast listing whose completeness status contains 'complete', where the keyword tag, cast credit, and cast completeness record all refer to the same movie — what are the alphabetically first cast member name and the alphabetically first title?"
   }
 ]
