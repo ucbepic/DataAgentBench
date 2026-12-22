@@ -29,6 +29,7 @@ go to harbor/jobs (-o harbor/jobs). Pass -n or -o after -- to change them.
 from __future__ import annotations
 
 import argparse
+import shlex
 import shutil
 import subprocess
 import sys
@@ -123,6 +124,7 @@ def main(argv: list[str] | None = None) -> int:
 
     RUNS_DIR.mkdir(parents=True, exist_ok=True)
     run_dir = Path(tempfile.mkdtemp(prefix="run-", dir=RUNS_DIR))
+    ran = False
     try:
         try:
             mode = adapter.instruction_mode(args.description, args.hints)
@@ -136,20 +138,22 @@ def main(argv: list[str] | None = None) -> int:
             if option_value(harbor_extra, names) is None:
                 command += [names[0], value]
         command += harbor_extra
-        print("running:", " ".join(command))
+        print("running:", shlex.join(command))
         if args.dry_run:
             return 0
         if shutil.which("harbor") is None:
             print("harbor is not installed or not on PATH", file=sys.stderr)
             return 1
+        ran = True
         return subprocess.run(command).returncode
     finally:
-        if args.keep_tasks:
+        if args.keep_tasks or args.dry_run:
             print(f"kept the generated tasks in {run_dir}")
         else:
             shutil.rmtree(run_dir, ignore_errors=True)
-        print(f"results: {option_value(harbor_extra, ('-o', '--jobs-dir')) or DEFAULT_JOBS_DIR}")
-        print("tip: `docker builder prune -f` clears Docker's build cache after runs")
+        if ran:
+            print(f"results: {option_value(harbor_extra, ('-o', '--jobs-dir')) or DEFAULT_JOBS_DIR}")
+            print("tip: `docker builder prune -f` clears Docker's build cache after runs")
 
 
 if __name__ == "__main__":
