@@ -38,6 +38,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import shlex
 import shutil
 import subprocess
 import sys
@@ -146,6 +147,7 @@ def main(argv: list[str] | None = None) -> int:
 
     RUNS_DIR.mkdir(parents=True, exist_ok=True)
     run_dir = Path(tempfile.mkdtemp(prefix="run-", dir=RUNS_DIR))
+    ran = False
     try:
         try:
             mode = adapter.instruction_mode(args.description, args.hints)
@@ -160,7 +162,7 @@ def main(argv: list[str] | None = None) -> int:
             if option_value(harbor_extra, names) is None:
                 command += [names[0], value]
         command += harbor_extra
-        print("running:", " ".join(command))
+        print("running:", shlex.join(command))
         if args.dry_run:
             return 0
         if shutil.which("harbor") is None:
@@ -168,6 +170,7 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         jobs_dir = Path(option_value(harbor_extra, ("-o", "--jobs-dir")) or DEFAULT_JOBS_DIR)
         before = set(jobs_dir.iterdir()) if jobs_dir.exists() else set()
+        ran = True
         code = subprocess.run(command).returncode
         new_jobs = sorted(set(jobs_dir.iterdir()) - before) if jobs_dir.exists() else []
         for job in new_jobs:
@@ -175,12 +178,13 @@ def main(argv: list[str] | None = None) -> int:
             print(report.report(job))
         return code
     finally:
-        if args.keep_tasks:
+        if args.keep_tasks or args.dry_run:
             print(f"kept the generated tasks in {run_dir}")
         else:
             shutil.rmtree(run_dir, ignore_errors=True)
-        print(f"results: {option_value(harbor_extra, ('-o', '--jobs-dir')) or DEFAULT_JOBS_DIR}")
-        print("tip: `docker builder prune -f` clears Docker's build cache after runs")
+        if ran:
+            print(f"results: {option_value(harbor_extra, ('-o', '--jobs-dir')) or DEFAULT_JOBS_DIR}")
+            print("tip: `docker builder prune -f` clears Docker's build cache after runs")
 
 
 if __name__ == "__main__":
