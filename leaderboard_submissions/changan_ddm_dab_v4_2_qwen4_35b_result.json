@@ -1,0 +1,1622 @@
+[
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "1",
+    "run": 0,
+    "answer": "Top 5 NPM packages by GitHub star count, using only each package's latest release version:\n1. @dmrvos/infrajs>0.0.6>typescript: 2.6.2 | 94,931 stars\n2. @dmrvos/infrajs>0.0.5>typescript: 2.6.2 | 94,931 stars\n3. @dylanvann/svelte: 3.25.4 | 73,499 stars\n4. @dumc11/tailwindcss: 0.4.0 | 73,464 stars\n5. @dollarshaveclub/cli>2.2.1>lodash: 4.17.11 | 57,779 stars\nNote: rank 5 is tied - about 95 lodash dependency-path package names all map to lodash/lodash at 57,779 stars; @dollarshaveclub/cli>2.2.1>lodash (4.17.11) is listed as the representative."
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "1",
+    "run": 1,
+    "answer": "Top 5 NPM packages by GitHub stars, using each package's latest release version (IsRelease=true with the highest VersionInfo.Ordinal):\n1. @dmrvos/infrajs>0.0.5>typescript | 2.6.2 | 94,931 stars (github: microsoft/typescript)\n2. @dmrvos/infrajs>0.0.6>typescript | 2.6.2 | 94,931 stars (github: microsoft/typescript)\n3. @dylanvann/svelte | 3.25.4 | 73,499 stars (github: sveltejs/svelte)\n4. @dumc11/tailwindcss | 0.4.0 | 73,464 stars (github: tailwindcss/tailwindcss)\n5. 95-way tie at 57,779 stars (github: lodash/lodash), e.g. @dollarshaveclub/cli>1.0.0>lodash | 4.17.4"
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "1",
+    "run": 2,
+    "answer": "Top 5 NPM packages by GitHub star count of the project linked to each package's latest release version (name | version | stars):\n1. @dmrvos/infrajs>0.0.5>typescript | 2.6.2 | 94931 stars\n2. @dmrvos/infrajs>0.0.6>typescript | 2.6.2 | 94931 stars\n3. @dylanvann/svelte | 3.25.4 | 73499 stars\n4. @dumc11/tailwindcss | 0.4.0 | 73464 stars\n5. @dollarshaveclub/cli>1.0.0>lodash | 4.17.4 | 57779 stars"
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "1",
+    "run": 3,
+    "answer": "Top 5 most popular NPM packages (latest release version per package, ranked by GitHub stars of the mapped repository):\n\n1. @dylanvann/svelte — version 3.25.4 — 73,499 stars (repo: sveltejs/svelte)\n2. @dumc11/tailwindcss — version 0.4.0 — 73,464 stars (repo: tailwindcss/tailwindcss)\n3. @dreampie/semantic-ui — version 2.2.11 — 51,069 stars (repo: semantic-org/semantic-ui)\n4. @dongls/pdfjs-dist — version 3.2.72 — 44,231 stars (repo: mozilla/pdf.js)\n5. @dman777/shadow-dom-quill-temp — version 1.0.0 — 42,407 stars (repo: quilljs/quill)\n\nMethod: for each distinct NPM package in packageinfo, the latest release version was taken as the version with IsRelease=true and the most recent UpstreamPublishedAt (dependency-path pseudo-records with NULL publication dates and non-release/prerelease versions excluded); these (System, Name, Version) keys were joined to project_packageversion to obtain ProjectName, which was matched to project_info via the owner/repo mentioned in Project_Information, and star counts were parsed from that text (handling variants like \"73,499 stars\", \"stars count of X\", and singular \"1 star\")."
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "1",
+    "run": 4,
+    "answer": "Top 5 NPM packages by GitHub stars of their latest release version:\n1. @dylanvann/svelte : 3.25.4 : 73499 stars\n2. @dumc11/tailwindcss : 0.4.0 : 73464 stars\n3. @dreampie/semantic-ui : 2.2.11 : 51069 stars\n4. @dongls/pdfjs-dist : 3.2.72 : 44231 stars\n5. @dman777/shadow-dom-quill-temp : 1.0.0 : 42407 stars"
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "2",
+    "run": 0,
+    "answer": "Top 5 projects (by GitHub fork count) among NPM packages with project license MIT that are marked as release:\n\n1. mui-org/material-ui | 30,522 forks\n2. moment/moment | 7,201 forks\n3. semantic-org/semantic-ui | 4,955 forks\n4. react-native-elements/react-native-elements | 4,623 forks\n5. sveltejs/svelte | 4,091 forks"
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "2",
+    "run": 1,
+    "answer": "Top 5 MIT-licensed projects with at least one NPM package marked as release, by GitHub fork count: mui-org/material-ui: 30522 | moment/moment: 7201 | semantic-org/semantic-ui: 4955 | react-native-elements/react-native-elements: 4623 | sveltejs/svelte: 4091"
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "2",
+    "run": 2,
+    "answer": "Top 5 NPM projects with project license 'MIT' and release-marked packages, ranked by GitHub fork count:\n1. mui-org/material-ui: 30,522 forks\n2. moment/moment: 7,201 forks\n3. semantic-org/semantic-ui: 4,955 forks\n4. react-native-elements/react-native-elements: 4,623 forks\n5. sveltejs/svelte: 4,091 forks"
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "2",
+    "run": 3,
+    "answer": "Top 5 NPM projects (license MIT, marked as release) by GitHub fork count: 1. mui-org/material-ui: 30522 forks | 2. moment/moment: 7201 forks | 3. semantic-org/semantic-ui: 4955 forks | 4. react-native-elements/react-native-elements: 4623 forks | 5. sveltejs/svelte: 4091 forks"
+  },
+  {
+    "dataset": "DEPS_DEV_V1",
+    "query": "2",
+    "run": 4,
+    "answer": "Top 5 projects by GitHub fork count among NPM packages with project license 'MIT' marked as release: 1. mui-org/material-ui: 30,522 forks | 2. moment/moment: 7,201 forks | 3. semantic-org/semantic-ui: 4,955 forks | 4. react-native-elements/react-native-elements: 4,623 forks | 5. sveltejs/svelte: 4,091 forks"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "1",
+    "run": 0,
+    "answer": "16/105 = 0.1524 (≈15.24%). Of the 105 repositories with a README.md whose language_description does not mention Python, 16 README.md files include copyright information."
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "1",
+    "run": 1,
+    "answer": "Proportion of non-Python repositories whose README.md contains copyright information: 17/115 = 0.1478 (14.78%). Of the 133 repositories with a root README.md in artifacts_database.contents, 18 declare Python and 115 do not; 17 of those 115 README.md files include copyright text."
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "1",
+    "run": 2,
+    "answer": "0.1374 (18/131) — about 13.74% of README.md files belong to repositories that do not use Python and contain copyright information: 18 of 131 non-Python README.md files (16 contain the word \"copyright\", 2 contain only the © symbol)."
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "1",
+    "run": 3,
+    "answer": "16/105 = 0.1524 (about 15.24%) — of the 105 README.md files belonging to repositories that do not use Python, 16 contain copyright information."
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "1",
+    "run": 4,
+    "answer": "0.1485 (14.85%) — 15 of 101 README.md files belonging to non-Python repositories contain copyright information (15/101). Sensitivity: if the © symbol is also counted as copyright information, 17/101 = 0.1683 (16.83%)."
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "2",
+    "run": 0,
+    "answer": "Repository: uacaps/PageMenu | Most frequently copied non-binary .swift file ID: 6f4cdb70f044b0486a24a07403600cb964a02672 (path Demos/Demo 4/PageMenuDemoTabbar/PageMenuDemoTabbar/ContactTableViewCell.swift; non-binary, 708 bytes, copied 38 times, mode 33188)"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "2",
+    "run": 1,
+    "answer": "Repository: uacaps/PageMenu | Most frequently copied non-binary Swift file: ID 6f4cdb70f044b0486a24a07403600cb964a02672 | Path: Demos/Demo 4/PageMenuDemoTabbar/PageMenuDemoTabbar/ContactTableViewCell.swift | Copies: 38 (non-binary, 708 bytes, mode 33188) | Language: Swift (56,461 bytes), Objective-C (51,756 bytes), Ruby (5,999 bytes)"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "2",
+    "run": 2,
+    "answer": "Repository: uacaps/PageMenu | File: Demos/Demo 4/PageMenuDemoTabbar/PageMenuDemoTabbar/ContactTableViewCell.swift | File ID: 6f4cdb70f044b0486a24a07403600cb964a02672 | Copies: 38 (708-byte non-binary .swift file; next highest is 35). Swift code confirmed in metadata_database.languages: \"The codebase includes: Swift (56,461 bytes), Objective-C (51,756 bytes), Ruby (5,999 bytes).\""
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "2",
+    "run": 3,
+    "answer": "Repository: uacaps/PageMenu | File ID: 6f4cdb70f044b0486a24a07403600cb964a02672 | Path: Demos/Demo 4/PageMenuDemoTabbar/PageMenuDemoTabbar/ContactTableViewCell.swift | Copies: 38 (non-binary, 708 bytes, mode 33188) — the highest copy count among all non-binary .swift files. The repository's language metadata confirms Swift: \"The codebase includes: Swift (56,461 bytes), Objective-C (51,756 bytes), Ruby (5,999 bytes).\""
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "2",
+    "run": 4,
+    "answer": "Repository: uacaps/PageMenu (contains Swift code — Swift 56,461 bytes, Objective-C 51,756 bytes, Ruby 5,999 bytes). Most frequently copied non-binary Swift file: file ID 6f4cdb70f044b0486a24a07403600cb964a02672 | Demos/Demo 4/PageMenuDemoTabbar/PageMenuDemoTabbar/ContactTableViewCell.swift | 38 copies (non-binary, 708 bytes, mode 33188)."
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "3",
+    "run": 0,
+    "answer": "1077 commit messages"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "3",
+    "run": 1,
+    "answer": "1186\n\nReasoning: Among the repositories present in the commits table, only two repositories both list Shell in their language_description and are licensed apache-2.0: apple/swift and tensorflow/tensorflow (torvalds/linux has no language/license rows; twbs/bootstrap, facebook/react, and Microsoft/vscode are mit-licensed). Applying the message filters (message exists, length < 1,000 characters, and does not begin with 'merge', 'update', or 'test') yields 1,186 commit messages across these two repositories (case-sensitive prefix match, as the question specifies lowercase prefixes; trimming whitespace makes no difference)."
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "3",
+    "run": 2,
+    "answer": "1077 commit messages"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "3",
+    "run": 3,
+    "answer": "1077 commit messages (tensorflow/tensorflow: 114 | apple/swift: 963)"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "3",
+    "run": 4,
+    "answer": "1077 commit messages"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "4",
+    "run": 0,
+    "answer": "Top five repositories whose main language is not Python, ordered by highest number of commits: 1. apple/swift | 2. twbs/bootstrap | 3. Microsoft/vscode | 4. facebook/react | 5. tensorflow/tensorflow\n\n(torvalds/linux, the highest-commit repo at 16,061, has no row in metadata_database.languages, so its main language cannot be established from the data and it is excluded.)"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "4",
+    "run": 1,
+    "answer": "Ordered by highest number of commits: apple/swift, twbs/bootstrap, Microsoft/vscode, facebook/react, tensorflow/tensorflow"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "4",
+    "run": 2,
+    "answer": "Top five non-Python main-language repositories by commit count: apple/swift | twbs/bootstrap | Microsoft/vscode | facebook/react | tensorflow/tensorflow"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "4",
+    "run": 3,
+    "answer": "Top five repositories whose main language is not Python, ordered by highest number of commits:\n1. torvalds/linux (16,061 commits; main language C)\n2. apple/swift (1,051 commits; main language C++)\n3. twbs/bootstrap (340 commits; main language JavaScript)\n4. Microsoft/vscode (190 commits; main language TypeScript)\n5. facebook/react (178 commits; main language JavaScript)"
+  },
+  {
+    "dataset": "GITHUB_REPOS",
+    "query": "4",
+    "run": 4,
+    "answer": "apple/swift | 1051 commits (main language: C++)\ntwbs/bootstrap | 340 commits (main language: JavaScript)\nMicrosoft/vscode | 190 commits (main language: TypeScript)\nfacebook/react | 178 commits (main language: JavaScript)\ntensorflow/tensorflow | 156 commits (main language: C++)\n\nNote: torvalds/linux (16061 commits) has no row in metadata_database.languages, so its main language cannot be verified as non-Python and it is excluded."
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "1",
+    "run": 0,
+    "answer": "Average log10(normalized_count + 1) IGF2 expression in LGG (Brain lower grade glioma) patients, by histology type: Astrocytoma: 2.5713 | Oligoastrocytoma: 2.7136 | Oligodendroglioma: 2.6825"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "1",
+    "run": 1,
+    "answer": "Average log10(normalized_count + 1) IGF2 expression for LGG (Brain lower grade glioma) patients by histological type (23 patients with valid IGF2 expression; no bracket-enclosed histologies were present, so none were excluded):\n\nAstrocytoma: 2.5713 (n = 10)\nOligodendroglioma: 2.6825 (n = 8)\nOligoastrocytoma: 2.7136 (n = 5)\n\nOverall LGG average: 2.6409 (n = 23)"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "1",
+    "run": 2,
+    "answer": "Average log10(normalized_count + 1) of IGF2 expression in LGG (Brain Lower Grade Glioma) patients, by histology type (23 patients with valid IGF2 values; no histology labels were bracketed, so none were excluded):\n\nAstrocytoma: 2.5713\nOligoastrocytoma: 2.7136\nOligodendroglioma: 2.6825"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "1",
+    "run": 3,
+    "answer": "Average log10(normalized_count + 1) IGF2 expression among LGG (Brain lower grade glioma) patients with valid IGF2 values and unbracketed histology annotations (23 patients total):\n\n- Astrocytoma: 2.5713 (n = 10)\n- Oligoastrocytoma: 2.7136 (n = 5)\n- Oligodendroglioma: 2.6825 (n = 8)\n\nOverall mean across all 23 LGG patients: 2.6409"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "1",
+    "run": 4,
+    "answer": "Average log10(normalized_count + 1) IGF2 expression by histological type for LGG (Brain lower grade glioma) patients with valid IGF2 expression (23 patients, all Primary solid Tumor; no bracketed histology annotations excluded):\n\n- Astrocytoma: 2.5713 (n=10)\n- Oligodendroglioma: 2.6825 (n=8)\n- Oligoastrocytoma: 2.7136 (n=5)"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "2",
+    "run": 0,
+    "answer": "Top three histological types among alive BRCA (Breast invasive carcinoma) patients by CDH1 mutation rate:\n1. Infiltrating Lobular Carcinoma: 50.5618% (90/178)\n2. Mixed Histology (please specify): 16.6667% (4/24)\n3. Other  specify: 8.3333% (3/36)"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "2",
+    "run": 1,
+    "answer": "Among the 936 alive BRCA (Breast Invasive Carcinoma) patients in the PanCancer Atlas, the top three histological types by percentage of patients with a CDH1 mutation are:\n\n1. Infiltrating Lobular Carcinoma: 50.5618% (90/178)\n2. Mixed Histology (please specify): 16.6667% (4/24)\n3. Other  specify: 8.3333% (3/36)"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "2",
+    "run": 2,
+    "answer": "Among the 936 alive BRCA (Breast Invasive Carcinoma) patients, the top three histological types by percentage with CDH1 mutations are: Infiltrating Lobular Carcinoma: 50.5618% (90/178) | Mixed Histology (please specify): 16.6667% (4/24) | Other  specify: 8.3333% (3/36)"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "2",
+    "run": 3,
+    "answer": "Among the 936 alive BRCA (Breast Invasive Carcinoma) patients, the top three histological types by percentage with CDH1 mutations are: 1. Infiltrating Lobular Carcinoma: 50.5618% (90/178); 2. Mixed Histology (please specify): 16.6667% (4/24); 3. Other  specify: 8.3333% (3/36)."
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "2",
+    "run": 4,
+    "answer": "Among the 936 alive BRCA (Breast invasive carcinoma) patients, the top three histological types by percentage of patients with a CDH1 mutation are: 1. Infiltrating Lobular Carcinoma: 90/178 = 50.5618% | 2. Mixed Histology (please specify): 4/24 = 16.6667% | 3. Other  specify: 3/36 = 8.3333%. (Next: Infiltrating Ductal Carcinoma: 14/671 = 2.0864%.)"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "3",
+    "run": 0,
+    "answer": "Chi-square statistic = 305.1239 (df = 4, N = 1059)"
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "3",
+    "run": 1,
+    "answer": "Chi-square statistic: 305.1239 (df = 4, p ≈ 8.5e-65) — a highly significant association between histological type and CDH1 mutation status.\n\nCohort: 1,075 female BRCA (Breast Invasive Carcinoma) patients; 1,074 with known histological type; reliable CDH1 mutation = at least one Mutation_Data record with Hugo_Symbol = 'CDH1' and FILTER = 'PASS' (99 mutated patients).\n\nContingency table after excluding categories with marginal totals <= 10 (Infiltrating Carcinoma NOS n=1, Medullary Carcinoma n=6, Metaplastic Carcinoma n=8); n = 1,059:\nInfiltrating Ductal Carcinoma: 9 mutated | 757 not mutated (total 766)\nInfiltrating Lobular Carcinoma: 83 mutated | 118 not mutated (total 201)\nMixed Histology (please specify): 4 mutated | 26 not mutated (total 30)\nMucinous Carcinoma: 0 mutated | 17 not mutated (total 17)\nOther  specify: 3 mutated | 42 not mutated (total 45)\nColumn totals: 99 mutated | 960 not mutated; grand total 1,059.\n\nUsing chi-square = sum((O - E)^2 / E) with E = row_total x col_total / grand_total, chi-square = 305.1239, driven mainly by the much higher CDH1 mutation rate in Infiltrating Lobular Carcinoma."
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "3",
+    "run": 2,
+    "answer": "Chi-square statistic = 305.1239 (305.1239198007461), df = 4.\n\nCohort: female Breast Invasive Carcinoma (BRCA) patients with known histological type = 1,074; CDH1 mutation defined as Hugo_Symbol='CDH1' with FILTER='PASS' (reliable calls).\n\nContingency table (no CDH1 mutation | CDH1 mutation | row total):\nInfiltrating Ductal Carcinoma: 757 | 9 | 766\nInfiltrating Lobular Carcinoma: 118 | 83 | 201\nMixed Histology (please specify): 26 | 4 | 30\nMucinous Carcinoma: 17 | 0 | 17\nOther  specify: 42 | 3 | 45\n\nExcluded categories (marginal total <= 10): Infiltrating Carcinoma NOS (1), Medullary Carcinoma (6), Metaplastic Carcinoma (8).\nColumn totals: no mutation = 960, mutation = 99; grand total = 1,059. chi2 = sum((O-E)^2/E) = 305.1239 (p ~ 8.5e-65), indicating a strong association between histological type and CDH1 mutation status."
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "3",
+    "run": 3,
+    "answer": "Chi-square statistic = 305.1239 (df = 4, p < 0.0001)\n\nCohort: 1,074 female Breast Invasive Carcinoma (BRCA) patients with known histological type; 99 with a reliable CDH1 mutation (FILTER = 'PASS'). Categories with marginal totals <= 10 excluded (Infiltrating Carcinoma NOS = 1, Medullary Carcinoma = 6, Metaplastic Carcinoma = 8).\n\nObserved (no CDH1 mutation | CDH1 mutation | row total): Infiltrating Ductal Carcinoma 757 | 9 | 766; Infiltrating Lobular Carcinoma 118 | 83 | 201; Mixed Histology (please specify) 26 | 4 | 30; Mucinous Carcinoma 17 | 0 | 17; Other  specify 42 | 3 | 45. Column totals: 960 | 99; grand total 1,059.\n\nExpected counts: 694.3909 | 71.6091; 182.2096 | 18.7904; 27.1955 | 2.8045; 15.4108 | 1.5892; 40.7932 | 4.2068. Chi-square = 305.1239, indicating a highly significant association, driven mainly by CDH1 mutations being strongly enriched in Infiltrating Lobular Carcinoma (83 observed vs 18.79 expected)."
+  },
+  {
+    "dataset": "PANCANCER_ATLAS",
+    "query": "3",
+    "run": 4,
+    "answer": "Chi-square statistic = 305.1239 (df = 4, p ≈ 8.5e-65), indicating a strong association between histological type and CDH1 mutation status.\n\nContingency table (female BRCA patients with known histology, reliable CDH1 mutation = Hugo_Symbol 'CDH1' with FILTER 'PASS'), no CDH1 mutation | CDH1 mutation:\n- Infiltrating Ductal Carcinoma: 757 | 9\n- Infiltrating Lobular Carcinoma: 118 | 83\n- Mixed Histology (please specify): 26 | 4\n- Mucinous Carcinoma: 17 | 0\n- Other  specify: 42 | 3\n\nColumn totals: 960 without mutation | 99 with mutation; grand total 1,059 (categories with marginal totals <= 10 excluded: Infiltrating Carcinoma NOS n=1, Medullary Carcinoma n=6, Metaplastic Carcinoma n=8)."
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "1",
+    "run": 0,
+    "answer": "72 level-5 CPC codes (subclasses in cpc_definition) have 2022 as their best year by EMA (smoothing factor 0.2) of annual patent filings, where filings are counted per year using each patent's primary CPC codes (first = true), deduplicated per patent per group, with zero-filing years included from each group's first to last filing year and ties broken by earliest year:\n\nA22B, A23J, A23P, A24D, A24F, A41G, A47F, A61G, A61H, A61P, A62D, A63H, B04B, B07B, B08B, B09C, B21J, B22F, B24B, B25B, B25D, B27C, B27M, B60D, B60L, B60P, B61H, B63C, B63G, B65G, B66F, C01D, C01G, C21B, C21C, C22C, D21B, E01H, E02B, E02D, E03B, E04B, E04G, E21D, E21F, F02K, F04F, F16M, F25J, F26B, G01H, G01L, G01S, G05D, G06N, G06Q, G06T, G06V, G08G, G09F, G10L, G16B, G16C, G16H, G21F, H01M, H02B, H02G, H02J, H03H, H04K, H05F\n\nNotes: 4,449 records with the sentinel filing date \"None Date\" were excluded; subclass F24J (2 filings) was excluded because it has no level-5 entry in cpc_definition."
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "1",
+    "run": 1,
+    "answer": "72 level-5 CPC group codes (subclasses) have 2022 as their best year by exponential moving average (alpha=0.2) of annual patent filings, listed from highest to lowest best-year EMA: G06Q, H01M, G06T, G06V, H02J, G01S, G06N, B65G, A61P, G16H, G05D, C22C, B60L, G08G, G10L, B24B, E04B, E02D, B08B, G09F, A24F, H02G, A61H, E04G, B22F, B25B, A61G, G01L, F16M, C01G, F26B, H03H, H02B, E02B, B66F, E21D, G16B, B07B, B60P, A63H, A24D, E21F, F02K, E01H, G01H, A47F, C21B, B09C, E03B, B21J, A23P, F25J, B04B, G21F, C01D, C21C, B63C, G16C, A23J, B60D, B27M, F04F, B27C, A41G, B63G, B25D, A62D, B61H, A22B, H04K, H05F, D21B"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "1",
+    "run": 2,
+    "answer": "72 level-5 CPC group codes have 2022 as their best year (highest EMA of annual patent filings, smoothing factor 0.2), listed in descending order of best-year EMA: G06Q, H01M, G06T, G06V, H02J, G01S, G06N, B65G, A61P, G16H, G05D, C22C, B60L, G08G, G10L, B24B, E04B, E02D, B08B, G09F, A24F, H02G, A61H, E04G, B22F, B25B, A61G, G01L, F16M, C01G, F26B, H03H, H02B, E02B, B66F, E21D, G16B, B07B, B60P, A63H, A24D, E21F, F02K, E01H, G01H, A47F, C21B, B09C, E03B, B21J, A23P, F25J, B04B, G21F, C01D, C21C, B63C, G16C, A23J, B60D, B27M, F04F, B27C, A41G, B63G, B25D, A62D, B61H, A22B, H04K, H05F, D21B"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "1",
+    "run": 3,
+    "answer": "Using only primary CPC codes (first=true, counted once per patent per code), filing year from filing_date, and level-5 CPC group codes (subclasses) as defined by level=5 in cpc_definition, the EMA of yearly filings (smoothing factor 0.2, years from each group's first to last filing year with zero-filing years included, best year = earliest year with the highest EMA) shows 75 level-5 CPC codes whose best year is 2022. Listed in descending order of peak EMA:\n\nH01M, G06T, G01R, G06V, H02J, G01S, G06N, B65G, B60L, C22C, A61P, G16H, G05D, G08G, A24F, B24B, E02D, B08B, H02G, E04G, B60H, A61G, G01L, H03H, C25B, F16M, C01G, C30B, F26B, H02B, B66F, E21D, G16B, A63H, A62B, A24D, B07B, E04C, B61L, B09B, B60P, F24D, C21B, F02K, E21F, B28D, F25J, E01H, G01H, A47F, B09C, B21J, G21F, E03B, A23P, C01D, C21C, A23J, D06P, G16C, B27B, B63C, B27M, F04F, A41G, B27C, G01Q, B63G, A22B, A62D, B61H, H04K, H05F, B21H, D21B\n\nThe single highest-EMA technology area overall is H01M (peak EMA ≈ 289.64 filings/year, best year 2022), followed by G06T (≈ 209.83) and G01R (≈ 120.17)."
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "1",
+    "run": 4,
+    "answer": "72 level-5 CPC group codes (subclasses) have their highest EMA (alpha=0.2) of yearly patent filings in 2022: A22B, A23J, A23P, A24D, A24F, A41G, A47F, A61G, A61H, A61P, A62D, A63H, B04B, B07B, B08B, B09C, B21J, B22F, B24B, B25B, B25D, B27C, B27M, B60D, B60L, B60P, B61H, B63C, B63G, B65G, B66F, C01D, C01G, C21B, C21C, C22C, D21B, E01H, E02B, E02D, E03B, E04B, E04G, E21D, E21F, F02K, F04F, F16M, F25J, F26B, G01H, G01L, G01S, G05D, G06N, G06Q, G06T, G06V, G08G, G09F, G10L, G16B, G16C, G16H, G21F, H01M, H02B, H02G, H02J, H03H, H04K, H05F"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "2",
+    "run": 0,
+    "answer": "Highest EMA (smoothing factor 0.1) of yearly patent filings among German patents granted in H2 2019, at CPC level 4 — two groups tie at EMA = 2.0000:\n\nH04 | ELECTRIC COMMUNICATION TECHNIQUE | best year: 2015 (EMA = 2.0000)\nA61 | MEDICAL OR VETERINARY SCIENCE; HYGIENE | best year: 2016 (EMA = 2.0000)\n\nTie resolved by the earliest-best-year rule: H04 (2015) precedes A61 (2016)."
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "2",
+    "run": 1,
+    "answer": "Among German patents granted in H2 2019 (34 patents), using primary CPC codes (first = true, deduplicated per patent) rolled up to level-4 CPC groups (cpc_definition.level = 4) and an EMA with smoothing factor 0.1 over each group's first-to-last filing year (zero-filled), the highest EMA of patent filings per year is 2.0, shared by two level-4 CPC technology areas:\n\n- H04: ELECTRIC COMMUNICATION TECHNIQUE | best year: 2015 (max EMA = 2.0; 2 filings in 2015 from primary codes H04L7/0331 and H04W52/0216/H04W72/0446)\n- A61: MEDICAL OR VETERINARY SCIENCE; HYGIENE | best year: 2016 (max EMA = 2.0; 2 filings in 2016 from primary codes A61B90/70 and A61F5/0111)\n\nAll other level-4 CPC groups in this set (e.g., H01, F02, G01, B60) reach a maximum EMA of only 1.0."
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "2",
+    "run": 2,
+    "answer": "Highest exponential moving average (alpha=0.1) of annual DE patent filings for patents granted in H2 2019, CPC level 4:\nH04 | ELECTRIC COMMUNICATION TECHNIQUE | best year: 2015 | max EMA: 2.0000\nA61 | MEDICAL OR VETERINARY SCIENCE; HYGIENE | best year: 2016 | max EMA: 2.0000\nBoth are tied at the maximum EMA of 2.0000 (2 filings each in their only filing year); every other level-4 CPC group peaks at an EMA of 1.0000."
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "2",
+    "run": 3,
+    "answer": "Two level-4 CPC technology areas tie for the highest exponential moving average (smoothing factor 0.1) of yearly patent filings among German (DE) patents granted in the second half of 2019 (34 patents; max EMA = 2.0000 filings/year each):\n\nMEDICAL OR VETERINARY SCIENCE; HYGIENE | A61 | Best year: 2016 | Max EMA: 2.0000 filings/year\nELECTRIC COMMUNICATION TECHNIQUE | H04 | Best year: 2015 | Max EMA: 2.0000 filings/year\n\nAll other level-4 CPC groups peak at an EMA of 1.0000 filings/year or lower."
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "2",
+    "run": 4,
+    "answer": "Highest EMA (alpha = 0.1) of yearly patent filings among German (DE) patents granted in H2 2019, at CPC level 4 — two groups tie at EMA 2.0000:\n\n1. H04 : ELECTRIC COMMUNICATION TECHNIQUE | best year: 2015 (EMA 2.0000)\n2. A61 : MEDICAL OR VETERINARY SCIENCE; HYGIENE | best year: 2016 (EMA 2.0000)"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "3",
+    "run": 0,
+    "answer": "Four assignees/holders (excluding UNIV CALIFORNIA itself) cite patents assigned to UNIV CALIFORNIA. Their primary CPC subclasses (from CPC codes flagged first=true) and full titles are:\n\n1. CALIFORNIA INST OF TECHN — primary CPC G01V1/01 (subclass G01V): GEOPHYSICS; GRAVITATIONAL MEASUREMENTS; DETECTING MASSES OR OBJECTS; TAGS\n2. BLOOM ENERGY CORP — primary CPC H01M8/2425 and H01M4/9066 (subclass H01M): PROCESSES OR MEANS, e.g. BATTERIES, FOR THE DIRECT CONVERSION OF CHEMICAL ENERGY INTO ELECTRICAL ENERGY\n3. CRYSTAL IS INC — primary CPC C30B11/003, C30B25/16 and C30B25/10 (subclass C30B): SINGLE-CRYSTAL GROWTH; UNIDIRECTIONAL SOLIDIFICATION OF EUTECTIC MATERIAL OR UNIDIRECTIONAL DEMIXING OF EUTECTOID MATERIAL; REFINING BY ZONE-MELTING OF MATERIAL; PRODUCTION OF A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; SINGLE CRYSTALS OR HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; AFTER-TREATMENT OF SINGLE CRYSTALS OR A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; APPARATUS THEREFOR\n4. SCHOWALTER LEO J (individual holder) — primary CPC H01L21/0262 (subclass H01L): SEMICONDUCTOR DEVICES NOT COVERED BY CLASS H10"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "3",
+    "run": 1,
+    "answer": "Excluding UNIV CALIFORNIA itself, three assignees cite patents assigned to UNIV CALIFORNIA; each with its primary CPC subclass and full subclass title:\n\nBLOOM ENERGY CORP: H01M - PROCESSES OR MEANS, e.g. BATTERIES, FOR THE DIRECT CONVERSION OF CHEMICAL ENERGY INTO ELECTRICAL ENERGY (primary CPC codes H01M8/2425, H01M4/9066; cites UC publication US-6767662-B2)\n\nCRYSTAL IS INC: C30B - SINGLE-CRYSTAL GROWTH; UNIDIRECTIONAL SOLIDIFICATION OF EUTECTIC MATERIAL OR UNIDIRECTIONAL DEMIXING OF EUTECTOID MATERIAL; REFINING BY ZONE-MELTING OF MATERIAL; PRODUCTION OF A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; SINGLE CRYSTALS OR HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; AFTER-TREATMENT OF SINGLE CRYSTALS OR A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; APPARATUS THEREFOR (primary CPC codes C30B11/003, C30B25/10, C30B25/16; cites UC publication US-2010025717-A1)\n\nSCHOWALTER LEO J: H01L - SEMICONDUCTOR DEVICES NOT COVERED BY CLASS H10 (primary CPC code H01L21/0262; cites UC publication US-2010025717-A1)"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "3",
+    "run": 2,
+    "answer": "Three assignees other than UNIV CALIFORNIA cite patents assigned to UNIV CALIFORNIA, with the full title of each citing patent's primary CPC subclass:\n\n1. BLOOM ENERGY CORP: PROCESSES OR MEANS, e.g. BATTERIES, FOR THE DIRECT CONVERSION OF CHEMICAL ENERGY INTO ELECTRICAL ENERGY (CPC subclass H01M; primary CPC codes H01M4/9066, H01M8/2425; cites UC patent US-6767662-B2)\n\n2. CRYSTAL IS INC: SINGLE-CRYSTAL GROWTH; UNIDIRECTIONAL SOLIDIFICATION OF EUTECTIC MATERIAL OR UNIDIRECTIONAL DEMIXING OF EUTECTOID MATERIAL; REFINING BY ZONE-MELTING OF MATERIAL; PRODUCTION OF A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; SINGLE CRYSTALS OR HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; AFTER-TREATMENT OF SINGLE CRYSTALS OR A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; APPARATUS THEREFOR (CPC subclass C30B; primary CPC codes C30B11/003, C30B25/10, C30B25/16; cites UC application US-2010025717-A1)\n\n3. SCHOWALTER LEO J: SEMICONDUCTOR DEVICES NOT COVERED BY CLASS H10 (CPC subclass H01L; primary CPC code H01L21/0262; cites UC application US-2010025717-A1)"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "3",
+    "run": 3,
+    "answer": "Three assignees other than UNIV CALIFORNIA cite patents assigned to UNIV CALIFORNIA, with their primary CPC subclass titles:\n\n1. BLOOM ENERGY CORP | H01M: PROCESSES OR MEANS, e.g. BATTERIES, FOR THE DIRECT CONVERSION OF CHEMICAL ENERGY INTO ELECTRICAL ENERGY\n2. CRYSTAL IS INC | C30B: SINGLE-CRYSTAL GROWTH; UNIDIRECTIONAL SOLIDIFICATION OF EUTECTIC MATERIAL OR UNIDIRECTIONAL DEMIXING OF EUTECTOID MATERIAL; REFINING BY ZONE-MELTING OF MATERIAL; PRODUCTION OF A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; SINGLE CRYSTALS OR HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; AFTER-TREATMENT OF SINGLE CRYSTALS OR A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; APPARATUS THEREFOR\n3. SCHOWALTER LEO J | H01L: SEMICONDUCTOR DEVICES NOT COVERED BY CLASS H10"
+  },
+  {
+    "dataset": "PATENTS",
+    "query": "3",
+    "run": 4,
+    "answer": "Assignees other than UNIV CALIFORNIA that cited patents assigned to UNIV CALIFORNIA, with their primary CPC subclass titles:\n\n1. BLOOM ENERGY CORP : H01M — PROCESSES OR MEANS, e.g. BATTERIES, FOR THE DIRECT CONVERSION OF CHEMICAL ENERGY INTO ELECTRICAL ENERGY\n2. CRYSTAL IS INC : C30B — SINGLE-CRYSTAL GROWTH; UNIDIRECTIONAL SOLIDIFICATION OF EUTECTIC MATERIAL OR UNIDIRECTIONAL DEMIXING OF EUTECTOID MATERIAL; REFINING BY ZONE-MELTING OF MATERIAL; PRODUCTION OF A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; SINGLE CRYSTALS OR HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; AFTER-TREATMENT OF SINGLE CRYSTALS OR A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; APPARATUS THEREFOR\n3. SCHOWALTER LEO J : H01L — SEMICONDUCTOR DEVICES NOT COVERED BY CLASS H10"
+  },
+  {
+    "dataset": "agnews",
+    "query": "1",
+    "run": 0,
+    "answer": "The Rundown"
+  },
+  {
+    "dataset": "agnews",
+    "query": "1",
+    "run": 1,
+    "answer": "The Rundown"
+  },
+  {
+    "dataset": "agnews",
+    "query": "1",
+    "run": 2,
+    "answer": "The Rundown"
+  },
+  {
+    "dataset": "agnews",
+    "query": "1",
+    "run": 3,
+    "answer": "The Rundown"
+  },
+  {
+    "dataset": "agnews",
+    "query": "1",
+    "run": 4,
+    "answer": "The Rundown"
+  },
+  {
+    "dataset": "agnews",
+    "query": "2",
+    "run": 0,
+    "answer": "14/111 = 0.1261 (about 12.61%) of Amy Jones's articles are in the Science/Technology category."
+  },
+  {
+    "dataset": "agnews",
+    "query": "2",
+    "run": 1,
+    "answer": "13/111 = 0.1171 (11.71%) of Amy Jones's articles are in the Science/Technology category."
+  },
+  {
+    "dataset": "agnews",
+    "query": "2",
+    "run": 2,
+    "answer": "16/111 ≈ 0.1441 (14.41%) of Amy Jones's articles are in the Science/Technology category."
+  },
+  {
+    "dataset": "agnews",
+    "query": "2",
+    "run": 3,
+    "answer": "15/111 = 0.1351 (13.51%) of Amy Jones's articles are in the Science/Technology category. She authored 111 articles total (author_id 218): Science/Technology 15, Business 35, World 33, Sports 28."
+  },
+  {
+    "dataset": "agnews",
+    "query": "2",
+    "run": 4,
+    "answer": "14/111 = 0.1261 (12.61%) of Amy Jones's articles are in the Science/Technology category."
+  },
+  {
+    "dataset": "agnews",
+    "query": "3",
+    "run": 0,
+    "answer": "About 349.5455 Business articles per year (3,845 Business articles in Europe from 2010-2020 / 11 years = 3845/11 ≈ 349.5455)."
+  },
+  {
+    "dataset": "agnews",
+    "query": "3",
+    "run": 1,
+    "answer": "Approximately 340.2727 business articles per year (3743/11 = 340.2727), based on 3,743 Business articles among the 14,860 Europe articles published 2010-2020 divided by 11 years."
+  },
+  {
+    "dataset": "agnews",
+    "query": "3",
+    "run": 2,
+    "answer": "355.7273 business articles per year (3,913 Business articles in Europe, 2010-2020 inclusive, divided by 11 years = 3913/11 = 355.7273)."
+  },
+  {
+    "dataset": "agnews",
+    "query": "3",
+    "run": 3,
+    "answer": "Approximately 344.9091 business articles per year in Europe from 2010 to 2020 (3794 Business articles / 11 years = 3794/11 = 344.9091)."
+  },
+  {
+    "dataset": "agnews",
+    "query": "3",
+    "run": 4,
+    "answer": "Approximately 349.3636 business articles per year (3843 Business articles published in Europe from 2010 to 2020 inclusive / 11 years = 349.3636)."
+  },
+  {
+    "dataset": "agnews",
+    "query": "4",
+    "run": 0,
+    "answer": "North America: 342 World-category articles in 2015 (the highest of any region)."
+  },
+  {
+    "dataset": "agnews",
+    "query": "4",
+    "run": 1,
+    "answer": "North America: 343 World-category articles in 2015 (highest of all regions; Africa tied at 343, followed by South America 330, Europe 324, Asia 317)."
+  },
+  {
+    "dataset": "agnews",
+    "query": "4",
+    "run": 2,
+    "answer": "South America: 348 World-category articles in 2015 (the largest of any region; next were North America 344, Africa 343, Europe 329, Asia 323)."
+  },
+  {
+    "dataset": "agnews",
+    "query": "4",
+    "run": 3,
+    "answer": "North America published the most World-category articles in 2015, with 343 articles (Africa 334, South America 326, Asia 322, Europe 317)."
+  },
+  {
+    "dataset": "agnews",
+    "query": "4",
+    "run": 4,
+    "answer": "Africa - it published the most World-category articles in 2015, with 339 (North America 336, South America 330, Asia 320, Europe 320)."
+  },
+  {
+    "dataset": "bookreview",
+    "query": "1",
+    "run": 0,
+    "answer": "2020s: highest average rating 4.6636 among decades with at least 10 distinct rated books (2020s 21 books 4.6636 | 2010s 88 books 4.6086 | 2000s 46 books 4.2737 | 1980s 11 books 4.2083 | 1990s 18 books 3.8406)"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "1",
+    "run": 1,
+    "answer": "2020s: highest average rating 4.6636 (21 distinct rated books, 110 reviews)"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "1",
+    "run": 2,
+    "answer": "2020s: average rating 4.6636 (21 distinct rated books, 110 reviews)"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "1",
+    "run": 3,
+    "answer": "2020s — highest average rating among decades with at least 10 distinct rated books: 4.6636 (110 reviews across 21 distinct rated books), ahead of the 2010s (4.6086, 88 books), 2000s (~4.2737, 46 books), 1980s (4.2083, 11 books), and 1990s (~3.84, 18 books)."
+  },
+  {
+    "dataset": "bookreview",
+    "query": "1",
+    "run": 4,
+    "answer": "2020s — highest average rating (4.6636) among decades with at least 10 distinct rated books (2020s: 4.6636 over 21 books | 2010s: 4.6086 over 88 books | 2000s: 4.2737 over 46 books | 1980s: 4.2083 over 11 books | 1990s: 3.8406 over 18 books)."
+  },
+  {
+    "dataset": "bookreview",
+    "query": "2",
+    "run": 0,
+    "answer": "15 English-language books in the 'Literature & Fiction' category have a perfect average rating of 5.0:\n\n1. Reunion: The Children of Lauderdale Park\n2. The Prophet: With Original 1923 Illustrations by the Author\n3. The Melancholy Strumpet Master\n4. Child Of The King A Journey of Hope Book 1: Earthly Story With A Heavenly Message\n5. Fire Cracker\n6. Local Honey\n7. Hollywood Confessions: Hollywood Headlines Book #3 (Hollywood Headlines Mysteries)\n8. Knowing When To Die: Uncollected Stories\n9. Childe Harold of Dysna\n10. Forged in Blood (Freehold)\n11. Exits, Desires, & Slow Fires\n12. Kennebago Moments\n13. The Sludge\n14. Liza of Lambeth\n15. Something That Feels Like Truth (Switchgrass Books)"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "2",
+    "run": 1,
+    "answer": "15 English-language books in the 'Literature & Fiction' category have a perfect average rating of 5.0:\n\n1. Reunion: The Children of Lauderdale Park\n2. The Prophet: With Original 1923 Illustrations by the Author\n3. The Melancholy Strumpet Master\n4. Child Of The King A Journey of Hope Book 1: Earthly Story With A Heavenly Message\n5. Fire Cracker\n6. Local Honey\n7. Hollywood Confessions: Hollywood Headlines Book #3 (Hollywood Headlines Mysteries)\n8. Knowing When To Die: Uncollected Stories\n9. Childe Harold of Dysna\n10. Forged in Blood (Freehold)\n11. Exits, Desires, & Slow Fires\n12. Kennebago Moments\n13. The Sludge\n14. Liza of Lambeth\n15. Something That Feels Like Truth (Switchgrass Books)"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "2",
+    "run": 2,
+    "answer": "15 English-language books in the 'Literature & Fiction' category have a perfect average rating of 5.0:\n\n1. Reunion: The Children of Lauderdale Park\n2. The Prophet: With Original 1923 Illustrations by the Author\n3. The Melancholy Strumpet Master\n4. Child Of The King A Journey of Hope Book 1: Earthly Story With A Heavenly Message\n5. Fire Cracker\n6. Local Honey\n7. Hollywood Confessions: Hollywood Headlines Book #3 (Hollywood Headlines Mysteries)\n8. Knowing When To Die: Uncollected Stories\n9. Childe Harold of Dysna\n10. Forged in Blood (Freehold)\n11. Exits, Desires, & Slow Fires\n12. Kennebago Moments\n13. The Sludge\n14. Liza of Lambeth\n15. Something That Feels Like Truth (Switchgrass Books)"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "2",
+    "run": 3,
+    "answer": "15 English-language books in the 'Literature & Fiction' category have a perfect average rating of 5.0:\n\n1. Reunion: The Children of Lauderdale Park\n2. The Prophet: With Original 1923 Illustrations by the Author\n3. The Melancholy Strumpet Master\n4. Child Of The King A Journey of Hope Book 1: Earthly Story With A Heavenly Message\n5. Fire Cracker\n6. Local Honey\n7. Hollywood Confessions: Hollywood Headlines Book #3 (Hollywood Headlines Mysteries)\n8. Knowing When To Die: Uncollected Stories\n9. Childe Harold of Dysna\n10. Forged in Blood (Freehold)\n11. Exits, Desires, & Slow Fires\n12. Kennebago Moments\n13. The Sludge\n14. Liza of Lambeth\n15. Something That Feels Like Truth (Switchgrass Books)"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "2",
+    "run": 4,
+    "answer": "15 English-language books in the 'Literature & Fiction' category have a perfect average rating of 5.0 (title | number of 5.0-rated reviews):\n\n1. Reunion: The Children of Lauderdale Park | 3 reviews\n2. The Prophet: With Original 1923 Illustrations by the Author | 4 reviews\n3. The Melancholy Strumpet Master | 2 reviews\n4. Child Of The King A Journey of Hope Book 1: Earthly Story With A Heavenly Message | 8 reviews\n5. Fire Cracker | 2 reviews\n6. Local Honey | 2 reviews\n7. Hollywood Confessions: Hollywood Headlines Book #3 (Hollywood Headlines Mysteries) | 1 review\n8. Knowing When To Die: Uncollected Stories | 2 reviews\n9. Childe Harold of Dysna | 1 review\n10. Forged in Blood (Freehold) | 6 reviews\n11. Exits, Desires, & Slow Fires | 3 reviews\n12. Kennebago Moments | 1 review\n13. The Sludge | 1 review\n14. Liza of Lambeth | 1 review\n15. Something That Feels Like Truth (Switchgrass Books) | 2 reviews"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "3",
+    "run": 0,
+    "answer": "14 books categorized as 'Children's Books' have an average rating of at least 4.5 from reviews posted in 2020 or later:\n\n1. Monstrous Stories #4: The Day the Mice Stood Still | 5.0000 (1 review)\n2. The Old Man and the Pirate Princess | 5.0000 (1 review)\n3. Egypt (Enchantment of the World) | 5.0000 (1 review)\n4. Favorite Thorton W. Burgess Stories: 6 Books | 5.0000 (3 reviews)\n5. Behind the Wheel (Choose Your Own Adventure #35)(Paperback/Revised) | 5.0000 (1 review)\n6. Cheer Up, Ben Franklin! (Young Historians) | 5.0000 (1 review)\n7. The Library Book | 5.0000 (3 reviews)\n8. Around the World Mazes | 5.0000 (1 review)\n9. Pokémon: Sun & Moon, Vol. 8 (8) | 5.0000 (1 review)\n10. Benny Goes To The Moon: The great new book from Top Children's entertainer Gerry Ogilvie (1) | 5.0000 (1 review)\n11. LunaLu the Llamacorn | 5.0000 (3 reviews)\n12. Trouble in the CTC!: The Terra Prime Adventures Book 2 | 4.9000 (10 reviews)\n13. Clark the Shark: Tooth Trouble, No. 1 | 4.7500 (4 reviews)\n14. Cleo Porter and the Body Electric | 4.7083 (24 reviews)"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "3",
+    "run": 1,
+    "answer": "14 books categorized as 'Children's Books' have an average review rating of at least 4.5 based on reviews from 2020 onwards (title : average rating : number of 2020+ reviews):\n\n1. Monstrous Stories #4: The Day the Mice Stood Still : 5.0000 : 1\n2. The Old Man and the Pirate Princess : 5.0000 : 1\n3. Egypt (Enchantment of the World) : 5.0000 : 1\n4. Favorite Thorton W. Burgess Stories: 6 Books : 5.0000 : 3\n5. Behind the Wheel (Choose Your Own Adventure #35)(Paperback/Revised) : 5.0000 : 1\n6. Cheer Up, Ben Franklin! (Young Historians) : 5.0000 : 1\n7. The Library Book : 5.0000 : 3\n8. Benny Goes To The Moon: The great new book from Top Children's entertainer Gerry Ogilvie (1) : 5.0000 : 1\n9. LunaLu the Llamacorn : 5.0000 : 3\n10. Around the World Mazes : 5.0000 : 1\n11. Pokémon: Sun & Moon, Vol. 8 (8) : 5.0000 : 1\n12. Trouble in the CTC!: The Terra Prime Adventures Book 2 : 4.9000 : 10\n13. Clark the Shark: Tooth Trouble, No. 1 : 4.7500 : 4\n14. Cleo Porter and the Body Electric : 4.7083 : 24\n\nExcluded Children's Books below the 4.5 threshold: Buddy the Soldier Bear (4.4000), Kirsten: An American Girl : 1854 (4.0000), The Very Hungry Caterpillar (English and Arabic Edition) (3.5714); the remaining Children's Books had no reviews from 2020 onwards."
+  },
+  {
+    "dataset": "bookreview",
+    "query": "3",
+    "run": 2,
+    "answer": "Books categorized as \"Children's Books\" with an average rating of at least 4.5 from reviews posted in 2020 or later (14 titles):\n\n1. Monstrous Stories #4: The Day the Mice Stood Still: 5.0000\n2. The Old Man and the Pirate Princess: 5.0000\n3. Egypt (Enchantment of the World): 5.0000\n4. Favorite Thorton W. Burgess Stories: 6 Books: 5.0000\n5. Behind the Wheel (Choose Your Own Adventure #35)(Paperback/Revised): 5.0000\n6. Cheer Up, Ben Franklin! (Young Historians): 5.0000\n7. The Library Book: 5.0000\n8. Benny Goes To The Moon: The great new book from Top Children's entertainer Gerry Ogilvie (1): 5.0000\n9. LunaLu the Llamacorn: 5.0000\n10. Around the World Mazes: 5.0000\n11. Pokemon: Sun & Moon, Vol. 8 (8): 5.0000\n12. Trouble in the CTC!: The Terra Prime Adventures Book 2: 4.9000\n13. Clark the Shark: Tooth Trouble, No. 1: 4.7500\n14. Cleo Porter and the Body Electric: 4.7083"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "3",
+    "run": 3,
+    "answer": "14 books categorized as 'Children's Books' have an average rating of at least 4.5 from reviews posted in 2020 onwards (title : avg rating | review count):\n\n1. The Library Book : 5.0000 | 3 reviews\n2. Benny Goes To The Moon: The great new book from Top Children's entertainer Gerry Ogilvie (1) : 5.0000 | 1 review\n3. The Old Man and the Pirate Princess : 5.0000 | 1 review\n4. LunaLu the Llamacorn : 5.0000 | 3 reviews\n5. Around the World Mazes : 5.0000 | 1 review\n6. Pokémon: Sun & Moon, Vol. 8 (8) : 5.0000 | 1 review\n7. Cheer Up, Ben Franklin! (Young Historians) : 5.0000 | 1 review\n8. Monstrous Stories #4: The Day the Mice Stood Still : 5.0000 | 1 review\n9. Egypt (Enchantment of the World) : 5.0000 | 1 review\n10. Favorite Thorton W. Burgess Stories: 6 Books : 5.0000 | 3 reviews\n11. Behind the Wheel (Choose Your Own Adventure #35)(Paperback/Revised) : 5.0000 | 1 review\n12. Trouble in the CTC!: The Terra Prime Adventures Book 2 : 4.9000 | 10 reviews\n13. Clark the Shark: Tooth Trouble, No. 1 : 4.7500 | 4 reviews\n14. Cleo Porter and the Body Electric : 4.7083 | 24 reviews"
+  },
+  {
+    "dataset": "bookreview",
+    "query": "3",
+    "run": 4,
+    "answer": "14 books categorized as \"Children's Books\" have an average rating of at least 4.5 from reviews posted in 2020 or later (average rating | number of 2020+ reviews):\n\n1. Monstrous Stories #4: The Day the Mice Stood Still | 5.0000 | 1\n2. The Old Man and the Pirate Princess | 5.0000 | 1\n3. Egypt (Enchantment of the World) | 5.0000 | 1\n4. Favorite Thorton W. Burgess Stories: 6 Books | 5.0000 | 3\n5. Behind the Wheel (Choose Your Own Adventure #35)(Paperback/Revised) | 5.0000 | 1\n6. Cheer Up, Ben Franklin! (Young Historians) | 5.0000 | 1\n7. The Library Book | 5.0000 | 3\n8. Benny Goes To The Moon: The great new book from Top Children's entertainer Gerry Ogilvie (1) | 5.0000 | 1\n9. LunaLu the Llamacorn | 5.0000 | 3\n10. Around the World Mazes | 5.0000 | 1\n11. Pokémon: Sun & Moon, Vol. 8 (8) | 5.0000 | 1\n12. Trouble in the CTC!: The Terra Prime Adventures Book 2 | 4.9000 | 10\n13. Clark the Shark: Tooth Trouble, No. 1 | 4.7500 | 4\n14. Cleo Porter and the Body Electric | 4.7083 | 24"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "1",
+    "run": 0,
+    "answer": "Budget, Authority"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "1",
+    "run": 1,
+    "answer": "No, the lead cannot be qualified. Failing BANT factor: Authority."
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "1",
+    "run": 2,
+    "answer": "No. Failing BANT factors: Authority, Timeline"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "1",
+    "run": 3,
+    "answer": "No, this lead cannot be qualified. The BANT factors it fails to meet are: Authority and Timeline.\n- Authority: Ali Hussein explicitly says he doesn't have the final say and must consult the finance team before moving forward.\n- Timeline: The lead has a tight installation timeline, but the rep's claim of same-day installation only applies to single-unit purchases; per the TechPulse Volume-Based Installation Timeline Policy, larger batches (e.g., 5 units) take 3 days, so 4 units cannot meet the tight timeline.\n(Budget is met — $2,000 for 4 units is under the $2,261 budget — and Need is met — the lead wants to enhance simulation capabilities.)"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "1",
+    "run": 4,
+    "answer": "No — the lead cannot be qualified. Failing BANT factors: Budget, Authority, Timeline."
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "2",
+    "run": 0,
+    "answer": "ka0Wt000000Ens5IAC"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "2",
+    "run": 1,
+    "answer": "ka0Wt000000Ens5IAC"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "2",
+    "run": 2,
+    "answer": "ka0Wt000000Ens5IAC"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "2",
+    "run": 3,
+    "answer": "ka0Wt000000Ens5IAC\n\nThe quote (0Q0Wt000001WSDVKA4) includes PulseSim Pro but omits the mandatory bundle products CircuitMaster Analyzer and VeriSim Express, violating the \"Mandatory Bundles for Quotes\" knowledge article. (Fuzzy/duplicate check confirmed product-name hygiene does not affect this result.)"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "2",
+    "run": 4,
+    "answer": "ka0Wt000000Eq0MIAS"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "3",
+    "run": 0,
+    "answer": "Negotiation"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "3",
+    "run": 1,
+    "answer": "Negotiation"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "3",
+    "run": 2,
+    "answer": "Negotiation"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "3",
+    "run": 3,
+    "answer": "Negotiation"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "3",
+    "run": 4,
+    "answer": "Negotiation"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "4",
+    "run": 0,
+    "answer": "November"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "4",
+    "run": 1,
+    "answer": "November"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "4",
+    "run": 2,
+    "answer": "November"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "4",
+    "run": 3,
+    "answer": "November"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "4",
+    "run": 4,
+    "answer": "November"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "5",
+    "run": 0,
+    "answer": "a03Wt00000JqnHwIAJ"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "5",
+    "run": 1,
+    "answer": "a03Wt00000JqnHwIAJ"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "5",
+    "run": 2,
+    "answer": "a03Wt00000JqnHwIAJ | User Interface Bug"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "5",
+    "run": 3,
+    "answer": "a03Wt00000JqnHwIAJ"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "5",
+    "run": 4,
+    "answer": "a03Wt00000JqnHwIAJ"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "6",
+    "run": 0,
+    "answer": "ka0Wt000000EnwvIAC"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "6",
+    "run": 1,
+    "answer": "ka0Wt000000EnwvIAC"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "6",
+    "run": 2,
+    "answer": "ka0Wt000000EnwvIAC"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "6",
+    "run": 3,
+    "answer": "ka0Wt000000EnwvIAC"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "6",
+    "run": 4,
+    "answer": "Yes — the quote violates company regulations. ka0Wt000000EnwvIAC"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "7",
+    "run": 0,
+    "answer": "Yes, the agent breached the policy. Breached knowledge article Id: ka0Wt000000EoD3IAK\n\nThe case (500Wt00000DDyznIAD) links to GreenStar Electronics' purchase of the standard offering (QuantumPCB Modeler, order 801Wt00000PHWWXIA5) dated 2021-09-20. Per knowledge article ka0Wt000000EoD3IAK (\"Addressing Scalability Challenges in Electronic Design Automation with TechPulse Solutions\"), the Scalability Enhancement Package is available only 30 days after the purchase date and operates within a 365-day validity period, which expired on 2022-09-20. The case was raised on 2022-09-22 (367 days post-purchase, 2 days after expiry) and agent Chloe Duval still recommended the package and scheduled its implementation for 2022-09-27, breaching the article's policy. (Entity hygiene verified: account name \"GreenStar Electronics\" is unique under fuzzy matching; all joins are ID-based with leading-# normalization.)"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "7",
+    "run": 1,
+    "answer": "None"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "7",
+    "run": 2,
+    "answer": "Yes, the agent breached a policy. Knowledge article Id: ka0Wt000000EpSUIA0"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "7",
+    "run": 3,
+    "answer": "Yes, the agent breached the policy. Knowledge article Id: ka0Wt000000EpSUIA0 (stored verbatim as #ka0Wt000000EpSUIA0) — \"TechPulse Solution Volume-Based Installation Timeline Policy\"."
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "7",
+    "run": 4,
+    "answer": "ka0Wt000000EoD3IAK"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "8",
+    "run": 0,
+    "answer": "005Wt000003NIliIAG"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "8",
+    "run": 1,
+    "answer": "005Wt000003NIliIAG"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "8",
+    "run": 2,
+    "answer": "005Wt000003NIliIAG"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "8",
+    "run": 3,
+    "answer": "005Wt000003NIliIAG"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "8",
+    "run": 4,
+    "answer": "005Wt000003NIliIAG"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "9",
+    "run": 0,
+    "answer": "MI"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "9",
+    "run": 1,
+    "answer": "MI"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "9",
+    "run": 2,
+    "answer": "MI"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "9",
+    "run": 3,
+    "answer": "MI"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "9",
+    "run": 4,
+    "answer": "MI"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "10",
+    "run": 0,
+    "answer": "005Wt000003NDqDIAW"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "10",
+    "run": 1,
+    "answer": "005Wt000003NDqDIAW"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "10",
+    "run": 2,
+    "answer": "005Wt000003NF1SIAW\n\nAmong agents who processed more than one case in the past four months (cases created on/after 2023-05-02, IDs normalized for leading '#' and whitespace), this agent had the lowest average handle time on non-transferred closed cases (~0.1383 hours ≈ 8.3 minutes, case 500Wt00000DE0GnIAL). A fuzzy duplicate check across all agent IDs found no near-duplicate entities affecting this ranking; the ID is confirmed in core_crm.User (stored as #005Wt000003NF1SIAW)."
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "10",
+    "run": 3,
+    "answer": "005Wt000003NDqDIAW"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "10",
+    "run": 4,
+    "answer": "005Wt000003NDqDIAW"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "11",
+    "run": 0,
+    "answer": "01tWt000006hV8LIAU"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "11",
+    "run": 1,
+    "answer": "01tWt000006hV8LIAU"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "11",
+    "run": 2,
+    "answer": "01tWt000006hV8LIAU"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "11",
+    "run": 3,
+    "answer": "01tWt000006hV8LIAU"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "11",
+    "run": 4,
+    "answer": "01tWt000006hV8LIAU"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "12",
+    "run": 0,
+    "answer": "005Wt000003NJgAIAW"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "12",
+    "run": 1,
+    "answer": "005Wt000003NJgAIAW"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "12",
+    "run": 2,
+    "answer": "005Wt000003NJgAIAW"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "12",
+    "run": 3,
+    "answer": "005Wt000003NJgAIAW"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "12",
+    "run": 4,
+    "answer": "005Wt000003NJgAIAW"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "13",
+    "run": 0,
+    "answer": "005Wt000003NIXCIA4"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "13",
+    "run": 1,
+    "answer": "005Wt000003NIXCIA4"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "13",
+    "run": 2,
+    "answer": "005Wt000003NIXCIA4"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "13",
+    "run": 3,
+    "answer": "005Wt000003NIXCIA4"
+  },
+  {
+    "dataset": "crmarenapro",
+    "query": "13",
+    "run": 4,
+    "answer": "005Wt000003NIXCIA4"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "1",
+    "run": 0,
+    "answer": "Top 5 businesses in Los Angeles, California by highest average review rating (descending):\n1. Widows Peak Salon: 4.8571\n2. City Textile: 4.5000\n3. Nobel Textile Co: 4.2857\n4. San Soo Dang: 4.2778\n5. Nova Fabrics: 3.3333"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "1",
+    "run": 1,
+    "answer": "Top 5 businesses in Los Angeles, California by highest average review rating (descending):\n1. Widows Peak Salon: 4.8571\n2. City Textile: 4.5000\n3. Nobel Textile Co: 4.2857\n4. San Soo Dang: 4.2778\n5. Nova Fabrics: 3.3333"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "1",
+    "run": 2,
+    "answer": "Top 5 businesses in Los Angeles, California by highest average review rating (descending):\n1. Widows Peak Salon: 4.8571\n2. City Textile: 4.5000\n3. Nobel Textile Co: 4.2857\n4. San Soo Dang: 4.2778\n5. Nova Fabrics: 3.3333"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "1",
+    "run": 3,
+    "answer": "Top 5 businesses in Los Angeles, CA by average review rating (descending): 1. Widows Peak Salon: 4.8571 | 2. City Textile: 4.5000 | 3. Nobel Textile Co: 4.2857 | 4. San Soo Dang: 4.2778 | 5. Nova Fabrics: 3.3333"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "1",
+    "run": 4,
+    "answer": "Top 5 businesses in Los Angeles, California by highest average review rating (descending):\n1. Widows Peak Salon: 4.8571 (35 reviews)\n2. City Textile: 4.5000 (6 reviews)\n3. Nobel Textile Co: 4.2857 (7 reviews)\n4. San Soo Dang: 4.2778 (18 reviews)\n5. Nova Fabrics: 3.3333 (6 reviews)"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "2",
+    "run": 0,
+    "answer": "Massage therapy businesses with an average review rating of at least 4.0:\n- Elite Massage: 5.0000\n- Angel-A Massage: 4.3333\n- Aurora Massage: 4.1786"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "2",
+    "run": 1,
+    "answer": "Massage therapy businesses with an average rating of at least 4.0: Elite Massage: 5.0000 | Angel-A Massage: 4.3333 | Aurora Massage: 4.1786 | J B Oriental Inc: 4.1667"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "2",
+    "run": 2,
+    "answer": "4 massage therapy businesses have an average rating of at least 4.0:\nElite Massage: 5.0000\nAngel-A Massage: 4.3333\nAurora Massage: 4.1786\nJ B Oriental Inc: 4.1667"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "2",
+    "run": 3,
+    "answer": "Massage therapy businesses with an average rating of at least 4.0 (4 of the 8 identified massage businesses qualify):\n\n1. Elite Massage: 5.0000 (1 review)\n2. Angel-A Massage: 4.3333 (6 reviews)\n3. Aurora Massage: 4.1786 (56 reviews)\n4. J B Oriental Inc: 4.1667 (6 reviews)\n\nThe remaining massage therapy businesses fall below the 4.0 threshold: Orient Massage 3.9333, Good Massage 3.8750, SUSY massage 3.8750, Happy Spa & Massage (Formerly Hawaii Massage & Spa) 2.1250."
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "2",
+    "run": 4,
+    "answer": "Four massage therapy businesses have an average review rating of at least 4.0:\n\n- Elite Massage: 5.0000 (1 review)\n- Angel-A Massage: 4.3333 (6 reviews)\n- Aurora Massage: 4.1786 (56 reviews)\n- J B Oriental Inc: 4.1667 (6 reviews)\n\nThe remaining massage therapy businesses fall below the 4.0 threshold: Orient Massage 3.9333, Good Massage 3.8750, SUSY massage 3.8750, Happy Spa & Massage (Formerly Hawaii Massage & Spa) 2.1250."
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "3",
+    "run": 0,
+    "answer": "Top 5 businesses open after 6:00 PM on at least one weekday (Mon–Fri), ranked by highest average rating (all five tie at 5.0000):\n\n1. Taba Rug Gallery | Hours: [[\"Thursday\", \"10AM–7PM\"], [\"Friday\", \"10AM–7PM\"], [\"Saturday\", \"10AM–7PM\"], [\"Sunday\", \"11AM–6PM\"], [\"Monday\", \"10AM–7PM\"], [\"Tuesday\", \"10AM–7PM\"], [\"Wednesday\", \"10AM–7PM\"]] | Average rating: 5.0000\n2. Beauty Divine Artistry | Hours: [[\"Thursday\", \"9AM–8PM\"], [\"Friday\", \"9AM–8PM\"], [\"Saturday\", \"10AM–7PM\"], [\"Sunday\", \"11AM–6PM\"], [\"Monday\", \"9AM–8PM\"], [\"Tuesday\", \"9AM–8PM\"], [\"Wednesday\", \"9AM–8PM\"]] | Average rating: 5.0000\n3. White Barn Candle Co | Hours: [[\"Thursday\", \"10AM–9PM\"], [\"Friday\", \"10AM–9PM\"], [\"Saturday\", \"10AM–9PM\"], [\"Sunday\", \"11AM–7PM\"], [\"Monday\", \"10AM–9PM\"], [\"Tuesday\", \"10AM–9PM\"], [\"Wednesday\", \"10AM–9PM\"]] | Average rating: 5.0000\n4. TACOS LA CABANA | Hours: [[\"Thursday\", \"Closed\"], [\"Friday\", \"5–11PM\"], [\"Saturday\", \"5–11PM\"], [\"Sunday\", \"5–11PM\"], [\"Monday\", \"5–11PM\"], [\"Tuesday\", \"Closed\"], [\"Wednesday\", \"Closed\"]] | Average rating: 5.0000\n5. Mariscos el poblano | Hours: [[\"Thursday\", \"Open 24 hours\"], [\"Friday\", \"8AM–3:30PM\"], [\"Saturday\", \"8AM–3:30PM\"], [\"Sunday\", \"8AM–3:30PM\"], [\"Monday\", \"9AM–3:30AM\"], [\"Tuesday\", \"8AM–3:30PM\"], [\"Wednesday\", \"8AM–3:30PM\"]] | Average rating: 5.0000"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "3",
+    "run": 1,
+    "answer": "Top 5 businesses open after 6:00 PM on at least one weekday (Mon–Fri), ranked by highest average rating — all five tie at a perfect 5.0:\n\n1. Taba Rug Gallery | Hours: Thursday 10AM–7PM, Friday 10AM–7PM, Saturday 10AM–7PM, Sunday 11AM–6PM, Monday 10AM–7PM, Tuesday 10AM–7PM, Wednesday 10AM–7PM | Avg rating: 5.0\n2. Beauty Divine Artistry | Hours: Thursday 9AM–8PM, Friday 9AM–8PM, Saturday 10AM–7PM, Sunday 11AM–6PM, Monday 9AM–8PM, Tuesday 9AM–8PM, Wednesday 9AM–8PM | Avg rating: 5.0\n3. White Barn Candle Co | Hours: Thursday 10AM–9PM, Friday 10AM–9PM, Saturday 10AM–9PM, Sunday 11AM–7PM, Monday 10AM–9PM, Tuesday 10AM–9PM, Wednesday 10AM–9PM | Avg rating: 5.0\n4. TACOS LA CABANA | Hours: Thursday Closed, Friday 5–11PM, Saturday 5–11PM, Sunday 5–11PM, Monday 5–11PM, Tuesday Closed, Wednesday Closed | Avg rating: 5.0\n5. Mariscos el poblano | Hours: Thursday Open 24 hours, Friday 8AM–3:30PM, Saturday 8AM–3:30PM, Sunday 8AM–3:30PM, Monday 9AM–3:30AM, Tuesday 8AM–3:30PM, Wednesday 8AM–3:30PM | Avg rating: 5.0"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "3",
+    "run": 2,
+    "answer": "Top 5 businesses open past 6:00 PM on at least one weekday (Mon–Fri), ranked by highest average rating (all tied at 5.0000; ties ordered by review count):\n\n1. Taba Rug Gallery: 5.0000 (18 reviews) | Hours: Monday 10AM–7PM; Tuesday 10AM–7PM; Wednesday 10AM–7PM; Thursday 10AM–7PM; Friday 10AM–7PM; Saturday 10AM–7PM; Sunday 11AM–6PM\n2. Beauty Divine Artistry: 5.0000 (8 reviews) | Hours: Monday 9AM–8PM; Tuesday 9AM–8PM; Wednesday 9AM–8PM; Thursday 9AM–8PM; Friday 9AM–8PM; Saturday 10AM–7PM; Sunday 11AM–6PM\n3. Mariscos el poblano: 5.0000 (3 reviews) | Hours: Thursday Open 24 hours; Monday 9AM–3:30AM; Tuesday 8AM–3:30PM; Wednesday 8AM–3:30PM; Friday 8AM–3:30PM; Saturday 8AM–3:30PM; Sunday 8AM–3:30PM\n4. White Barn Candle Co: 5.0000 (2 reviews) | Hours: Monday 10AM–9PM; Tuesday 10AM–9PM; Wednesday 10AM–9PM; Thursday 10AM–9PM; Friday 10AM–9PM; Saturday 10AM–9PM; Sunday 11AM–7PM\n5. TACOS LA CABANA: 5.0000 (2 reviews) | Hours: Monday 5–11PM; Tuesday Closed; Wednesday Closed; Thursday 5–11PM; Friday 5–11PM; Saturday 5–11PM; Sunday 5–11PM\n\nCriterion: closing time later than 18:00 on at least one Monday–Friday day (including 24-hour operation); ratings are per-business averages of review_database.rating joined on gmap_id."
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "3",
+    "run": 3,
+    "answer": "Top 5 businesses open after 6:00 PM on at least one weekday (Mon–Fri), ranked by highest average review rating (all tied at 5.0000; ties ordered by review count):\n\n1. Taba Rug Gallery | avg rating 5.0000 (18 reviews) | Hours: Monday 10AM–7PM, Tuesday 10AM–7PM, Wednesday 10AM–7PM, Thursday 10AM–7PM, Friday 10AM–7PM, Saturday 10AM–7PM, Sunday 11AM–6PM\n2. Beauty Divine Artistry | avg rating 5.0000 (8 reviews) | Hours: Monday 9AM–8PM, Tuesday 9AM–8PM, Wednesday 9AM–8PM, Thursday 9AM–8PM, Friday 9AM–8PM, Saturday 10AM–7PM, Sunday 11AM–6PM\n3. Mariscos el poblano | avg rating 5.0000 (3 reviews) | Hours: Thursday Open 24 hours, Friday 8AM–3:30PM, Saturday 8AM–3:30PM, Sunday 8AM–3:30PM, Monday 9AM–3:30PM\n4. White Barn Candle Co | avg rating 5.0000 (2 reviews) | Hours: Monday 10AM–9PM, Tuesday 10AM–9PM, Wednesday 10AM–9PM, Thursday 10AM–9PM, Friday 10AM–9PM, Saturday 10AM–9PM, Sunday 11AM–7PM\n5. TACOS LA CABANA | avg rating 5.0000 (2 reviews) | Hours: Monday 5–11PM, Tuesday Closed, Wednesday Closed, Thursday Closed, Friday 5–11PM, Saturday 5–11PM, Sunday 5–11PM\n\nMariscos el poblano qualifies via 'Open 24 hours' on Thursday; the next qualifying business below the top 5 is Paradise tattoo at 4.9603."
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "3",
+    "run": 4,
+    "answer": "Top 5 businesses open after 6:00 PM on at least one weekday, ranked by highest average rating (all five tie at 5.0000; ties listed by review count):\n\n1. Taba Rug Gallery | Avg rating: 5.0000 (18 reviews) | Hours: Mon 10AM–7PM, Tue 10AM–7PM, Wed 10AM–7PM, Thu 10AM–7PM, Fri 10AM–7PM, Sat 10AM–7PM, Sun 11AM–6PM\n2. Beauty Divine Artistry | Avg rating: 5.0000 (8 reviews) | Hours: Mon 9AM–8PM, Tue 9AM–8PM, Wed 9AM–8PM, Thu 9AM–8PM, Fri 9AM–8PM, Sat 10AM–7PM, Sun 11AM–6PM\n3. Mariscos el poblano | Avg rating: 5.0000 (3 reviews) | Hours: Mon 9AM–3:30AM, Tue 8AM–3:30PM, Wed 8AM–3:30PM, Thu Open 24 hours, Fri 8AM–3:30PM, Sat 8AM–3:30PM, Sun 8AM–3:30PM\n4. White Barn Candle Co | Avg rating: 5.0000 (2 reviews) | Hours: Mon 10AM–9PM, Tue 10AM–9PM, Wed 10AM–9PM, Thu 10AM–9PM, Fri 10AM–9PM, Sat 10AM–9PM, Sun 11AM–7PM\n5. TACOS LA CABANA | Avg rating: 5.0000 (2 reviews) | Hours: Mon 5–11PM, Tue Closed, Wed Closed, Thu Closed, Fri 5–11PM, Sat 5–11PM, Sun 5–11PM\n\nNext qualifying business after these five: Paradise tattoo, avg rating 4.9603."
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "4",
+    "run": 0,
+    "answer": "Encino Dermatology & Laser: Alex Khadavi MD: 19 | The Boochyard @ Local Roots: 17 | Aurora Massage: 14"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "4",
+    "run": 1,
+    "answer": "Top 3 businesses by 2019 reviews rated 4.5 or higher (only integer rating 5 qualifies): Encino Dermatology & Laser: Alex Khadavi MD: 19 reviews | The Boochyard @ Local Roots: 17 reviews | Aurora Massage: 14 reviews"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "4",
+    "run": 2,
+    "answer": "Encino Dermatology & Laser: Alex Khadavi MD: 19 | The Boochyard @ Local Roots: 17 | Aurora Massage: 14"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "4",
+    "run": 3,
+    "answer": "Top 3 businesses by count of 2019 reviews rated 4.5 or higher (only rating 5 qualifies on the 1-5 integer scale): 1. Encino Dermatology & Laser: Alex Khadavi MD | 19 reviews; 2. The Boochyard @ Local Roots | 17 reviews; 3. Aurora Massage | 14 reviews"
+  },
+  {
+    "dataset": "googlelocal",
+    "query": "4",
+    "run": 4,
+    "answer": "Top 3 businesses by count of reviews rated 4.5 or higher in 2019 (ratings are integers 1-5, so this equals 5-star reviews): 1. Encino Dermatology & Laser: Alex Khadavi MD: 19 reviews | 2. The Boochyard @ Local Roots: 17 reviews | 3. Aurora Massage: 14 reviews"
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "1",
+    "run": 0,
+    "answer": "$1,059.46 USD"
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "1",
+    "run": 1,
+    "answer": "$1,059.46 USD"
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "1",
+    "run": 2,
+    "answer": "$1,059.46 USD"
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "1",
+    "run": 3,
+    "answer": "$1,059.46 USD (990 units sold) from Apple Music in Canada for Beyoncé's 'Get Me Bodied'."
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "1",
+    "run": 4,
+    "answer": "$1,059.46 USD (Apple Music, Canada; 990 units sold across the 5 duplicate 'Get Me Bodied' track records)."
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "2",
+    "run": 0,
+    "answer": "Amazon Music: $1,108.99 USD revenue (1,024 units sold) from 'Street Hype' by Bruce/Brucqe Maginnis across all countries."
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "2",
+    "run": 1,
+    "answer": "Amazon Music: 1108.99 USD"
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "2",
+    "run": 2,
+    "answer": "Amazon Music: $1,108.99 USD in revenue from 'Street Hype' (Bruce/Brucqe Maginnis, Groove City, 2005) across all countries."
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "2",
+    "run": 3,
+    "answer": "Amazon Music: $1,108.99 USD (1,024 units) — the highest revenue of any store from 'Street Hype' by Bruce Maginnis across all countries."
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "2",
+    "run": 4,
+    "answer": "Amazon Music: $1,108.99 USD (1,024 units) — the highest revenue from 'Street Hype' by Bruce Maginnis across all countries. Full store breakdown: Amazon Music $1,108.99 | Apple Music $984.48 | iTunes $916.86 | Google Play $51.40 (no Spotify sales)."
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "3",
+    "run": 0,
+    "answer": "\"Zo gaat het leven aan je voor\" by Syb van der Ploeg (album: Hillich fjoer | Heilig vuur, 2008) | total revenue: $9,013.69 USD (7,792 units) across all stores and countries. This song appears as 5 duplicate track records (track_id 3024, 3435, 12620, 12854, 13225) with revenues 1,754.68 + 2,024.37 + 2,377.59 + 1,379.67 + 1,477.38 = 9,013.69."
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "3",
+    "run": 1,
+    "answer": "Zo gaat het leven aan je voor | Syb van der Ploeg: $9,013.69 USD total revenue across all stores and countries (album: Hillich fjoer | Heilig vuur, 2008), consolidated from 5 duplicate track records (track_id 3024, 3435, 12620, 12854, 13225)."
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "3",
+    "run": 2,
+    "answer": "Zo gaat het leven aan je voor | Syb van der Ploeg: $9,013.69 USD total revenue (7,792 units), aggregated across 5 duplicate track records (track_id 3024, 3435, 12620, 12854, 13225) on the album 'Hillich fjoer | Heilig vuur' (2008)."
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "3",
+    "run": 3,
+    "answer": "\"Zo gaat het leven aan je voor\" by Syb van der Ploeg (album: Hillich fjoer | Heilig vuur, 2008) generated the highest total revenue: $9,013.69 USD across all stores and countries, aggregated from 5 duplicate track records (track_id 3024, 3435, 12620, 12854, 13225)."
+  },
+  {
+    "dataset": "music_brainz_20k",
+    "query": "3",
+    "run": 4,
+    "answer": "\"Zo gaat het leven aan je voor\" by Syb van der Ploeg (album: Hillich fjoer | Heilig vuur, 2008): 9013.69 USD total revenue across all stores and countries, aggregated from 5 duplicate track records (track_id 3024, 3435, 12620, 12854, 13225)."
+  },
+  {
+    "dataset": "stockindex",
+    "query": "1",
+    "run": 0,
+    "answer": "399001.SZ (Shenzhen Component Index, Shenzhen Stock Exchange): average intraday volatility since 2020 = 0.018341 (1.8341%), computed as the mean of (High - Low) / Open over 342 trading days."
+  },
+  {
+    "dataset": "stockindex",
+    "query": "1",
+    "run": 1,
+    "answer": "399001.SZ (Shenzhen Composite Index, Shenzhen Stock Exchange, China) | average intraday volatility since 2020 = 0.018341 per trading day (1.8341%), computed as the mean of (High - Low) / Open over 342 trading days from 2020-01-02 to 2021-06-02."
+  },
+  {
+    "dataset": "stockindex",
+    "query": "1",
+    "run": 2,
+    "answer": "399001.SZ (Shenzhen Stock Exchange Composite Index) — it has the highest average intraday volatility among Asia-region indices since 2020, averaging (High − Low) / Open ≈ 0.018293 (about 1.83%) per trading day, ahead of NSEI (0.016533), HSI (0.014566), N225 (0.014340), N100 (0.014333), 000001.SS (0.013745), and TWII (0.012634)."
+  },
+  {
+    "dataset": "stockindex",
+    "query": "1",
+    "run": 3,
+    "answer": "399001.SZ (Shenzhen Component Index, Shenzhen Stock Exchange) — highest average intraday volatility in the Asia region since 2020, averaging (High − Low) / Open ≈ 0.018341 (about 1.8341% per trading day) over 342 trading days (Jan 2020 – Jun 2021). Runners-up: NSEI ≈ 0.017072, HSI ≈ 0.014932, N100 ≈ 0.014408, 000001.SS ≈ 0.013781, N225 ≈ 0.013427, TWII ≈ 0.013225."
+  },
+  {
+    "dataset": "stockindex",
+    "query": "1",
+    "run": 4,
+    "answer": "399001.SZ (Shenzhen Component Index, Shenzhen Stock Exchange, China) — highest average intraday volatility in the Asia region since 2020, at 0.018341 (≈1.8341% per day; mean of (High − Low)/Open over 342 trading days, 2020-01-01 to 2021-06-03). Ranking of Asia-region indices: 399001.SZ 0.018341 | NSEI 0.017072 | HSI 0.014932 | N100 0.014408 | 000001.SS 0.013781 | N225 0.013427 | TWII 0.013225."
+  },
+  {
+    "dataset": "stockindex",
+    "query": "2",
+    "run": 0,
+    "answer": "IXIC (NASDAQ Composite Index) is the only North American index with more up days than down days in 2018: 131 up days | 120 down days."
+  },
+  {
+    "dataset": "stockindex",
+    "query": "2",
+    "run": 1,
+    "answer": "IXIC (NASDAQ Composite) — the only North American index with more up days than down days in 2018: 131 up days | 120 down days (251 trading days). For comparison: NYA 125 up | 126 down; GSPTSE 115 up | 135 down."
+  },
+  {
+    "dataset": "stockindex",
+    "query": "2",
+    "run": 2,
+    "answer": "IXIC (NASDAQ Composite Index) is the only North American index with more up days than down days in 2018: 131 up days vs 120 down days (251 trading days)."
+  },
+  {
+    "dataset": "stockindex",
+    "query": "2",
+    "run": 3,
+    "answer": "IXIC (NASDAQ Composite Index) is the only North American index with more up days than down days in 2018: 131 up days vs 120 down days (251 trading days). For comparison, NYA had 125 up vs 126 down, and GSPTSE had 115 up vs 135 down."
+  },
+  {
+    "dataset": "stockindex",
+    "query": "2",
+    "run": 4,
+    "answer": "IXIC (NASDAQ Composite) — 131 up days vs 120 down days in 2018. It is the only North American index with more up days than down days; NYA (NYSE Composite) had 125 up vs 126 down and GSPTSE (S&P/TSX Composite) had 115 up vs 135 down."
+  },
+  {
+    "dataset": "stockindex",
+    "query": "3",
+    "run": 0,
+    "answer": "Top 5 indices for regular monthly (dollar-cost-averaged) investment from January 2000 through the last available data (May/June 2021), ranked by overall return (final portfolio value / total invested - 1):\n\n1. IXIC (NASDAQ Composite) | United States (NASDAQ): +382.69% (3.8269x)\n2. NSEI (Nifty 50) | India (National Stock Exchange of India): +135.84% (1.3584x) - data begins Sep 2007\n3. 399001.SZ (Shenzhen Component Index) | China (Shenzhen Stock Exchange): +134.75% (1.3475x)\n4. GDAXI (DAX) | Germany (Frankfurt Stock Exchange): +134.70% (1.3470x)\n5. TWII (Taiwan Weighted Index) | China, Taiwam region - China (Taiwan Stock Exchange): +129.82% (1.2982x)\n\nThe ranking is unchanged when computed with Close, Adj Close, or CloseUSD."
+  },
+  {
+    "dataset": "stockindex",
+    "query": "3",
+    "run": 1,
+    "answer": "Top 5 indices by overall return from regular monthly (dollar-cost-averaged) investments made since January 2000, valued at each index's final available close (return = final value / total invested - 1):\n\n1. IXIC (NASDAQ Composite) | United States: +382.6943% (return 3.826943; 257 monthly purchases)\n2. NSEI (Nifty 50) | India: +135.8427% (return 1.358427; 165 monthly purchases, data begins 2007)\n3. 399001.SZ (Shenzhen Component Index) | China: +134.7464% (return 1.347464; 258 monthly purchases)\n4. GDAXI (DAX) | Germany: +134.7029% (return 1.347029; 257 monthly purchases)\n5. TWII (Taiwan Weighted Index) | China (Taiwan): +129.8200% (return 1.298200; 257 monthly purchases)"
+  },
+  {
+    "dataset": "stockindex",
+    "query": "3",
+    "run": 2,
+    "answer": "Top 5 indices for regular monthly (dollar-cost averaging) investments made from January 2000 through the last available data (May/June 2021), measured as final portfolio value / total invested - 1:\n1. IXIC (NASDAQ Composite) | United States : +3.8238 (+382.38%)\n2. GDAXI (DAX) | Germany : +1.3493 (+134.93%)\n3. NSEI (Nifty 50) | India : +1.3487 (+134.87%)\n4. 399001.SZ (Shenzhen Component Index) | China : +1.3404 (+134.04%)\n5. TWII (Taiwan Capital-Weighted Index) | China (Taiwan) : +1.2965 (+129.65%)\nNote: NSEI trading data begins 2007-09-17 (165 monthly purchases vs 257-258 for the others); the same five indices remain the top five if purchases are made on the first trading day of each month instead of the last."
+  },
+  {
+    "dataset": "stockindex",
+    "query": "3",
+    "run": 3,
+    "answer": "Top 5 indices by overall return from regular monthly investments made since January 2000 (each month's purchase at the first trading day's close, valued at the last available close; data ends May/June 2021):\n1. IXIC (NASDAQ Composite) | United States | total return +382.69% (3.8269x)\n2. NSEI (Nifty 50, National Stock Exchange of India) | India | total return +135.84% (1.3584x; data only from Sep 2007)\n3. 399001.SZ (Shenzhen Component Index) | China | total return +134.75% (1.3475x)\n4. GDAXI (DAX, Frankfurt Stock Exchange) | Germany | total return +134.70% (1.3470x)\n5. TWII (Taiwan Weighted / TAIEX) | China (Taiwan region) | total return +129.82% (1.2982x)\n\nRanking is unchanged if monthly purchases are priced at the day's open or if Adj Close is used (only 3rd/4th place swap). Next best: N225 (Nikkei 225) | Japan | +116.91%."
+  },
+  {
+    "dataset": "stockindex",
+    "query": "3",
+    "run": 4,
+    "answer": "Top 5 indices by return from regular monthly (dollar-cost-averaged) investments since January 2000, valued at each index's final close:\n\n1. IXIC (NASDAQ Composite) : +382.38% (3.8238) : United States\n2. GDAXI (DAX) : +134.93% (1.3493) : Germany\n3. NSEI (Nifty 50) : +134.87% (1.3487) : India\n4. 399001.SZ (Shenzhen Component Index) : +134.04% (1.3404) : China\n5. TWII (Taiwan Weighted Index) : +129.65% (1.2965) : China (Taiwan region)\n\nRanking is unchanged when using Adj Close instead of Close. Monthly buys: IXIC 257, GDAXI 257, NSEI 165 (data from Sep 2007), 399001.SZ 258, TWII 257."
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "1",
+    "run": 0,
+    "answer": "Maximum adjusted closing price in 2020 for The RealReal, Inc. (REAL): 18.4400 (exact value 18.440000534057617), recorded on 2020-01-03."
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "1",
+    "run": 1,
+    "answer": "The RealReal, Inc. (REAL): maximum adjusted closing price in 2020 = 18.44 (exact stored value 18.440000534057617, on 2020-01-03)."
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "1",
+    "run": 2,
+    "answer": "The RealReal, Inc. (REAL): maximum adjusted closing price in 2020 = $18.4400 (18.440000534057617)"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "1",
+    "run": 3,
+    "answer": "$18.44 — The RealReal, Inc. (ticker REAL) had a maximum adjusted closing price of 18.44 in 2020 (exact stored value 18.440000534057617), reached on 2020-01-03."
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "1",
+    "run": 4,
+    "answer": "$18.44 (exact value 18.440000534057617, adjusted close on 2020-01-03; ticker REAL)"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "2",
+    "run": 0,
+    "answer": "31 ETFs listed on NYSE Arca (Listing Exchange = 'P', ETF = 'Y') had an adjusted closing price above $200 at some point during 2015: BOIL, BZQ, COM, DUST, EDZ, ERX, FAZ, FXP, GFIN, GUSH, HYUP, JDST, JNUG, JPN, LABD, LABU, LBJ, MDY, PTIN, RTL, SDOW, SOXS, SSG, TECS, TZA, UVXY, VIXY, VPC, XES, XOP, YANG. Total number of such ETFs: 31"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "2",
+    "run": 1,
+    "answer": "31 ETFs listed on NYSE Arca reached an adjusted closing price above $200 at some point during 2015:\n\nBOIL, BZQ, COM, DUST, EDZ, ERX, FAZ, FXP, GFIN, GUSH, HYUP, JDST, JNUG, JPN, LABD, LABU, LBJ, MDY, PTIN, RTL, SDOW, SOXS, SSG, TECS, TZA, UVXY, VIXY, VPC, XES, XOP, YANG\n\nTotal number of such ETFs: 31"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "2",
+    "run": 2,
+    "answer": "31 ETFs listed on NYSE Arca (Listing Exchange = 'P', ETF = 'Y') reached an adjusted closing price above $200 at some point during 2015: BOIL | BZQ | COM | DUST | EDZ | ERX | FAZ | FXP | GFIN | GUSH | HYUP | JDST | JNUG | JPN | LABD | LABU | LBJ | MDY | PTIN | RTL | SDOW | SOXS | SSG | TECS | TZA | UVXY | VIXY | VPC | XES | XOP | YANG. Total number of such ETFs: 31"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "2",
+    "run": 3,
+    "answer": "31 ETFs listed on NYSE Arca (Listing Exchange = 'P', ETF = 'Y') reached an adjusted closing price above $200 at some point in 2015: BOIL, BZQ, COM, DUST, EDZ, ERX, FAZ, FXP, GFIN, GUSH, HYUP, JDST, JNUG, JPN, LABD, LABU, LBJ, MDY, PTIN, RTL, SDOW, SOXS, SSG, TECS, TZA, UVXY, VIXY, VPC, XES, XOP, YANG | Total number of such ETFs: 31"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "2",
+    "run": 4,
+    "answer": "31 ETFs listed on NYSE Arca (Listing Exchange = 'P', ETF = 'Y') had an adjusted closing price above $200 at some point during 2015:\n\nBOIL, BZQ, COM, DUST, EDZ, ERX, FAZ, FXP, GFIN, GUSH, HYUP, JDST, JNUG, JPN, LABD, LABU, LBJ, MDY, PTIN, RTL, SDOW, SOXS, SSG, TECS, TZA, UVXY, VIXY, VPC, XES, XOP, YANG\n\nTotal number of such ETFs: 31"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "3",
+    "run": 0,
+    "answer": "15 financially troubled (deficient and/or delinquent) NASDAQ-listed companies had trading volume in 2008; their existing non-null average daily trading volume in 2008:\n\n- Apex Global Brands Inc. (APEX): 23781.4229\n- BIO-key International, Inc. (BKYI): 10988.1423\n- CBAK Energy Technology, Inc. (CBAT): 86223.3202\n- China Ceramics Co., Ltd. (CCCL): 4366.7984\n- Correvio Pharma Corp. (CORV): 145247.8261\n- CounterPath Corporation (CPAH): 375.4941\n- DASAN Zhone Solutions, Inc. (DZSI): 15578.6561\n- Future FinTech Group Inc. (FTFT): 9.8452\n- Frontier Communications Corporation (FTR): 254397.6285\n- Ideanomics, Inc. (IDEX): 10.2767\n- Ocean Power Technologies, Inc. (OPTT): 254.1502\n- Pacific Ethanol, Inc. (PEIX): 10706.7194\n- Synthesis Energy Systems, Inc. (SES): 2390.5138\n- Sunesis Pharmaceuticals, Inc. (SNSS): 781.8182\n- Sypris Solutions, Inc. (SYPR): 36836.3636"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "3",
+    "run": 1,
+    "answer": "Financially troubled (deficient and/or delinquent) NASDAQ-listed companies with 2008 trading volume, with their existing non-null average daily trading volume in 2008 (shares per trading day, 253 trading days each):\n\n- Apex Global Brands Inc.: 23781.4229\n- BIO-key International, Inc.: 10988.1423\n- CBAK Energy Technology, Inc.: 86223.3202\n- China Ceramics Co., Ltd.: 4366.7984\n- Correvio Pharma Corp.: 145247.8261\n- CounterPath Corporation: 375.4941\n- DASAN Zhone Solutions, Inc.: 15578.6561\n- Future FinTech Group Inc.: 9.8452\n- Frontier Communications Corporation: 254397.6285\n- Ideanomics, Inc.: 10.2767\n- Ocean Power Technologies, Inc.: 254.1502\n- Pacific Ethanol, Inc.: 10706.7194\n- Synthesis Energy Systems, Inc.: 2390.5138\n- Sunesis Pharmaceuticals, Inc.: 781.8182\n- Sypris Solutions, Inc.: 36836.3636\n\nThe other 10 troubled NASDAQ-listed companies have no non-null 2008 average daily volume (no 2008 trading records; price history begins 2011 or later)."
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "3",
+    "run": 2,
+    "answer": "Financially troubled (deficient/delinquent) NASDAQ-listed companies with 2008 trading volume — 2008 average daily volume: Apex Global Brands Inc.: 23781.4229 | BIO-key International, Inc.: 10988.1423 | CBAK Energy Technology, Inc.: 86223.3202 | China Ceramics Co., Ltd.: 4366.7984 | Correvio Pharma Corp.: 145247.8261 | CounterPath Corporation: 375.4941 | DASAN Zhone Solutions, Inc.: 15578.6561 | Future FinTech Group Inc.: 9.8452 | Frontier Communications Corporation: 254397.6285 | Ideanomics, Inc.: 10.2767 | Ocean Power Technologies, Inc.: 254.1502 | Pacific Ethanol, Inc.: 10706.7194 | Synthesis Energy Systems, Inc.: 2390.5138 | Sunesis Pharmaceuticals, Inc.: 781.8182 | Sypris Solutions, Inc.: 36836.3636"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "3",
+    "run": 3,
+    "answer": "Financially troubled (Financial Status D = Deficient, H = Deficient & Delinquent) companies on the NASDAQ-listed Market (Listing Exchange Q; Market Category Q/G/S) that have 2008 trading volume, with their non-null average daily 2008 trading volume (15 companies):\n\n1. Apex Global Brands Inc. (APEX) : 23781.4229\n2. BIO-key International, Inc. (BKYI) : 10988.1423\n3. CBAK Energy Technology, Inc. (CBAT) : 86223.3202\n4. China Ceramics Co., Ltd. (CCCL) : 4366.7984\n5. Correvio Pharma Corp. (CORV) : 145247.8261\n6. CounterPath Corporation (CPAH) : 375.4941\n7. DASAN Zhone Solutions, Inc. (DZSI) : 15578.6561\n8. Future FinTech Group Inc. (FTFT) : 9.8452\n9. Frontier Communications Corporation (FTR) : 254397.6285\n10. Ideanomics, Inc. (IDEX) : 10.2767\n11. Ocean Power Technologies, Inc. (OPTT) : 254.1502\n12. Pacific Ethanol, Inc. (PEIX) : 10706.7194\n13. Synthesis Energy Systems, Inc. (SES) : 2390.5138\n14. Sunesis Pharmaceuticals, Inc. (SNSS) : 781.8182\n15. Sypris Solutions, Inc. (SYPR) : 36836.3636"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "3",
+    "run": 4,
+    "answer": "Financially troubled (deficient 'D' or deficient-and-delinquent 'H') NASDAQ-listed companies with 2008 trading volume, with their existing non-null 2008 average daily trading volume (15 companies; AGMH, AMTX, BIOC, FAMI, ISDS, MCEP, NXTD, RBZ, SPI, VTIQW had no 2008 trading data):\n\nFrontier Communications Corporation | 254397.6285\nCorrevio Pharma Corp. | 145247.8261\nCBAK Energy Technology, Inc. | 86223.3202\nSypris Solutions, Inc. | 36836.3636\nApex Global Brands Inc. | 23781.4229\nDASAN Zhone Solutions, Inc. | 15578.6561\nBIO-key International, Inc. | 10988.1423\nPacific Ethanol, Inc. | 10706.7194\nChina Ceramics Co., Ltd. | 4366.7984\nSynthesis Energy Systems, Inc. | 2390.5138\nSunesis Pharmaceuticals, Inc. | 781.8182\nOcean Power Technologies, Inc. | 254.1502\nCounterPath Corporation | 375.4941\nIdeanomics, Inc. | 10.2767\nFuture FinTech Group Inc. | 9.8452"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "4",
+    "run": 0,
+    "answer": "Top 5 non-ETF NYSE-listed stocks with more up days than down days in 2017 (ranked by up-minus-down margin): MFA Financial, Inc.; Argo Group International Holdings, Ltd.; HDFC Bank Limited; Albany International Corporation; DTE Energy Company"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "4",
+    "run": 1,
+    "answer": "Top 5 non-ETF NYSE-listed stocks with more up days (Close > Open) than down days (Close < Open) in 2017, ranked by number of up days:\n1. HDFC Bank Limited (HDB) — 146 up vs 102 down days\n2. Albany International Corporation (AIN) — 143 up vs 101 down days\n3. Getty Realty Corporation (GTY) — 143 up vs 104 down days\n4. Mettler-Toledo International, Inc. (MTD) — 143 up vs 108 down days\n5. Pfizer, Inc. (PFE) — 141 up vs 105 down days\n(Note: Ameriprise Financial, Inc. also had 141 up days but 110 down days, ranking below Pfizer on the up−down margin.)"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "4",
+    "run": 2,
+    "answer": "MFA Financial, Inc.; Argo Group International Holdings, Ltd.; HDFC Bank Limited; Albany International Corporation; DTE Energy Company"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "4",
+    "run": 3,
+    "answer": "Top 5 non-ETF NYSE-listed stocks with more up days than down days in 2017 (ranked by net up-day advantage): 1. MFA Financial, Inc.; 2. Argo Group International Holdings, Ltd.; 3. HDFC Bank Limited; 4. Albany International Corporation; 5. DTE Energy Company."
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "4",
+    "run": 4,
+    "answer": "Top 5 non-ETF NYSE-listed stocks with more up days than down days in 2017 (ranked by net up-minus-down day margin): 1. MFA Financial, Inc.; 2. Argo Group International Holdings, Ltd.; 3. HDFC Bank Limited; 4. Albany International Corporation; 5. DTE Energy Company"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "5",
+    "run": 0,
+    "answer": "Synthesis Energy Systems, Inc. | TD Holdings, Inc. | TMSR Holding Company Limited | Verb Technology Company, Inc. | Sunesis Pharmaceuticals, Inc."
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "5",
+    "run": 1,
+    "answer": "The 5 NASDAQ Capital Market companies with the most 2019 trading days where the intraday range (High − Low) exceeded 20% of the low price:\n1. Synthesis Energy Systems, Inc. (SES) | 51 days\n2. TD Holdings, Inc. (GLG) | 42 days\n3. TMSR Holding Company Limited (TMSR) | 40 days\n4. Verb Technology Company, Inc. (VERB) | 38 days\n5. Sunesis Pharmaceuticals, Inc. (SNSS) | 32 days"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "5",
+    "run": 2,
+    "answer": "The 5 NASDAQ Capital Market companies with the most 2019 trading days on which the intraday range (High − Low) exceeded 20% of the Low price: 1. Synthesis Energy Systems, Inc. (SES) — 51 days | 2. TD Holdings, Inc. (GLG) — 42 days | 3. TMSR Holding Company Limited (TMSR) — 40 days | 4. Verb Technology Company, Inc. (VERB) — 38 days | 5. Sunesis Pharmaceuticals, Inc. (SNSS) — 32 days"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "5",
+    "run": 3,
+    "answer": "Synthesis Energy Systems, Inc. (SES) | TD Holdings, Inc. (GLG) | TMSR Holding Company Limited (TMSR) | Verb Technology Company, Inc. (VERB) | Sunesis Pharmaceuticals, Inc. (SNSS)"
+  },
+  {
+    "dataset": "stockmarket",
+    "query": "5",
+    "run": 4,
+    "answer": "Synthesis Energy Systems, Inc. (SES) — 51 days | TD Holdings, Inc. (GLG) — 42 days | TMSR Holding Company Limited (TMSR) — 40 days | Verb Technology Company, Inc. (VERB) — 38 days | Sunesis Pharmaceuticals, Inc. (SNSS) — 32 days"
+  },
+  {
+    "dataset": "yelp",
+    "query": "1",
+    "run": 0,
+    "answer": "3.5470 (average review rating = 3.547008547008547, computed over all 117 reviews of the 8 Indianapolis, Indiana businesses)"
+  },
+  {
+    "dataset": "yelp",
+    "query": "1",
+    "run": 1,
+    "answer": "Average rating of businesses located in Indianapolis, Indiana: 3.5470 (3.547008547008547), computed over 117 reviews for the 8 Indianapolis businesses."
+  },
+  {
+    "dataset": "yelp",
+    "query": "1",
+    "run": 2,
+    "answer": "3.5470 (average review rating = 3.5470085470, computed over 117 reviews for the 8 Indianapolis, Indiana businesses)"
+  },
+  {
+    "dataset": "yelp",
+    "query": "1",
+    "run": 3,
+    "answer": "3.5470 (415/117 = 3.547008547008547) — the average rating across all 117 reviews of the 8 Indianapolis, Indiana businesses (businessid_16, 52, 65, 76, 84, 87, 90, 94)."
+  },
+  {
+    "dataset": "yelp",
+    "query": "1",
+    "run": 4,
+    "answer": "3.5470 (average rating across all reviews of the 8 Indianapolis, IN businesses: 415 total rating points / 117 reviews = 3.5470085470)"
+  },
+  {
+    "dataset": "yelp",
+    "query": "2",
+    "run": 0,
+    "answer": "Pennsylvania (PA) has the highest number of reviews: 662 reviews, with an average business rating of 3.6994 (3.699396 out of 5)."
+  },
+  {
+    "dataset": "yelp",
+    "query": "2",
+    "run": 1,
+    "answer": "Pennsylvania (PA) | average rating of businesses: 3.6994 (662 reviews, the highest review count of any U.S. state)"
+  },
+  {
+    "dataset": "yelp",
+    "query": "2",
+    "run": 2,
+    "answer": "Pennsylvania (PA) | reviews: 662 | average rating: 3.6994 (2449/662 = 3.699396)"
+  },
+  {
+    "dataset": "yelp",
+    "query": "2",
+    "run": 3,
+    "answer": "Pennsylvania (PA) | average rating of its businesses: 3.6994 (3.699396, across 662 reviews; 3.6480 if averaging per-business mean ratings)"
+  },
+  {
+    "dataset": "yelp",
+    "query": "2",
+    "run": 4,
+    "answer": "Pennsylvania (PA) has the highest number of reviews (662 reviews). The average rating of businesses in Pennsylvania is 3.6994 (3.699396)."
+  },
+  {
+    "dataset": "yelp",
+    "query": "3",
+    "run": 0,
+    "answer": "35 businesses received reviews during 2018 and offered either business parking or bike parking."
+  },
+  {
+    "dataset": "yelp",
+    "query": "3",
+    "run": 1,
+    "answer": "35 businesses. Of the 67 distinct businesses that received at least one review in 2018 (211 reviews), 35 offered either business parking (BusinessParking with at least one of garage/street/lot/valet/validated = True: 30 businesses) or bike parking (BikeParking = True: 27 businesses), with 22 offering both."
+  },
+  {
+    "dataset": "yelp",
+    "query": "3",
+    "run": 2,
+    "answer": "35 businesses. Of the 67 distinct businesses that received at least one review in 2018, 35 offered either business parking (at least one BusinessParking type set to True) or bike parking (BikeParking = True)."
+  },
+  {
+    "dataset": "yelp",
+    "query": "3",
+    "run": 3,
+    "answer": "35 businesses"
+  },
+  {
+    "dataset": "yelp",
+    "query": "3",
+    "run": 4,
+    "answer": "35 businesses."
+  },
+  {
+    "dataset": "yelp",
+    "query": "4",
+    "run": 0,
+    "answer": "Restaurants: average rating 3.6337 (3.633676), based on 27 credit-card-accepting businesses (BusinessAcceptsCreditCards = True) and 778 reviews; the next largest category is Shopping with 17 businesses."
+  },
+  {
+    "dataset": "yelp",
+    "query": "4",
+    "run": 1,
+    "answer": "Restaurants | 25 businesses accepting credit card payments (largest count among the 75 credit-card-accepting businesses) | average rating: 3.6523"
+  },
+  {
+    "dataset": "yelp",
+    "query": "4",
+    "run": 2,
+    "answer": "Restaurants: 26 businesses accept credit card payments (largest of any category; runner-up Shopping with 17, out of 75 credit-card-accepting businesses) | Average rating: 3.6407 (3.6407263294422827 across 771 reviews; 3.4564 if averaging each business's own average rating)."
+  },
+  {
+    "dataset": "yelp",
+    "query": "4",
+    "run": 3,
+    "answer": "Restaurants: average rating 3.6337 (27 of the 75 credit-card-accepting businesses; mean of 778 review ratings = 3.633676092544987)."
+  },
+  {
+    "dataset": "yelp",
+    "query": "4",
+    "run": 4,
+    "answer": "Restaurants | average rating 3.6337 (27 credit-card-accepting businesses, mean rating across their 778 reviews)."
+  },
+  {
+    "dataset": "yelp",
+    "query": "5",
+    "run": 0,
+    "answer": "Pennsylvania (PA) — 8 businesses offer WiFi (attribute 'free' or 'paid'), the most of any state (next: FL with 5). Average rating for those 8 PA WiFi businesses: 3.4840 (review-level, across 281 reviews; exact 3.4839857651). Business-level average of the 8 per-business ratings: 3.5827."
+  },
+  {
+    "dataset": "yelp",
+    "query": "5",
+    "run": 1,
+    "answer": "Pennsylvania (PA): 8 businesses offering WiFi (all free WiFi) | Average rating: 3.4840 (3.483986, across 281 reviews)."
+  },
+  {
+    "dataset": "yelp",
+    "query": "5",
+    "run": 2,
+    "answer": "Pennsylvania (PA) has the most WiFi-offering businesses: 8 businesses (next highest: Florida with 5). The average rating for those 8 PA WiFi businesses is 3.4840 (exact 3.4839857651245554, from 281 reviews)."
+  },
+  {
+    "dataset": "yelp",
+    "query": "5",
+    "run": 3,
+    "answer": "Pennsylvania (PA): 8 businesses offer WiFi — the most of any U.S. state (next highest: Florida with 5). Average rating of those businesses: 3.4840 (979/281 reviews = 3.4839857651245554)."
+  },
+  {
+    "dataset": "yelp",
+    "query": "5",
+    "run": 4,
+    "answer": "Pennsylvania (PA) — 8 WiFi-offering businesses (King of Prussia Laundromat, Executive Auto Body, Hanoi's Pho, Holiday Inn Philadelphia Stadium, Humpty's Dumplings, Artesano Gallery & Iron Works, Fishtown Diner, Miles Table), the most of any state (next: Florida with 5). Average rating across their 281 reviews: 3.4840 (3.4839857651245554); the average of the 8 per-business mean ratings is 3.5827 (3.5826549750334915)."
+  },
+  {
+    "dataset": "yelp",
+    "query": "6",
+    "run": 0,
+    "answer": "Coffee House Too Cafe | Categories: Restaurants, Breakfast & Brunch, American (New), Cafes (average rating 4.3750 over 16 reviews in 2016-01-01 to 2016-06-30, meeting the >=5-review threshold)."
+  },
+  {
+    "dataset": "yelp",
+    "query": "6",
+    "run": 1,
+    "answer": "Coffee House Too Cafe | Restaurants (Breakfast & Brunch, American (New), Cafes) — highest average rating from 2016-01-01 to 2016-06-30: 4.3750 across 16 reviews (meets the ≥5-review threshold)."
+  },
+  {
+    "dataset": "yelp",
+    "query": "6",
+    "run": 2,
+    "answer": "Coffee House Too Cafe (businessid_9 / businessref_9): Restaurants, Breakfast & Brunch, American (New), Cafes — highest average rating for 2016-01-01 to 2016-06-30 at 4.3750 across 16 qualifying reviews (>=5)."
+  },
+  {
+    "dataset": "yelp",
+    "query": "6",
+    "run": 3,
+    "answer": "Coffee House Too Cafe : Restaurants (Breakfast & Brunch, American (New), Cafes) — highest average rating 4.375 from 16 reviews between January 1, 2016 and June 30, 2016 (businessid_9)."
+  },
+  {
+    "dataset": "yelp",
+    "query": "6",
+    "run": 4,
+    "answer": "Coffee House Too Cafe (businessid_9 / businessref_9) | Category: Restaurants, Breakfast & Brunch, American (New), Cafes — highest average rating in Jan 1–Jun 30, 2016 at 4.3750 (70/16) across 16 qualifying reviews."
+  },
+  {
+    "dataset": "yelp",
+    "query": "7",
+    "run": 0,
+    "answer": "Top 5 business categories by total reviews from users who registered in 2016 (reviews since 2016): 1. Restaurants: 58 reviews | 2. Food: 38 reviews | 3. American (New): 24 reviews | 4. Shopping: 20 reviews | 5. Breakfast & Brunch: 19 reviews"
+  },
+  {
+    "dataset": "yelp",
+    "query": "7",
+    "run": 1,
+    "answer": "Top 5 business categories by total reviews from users who registered in 2016 (reviews since 2016; 168 users, 150 qualifying reviews):\n1. Restaurants: 58 reviews\n2. Food: 38 reviews\n3. American (New): 24 reviews\n4. Shopping: 20 reviews\n5. Breakfast & Brunch: 19 reviews"
+  },
+  {
+    "dataset": "yelp",
+    "query": "7",
+    "run": 2,
+    "answer": "Top 5 business categories by total reviews received from users who registered on Yelp in 2016 (reviews dated 2016 onward; 168 such users, 150 qualifying reviews): 1. Restaurants — 58 reviews | 2. Food — 38 reviews | 3. American (New) — 24 reviews | 4. Shopping — 20 reviews | 5. Breakfast & Brunch — 19 reviews"
+  },
+  {
+    "dataset": "yelp",
+    "query": "7",
+    "run": 3,
+    "answer": "Top 5 business categories by total reviews from users who registered on Yelp in 2016 (reviews dated 2016 or later; 150 qualifying reviews across 62 businesses):\n\n1. Restaurants: 58 reviews\n2. Food: 38 reviews\n3. American (New): 24 reviews\n4. Shopping: 20 reviews\n5. Breakfast & Brunch: 19 reviews"
+  },
+  {
+    "dataset": "yelp",
+    "query": "7",
+    "run": 4,
+    "answer": "Top 5 business categories by total reviews from users who registered on Yelp in 2016 (reviews dated 2016 or later): 1. Restaurants — 58 reviews | 2. Food — 38 reviews | 3. American (New) — 24 reviews | 4. Shopping — 20 reviews | 5. Breakfast & Brunch — 19 reviews. (Basis: 168 users with yelping_since in 2016 authored 150 reviews since 2016; categories taken from each business's description, each review counted toward every category listed for its business. Next closest: Automotive and Local Services, tied at 17.)"
+  }
+]
