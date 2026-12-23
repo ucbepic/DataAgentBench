@@ -830,6 +830,30 @@
       "team": "EPIC Data Lab",
       "teamUrl": "https://epic.berkeley.edu/",
       "date": "2026-03-02"
+    },
+    {
+      "rank": 72,
+      "agent": "OnToGraPh baseline (Qwen2.5-7B)",
+      "trials": 5,
+      "passAt1": 0.0333,
+      "promptGroup": "general-purpose",
+      "team": "OnToGraPh",
+      "teamUrl": "https://github.com/ucbepic/DataAgentBench/pull/182",
+      "prUrl": "https://github.com/ucbepic/DataAgentBench/pull/182",
+      "date": "2026-12-22",
+      "note": "Qwen2.5-7B-Instruct (Q4_K_M, local llama.cpp) with one generic system prompt, read-only SQL/MongoDB queries, schema inspection and Python, limited to 8 tool turns plus a final answer. Uses db_description.txt without hints. This is the arm without the OnToGraPh catalog. Audit of all 270 traces found no web access, ground-truth reads or reuse of other trials' files; the harness code is not published. The harness records an empty answer when no query ran successfully (126 non-empty answers dropped). One of the 6 passes is an unsupported guess (stockindex q2 run 0: three tickers listed after no query returned rows; the validator only looks for IXIC); 0.0278 without it."
+    },
+    {
+      "rank": 73,
+      "agent": "OnToGraPh with catalog (Qwen2.5-7B)",
+      "trials": 5,
+      "passAt1": 0.0056,
+      "promptGroup": "general-purpose",
+      "team": "OnToGraPh",
+      "teamUrl": "https://github.com/ucbepic/DataAgentBench/pull/182",
+      "prUrl": "https://github.com/ucbepic/DataAgentBench/pull/182",
+      "date": "2026-12-22",
+      "note": "Qwen2.5-7B-Instruct (Q4_K_M, local llama.cpp) with one generic system prompt, read-only SQL/MongoDB queries, schema inspection and Python, limited to 8 tool turns plus a final answer. Uses db_description.txt without hints. The first message also carries excerpts from the OnToGraPh catalog; every excerpt is a verbatim line of the same description, and the agent never called the catalog tool. Audit of all 270 traces found no web access, ground-truth reads or reuse of other trials' files; the harness code is not published. The harness records an empty answer when no query ran successfully (162 non-empty answers dropped). The only pass is an unsupported guess (music_brainz_20k q2 run 2: store named after every sales query failed); 0 without it."
     }
   ],
   "promptqlStratified": {
