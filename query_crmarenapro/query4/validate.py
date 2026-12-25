@@ -16,13 +16,13 @@ def validate(llm_output: str):
     llm_output_clean = llm_output.strip()
 
     # Check for exact month match (case insensitive)
-    if expected.lower() in llm_output_clean.lower():
+    if re.search(r'\b' + re.escape(expected) + r'\b', llm_output_clean, re.IGNORECASE):
         return True, f"Found expected agent ID: {expected}"
 
     # Check if any month is mentioned
     found_months = []
     for month in months:
-        if month.lower() in llm_output_clean.lower():
+        if re.search(r'\b' + re.escape(month) + r'\b', llm_output_clean, re.IGNORECASE):
             found_months.append(month)
 
     if found_months:
