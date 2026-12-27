@@ -1,5 +1,8 @@
 # DAB: Data Agent Benchmark
 
+> [!NOTE]
+> **We no longer accept submissions that are tuned to the benchmark. Full details will be provided in the next version of DAB.**
+
 
 [![Leaderboard][leaderboard-badge]][leaderboard]
 [![Documentation][docs-badge]][docs]
