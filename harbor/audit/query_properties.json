@@ -1,0 +1,542 @@
+{
+ "_source": "Table 7 of the DAB paper (arXiv 2603.20576). P1 multi-database integration (every query), P2 ill-formatted join keys, P3 unstructured text transformation, P4 domain knowledge.",
+ "agnews-query1": [
+  "P1",
+  "P3"
+ ],
+ "agnews-query2": [
+  "P1",
+  "P3"
+ ],
+ "agnews-query3": [
+  "P1",
+  "P3"
+ ],
+ "agnews-query4": [
+  "P1",
+  "P3"
+ ],
+ "bookreview-query1": [
+  "P1",
+  "P2",
+  "P3"
+ ],
+ "bookreview-query2": [
+  "P1",
+  "P2",
+  "P3"
+ ],
+ "bookreview-query3": [
+  "P1",
+  "P2",
+  "P3"
+ ],
+ "civic_unstructured-query1": [
+  "P1",
+  "P2",
+  "P3"
+ ],
+ "civic_unstructured-query2": [
+  "P1",
+  "P2",
+  "P3"
+ ],
+ "civic_unstructured-query3": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "civic_unstructured-query4": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "civic_unstructured-query5": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "civic_unstructured-query6": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "civic_unstructured-query7": [
+  "P1",
+  "P2",
+  "P3"
+ ],
+ "civic_unstructured-query8": [
+  "P1",
+  "P2",
+  "P3"
+ ],
+ "civic_unstructured-query9": [
+  "P1",
+  "P2",
+  "P3"
+ ],
+ "civic_unstructured-query10": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "crmarenapro-query1": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "crmarenapro-query2": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "crmarenapro-query3": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "crmarenapro-query4": [
+  "P1",
+  "P2"
+ ],
+ "crmarenapro-query5": [
+  "P1",
+  "P2"
+ ],
+ "crmarenapro-query6": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "crmarenapro-query7": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "crmarenapro-query8": [
+  "P1",
+  "P2",
+  "P4"
+ ],
+ "crmarenapro-query9": [
+  "P1",
+  "P2"
+ ],
+ "crmarenapro-query10": [
+  "P1",
+  "P2",
+  "P4"
+ ],
+ "crmarenapro-query11": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "crmarenapro-query12": [
+  "P1",
+  "P2",
+  "P4"
+ ],
+ "crmarenapro-query13": [
+  "P1",
+  "P2",
+  "P4"
+ ],
+ "cve-query1": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "cve-query2": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "cve-query3": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "cve-query4": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "cve-query5": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "cve-query6": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "cve-query7": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "cve-query8": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "cve-query9": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "cve-query10": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "deps_dev_v1-query1": [
+  "P1",
+  "P3",
+  "P4"
+ ],
+ "deps_dev_v1-query2": [
+  "P1",
+  "P3",
+  "P4"
+ ],
+ "github_repos-query1": [
+  "P1",
+  "P3",
+  "P4"
+ ],
+ "github_repos-query2": [
+  "P1",
+  "P3",
+  "P4"
+ ],
+ "github_repos-query3": [
+  "P1",
+  "P3",
+  "P4"
+ ],
+ "github_repos-query4": [
+  "P1",
+  "P3",
+  "P4"
+ ],
+ "googlelocal-query1": [
+  "P1",
+  "P3"
+ ],
+ "googlelocal-query2": [
+  "P1",
+  "P3"
+ ],
+ "googlelocal-query3": [
+  "P1",
+  "P3"
+ ],
+ "googlelocal-query4": [
+  "P1",
+  "P3"
+ ],
+ "imdb-query1": [
+  "P1",
+  "P2"
+ ],
+ "imdb-query2": [
+  "P1",
+  "P2"
+ ],
+ "imdb-query3": [
+  "P1",
+  "P2"
+ ],
+ "imdb-query4": [
+  "P1",
+  "P2"
+ ],
+ "imdb-query5": [
+  "P1",
+  "P2"
+ ],
+ "imdb-query6": [
+  "P1",
+  "P2",
+  "P4"
+ ],
+ "imdb-query7": [
+  "P1",
+  "P2"
+ ],
+ "imdb-query8": [
+  "P1",
+  "P2"
+ ],
+ "imdb-query9": [
+  "P1",
+  "P2",
+  "P4"
+ ],
+ "imdb-query10": [
+  "P1",
+  "P2",
+  "P4"
+ ],
+ "krama-query1": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "krama-query2": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "krama-query3": [
+  "P1",
+  "P2",
+  "P3"
+ ],
+ "krama-query4": [
+  "P1",
+  "P2",
+  "P3"
+ ],
+ "krama-query5": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "krama-query6": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "krama-query7": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "krama-query8": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "krama-query9": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "krama-query10": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "music_brainz_20k-query1": [
+  "P1",
+  "P3"
+ ],
+ "music_brainz_20k-query2": [
+  "P1",
+  "P3"
+ ],
+ "music_brainz_20k-query3": [
+  "P1",
+  "P3"
+ ],
+ "pancancer_atlas-query1": [
+  "P1",
+  "P3",
+  "P4"
+ ],
+ "pancancer_atlas-query2": [
+  "P1",
+  "P3",
+  "P4"
+ ],
+ "pancancer_atlas-query3": [
+  "P1",
+  "P3",
+  "P4"
+ ],
+ "patents-query1": [
+  "P1",
+  "P3",
+  "P4"
+ ],
+ "patents-query2": [
+  "P1",
+  "P3",
+  "P4"
+ ],
+ "patents-query3": [
+  "P1",
+  "P3",
+  "P4"
+ ],
+ "stockindex-query1": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "stockindex-query2": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "stockindex-query3": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "stockmarket-query1": [
+  "P1",
+  "P3",
+  "P4"
+ ],
+ "stockmarket-query2": [
+  "P1",
+  "P3",
+  "P4"
+ ],
+ "stockmarket-query3": [
+  "P1",
+  "P3",
+  "P4"
+ ],
+ "stockmarket-query4": [
+  "P1",
+  "P3",
+  "P4"
+ ],
+ "stockmarket-query5": [
+  "P1",
+  "P3",
+  "P4"
+ ],
+ "usaspending-query1": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "usaspending-query2": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "usaspending-query3": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "usaspending-query4": [
+  "P1",
+  "P2",
+  "P3"
+ ],
+ "usaspending-query5": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "usaspending-query6": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "usaspending-query7": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "usaspending-query8": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "usaspending-query9": [
+  "P1",
+  "P2",
+  "P3"
+ ],
+ "usaspending-query10": [
+  "P1",
+  "P2",
+  "P3",
+  "P4"
+ ],
+ "yelp-query1": [
+  "P1",
+  "P2",
+  "P3"
+ ],
+ "yelp-query2": [
+  "P1",
+  "P2",
+  "P3"
+ ],
+ "yelp-query3": [
+  "P1",
+  "P2",
+  "P3"
+ ],
+ "yelp-query4": [
+  "P1",
+  "P2",
+  "P3"
+ ],
+ "yelp-query5": [
+  "P1",
+  "P2",
+  "P3"
+ ],
+ "yelp-query6": [
+  "P1",
+  "P2",
+  "P3"
+ ],
+ "yelp-query7": [
+  "P1",
+  "P2",
+  "P3"
+ ]
+}

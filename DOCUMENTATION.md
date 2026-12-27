@@ -1,6 +1,6 @@
 # DAB Documentation
 
-This document explains how the Data Agent Benchmark (DAB) organizes its datasets and queries, how to run your agent on DAB with Harbor, how DAB evaluates the answers, and how to build your own agent and report bugs. 
+This document provides more details about DAB. 
 
 ## Table of Contents
 
@@ -11,17 +11,17 @@ This document explains how the Data Agent Benchmark (DAB) organizes its datasets
   * [Run the Full Benchmark](#run-the-full-benchmark)
   * [Run a Subset of Queries](#run-a-subset-of-queries)
   * [Run the Benchmark without Database Description or Hints](#run-the-benchmark-without-database-description-or-hints)
-  * [Run DAB's Built-in Agent](#run-dabs-built-in-agent)
 * [Evaluation](#evaluation)
   * [LLM Judge Ensemble](#llm-judge-ensemble)
   * [Non-LLM Evaluation](#non-llm-evaluation)
   * [Re-Evaluation without Rerunning the Agent](#re-evaluation-without-rerunning-the-agent)
-* [Create Your Customized Agents](#create-your-customized-agents)
-* [Reporting Bugs](#reporting-bugs)
+* [Submit to the Leaderboard](#submit-to-the-leaderboard)
+  * [The Review Workflow](#the-review-workflow)
+  * [Local Audit](#local-audit)
+* [Report Bugs](#report-bugs)
 
 
 ## Overview
-
 
 
 ### Datasets and Queries
@@ -102,112 +102,6 @@ $ python harbor/run.py --all --description -- -a <agent> -m <provider/model> -k 
 ```
 
 
-### Run DAB's Built-in Agent
-
-TODO: intergrate into harbor later.
-<!-- 
-DAB comes with a built-in agent. You can run the agent on a specific query as follows:
-
-**Example:** Run a single trial of GPT-5-mini on `query1` of the `bookreview` dataset, with up to 100 agent iterations and dataset hints enabled:
-
-```bash
-python run_agent.py \
-    --dataset bookreview \
-    --query_id 1 \
-    --llm gpt-5-mini \
-    --iterations 100 \
-    --use_hints \
-    --root_name run_0
-``` -->
-
-
-<!-- ### Execution Logs
-
-Logs for this run will be saved under:
-
-```
-query_bookreview/query1/logs/data_agent/run_0
-```
-
-The log directory has the following structure:
-
-```
-run_0/
-├─ exec_tool_work_dir/     <- Working directory for the `execute_python` tool (Docker)
-├─ final_agent.json        <- Full agent trajectory and execution statistics
-├─ llm_calls.jsonl         <- All LLM API calls made by the agent
-└─ tool_calls.jsonl        <- All tool calls made by the agent
-``` -->
-
-<!-- ### Validate Agent Answer
-
-
-DAB provides utilities to compute both **aggregated Pass@1 accuracy of a dataset** and **single-run correctness**.
-
-### Compute Pass@1 (50 Runs)
-
-We provide a script [`avg_accuracy.py`](./python_script/) to compute **Pass@1 accuracy** across **50 runs per query** of a dataset.
-
-Before running the script, make sure your run logs are organized under the following directory structure (you may need to first move them from the dataset folder to the `results-<model_name>/` directory):
-
-```
-results-gpt-5-mini/
-└─ query_bookreview/
-   └─ query1/
-      └─ data_agent/
-         ├─ run_0/
-         ├─ run_1/
-         ├─ ...
-         └─ run_49/
-```
-
-Then compute Pass@1 as follows:
-
-```python
-from python_script.avg_accuracy import avg_acc
-
-print(avg_acc("bookreview", "gpt-5-mini"))
-```
-
-This will aggregate validation results across runs and queries and report the final Pass@1 accuracy for the dataset.
-
-
-### Validate a Single Run
-
-After an agent run completes, you can validate its final answer against the ground truth:
-
-```python
-from pathlib import Path
-import json
-
-run_dir = Path("query_bookreview/query1/logs/data_agent/run_0")
-
-with open(run_dir / "final_agent.json", encoding="utf-8") as f:
-    llm_json = json.load(f)
-
-llm_answer = llm_json["final_result"]
-term_reason = llm_json["terminate_reason"]
-
-if term_reason == "no_tool_call":
-    validation_result = {"is_valid": False}
-else:
-    validation_result = validate(query_dir, llm_answer, term_reason)
-```
-
-The validation result follows this structure:
-
-```python
-{
-  "timestamp": "YYYYMMDD_HHMMSS",
-  "query_name": "query1",
-  "is_valid": True/False,   # Whether the agent’s answer matches the ground truth
-  "reason": "...",          # Explanation for success or failure
-  "ground_truth": "...",    # The ground-truth answer
-  "llm_answer": "...",      # The agent's final answer
-}
-``` -->
-
-
 ## Evaluation
 
 DAB evaluates the *pass@1* score of each query.
@@ -215,6 +109,8 @@ When you run DAB locally with `harbor/run.py`, each answer is evaluated right af
 
 * the [**LLM judge ensemble**](#llm-judge-ensemble) (the default), which uses one or more LLMs to judge whether each answer is correct;
 * the [**non-LLM evaluation**](#non-llm-evaluation), which uses code instead of LLMs and gives approximate scores.
+
+Both methods evaluate only the *first L + 200 characters* of an answer, where *L* is the length of the query's ground truth. This stops an agent from padding its answer with many candidates so that one of them matches the ground truth.
 
 The evaluation result of each answer is stored in its trial's `verifier/` folder. For a finished run, you can also [**re-evaluate the answers without rerunning your agent**](#re-evaluation-without-rerunning-the-agent).
 
@@ -264,8 +160,6 @@ $ python harbor/run.py --all --ensemble decision/gpt-6-luna:3 -- -a <agent> -m <
 If you omit `--ensemble`, Harbor uses the default ensemble, `decision/gpt-6-luna:2,generation/claude-sonnet-5-5:2`, used by DAB's leaderboard.
 
 
-
-
 ### Non-LLM Evaluation
 
 
@@ -311,48 +205,73 @@ $ python harbor/report.py harbor/jobs/<job>                                  # o
 $ python harbor/report.py harbor/jobs/<job>/scores_<time>.json --markdown    # re-evaluation, as Markdown
 ```
 
+When you upload a job (see [Submit to the Leaderboard](README.md#submit-to-the-leaderboard)), you can upload re-evaluation results with `--scores` to replace the original run's (the default) in `result.json`; your local job folder is not changed. 
+
+```bash
+$ python harbor/upload.py harbor/jobs/<job> --scores harbor/jobs/<job>/scores_<time>.json harbor/jobs/<job>/<trial>/scores_<time>.json    # one or more scores files; later scores overwrite earlier ones
+```
 
 
-<!-- To add a new dataset to DAB, you **must strictly follow the prescribed dataset and query folder structures** described above. This ensures that the benchmark can automatically locate databases, queries, and validation scripts. -->
-
-<!-- After creating your dataset:
-
-1. Verify that it runs correctly with the built-in agent.
-2. Ensure all queries include `query.json`, `ground_truth.csv`, and `validate.py`.
-3. Confirm database configurations are properly defined in `db_config.yaml`.
-
-Once ready, please submit a **pull request** to our GitHub repository for review.
-
-We welcome high-quality, realistic datasets that reflect complex enterprise data scenarios. -->
+## Submit to the Leaderboard
 
 
+After [running your agent on DAB with Harbor](#run-the-benchmark), you can submit your run to the leaderboard. We recommend [checking your run locally](#local-audit) first: it runs the same checks as [our review](#the-review-workflow), so you can fix problems before you submit.
+
+1. <a id="check-your-run"></a>Check your run (recommended):
+
+   ```bash
+   $ python harbor/audit/static.py --jobs harbor/jobs/<job>
+   ```
+
+   It prints the checks your run passes and fails. Only the check of your submission file's metadata is skipped, because the file does not exist yet.
+2. Publish a full run (104 queries, $\ge 5$ trials each) on the [Harbor Hub](https://hub.harborframework.com):
+
+   ```bash
+   $ python harbor/upload.py harbor/jobs/<job>
+   ```
+
+   It prints the job's Hub link and the command for the next step.
+3. Submit the jobs (make sure [`gh`](https://cli.github.com/) is installed and you are signed in):
+
+   ```bash
+   $ python harbor/submit/cli.py submit <hub job link> [<hub job link> ...]
+   ```
 
 
-## Create Your Customized Agents
-
-DAB allows you to **implement and run your own agents** while leveraging built-in tools for database querying and Python execution. These utilities, located under [`tools/`](./common_scaffold/tools/), provide:
-
-* **Automatic Database Connection**
-
-  * Loads database configurations from `db_config.yaml` for each dataset.
-  * No need to manually connect to PostgreSQL, MySQL, MongoDB, SQLite, or DuckDB — all connections are handled automatically via [`db_utils`](./common_scaffold/tools/db_utils/).
-
-* **Read-only Database Querying**
-
-  * Ensures queries are read-only, preventing accidental writes that could pollute the data.
-
-* **Safe Python Execution Environment**
-
-  * Executes Python code with a 600-second timeout in a Docker environment with Python 3.12, `pandas`, and `pyarrow` pre-installed.
-  * Protects your local machine from unsafe operations by the agent.
-
-* **Agent Reference Implementation**
-
-  * [`DataAgent.py`](./common_scaffold/DataAgent.py) is a fully functional built-in agent.
-  * Use it as a template to implement and test your own agent.
+   This asks for your agent's name, your team, a link to your team (optional), and a one-line description of your agent.
+   It then creates a submission file and opens a pull request (PR) with it for [review](#the-review-workflow). We recommend a [local audit](#local-audit) before submission.
 
 
-## Reporting Bugs
+### The Review Workflow
+
+After the PR is created, the review takes the following steps, in order:
+
+| Step | Command | Triggered By | What Happens |
+| --- | --- | --- | --- |
+| Static audit | `/check` | Automatic, when the PR is created or updated | Checks the jobs' settings, tasks, and trials, and posts the result. Once the submission passes the static audit for the first time, its trials are frozen: from then on, the trials this PR points to on the Hub must not change; otherwise, the later steps cannot run. |
+| LLM-based audit | `/audit` | A maintainer | Claude Code (with `claude-sonnet-5-5`) reads a sample of the trajectories (2 trials per dataset) and flags cheating. The command posts a report that lists the flagged trials, each checked; the maintainer unchecks the false positives. Any trial that stays checked is confirmed cheating, which rejects the whole submission. |
+| Evaluation | `/eval` | A maintainer | Every answer gets its final evaluation from the leaderboard, using the default [LLM judge ensemble](#llm-judge-ensemble) (`gpt-6-luna` and `claude-sonnet-5-5`). If your run already used this ensemble, the command re-evaluates 100 randomly sampled answers: if all the results match, the leaderboard uses your evaluation results; otherwise, it re-evaluates all answers. For each [unsure answer](#llm-judge-ensemble), the maintainer decides whether it is correct or incorrect. |
+| Commit to the leaderboard | `/apply` | A maintainer | Commits the submission file, with its results, to the leaderboard, and closes the PR. |
+
+Each command runs only after the steps above it: `/audit` runs only if the submission passes the static audit; `/eval` runs only if `/audit` has run and found no confirmed cheating; and `/apply` runs only if every unsure answer has been decided.
+
+> Note that once a submission passes the static audit, its trials are frozen, and you can no longer change them on the Harbor Hub. To change a submission after its trials are frozen, you have to open a new pull request.
+
+
+### Local Audit
+
+Before you submit, you can run both static and LLM-based audits locally, so that you can fix problems before you open a PR:
+
+```bash
+$ python harbor/audit/audit.py --jobs harbor/jobs/<job>
+``` 
+
+Note that the local audit differs slightly from the one on the PR: the LLM-based audit picks its sample of trajectories at random, so on the PR, it may check different ones; and the static audit skips the check of your submission file, which does not exist yet.
+
+The audit results are saved to `audit_<time>.json` in the input job folder.
+
+
+## Report Bugs
 
 If you find a bug in a task, please [open an issue](https://github.com/ucbepic/DataAgentBench/issues/new).
 

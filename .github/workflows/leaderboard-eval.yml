@@ -1,0 +1,96 @@
+name: Answers
+
+# Maintainer comments `/eval` on a submission PR. Gives every answered trial
+# its final verdict (.github/scripts/evaluate.py): a trial judged by the default
+# LLM judge ensemble keeps its verdict, if a spot check of 100 such answers
+# gets the same verdicts (else every answer is re-judged); every other answer
+# is re-judged with that ensemble (OpenAI and Claude). The report lists the unsure answers, each
+# with a correct and an incorrect box: the maintainer checks one for each
+# before `/apply`. Gated to write-access commenters; runs only after a passing
+# /check and an /audit with no trial left checked, and while the trials match the ones the static audit froze.
+on:
+  issue_comment:
+    types: [created]
+
+concurrency:
+  group: eval-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  eval:
+    name: Evaluate
+    if: >
+      github.event.issue.pull_request &&
+      startsWith(github.event.comment.body, '/eval') &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HARBOR_API_KEY: ${{ secrets.HARBOR_API_KEY }}
+      PR: ${{ github.event.issue.number }}
+    steps:
+      - name: Acknowledge (👀)
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/issues/comments/${{ github.event.comment.id }}/reactions" \
+            -f content=eyes
+
+      # main = trusted scripts.
+      - uses: actions/checkout@v7.0.1
+
+      - uses: ./.github/actions/dab-setup
+        with:
+          claude: "true"
+
+      - name: Fetch the submission and check the freeze
+        run: |
+          mkdir -p /tmp/sub
+          python .github/scripts/pr.py submission "$PR" /tmp/sub/submission.json
+          if ! python .github/scripts/pr.py unchanged "$PR" /tmp/sub/submission.json 2> /tmp/err; then
+            gh pr comment "$PR" --body "❌ \`/eval\`: $(cat /tmp/err)"
+            exit 1
+          fi
+          # The steps run in order: /check passed, then /audit.
+          if ! python .github/scripts/pr.py require "$PR" check audit 2> /tmp/err; then
+            gh pr comment "$PR" --body "❌ \`/eval\`: $(cat /tmp/err)"
+            exit 1
+          fi
+
+      - name: Evaluate the answers
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          # A failed spot check sticks: its report carries a marker, and every
+          # later /eval re-judges all answers.
+          extra=""
+          if python .github/scripts/pr.py report "$PR" dab-eval /tmp/prev.md > /dev/null \
+              && grep -q 'dab-spot-check: failed' /tmp/prev.md; then
+            extra="--rejudge-all"
+          fi
+          # shellcheck disable=SC2086  # extra is empty or one fixed flag
+          python .github/scripts/evaluate.py /tmp/sub/submission.json --output /tmp/sub/eval.json $extra > /tmp/report.md
+          { cat /tmp/report.md; echo
+            echo "<sub><a href=\"${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\">Ran</a>. Then run \`/apply\`.</sub>"
+            echo "<!-- dab-eval-run: ${{ github.run_id }} -->"
+          } > /tmp/comment.md
+
+      # /apply reads the records from this run's artifact.
+      - name: Save the verdicts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dab-eval
+          path: /tmp/sub/eval.json
+          retention-days: 90
+
+      - name: Post the report
+        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        with:
+          number: ${{ github.event.issue.number }}
+          header: dab-eval
+          path: /tmp/comment.md

@@ -1,0 +1,137 @@
+# Copied from harbor-framework/terminal-bench, .github/workflows/leaderboard-apply.yml
+# at commit 8d13a232511b6eb7ce4e2b68ec0decd53df72cc5, under the Apache License 2.0
+# (harbor/audit/LICENSE). Changed for DataAgentBench (DAB); see git history.
+name: Apply
+
+# Maintainer comments `/apply` on a submission PR after reviewing the /audit
+# and /eval reports. Reads the decided unsure answers of the /eval report,
+# writes eval (each answer's final reward), audit (the freeze and report links)
+# and the recomputed metrics into the submission JSON, commits
+# only that file to main, posts a report and closes the PR. To reject a
+# submission, close the PR without /apply. Runs only after a passing /check,
+# an /audit that judged every sampled trial with no trial left checked, and an
+# /eval whose unsure answers all have a decision.
+#
+# Runs the TRUSTED scripts from main; from the PR it reads only the
+# submission JSON (as data) and the workflows' own comments.
+on:
+  issue_comment:
+    types: [created]
+
+concurrency:
+  group: apply-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: read
+
+jobs:
+  apply:
+    name: Apply
+    if: >
+      github.event.issue.pull_request &&
+      github.event.issue.state == 'open' &&
+      startsWith(github.event.comment.body, '/apply') &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HARBOR_API_KEY: ${{ secrets.HARBOR_API_KEY }}
+      PR: ${{ github.event.issue.number }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Acknowledge (👀)
+        run: |
+          gh api -X POST \
+            "repos/$REPO/issues/comments/${{ github.event.comment.id }}/reactions" \
+            -f content=eyes
+
+      # main = trusted, latest scripts, and the branch the submission goes to.
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - uses: ./.github/actions/dab-setup
+
+      - name: Fetch the submission and check the freeze
+        id: sub
+        run: |
+          mkdir -p /tmp/sub
+          path=$(python .github/scripts/pr.py submission "$PR" /tmp/sub/submission.json)
+          echo "path=$path" >> "$GITHUB_OUTPUT"
+          if ! frozen=$(python .github/scripts/pr.py unchanged "$PR" /tmp/sub/submission.json 2> /tmp/err); then
+            gh pr comment "$PR" --body "❌ \`/apply\`: $(cat /tmp/err)"
+            exit 1
+          fi
+          echo "frozen=$frozen" >> "$GITHUB_OUTPUT"
+          # The steps run in order: /check passed, then /audit, then /eval with every unsure answer decided.
+          if ! python .github/scripts/pr.py require "$PR" check audit eval 2> /tmp/err; then
+            gh pr comment "$PR" --body "❌ \`/apply\`: $(cat /tmp/err)"
+            exit 1
+          fi
+
+      - name: Fetch the /check, /audit and /eval reports (prerequisites)
+        id: reports
+        run: |
+          set -euo pipefail
+          need() { gh pr comment "$PR" --body "❌ \`/apply\` needs a \`$1\` report first."; exit 1; }
+          static=$(python .github/scripts/pr.py report "$PR" dab-check /tmp/static.md) || need /check
+          audit=$(python .github/scripts/pr.py report "$PR" dab-audit /tmp/audit.md) || need /audit
+          eval=$(python .github/scripts/pr.py report "$PR" dab-eval /tmp/eval.md) || need /eval
+          { echo "static=$static"; echo "audit=$audit"; echo "eval=$eval"; } >> "$GITHUB_OUTPUT"
+          run=$(grep -o 'dab-eval-run: [0-9]*' /tmp/eval.md | tail -1 | cut -d' ' -f2)
+          gh run download "$run" -R "$REPO" -n dab-eval -D /tmp/evalrun
+
+      - name: Apply the verdicts
+        env:
+          FROZEN: ${{ steps.sub.outputs.frozen }}
+          STATIC_COMMENT_URL: ${{ steps.reports.outputs.static }}
+          AUDIT_COMMENT_URL: ${{ steps.reports.outputs.audit }}
+          EVAL_COMMENT_URL: ${{ steps.reports.outputs.eval }}
+        run: |
+          python .github/scripts/apply.py /tmp/audit.md /tmp/eval.md /tmp/evalrun/eval.json /tmp/sub/submission.json \
+            > /tmp/apply-comment.md
+          cat /tmp/apply-comment.md
+
+      - name: Commit the submission to main
+        id: commit
+        env:
+          SUB_PATH: ${{ steps.sub.outputs.path }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+          AUTHOR_ID: ${{ github.event.issue.user.id }}
+        run: |
+          set -euo pipefail
+          [[ "$SUB_PATH" =~ ^submissions/harbor/[A-Za-z0-9._-]+\.json$ ]] || { echo "unexpected path: $SUB_PATH"; exit 1; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p "$(dirname "$SUB_PATH")"
+          cp /tmp/sub/submission.json "$SUB_PATH"
+          git add -- "$SUB_PATH"
+          git commit -m "$(gh pr view "$PR" --json title --jq .title)" \
+            -m "Applied from #$PR." \
+            -m "Co-authored-by: $AUTHOR <$AUTHOR_ID+$AUTHOR@users.noreply.github.com>"
+          git push origin "HEAD:${{ github.event.repository.default_branch }}"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Stamp run/commit links into the report
+        run: |
+          sha="${{ steps.commit.outputs.sha }}"
+          sed -i \
+            -e "s|{{RUN_URL}}|${{ github.server_url }}/$REPO/actions/runs/${{ github.run_id }}|" \
+            -e "s|{{COMMIT_URL}}|${{ github.server_url }}/$REPO/commit/$sha|" \
+            -e "s|{{SHA7}}|${sha:0:7}|" \
+            /tmp/apply-comment.md
+
+      - name: Post /apply report
+        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        with:
+          number: ${{ github.event.issue.number }}
+          header: dab-apply
+          path: /tmp/apply-comment.md
+
+      - name: Close the PR
+        run: gh pr close "$PR"
