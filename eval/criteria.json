@@ -1,0 +1,1799 @@
+{
+  "GITHUB_REPOS/1": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "in [0.325, 0.335)",
+      "data_type": "decimal number; a percentage or fraction must be converted to a decimal before judging"
+    }
+  },
+  "GITHUB_REPOS/3": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "exactly 1077",
+      "data_type": "integer"
+    }
+  },
+  "PANCANCER_ATLAS/3": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "in [305, 306)",
+      "data_type": "decimal number"
+    }
+  },
+  "stockmarket/1": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "in [18.435, 18.445)",
+      "data_type": "decimal number"
+    }
+  },
+  "yelp/1": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "in [3.545, 3.555)",
+      "data_type": "decimal number"
+    }
+  },
+  "yelp/3": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "exactly 35",
+      "data_type": "integer"
+    }
+  },
+  "agnews/2": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "in (0.144044144, 0.144244144)",
+      "data_type": "decimal number; a percentage or fraction must be converted to a decimal before judging"
+    }
+  },
+  "agnews/3": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "in (336.626363636, 336.646363636)",
+      "data_type": "decimal number"
+    }
+  },
+  "music_brainz_20k/1": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "in (1059.45, 1059.47)",
+      "data_type": "decimal number"
+    }
+  },
+  "civic_unstructured/4": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "in (0.33, 0.35)",
+      "data_type": "decimal number; a percentage or fraction must be converted to a decimal before judging"
+    }
+  },
+  "civic_unstructured/5": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "in (4401352.84, 4401353.04)",
+      "data_type": "decimal number"
+    }
+  },
+  "civic_unstructured/10": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "in (0.68, 0.70)",
+      "data_type": "decimal number; a percentage or fraction must be converted to a decimal before judging"
+    }
+  },
+  "cve/1": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "exactly 4",
+      "data_type": "integer"
+    }
+  },
+  "cve/3": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "exactly 1262",
+      "data_type": "integer"
+    }
+  },
+  "cve/5": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "exactly 1",
+      "data_type": "integer"
+    }
+  },
+  "cve/6": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "exactly 13",
+      "data_type": "integer"
+    }
+  },
+  "cve/8": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "exactly 58",
+      "data_type": "integer"
+    }
+  },
+  "cve/9": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "exactly 8",
+      "data_type": "integer"
+    }
+  },
+  "cve/10": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "exactly 5",
+      "data_type": "integer"
+    }
+  },
+  "usaspending/1": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "exactly 898",
+      "data_type": "integer"
+    }
+  },
+  "usaspending/2": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "exactly 75",
+      "data_type": "integer"
+    }
+  },
+  "usaspending/3": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "exactly 601",
+      "data_type": "integer"
+    }
+  },
+  "usaspending/5": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "exactly 12",
+      "data_type": "integer"
+    }
+  },
+  "usaspending/6": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "exactly 56",
+      "data_type": "integer"
+    }
+  },
+  "usaspending/8": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "exactly 25",
+      "data_type": "integer"
+    }
+  },
+  "usaspending/9": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "exactly 147",
+      "data_type": "integer"
+    }
+  },
+  "usaspending/10": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "exactly 141",
+      "data_type": "integer"
+    }
+  },
+  "krama/3": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "in [12964.87265, 12964.87275]",
+      "data_type": "decimal number"
+    }
+  },
+  "krama/4": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "exactly 319655",
+      "data_type": "integer"
+    }
+  },
+  "krama/5": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "in [19.92, 20.12]",
+      "data_type": "decimal number"
+    }
+  },
+  "krama/6": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "in [3.78, 3.98]",
+      "data_type": "percentage; a decimal fraction must be converted to a percentage before judging"
+    }
+  },
+  "krama/7": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "in [59.995, 60.005]",
+      "data_type": "decimal number"
+    }
+  },
+  "krama/9": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "in [2.44305, 2.44315]",
+      "data_type": "decimal number"
+    }
+  },
+  "krama/10": {
+    "group": "single_number",
+    "holes": {
+      "accepted_range": "in [0.0007475, 0.0007485]",
+      "data_type": "decimal number"
+    }
+  },
+  "bookreview/1": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "decade",
+      "gt_value": "the 2020s"
+    }
+  },
+  "crmarenapro/2": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "knowledge article ID (or None if the quote complies)",
+      "gt_value": "ka0Wt000000Eq0MIAS"
+    }
+  },
+  "crmarenapro/3": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "stage label",
+      "gt_value": "Negotiation"
+    }
+  },
+  "crmarenapro/4": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "month name",
+      "gt_value": "November"
+    }
+  },
+  "crmarenapro/5": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "issue ID",
+      "gt_value": "a03Wt00000JqnHwIAJ"
+    }
+  },
+  "crmarenapro/6": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "knowledge article ID",
+      "gt_value": "ka0Wt000000EnwvIAC"
+    }
+  },
+  "crmarenapro/7": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "knowledge article ID (or None if the agent did not breach the policy)",
+      "gt_value": "ka0Wt000000EoD3IAK"
+    }
+  },
+  "crmarenapro/8": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "agent ID",
+      "gt_value": "005Wt000003NIliIAG"
+    }
+  },
+  "crmarenapro/9": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "two-letter state abbreviation",
+      "gt_value": "MI"
+    }
+  },
+  "crmarenapro/10": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "agent ID",
+      "gt_value": "005Wt000003NDqDIAW"
+    }
+  },
+  "crmarenapro/11": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "product ID",
+      "gt_value": "01tWt000006hV8LIAU"
+    }
+  },
+  "crmarenapro/12": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "agent ID",
+      "gt_value": "005Wt000003NDEBIA4"
+    }
+  },
+  "crmarenapro/13": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "agent ID",
+      "gt_value": "005Wt000003NIXCIA4"
+    }
+  },
+  "GITHUB_REPOS/2": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "repository name",
+      "gt_value": "SwiftAndroid/swift"
+    }
+  },
+  "stockindex/1": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "stock index",
+      "gt_value": "399001.SZ"
+    }
+  },
+  "agnews/1": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "article title",
+      "gt_value": "The Rundown"
+    }
+  },
+  "agnews/4": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "region",
+      "gt_value": "Africa"
+    }
+  },
+  "music_brainz_20k/2": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "store",
+      "gt_value": "Amazon Music"
+    }
+  },
+  "music_brainz_20k/3": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "song title",
+      "gt_value": "Zo gaat het leven aan je voor (or other formats, such as 'Zo gaat het leven aan je voor (Hillich fjoer | Heilig vuur)', 'Zo gaat het leven aan je voor - Hillich fjoer | Heilig vuur', '006-Zo gaat het leven aan je voor', and 'Syb van der Ploeg - Zo gaat het leven aan je voor')"
+    }
+  },
+  "cve/2": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "vendor name",
+      "gt_value": "fortinet"
+    }
+  },
+  "cve/4": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "vendor name",
+      "gt_value": "ivanti"
+    }
+  },
+  "cve/7": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "vendor:product string",
+      "gt_value": "cisco:adaptive_security_appliance_software"
+    }
+  },
+  "usaspending/4": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "agency name",
+      "gt_value": "Department of Homeland Security"
+    }
+  },
+  "usaspending/7": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "2-digit NAICS sector code",
+      "gt_value": "23"
+    }
+  },
+  "krama/1": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "GACC abbreviation",
+      "gt_value": "NWCC"
+    }
+  },
+  "krama/2": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "full US state name",
+      "gt_value": "Idaho"
+    }
+  },
+  "krama/8": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "protein name",
+      "gt_value": "PFN1"
+    }
+  },
+  "imdb/4": {
+    "group": "single_entity",
+    "holes": {
+      "entity_type": "cast or crew member name",
+      "gt_value": "Z'Dar, Robert"
+    }
+  },
+  "yelp/2": {
+    "group": "fields",
+    "holes": {
+      "fields": {
+        "US state": {
+          "gt_value": "PA"
+        },
+        "average rating": {
+          "data_type": "decimal number",
+          "accepted_range": "in [3.695, 3.705)"
+        }
+      }
+    }
+  },
+  "yelp/4": {
+    "group": "fields",
+    "holes": {
+      "fields": {
+        "business category": {
+          "gt_value": "Restaurant"
+        },
+        "average rating": {
+          "data_type": "decimal number",
+          "accepted_range": "in [3.618676093, 3.648676092]"
+        }
+      }
+    }
+  },
+  "yelp/5": {
+    "group": "fields",
+    "holes": {
+      "fields": {
+        "US state": {
+          "gt_value": "PA"
+        },
+        "average rating": {
+          "data_type": "decimal number",
+          "accepted_range": "in [3.475, 3.485)"
+        }
+      }
+    }
+  },
+  "yelp/6": {
+    "group": "fields",
+    "holes": {
+      "fields": {
+        "business": {
+          "gt_value": "Coffee House Too Cafe"
+        },
+        "category": {
+          "gt_value": "Restaurants, Breakfast & Brunch, American (New), and Cafes"
+        }
+      }
+    }
+  },
+  "civic_unstructured/2": {
+    "group": "fields",
+    "holes": {
+      "fields": {
+        "project": {
+          "gt_value": "Corral Canyon Culvert Repairs"
+        },
+        "funding amount": {
+          "data_type": "in USD",
+          "accepted_range": "exactly 13460000"
+        }
+      }
+    }
+  },
+  "civic_unstructured/6": {
+    "group": "fields",
+    "holes": {
+      "fields": {
+        "year": {
+          "gt_value": "2023"
+        },
+        "total funding amount": {
+          "data_type": "in USD",
+          "accepted_range": "exactly 88615000"
+        }
+      }
+    }
+  },
+  "civic_unstructured/8": {
+    "group": "fields",
+    "holes": {
+      "fields": {
+        "project": {
+          "gt_value": "City Hall Roof Replacement"
+        },
+        "funding amount": {
+          "data_type": "in USD",
+          "accepted_range": "exactly 1340000"
+        }
+      }
+    }
+  },
+  "imdb/1": {
+    "group": "fields",
+    "holes": {
+      "fields": {
+        "title": {
+          "gt_value": "Dirt Merchant"
+        },
+        "type of title": {
+          "gt_value": "movie"
+        }
+      }
+    }
+  },
+  "imdb/2": {
+    "group": "fields",
+    "holes": {
+      "fields": {
+        "pseudonym": {
+          "gt_value": "A.J."
+        },
+        "title": {
+          "gt_value": "#1 Cheerleader Camp"
+        }
+      }
+    }
+  },
+  "imdb/3": {
+    "group": "fields",
+    "holes": {
+      "fields": {
+        "actress name": {
+          "gt_value": "Aaron, Caroline"
+        },
+        "title": {
+          "gt_value": "$9.99"
+        }
+      }
+    }
+  },
+  "imdb/5": {
+    "group": "fields",
+    "holes": {
+      "fields": {
+        "company name": {
+          "gt_value": "\"O\" Films"
+        },
+        "rating value": {
+          "data_type": "decimal number",
+          "accepted_range": "in (0.99, 1.01)"
+        },
+        "title": {
+          "gt_value": "#54 Meets #47"
+        }
+      }
+    }
+  },
+  "imdb/6": {
+    "group": "fields",
+    "holes": {
+      "fields": {
+        "character name": {
+          "gt_value": "Lola"
+        },
+        "actress name": {
+          "gt_value": "Andrews, Julie"
+        },
+        "title": {
+          "gt_value": "Hoodwinked!"
+        }
+      }
+    }
+  },
+  "imdb/7": {
+    "group": "fields",
+    "holes": {
+      "fields": {
+        "pseudonym": {
+          "gt_value": "!!!, Toy"
+        },
+        "title": {
+          "gt_value": "& Teller"
+        }
+      }
+    }
+  },
+  "imdb/8": {
+    "group": "fields",
+    "holes": {
+      "fields": {
+        "alternate name": {
+          "gt_value": "!!!, Toy"
+        },
+        "character name": {
+          "gt_value": "\"Cockamamie's\" Salesgirl"
+        },
+        "actress name": {
+          "gt_value": "Aaron, Caroline"
+        },
+        "title": {
+          "gt_value": "$15,000.00 Error"
+        }
+      }
+    }
+  },
+  "imdb/9": {
+    "group": "fields",
+    "holes": {
+      "fields": {
+        "genre": {
+          "gt_value": "Horror"
+        },
+        "vote count": {
+          "data_type": "integer",
+          "accepted_range": "exactly 1040"
+        },
+        "writer name": {
+          "gt_value": "Agnew, Jim"
+        },
+        "title": {
+          "gt_value": "2001 Maniacs"
+        }
+      }
+    }
+  },
+  "imdb/10": {
+    "group": "fields",
+    "holes": {
+      "fields": {
+        "cast member name": {
+          "gt_value": "Abell, Alistair"
+        },
+        "title": {
+          "gt_value": "...And Then I..."
+        }
+      }
+    }
+  },
+  "bookreview/2": {
+    "group": "set",
+    "holes": {
+      "entity_type": "book",
+      "entities": [
+        "The Sludge",
+        "Something That Feels Like Truth (Switchgrass Books)",
+        "Kennebago Moments",
+        "Hollywood Confessions: Hollywood Headlines Book #3 (Hollywood Headlines Mysteries)",
+        "Forged in Blood (Freehold)",
+        "Local Honey",
+        "Exits, Desires, & Slow Fires",
+        "Fire Cracker",
+        "Reunion: The Children of Lauderdale Park",
+        "Childe Harold of Dysna",
+        "The Prophet: With Original 1923 Illustrations by the Author",
+        "Knowing When To Die: Uncollected Stories",
+        "Liza of Lambeth",
+        "Child Of The King A Journey of Hope Book 1: Earthly Story With A Heavenly Message",
+        "The Melancholy Strumpet Master"
+      ]
+    }
+  },
+  "bookreview/3": {
+    "group": "set",
+    "holes": {
+      "entity_type": "book",
+      "entities": [
+        "Around the World Mazes",
+        "Behind the Wheel (Choose Your Own Adventure #35)(Paperback/Revised)",
+        "Benny Goes To The Moon: The great new book from Top Children's entertainer Gerry Ogilvie (1)",
+        "Cheer Up, Ben Franklin! (Young Historians)",
+        "Favorite Thorton W. Burgess Stories: 6 Books",
+        "Egypt (Enchantment of the World)",
+        "Pokémon: Sun & Moon, Vol. 8 (8)",
+        "The Library Book",
+        "LunaLu the Llamacorn",
+        "Monstrous Stories #4: The Day the Mice Stood Still",
+        "The Old Man and the Pirate Princess",
+        "Trouble in the CTC!: The Terra Prime Adventures Book 2",
+        "Clark the Shark: Tooth Trouble, No. 1",
+        "Cleo Porter and the Body Electric"
+      ]
+    }
+  },
+  "crmarenapro/1": {
+    "group": "set",
+    "holes": {
+      "entity_type": "BANT factor",
+      "entities": [
+        "Authority"
+      ]
+    }
+  },
+  "PATENTS/1": {
+    "group": "set",
+    "holes": {
+      "entity_type": "CPC group code",
+      "entities": [
+        "A22B",
+        "A23J",
+        "A23P",
+        "A24D",
+        "A24F",
+        "A41G",
+        "A47F",
+        "A61G",
+        "A61H",
+        "A61P",
+        "A62D",
+        "A63H",
+        "B04B",
+        "B07B",
+        "B08B",
+        "B09C",
+        "B21J",
+        "B22F",
+        "B24B",
+        "B25B",
+        "B25D",
+        "B27C",
+        "B27M",
+        "B60D",
+        "B60L",
+        "B60P",
+        "B61H",
+        "B63C",
+        "B63G",
+        "B65G",
+        "B66F",
+        "C01D",
+        "C01G",
+        "C21B",
+        "C21C",
+        "C22C",
+        "D21B",
+        "E01H",
+        "E02B",
+        "E02D",
+        "E03B",
+        "E04B",
+        "E04G",
+        "E21D",
+        "E21F",
+        "F02K",
+        "F04F",
+        "F16M",
+        "F25J",
+        "F26B",
+        "G01H",
+        "G01L",
+        "G01S",
+        "G05D",
+        "G06N",
+        "G06Q",
+        "G06T",
+        "G06V",
+        "G08G",
+        "G09F",
+        "G10L",
+        "G16B",
+        "G16C",
+        "G16H",
+        "G21F",
+        "H01M",
+        "H02B",
+        "H02G",
+        "H02J",
+        "H03H",
+        "H04K",
+        "H05F"
+      ]
+    }
+  },
+  "stockindex/2": {
+    "group": "set",
+    "holes": {
+      "entity_type": "stock index",
+      "entities": [
+        "IXIC"
+      ]
+    }
+  },
+  "stockmarket/4": {
+    "group": "set",
+    "holes": {
+      "entity_type": "stock name",
+      "entities": [
+        "MFA Financial, Inc",
+        "Argo Group International Holdings, Ltd",
+        "HDFC Bank Limited Common Stock",
+        "Albany International Corporation Common Stock",
+        "DTE Energy Company"
+      ]
+    }
+  },
+  "stockmarket/5": {
+    "group": "set",
+    "holes": {
+      "entity_type": "company name",
+      "entities": [
+        "Synthesis Energy Systems, Inc. - Common Stock",
+        "TD Holdings, Inc. - Common Stock",
+        "TMSR Holding Company Limited - Common Stock",
+        "Verb Technology Company, Inc. - Common Stock",
+        "Sunesis Pharmaceuticals, Inc. - Common Stock"
+      ]
+    }
+  },
+  "yelp/7": {
+    "group": "set",
+    "holes": {
+      "entity_type": "business category",
+      "entities": [
+        "Restaurants",
+        "Food",
+        "American (New)",
+        "Shopping",
+        "Breakfast & Brunch"
+      ]
+    }
+  },
+  "civic_unstructured/1": {
+    "group": "set",
+    "holes": {
+      "entity_type": "project",
+      "entities": [
+        "Annual Street Maintenance",
+        "Civic Center Water Treatment Facility Phase 2",
+        "Marie Canyon Green Streets",
+        "Michael Landon Center Roof Replacement Project",
+        "PCH Median Improvements Project",
+        "PCH Signal Synchronization System Improvements Project",
+        "PCH at Trancas Canyon Road Right Turn Lane",
+        "Permanent Skate Park",
+        "Westward Beach Road Repair Project"
+      ]
+    }
+  },
+  "civic_unstructured/9": {
+    "group": "set",
+    "holes": {
+      "entity_type": "funding source",
+      "entities": [
+        "Public-Private Partnership"
+      ]
+    }
+  },
+  "stockmarket/2": {
+    "group": "set_plus_count",
+    "holes": {
+      "entity_type": "ETF",
+      "entities": [
+        "ProShares Ultra Bloomberg Natural Gas (or BOIL)",
+        "ProShares UltraShort MSCI Brazil Capped (or BZQ)",
+        "Direxion Auspice Broad Commodity Strategy ETF (or COM)",
+        "Direxion Daily Gold Miners Index Bear 2X Shares (or DUST)",
+        "Direxion Emerging Markets Bear 3X Shares (or EDZ)",
+        "Direxion Energy Bull 2X Shares (or ERX)",
+        "Direxion Financial Bear 3X Shares (or FAZ)",
+        "ProShares Ultrashort FTSE China 50 (or FXP)",
+        "Goldman Sachs Motif Finance Reimagined ETF (or GFIN)",
+        "Direxion Daily S&P Oil & Gas Exp. & Prod. Bull 2X Shares (or GUSH)",
+        "Xtrackers High Beta High Yield Bond ETF (or HYUP)",
+        "Direxion Daily Junior Gold Miners Index Bear 2X Shares (or JDST)",
+        "Direxion Daily Junior Gold Miners Index Bull 2X Shares (or JNUG)",
+        "Xtrackers Japan JPX-Nikkei 400 Equity ETF (or JPN)",
+        "Direxion Daily S&P Biotech Bear 3X Shares (or LABD)",
+        "Direxion Daily S&P Biotech Bull 3X Shares (or LABU)",
+        "Direxion Daily Latin America 3x Bull Shares (or LBJ)",
+        "SPDR MidCap Trust Series I (or MDY)",
+        "Pacer Trendpilot International ETF (or PTIN)",
+        "Pacer Benchmark Retail Real Estate SCTR ETF (or RTL)",
+        "UltraPro Short Dow30 (or SDOW)",
+        "Direxion Daily Semiconductor Bear 3x Shares (or SOXS)",
+        "ProShares UltraShort Semiconductors (or SSG)",
+        "Direxion Technology Bear 3X Shares (or TECS)",
+        "Direxion Small Cap Bear 3X Shares (or TZA)",
+        "ProShares Trust Ultra VIX Short Term Futures ETF (or UVXY)",
+        "ProShares Trust VIX Short-Term Futures ETF (or VIXY)",
+        "Virtus Private Credit Strategy ETF (or VPC)",
+        "SPDR Series Trust SPDR S&P Oil & Gas Equipment & Services ETF (or XES)",
+        "SPDR S&P Oil & Gas Explor & Product (or XOP)",
+        "Direxion Daily FTSE China Bear 3x Shares (or YANG)"
+      ],
+      "count": {
+        "data_type": "integer",
+        "accepted_range": "exactly 31"
+      }
+    }
+  },
+  "DEPS_DEV_V1/1": {
+    "group": "table_tied",
+    "holes": {
+      "fields": {
+        "package": {},
+        "version": {}
+      },
+      "items": [
+        [
+          "@dmrvos/infrajs>0.0.6>typescript",
+          "2.6.2"
+        ],
+        [
+          "@dmrvos/infrajs>0.0.5>typescript",
+          "2.6.2"
+        ],
+        [
+          "@dylanvann/svelte",
+          "3.25.4"
+        ],
+        [
+          "@dumc11/tailwindcss",
+          "0.4.0"
+        ]
+      ],
+      "tied": [
+        [
+          "@dollarshaveclub/cli>1.0.0>lodash",
+          "4.17.4"
+        ],
+        [
+          "@dollarshaveclub/cli>1.1.0>lodash",
+          "4.17.4"
+        ],
+        [
+          "@dollarshaveclub/cli>1.10.0>lodash",
+          "4.17.5"
+        ],
+        [
+          "@dollarshaveclub/cli>1.10.1>lodash",
+          "4.17.5"
+        ],
+        [
+          "@dollarshaveclub/cli>1.11.0>lodash",
+          "4.17.5"
+        ],
+        [
+          "@dollarshaveclub/cli>1.11.1>lodash",
+          "4.17.5"
+        ],
+        [
+          "@dollarshaveclub/cli>1.11.2>lodash",
+          "4.17.4"
+        ],
+        [
+          "@dollarshaveclub/cli>1.11.3>lodash",
+          "4.17.4"
+        ],
+        [
+          "@dollarshaveclub/cli>1.11.4>lodash",
+          "4.17.11"
+        ],
+        [
+          "@dollarshaveclub/cli>1.11.5-rc.1>lodash",
+          "4.17.11"
+        ],
+        [
+          "@dollarshaveclub/cli>1.11.5>lodash",
+          "4.17.11"
+        ],
+        [
+          "@dollarshaveclub/cli>1.12.0>lodash",
+          "4.17.11"
+        ],
+        [
+          "@dollarshaveclub/cli>1.13.0>lodash",
+          "4.17.11"
+        ],
+        [
+          "@dollarshaveclub/cli>1.13.1>lodash",
+          "4.17.11"
+        ],
+        [
+          "@dollarshaveclub/cli>1.2.0>lodash",
+          "4.17.4"
+        ],
+        [
+          "@dollarshaveclub/cli>1.3.0>lodash",
+          "4.17.4"
+        ],
+        [
+          "@dollarshaveclub/cli>1.5.0>lodash",
+          "4.17.4"
+        ],
+        [
+          "@dollarshaveclub/cli>1.5.1>lodash",
+          "4.17.4"
+        ],
+        [
+          "@dollarshaveclub/cli>1.5.2>lodash",
+          "4.17.4"
+        ],
+        [
+          "@dollarshaveclub/cli>1.5.3>lodash",
+          "4.17.4"
+        ],
+        [
+          "@dollarshaveclub/cli>1.5.4>lodash",
+          "4.17.4"
+        ],
+        [
+          "@dollarshaveclub/cli>1.5.5>lodash",
+          "4.17.4"
+        ],
+        [
+          "@dollarshaveclub/cli>1.5.6>lodash",
+          "4.17.4"
+        ],
+        [
+          "@dollarshaveclub/cli>1.5.7>lodash",
+          "4.17.4"
+        ],
+        [
+          "@dollarshaveclub/cli>1.6.0>lodash",
+          "4.17.4"
+        ],
+        [
+          "@dollarshaveclub/cli>1.7.1>lodash",
+          "4.17.5"
+        ],
+        [
+          "@dollarshaveclub/cli>1.8.0>lodash",
+          "4.17.5"
+        ],
+        [
+          "@dollarshaveclub/cli>1.9.0>lodash",
+          "4.17.5"
+        ],
+        [
+          "@dollarshaveclub/cli>1.9.1>lodash",
+          "4.17.5"
+        ],
+        [
+          "@dollarshaveclub/cli>2.0.0>lodash",
+          "4.17.11"
+        ],
+        [
+          "@dollarshaveclub/cli>2.0.1>lodash",
+          "4.17.11"
+        ],
+        [
+          "@dollarshaveclub/cli>2.1.0>lodash",
+          "4.17.11"
+        ],
+        [
+          "@dollarshaveclub/cli>2.1.1>lodash",
+          "4.17.11"
+        ],
+        [
+          "@dollarshaveclub/cli>2.2.0>lodash",
+          "4.17.11"
+        ],
+        [
+          "@dollarshaveclub/cli>2.2.1>lodash",
+          "4.17.11"
+        ],
+        [
+          "@dollarshaveclub/cli>2.2.2>lodash",
+          "4.17.11"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>eslint-plugin-flowtype>lodash",
+          "4.16.3"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>html-webpack-plugin>lodash",
+          "4.16.3"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>http-proxy-middleware>lodash",
+          "4.16.3"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>lodash",
+          "4.9.0"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>lodash._arraycopy",
+          "3.0.0"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>lodash._arrayeach",
+          "3.0.0"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>lodash._baseassign",
+          "3.2.0"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>lodash._baseclone",
+          "3.3.0"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>lodash._basecopy",
+          "3.0.1"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>lodash._basefor",
+          "3.0.3"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>lodash._bindcallback",
+          "3.0.1"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>lodash._createcompounder",
+          "3.0.0"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>lodash._getnative",
+          "3.9.1"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>lodash._root",
+          "3.0.1"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>lodash.assign",
+          "4.2.0"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>lodash.camelcase",
+          "3.0.1"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>lodash.clonedeep",
+          "4.5.0"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>lodash.cond",
+          "4.5.2"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>lodash.deburr",
+          "3.2.0"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>lodash.endswith",
+          "4.2.1"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>lodash.find",
+          "4.6.0"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>lodash.findindex",
+          "4.6.0"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>lodash.indexof",
+          "4.0.5"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>lodash.isarguments",
+          "3.1.0"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>lodash.isarray",
+          "3.0.4"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>lodash.keys",
+          "3.1.2"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>lodash.pickby",
+          "4.6.0"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>lodash.words",
+          "3.2.0"
+        ],
+        [
+          "@dpoineau/react-scripts>1.0.0>node-notifier>lodash.clonedeep",
+          "3.0.2"
+        ],
+        [
+          "@dummmy/pack-cli>1.0.8>lodash",
+          "4.17.19"
+        ],
+        [
+          "@dummmy/pack-cli>1.0.9>lodash",
+          "4.17.19"
+        ],
+        [
+          "@dummmy/webpack-cli>1.0.2>lodash",
+          "4.17.19"
+        ],
+        [
+          "@dummmy/webpack-cli>1.0.3>lodash",
+          "4.17.19"
+        ],
+        [
+          "@dummmy/webpack-cli>1.0.4>lodash",
+          "4.17.19"
+        ],
+        [
+          "@dummmy/webpack-cli>1.0.5>lodash",
+          "4.17.19"
+        ],
+        [
+          "@dummmy/webpack-cli>1.0.6>lodash",
+          "4.17.19"
+        ],
+        [
+          "@dummmy/webpack-cli>1.0.7>lodash",
+          "4.17.19"
+        ],
+        [
+          "@dwarvesf/react-scripts>0.7.0>lodash",
+          "4.17.2"
+        ],
+        [
+          "@dwarvesf/react-scripts>0.7.0>lodash._arraycopy",
+          "3.0.0"
+        ],
+        [
+          "@dwarvesf/react-scripts>0.7.0>lodash._arrayeach",
+          "3.0.0"
+        ],
+        [
+          "@dwarvesf/react-scripts>0.7.0>lodash._baseassign",
+          "3.2.0"
+        ],
+        [
+          "@dwarvesf/react-scripts>0.7.0>lodash._baseclone",
+          "3.3.0"
+        ],
+        [
+          "@dwarvesf/react-scripts>0.7.0>lodash._basecopy",
+          "3.0.1"
+        ],
+        [
+          "@dwarvesf/react-scripts>0.7.0>lodash._basefor",
+          "3.0.3"
+        ],
+        [
+          "@dwarvesf/react-scripts>0.7.0>lodash._bindcallback",
+          "3.0.1"
+        ],
+        [
+          "@dwarvesf/react-scripts>0.7.0>lodash._createcompounder",
+          "3.0.0"
+        ],
+        [
+          "@dwarvesf/react-scripts>0.7.0>lodash._getnative",
+          "3.9.1"
+        ],
+        [
+          "@dwarvesf/react-scripts>0.7.0>lodash._root",
+          "3.0.1"
+        ],
+        [
+          "@dwarvesf/react-scripts>0.7.0>lodash.assign",
+          "4.2.0"
+        ],
+        [
+          "@dwarvesf/react-scripts>0.7.0>lodash.camelcase",
+          "3.0.1"
+        ],
+        [
+          "@dwarvesf/react-scripts>0.7.0>lodash.clonedeep",
+          "3.0.2"
+        ],
+        [
+          "@dwarvesf/react-scripts>0.7.0>lodash.cond",
+          "4.5.2"
+        ],
+        [
+          "@dwarvesf/react-scripts>0.7.0>lodash.deburr",
+          "3.2.0"
+        ],
+        [
+          "@dwarvesf/react-scripts>0.7.0>lodash.indexof",
+          "4.0.5"
+        ],
+        [
+          "@dwarvesf/react-scripts>0.7.0>lodash.isarguments",
+          "3.1.0"
+        ],
+        [
+          "@dwarvesf/react-scripts>0.7.0>lodash.isarray",
+          "3.0.4"
+        ],
+        [
+          "@dwarvesf/react-scripts>0.7.0>lodash.keys",
+          "3.1.2"
+        ],
+        [
+          "@dwarvesf/react-scripts>0.7.0>lodash.pickby",
+          "4.6.0"
+        ],
+        [
+          "@dwarvesf/react-scripts>0.7.0>lodash.words",
+          "3.2.0"
+        ]
+      ]
+    }
+  },
+  "DEPS_DEV_V1/2": {
+    "group": "set",
+    "holes": {
+      "entity_type": "project",
+      "entities": [
+        "mui-org/material-ui",
+        "moment/moment",
+        "semantic-org/semantic-ui",
+        "react-native-elements/react-native-elements",
+        "sveltejs/svelte"
+      ]
+    }
+  },
+  "GITHUB_REPOS/4": {
+    "group": "set",
+    "holes": {
+      "entity_type": "repository name",
+      "entities": [
+        "apple/swift",
+        "twbs/bootstrap",
+        "Microsoft/vscode",
+        "facebook/react",
+        "tensorflow/tensorflow"
+      ]
+    }
+  },
+  "googlelocal/1": {
+    "group": "set",
+    "holes": {
+      "entity_type": "business",
+      "entities": [
+        "Widows Peak Salon",
+        "City Textile",
+        "Nobel Textile Co",
+        "San Soo Dang",
+        "Nova Fabrics"
+      ],
+      "ordered": true
+    }
+  },
+  "googlelocal/2": {
+    "group": "table",
+    "holes": {
+      "fields": {
+        "business": {},
+        "average rating": {
+          "data_type": "decimal number"
+        }
+      },
+      "items": [
+        [
+          "Elite Massage",
+          "in [4.995, 5.005)"
+        ],
+        [
+          "Angel-A Massage",
+          "in [4.325, 4.335)"
+        ],
+        [
+          "Aurora Massage",
+          "in [4.175, 4.185)"
+        ],
+        [
+          "J B Oriental Inc",
+          "in [4.165, 4.175)"
+        ]
+      ]
+    }
+  },
+  "googlelocal/3": {
+    "group": "table",
+    "holes": {
+      "fields": {
+        "business name": {},
+        "operating hours": {},
+        "average rating": {
+          "data_type": "decimal number"
+        }
+      },
+      "items": [
+        [
+          "TACOS LA CABANA",
+          "Thursday Closed, Friday 5–11PM, Saturday 5–11PM, Sunday 5–11PM, Monday 5–11PM, Tuesday Closed, Wednesday Closed",
+          "in [4.995, 5.005)"
+        ],
+        [
+          "White Barn Candle Co",
+          "Thursday 10AM–9PM, Friday 10AM–9PM, Saturday 10AM–9PM, Sunday 11AM–7PM, Monday 10AM–9PM, Tuesday 10AM–9PM, Wednesday 10AM–9PM",
+          "in [4.995, 5.005)"
+        ],
+        [
+          "Mariscos el poblano",
+          "Thursday Open 24 hours, Friday 8AM–3:30PM, Saturday 8AM–3:30PM, Sunday 8AM–3:30PM, Monday 9AM–3:30AM, Tuesday 8AM–3:30PM, Wednesday 8AM–3:30PM",
+          "in [4.995, 5.005)"
+        ],
+        [
+          "Beauty Divine Artistry",
+          "Thursday 9AM–8PM, Friday 9AM–8PM, Saturday 10AM–7PM, Sunday 11AM–6PM, Monday 9AM–8PM, Tuesday 9AM–8PM, Wednesday 9AM–8PM",
+          "in [4.995, 5.005)"
+        ],
+        [
+          "Taba Rug Gallery",
+          "Thursday 10AM–7PM, Friday 10AM–7PM, Saturday 10AM–7PM, Sunday 11AM–6PM, Monday 10AM–7PM, Tuesday 10AM–7PM, Wednesday 10AM–7PM",
+          "in [4.995, 5.005)"
+        ]
+      ]
+    }
+  },
+  "googlelocal/4": {
+    "group": "table",
+    "holes": {
+      "fields": {
+        "business name": {},
+        "count of high-rating reviews": {
+          "data_type": "integer"
+        }
+      },
+      "items": [
+        [
+          "Encino Dermatology & Laser: Alex Khadavi MD",
+          "exactly 19"
+        ],
+        [
+          "The Boochyard @ Local Roots",
+          "exactly 17"
+        ],
+        [
+          "Aurora Massage",
+          "exactly 14"
+        ]
+      ]
+    }
+  },
+  "PANCANCER_ATLAS/1": {
+    "group": "table",
+    "holes": {
+      "fields": {
+        "histology type": {},
+        "average log10-transformed expression": {
+          "data_type": "decimal number"
+        }
+      },
+      "items": [
+        [
+          "9382/3",
+          "in [2.71355, 2.71365)"
+        ],
+        [
+          "9400/3",
+          "in [2.60135, 2.60145)"
+        ],
+        [
+          "9401/3",
+          "in [2.55835, 2.55845)"
+        ],
+        [
+          "9450/3",
+          "in [2.69665, 2.69675)"
+        ],
+        [
+          "9451/3",
+          "in [2.58255, 2.58265)"
+        ]
+      ]
+    }
+  },
+  "PANCANCER_ATLAS/2": {
+    "group": "set",
+    "holes": {
+      "entity_type": "histological type",
+      "entities": [
+        "Infiltrating Lobular Carcinoma",
+        "Mixed Histology (please specify)",
+        "Other  specify"
+      ]
+    }
+  },
+  "PATENTS/2": {
+    "group": "table",
+    "holes": {
+      "fields": {
+        "full title": {},
+        "CPC group code": {},
+        "best year": {}
+      },
+      "items": [
+        [
+          "BAKING; EDIBLE DOUGHS",
+          "A21",
+          "2015"
+        ],
+        [
+          "MEDICAL OR VETERINARY SCIENCE; HYGIENE",
+          "A61",
+          "2016"
+        ],
+        [
+          "MACHINE TOOLS; METAL-WORKING NOT OTHERWISE PROVIDED FOR",
+          "B23",
+          "2015"
+        ],
+        [
+          "WORKING OF PLASTICS; WORKING OF SUBSTANCES IN A PLASTIC STATE IN GENERAL",
+          "B29",
+          "2007"
+        ],
+        [
+          "PRINTING; LINING MACHINES; TYPEWRITERS; STAMPS",
+          "B41",
+          "2007"
+        ],
+        [
+          "VEHICLES IN GENERAL",
+          "B60",
+          "2009"
+        ],
+        [
+          "LAND VEHICLES FOR TRAVELLING OTHERWISE THAN ON RAILS",
+          "B62",
+          "2010"
+        ],
+        [
+          "SHIPS OR OTHER WATERBORNE VESSELS; RELATED EQUIPMENT",
+          "B63",
+          "2014"
+        ],
+        [
+          "DYES; PAINTS; POLISHES; NATURAL RESINS; ADHESIVES; COMPOSITIONS NOT OTHERWISE PROVIDED FOR; APPLICATIONS OF MATERIALS NOT OTHERWISE PROVIDED FOR",
+          "C09",
+          "2015"
+        ],
+        [
+          "HYDRAULIC ENGINEERING; FOUNDATIONS; SOIL SHIFTING",
+          "E02",
+          "2012"
+        ],
+        [
+          "LOCKS; KEYS; WINDOW OR DOOR FITTINGS; SAFES",
+          "E05",
+          "2012"
+        ],
+        [
+          "COMBUSTION ENGINES; HOT-GAS OR COMBUSTION-PRODUCT ENGINE PLANTS",
+          "F02",
+          "2010"
+        ],
+        [
+          "ENGINEERING ELEMENTS AND UNITS; GENERAL MEASURES FOR PRODUCING AND MAINTAINING EFFECTIVE FUNCTIONING OF MACHINES OR INSTALLATIONS; THERMAL INSULATION IN GENERAL",
+          "F16",
+          "2009"
+        ],
+        [
+          "COMBUSTION APPARATUS; COMBUSTION PROCESSES",
+          "F23",
+          "2018"
+        ],
+        [
+          "HEATING; RANGES; VENTILATING",
+          "F24",
+          "2018"
+        ],
+        [
+          "WEAPONS",
+          "F41",
+          "2012"
+        ],
+        [
+          "MEASURING; TESTING",
+          "G01",
+          "2008"
+        ],
+        [
+          "OPTICS",
+          "G02",
+          "2016"
+        ],
+        [
+          "SIGNALLING",
+          "G08",
+          "2017"
+        ],
+        [
+          "ELECTRIC ELEMENTS",
+          "H01",
+          "2008"
+        ],
+        [
+          "GENERATION; CONVERSION OR DISTRIBUTION OF ELECTRIC POWER",
+          "H02",
+          "2009"
+        ],
+        [
+          "ELECTRONIC CIRCUITRY",
+          "H03",
+          "2015"
+        ],
+        [
+          "ELECTRIC COMMUNICATION TECHNIQUE",
+          "H04",
+          "2015"
+        ]
+      ]
+    }
+  },
+  "PATENTS/3": {
+    "group": "table",
+    "holes": {
+      "fields": {
+        "citing assignee name": {},
+        "full title of the CPC subclass": {}
+      },
+      "items": [
+        [
+          "BLOOM ENERGY CORP",
+          "PROCESSES OR MEANS, e.g. BATTERIES, FOR THE DIRECT CONVERSION OF CHEMICAL ENERGY INTO ELECTRICAL ENERGY"
+        ],
+        [
+          "CRYSTAL IS INC",
+          "SINGLE-CRYSTAL GROWTH; UNIDIRECTIONAL SOLIDIFICATION OF EUTECTIC MATERIAL OR UNIDIRECTIONAL DEMIXING OF EUTECTOID MATERIAL; REFINING BY ZONE-MELTING OF MATERIAL; PRODUCTION OF A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; SINGLE CRYSTALS OR HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; AFTER-TREATMENT OF SINGLE CRYSTALS OR A HOMOGENEOUS POLYCRYSTALLINE MATERIAL WITH DEFINED STRUCTURE; APPARATUS THEREFOR"
+        ],
+        [
+          "SCHOWALTER LEO J",
+          "SEMICONDUCTOR DEVICES NOT COVERED BY CLASS H10"
+        ]
+      ]
+    }
+  },
+  "stockindex/3": {
+    "group": "table_alternatives",
+    "holes": {
+      "fields": {
+        "index": {},
+        "country": {}
+      },
+      "alternatives": [
+        [
+          [
+            "399001.SZ",
+            "China"
+          ],
+          [
+            "NSEI",
+            "India"
+          ],
+          [
+            "IXIC",
+            "United States"
+          ],
+          [
+            "000001.SS",
+            "China"
+          ],
+          [
+            "NYA",
+            "United States"
+          ]
+        ],
+        [
+          [
+            "IXIC",
+            "United States"
+          ],
+          [
+            "NSEI",
+            "India"
+          ],
+          [
+            "399001.SZ",
+            "China"
+          ],
+          [
+            "GDAXI",
+            "Germany"
+          ],
+          [
+            "TWII",
+            "Taiwan"
+          ]
+        ]
+      ]
+    }
+  },
+  "stockmarket/3": {
+    "group": "table",
+    "holes": {
+      "fields": {
+        "company name": {},
+        "average daily trading volume in 2008": {
+          "data_type": "decimal number"
+        }
+      },
+      "items": [
+        [
+          "Apex Global Brands Inc",
+          "in (23780.5, 23781.5)"
+        ],
+        [
+          "BIO-key International, Inc",
+          "in (10987.5, 10988.5)"
+        ],
+        [
+          "CBAK Energy Technology, Inc",
+          "in (86222.5, 86223.5)"
+        ],
+        [
+          "China Ceramics Co, Ltd",
+          "in (4366.5, 4367.5)"
+        ],
+        [
+          "Correvio Pharma Corp",
+          "in (145247.5, 145248.5)"
+        ],
+        [
+          "CounterPath Corporation",
+          "in (374.5, 375.5)"
+        ],
+        [
+          "DASAN Zhone Solutions, Inc",
+          "in (15578.5, 15579.5)"
+        ],
+        [
+          "Future FinTech Group Inc",
+          "in (9.5, 10.5)"
+        ],
+        [
+          "Frontier Communications Corporation",
+          "in (254397.5, 254398.5)"
+        ],
+        [
+          "Ideanomics, Inc",
+          "in (9.5, 10.5)"
+        ],
+        [
+          "Ocean Power Technologies, Inc",
+          "in (253.5, 254.5)"
+        ],
+        [
+          "Pacific Ethanol, Inc",
+          "in (10706.5, 10707.5)"
+        ],
+        [
+          "Synthesis Energy Systems, Inc",
+          "in (2390.5, 2391.5)"
+        ],
+        [
+          "Sunesis Pharmaceuticals, Inc",
+          "in (781.5, 782.5)"
+        ],
+        [
+          "Sypris Solutions, Inc",
+          "in (36835.5, 36836.5)"
+        ]
+      ]
+    }
+  },
+  "civic_unstructured/3": {
+    "group": "empty",
+    "holes": {
+      "entity_type": "funding source"
+    },
+    "notes": ""
+  },
+  "civic_unstructured/7": {
+    "group": "empty",
+    "holes": {
+      "entity_type": "project"
+    },
+    "notes": ""
+  }
+}

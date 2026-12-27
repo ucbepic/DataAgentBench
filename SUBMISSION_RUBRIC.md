@@ -7,7 +7,7 @@ sanity-check your run beforehand. If something doesn't line up, we'll point it o
 and you're very welcome to make adjustment. Most submissions sail through.
 
 Submission mechanics (JSON format, per-run answers, agent description) are covered in the
-[How to Submit](README.md#how-to-submit-to-the-leaderboard) section of the README.
+[How to Submit](README.md#submit-to-the-leaderboard) section of the README.
 
 ---
 

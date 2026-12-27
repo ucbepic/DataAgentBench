@@ -1,9 +1,17 @@
 """Run DataAgentBench (DAB) queries in Harbor with one command.
 
 A harbor task is a single query in DAB.
-Picks the queries; runs `harbor run` on them with your agent; and
-deletes the generated task folders afterwards.
+Picks the queries; runs `harbor run` on them with your agent; deletes the
+generated task folders afterwards; and prints the job's report (unsure
+answers to audit, and pass@1 per dataset; see harbor/report.py).
 Results are in harbor/jobs.
+
+Answers are judged by the LLM judge ensemble (eval/eval.py), chosen with
+--ensemble. The keys it needs must be set in your shell, e.g. OPENAI_API_KEY
+for gpt-6-luna, and, for Claude, CLAUDE_CODE_OAUTH_TOKEN for your Claude Code
+subscription (made once with `claude setup-token`) or ANTHROPIC_API_KEY for API
+credit; with both set, the subscription is used. To use the queries' original
+validate.py instead, with no keys, pass --judge non-llm.
 
 Examples (run from the repo root):
     # Claude Code on two cve queries, without database description or hints
@@ -29,6 +37,7 @@ go to harbor/jobs (-o harbor/jobs). Pass -n or -o after -- to change them.
 from __future__ import annotations
 
 import argparse
+import os
 import shlex
 import shutil
 import subprocess
@@ -38,6 +47,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import adapter  # noqa: E402
+import report  # noqa: E402
 
 DEFAULT_JOBS_DIR = adapter.HARBOR_DIR / "jobs"
 # `harbor run` options run.py sets unless they are given after --.
@@ -101,6 +111,7 @@ def main(argv: list[str] | None = None) -> int:
                             "query N; e.g. cve/3, yelp/1). Items can be mixed: --tasks yelp cve/3 cve/1")
     which.add_argument("--all", action="store_true", help="run all DAB queries")
     adapter.add_instruction_flags(parser)  # --description, --hints; the query is always included
+    adapter.add_judge_flags(parser)  # --judge, --ensemble
     parser.add_argument("--agent-timeout", type=float, default=3600.0,
                         help="agent time limit per task, in seconds (default: 3600)")
     parser.add_argument("--keep-tasks", action="store_true",
@@ -119,6 +130,18 @@ def main(argv: list[str] | None = None) -> int:
     except ValueError as e:
         parser.error(str(e))
 
+    # The judge's keys come from this shell; check them before building anything.
+    try:
+        verifier_env, _ = adapter.judge_settings(args.judge, args.ensemble)
+    except ValueError as e:
+        parser.error(str(e))
+    missing = [v[2:-1] for v in verifier_env.values() if v.startswith("${") and not os.environ.get(v[2:-1])]
+    if missing:
+        missing = [m if m != "CLAUDE_CODE_OAUTH_TOKEN" else
+                   "CLAUDE_CODE_OAUTH_TOKEN (made once with `claude setup-token`) or ANTHROPIC_API_KEY"
+                   for m in missing]
+        parser.error(f"the judge needs {', '.join(missing)} in your shell")
+
     size = sum(adapter.dataset_size_bytes(d) for d in selection)
     print(f"datasets: {', '.join(selection)} ({human_size(size)} of database files to build)")
 
@@ -128,7 +151,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         try:
             mode = adapter.instruction_mode(args.description, args.hints)
-            tasks = adapter.generate_tasks(selection, mode, run_dir, args.agent_timeout)
+            tasks = adapter.generate_tasks(selection, mode, run_dir, args.agent_timeout,
+                                           ensemble=args.ensemble, judge_kind=args.judge)
         except ValueError as e:
             parser.error(str(e))
         print(f"generated {len(tasks)} task(s) ({mode}) in {run_dir}")
@@ -144,8 +168,15 @@ def main(argv: list[str] | None = None) -> int:
         if shutil.which("harbor") is None:
             print("harbor is not installed or not on PATH", file=sys.stderr)
             return 1
+        jobs_dir = Path(option_value(harbor_extra, ("-o", "--jobs-dir")) or DEFAULT_JOBS_DIR)
+        before = {p for p in jobs_dir.iterdir() if p.is_dir()} if jobs_dir.exists() else set()
         ran = True
-        return subprocess.run(command).returncode
+        code = subprocess.run(command).returncode
+        new_jobs = sorted({p for p in jobs_dir.iterdir() if p.is_dir()} - before) if jobs_dir.exists() else []
+        for job in new_jobs:
+            print(f"\n=== report: {job}\n")
+            print(report.report(job))
+        return code
     finally:
         if args.keep_tasks or args.dry_run:
             print(f"kept the generated tasks in {run_dir}")
