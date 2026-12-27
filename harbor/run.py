@@ -152,6 +152,10 @@ def main(argv: list[str] | None = None) -> int:
         else:
             shutil.rmtree(run_dir, ignore_errors=True)
         if ran:
+            # Harbor can leave replaced builds behind as untagged images; delete DAB's.
+            if shutil.which("docker"):
+                subprocess.run(["docker", "image", "prune", "-f", "--filter", "label=dab.task"],
+                               stdout=subprocess.DEVNULL)
             print(f"results: {option_value(harbor_extra, ('-o', '--jobs-dir')) or DEFAULT_JOBS_DIR}")
             print("tip: `docker builder prune -f` clears Docker's build cache after runs")
 
