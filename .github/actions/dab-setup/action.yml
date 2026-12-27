@@ -16,7 +16,7 @@ runs:
       run: |
         uv tool install harbor==0.20.0
         echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-        python -m pip install --quiet pyyaml
+        python -m pip install --quiet pyyaml harbor==0.20.0
     - name: Install Claude Code
       if: inputs.claude == 'true'
       shell: bash
