@@ -7,7 +7,7 @@ sanity-check your run beforehand. If something doesn't line up, we'll point it o
 and you're very welcome to make adjustment. Most submissions sail through.
 
 Submission mechanics (JSON format, per-run answers, agent description) are covered in the
-[How to Submit](README.md#how-to-submit-to-the-leaderboard) section of the README.
+[How to Submit](README.md#submit-to-the-leaderboard) section of the README.
 
 ---
 
@@ -98,7 +98,7 @@ Restating a hint that is already in `db_description_withhint.txt` is allowed.
 
 ## 3. Coverage and consistency
 
-- **5 runs per query**, for every query in every dataset (270 trials total).
+- **5 runs per query**, for every query in every dataset (520 trials total).
 - **Per-run execution traces are required.** Without traces we cannot assess leakage and
   the submission cannot be scored.
 - The answers in your submission JSON should **match** the answers in the corresponding
