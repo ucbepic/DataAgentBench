@@ -1,7 +1,7 @@
-]133;C# DAB Leaderboard (v1.0)
+# DAB Leaderboard (v1.0)
 
 > [!NOTE]
-> **We no longer accept submissions that are tuned to the benchmark. Full details will be provided in the next version of DAB.**
+> **This is a snapshot of the DAB v1.0 leaderboard, taken on 2026-12-27.**
 
 The live leaderboard is on the [website](https://ucbepic.github.io/DataAgentBench/).
 

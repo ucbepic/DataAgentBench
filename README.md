@@ -1,16 +1,12 @@
 # DAB: Data Agent Benchmark
 
-> [!NOTE]
-> **We no longer accept submissions that are tuned to the benchmark. Full details will be provided in the next version of DAB.**
-
-
 [![Leaderboard][leaderboard-badge]][leaderboard]
 [![Documentation][docs-badge]][docs]
 [![Discord][discord-badge]][discord]
 
 
 [Data Agent Benchmark (DAB)](https://github.com/ucbepic/DataAgentBench) is a benchmark designed to evaluate data agents on diverse, complex, realistic, high-quality data-oriented tasks. 
-DAB welcomes [leaderboard submissions](#submit-to-the-leaderboard), and you can [open an issue](DOCUMENTATION.md#report-bugs) to report bugs in any task.
+DAB welcomes [leaderboard submissions](#submit-to-the-leaderboard), and you can [join our Discord][discord] to get the latest updates.
 
 
 ## News

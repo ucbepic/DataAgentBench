@@ -82,23 +82,29 @@
 
             <h2>Submit to the Leaderboard</h2>
             <p>
-              Run your agent on all 104 queries with at least <strong>n = 5 trials/query</strong>
-              and open a pull request with your results JSON.
+              After a full run (all 104 queries, at least <strong>5 trials each</strong>),
+              upload it to the
+              <a href="https://hub.harborframework.com" target="_blank" rel="noopener noreferrer">Harbor Hub</a>.
+              This prints the job's Hub link:
             </p>
-            <ol class="steps">
-              <li>Collect one result per <code>dataset × query × trial</code>.</li>
-              <li>Package into one JSON file.</li>
-              <li>Open a PR with your JSON and agent details.</li>
-            </ol>
-            <pre class="code-block"><code>[
-  {
-    "dataset": "bookreview",
-    "query": "1",
-    "run": 0,
-    "answer": "2020s"
-  },
-  ...
-]</code></pre>
+            <pre class="code-block" style="white-space:pre-wrap"><code>$ python harbor/upload.py harbor/jobs/&lt;job&gt;</code></pre>
+            <p>
+              Then, submit it using the link (make sure
+              <a href="https://cli.github.com/" target="_blank" rel="noopener noreferrer"><code>gh</code></a>
+              is installed and you are signed in):
+            </p>
+            <pre class="code-block" style="white-space:pre-wrap"><code>$ python harbor/submit/cli.py submit &lt;hub job link&gt;</code></pre>
+            <p>
+              This asks for your agent's name, your team, and a one-line description of your
+              agent. It then creates a submission file and opens a pull request (PR) with it,
+              and we review your submission.
+            </p>
+            <p>
+              We recommend that you
+              <a href="https://github.com/ucbepic/DataAgentBench/blob/main/DOCUMENTATION.md#local-audit"
+                target="_blank" rel="noopener noreferrer">audit your run locally</a>
+              before you submit it.
+            </p>
             <p class="muted" style="font-size:0.82rem">
               Full instructions in the
               <a href="https://github.com/ucbepic/DataAgentBench#submit-to-the-leaderboard"
