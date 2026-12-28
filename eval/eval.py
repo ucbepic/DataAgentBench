@@ -40,7 +40,7 @@ from eval.templates import fill
 
 # Shared, and the decision judges.
 REPO = Path(__file__).resolve().parent.parent
-CRITERIA = json.loads((Path(__file__).parent / "criteria.json").read_text())
+CRITERIA = json.loads((Path(__file__).parent / "criteria.json").read_bytes())
 MODEL = "typesafe/jev-1.13"  # Jev, a decision model
 # Default ensemble: judge/model:trials, comma-separated. With 4 trials, an
 # answer needs at least 3 votes either way; a 2-2 split is unsure.
@@ -81,7 +81,7 @@ def load_case(qid):
     """
     dataset, n = qid.split("/")
     qdir = REPO / f"query_{dataset}" / f"query{n}"
-    question = json.loads((qdir / "query.json").read_text())
+    question = json.loads((qdir / "query.json").read_bytes())
     return question, CRITERIA[qid]
 
 
@@ -460,11 +460,11 @@ def load_answers(path):
     records, skipped = [], 0
     for trial in trials:
         saved = trial / "verifier" / "result.json"
-        answer = json.loads(saved.read_text()).get("answer") if saved.exists() else None
+        answer = json.loads(saved.read_bytes()).get("answer") if saved.exists() else None
         if answer is None or not (trial / "result.json").exists():
             skipped += 1
             continue
-        task, _, query = json.loads((trial / "result.json").read_text())["task_name"].rpartition("-query")
+        task, _, query = json.loads((trial / "result.json").read_bytes())["task_name"].rpartition("-query")
         records.append({"dataset": spelling.get(task, task), "query": query,
                         "run": trial.name.rpartition("__")[2], "answer": answer})
     return records, skipped
@@ -526,7 +526,7 @@ def main():
     run_args = {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items() if k != "dry_run"}
     if any(judge == "generation" and model.startswith("claude-") for judge, model, _ in members):
         run_args["claude_auth"] = claude_auth()  # chosen from the environment, not an argument
-    output.write_text(json.dumps({"args": run_args, "answers": scored}, indent=2, ensure_ascii=False) + "\n")
+    output.write_text(json.dumps({"args": run_args, "answers": scored}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     count = {v: sum(r["verdict"] == v for r in scored) for v in ("correct", "incorrect", "unsure")}
     trial_errors = sum(e is not None for r in scored for j in r["judges"] for e in j["errors"])
     print(f"{len(scored)} answers: {count['correct']} correct, {count['incorrect']} incorrect, "
