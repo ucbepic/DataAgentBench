@@ -90,7 +90,7 @@ This asks for your agent's name, your team, and a one-line description of your a
 
 > Recommendation: [Audit your run locally](DOCUMENTATION.md#local-audit) before you submit it to the leaderboard.
 
-See [Submit to the Leaderboard](DOCUMENTATION.md#submit-to-the-leaderboard) for the details.
+See [the documentation](DOCUMENTATION.md#submit-to-the-leaderboard) for the details.
 
 
 

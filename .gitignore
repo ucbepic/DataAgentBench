@@ -22,19 +22,11 @@ repo_cleaning_scripts/
 test/
 plotting_scripts/
 stats_scripts/
+failure_analysis/
 
-# failure_analysis/
-failure_analysis/*
-!failure_analysis/example_prompt.txt
-!failure_analysis/example_trace.txt
-!failure_analysis/failure_modes.txt
-!failure_analysis/instruction.txt
-!failure_analysis/prompt.txt
-!failure_analysis/get_prompt.py
-!failure_analysis/get_trace.py
-!failure_analysis/llm_judge.py
-!failure_analysis/no_tool_calls.py
-!failure_analysis/parse_llm_judge.py
+# DAB v1.0 submissions (new ones go to submissions/harbor/)
+leaderboard_submissions/
+SUBMISSION_RUBRIC.md
 
 # common_scaffold/
 common_scaffold/prompts/*.txt
@@ -106,3 +98,5 @@ query_yelp/query*/ground_truth.py
 # manual_querycode/ IS shipped (see PROVENANCE.md) for full reproducibility.
 query_cve/clean/
 query_usaspending/clean/
+# local analysis scratch for GITHUB_REPOS query2 (ground-truth investigation)
+query_GITHUB_REPOS/query2/scripts/
