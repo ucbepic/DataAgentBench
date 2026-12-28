@@ -1,5 +1,7 @@
 const REPO_BASE_URL = "https://github.com/ucbepic/DataAgentBench/tree/main";
 const RAW_BASE_URL = "https://raw.githubusercontent.com/ucbepic/DataAgentBench/main";
+const PULL_BASE_URL = "https://github.com/ucbepic/DataAgentBench/pull";
+const MODE_TITLES = { q: "Question", d: "Database description", h: "Hints" };
 const DATASET_FOLDER_MAP = {
   agnews: "query_agnews",
   bookreview: "query_bookreview",
@@ -55,6 +57,7 @@ const state = {
   selectedDataset: "all",
   agentMatrix: null,
   dbPreviewCache: {},
+  leaderboardVersion: "v2.0",
   showTunedPrompts: false
 };
 
@@ -63,9 +66,8 @@ function isTunedPrompt(row) {
 }
 
 function getVisibleLeaderboardRows(rows) {
-  const visible = state.showTunedPrompts
-    ? rows
-    : rows.filter((row) => !isTunedPrompt(row));
+  const hideTuned = state.leaderboardVersion === "v1.0" && !state.showTunedPrompts;
+  const visible = hideTuned ? rows.filter((row) => !isTunedPrompt(row)) : rows;
   return visible.map((row, index) => ({
     ...row,
     displayRank: index + 1
@@ -86,7 +88,7 @@ function updateLeaderboardFilterNote(allRows, visibleRows) {
     `${tunedCount} submission${tunedCount === 1 ? "" : "s"} with a highly tuned, ` +
     `DAB-specific prompt ${tunedCount === 1 ? "is" : "are"} hidden ` +
     `(${visibleRows.length} of ${allRows.length} shown). ` +
-    "Switch on Show all submissions to add them back.";
+    "Turn on \"Show highly tuned\" to add them.";
 }
 
 function formatCompactNumber(value) {
@@ -203,20 +205,28 @@ function buildAgentMatrix(leaderboards) {
 }
 
 function renderOverallLeaderboard() {
-  const allRows = state.leaderboards.overallLeaderboard;
+  const version = state.leaderboardVersion;
+  const allRows = state.leaderboards.overallLeaderboard[version];
   const rows = getVisibleLeaderboardRows(allRows);
   updateLeaderboardFilterNote(allRows, rows);
 
   const table = document.getElementById("overall-table");
-  table.classList.toggle("hide-tuned-col", !state.showTunedPrompts);
+  table.classList.toggle("hide-tuned-col", version !== "v1.0" || !state.showTunedPrompts);
 
   const tbody = table.querySelector("tbody");
   tbody.innerHTML = "";
+  if (rows.length === 0) {
+    const emptyTd = createElement("td", "empty-cell", "No submissions yet.");
+    emptyTd.colSpan = table.querySelectorAll("th:not(.tuned-col)").length;
+    tbody.appendChild(document.createElement("tr")).appendChild(emptyTd);
+  }
   rows.forEach((row) => {
     const tr = document.createElement("tr");
     const tuned = isTunedPrompt(row);
 
     const rankTd = createElement("td", "num", String(row.displayRank));
+    const modelsTd = createElement("td", "models-cell");
+    row.models.forEach((model) => modelsTd.appendChild(createElement("div", "", model)));
     const agentTd = createElement("td", "agent-cell", row.agent);
     const tunedTd = createElement("td", "tuned-col");
     if (tuned) {
@@ -233,15 +243,19 @@ function renderOverallLeaderboard() {
     teamLink.target = "_blank";
     teamLink.rel = "noopener noreferrer";
     teamTd.appendChild(teamLink);
-    const trialsTd = createElement("td", "num", String(row.trials));
+    const modeTd = document.createElement("td");
+    row.mode.forEach((letter) => {
+      const box = createElement("span", `mode mode-${letter}`, letter);
+      box.title = MODE_TITLES[letter];
+      modeTd.appendChild(box);
+    });
+    const nTd = createElement("td", "num", String(row.n));
     const passTd = createElement("td", "num", formatPercentFromScore(row.passAt1));
     const dateTd = createElement("td", "", row.date);
     const prTd = document.createElement("td");
-    if (row.prUrl) {
-      const prMatch = row.prUrl.match(/\/pull\/(\d+)/);
-      const prLabel = prMatch ? `PR #${prMatch[1]}` : "PR";
-      const prLink = createElement("a", "", prLabel);
-      prLink.href = row.prUrl;
+    if (row.pr) {
+      const prLink = createElement("a", "", `#${row.pr}`);
+      prLink.href = `${PULL_BASE_URL}/${row.pr}`;
       prLink.target = "_blank";
       prLink.rel = "noopener noreferrer";
       prTd.appendChild(prLink);
@@ -250,14 +264,38 @@ function renderOverallLeaderboard() {
     }
 
     tr.appendChild(rankTd);
+    tr.appendChild(modelsTd);
     tr.appendChild(agentTd);
     tr.appendChild(tunedTd);
     tr.appendChild(teamTd);
-    tr.appendChild(trialsTd);
+    tr.appendChild(modeTd);
+    tr.appendChild(nTd);
     tr.appendChild(passTd);
     tr.appendChild(dateTd);
     tr.appendChild(prTd);
     tbody.appendChild(tr);
+  });
+}
+
+function showVersion(card, version) {
+  card.querySelectorAll("[data-version]").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.version === version));
+  });
+  card.querySelectorAll("[data-only-version]").forEach((element) => {
+    element.hidden = element.dataset.onlyVersion !== version;
+  });
+}
+
+function setupVersionTabs() {
+  document.querySelectorAll("[data-version]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const card = btn.closest(".card");
+      showVersion(card, btn.dataset.version);
+      if (card.id === "leaderboard-card") {
+        state.leaderboardVersion = btn.dataset.version;
+        renderOverallLeaderboard();
+      }
+    });
   });
 }
 
@@ -587,12 +625,13 @@ function setUpdatedAtText(updatedAt) {
 async function init() {
   try {
     const [leaderboards, queries] = await Promise.all([
-      loadJson("./data/leaderboards.json"),
+      loadJson("./data/leaderboards.json?v=10"),
       loadJson("./data/queries.json")
     ]);
     state.leaderboards = leaderboards;
     state.queries = queries;
     state.agentMatrix = buildAgentMatrix(leaderboards);
+    setupVersionTabs();
     setupTunedPromptToggle();
     renderOverallLeaderboard();
     setupAgentControls();
@@ -607,9 +646,9 @@ async function init() {
 
 document.getElementById("query-search").addEventListener("input", renderQueryList);
 
-document.querySelectorAll(".tab-btn").forEach((btn) => {
+document.querySelectorAll("[data-tab]").forEach((btn) => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll("[data-tab]").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     document.querySelectorAll(".tab-panel").forEach((p) => { p.style.display = "none"; });
     document.getElementById(`tab-${btn.dataset.tab}`).style.display = "block";
