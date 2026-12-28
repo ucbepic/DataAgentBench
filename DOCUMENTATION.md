@@ -76,10 +76,10 @@ You can run your agent on DAB with [Harbor](https://docs.harborframework.com/), 
 
 ### Run the Full Benchmark
 
-To run your agent on all 104 queries, with `k` ($\ge$ 5) trials each, first connect your agent to [Harbor](https://docs.harborframework.com/agents). Then, in the root folder of the DAB repository, run:
+To run your agent on all 104 queries, with $n$ ($\ge 5$) trials each, first connect your agent to [Harbor](https://docs.harborframework.com/agents). Then, in the root folder of the DAB repository, run:
 
 ```bash
-$ python harbor/run.py --all --description --hints -- -a <agent> -m <provider/model> -k <k>
+$ python harbor/run.py --all --description --hints -- -a <agent> -m <provider/model> -k <n>
 ```
 
 The results go to `harbor/jobs/`.
@@ -116,7 +116,7 @@ The evaluation result of each answer is stored in its trial's `verifier/` folder
 
 ### LLM Judge Ensemble
 
-An ensemble consists of one or more LLM judges $J_1, \ldots, J_n$ ($n \ge 1$). Each judge $J_i$ checks each answer for $k_i \ge 1$ times, and each time outputs a vote: 1 (correct) or 0 (incorrect). The final result is:
+An ensemble consists of one or more LLM judges $J_1, \ldots, J_m$ ($m \ge 1$). Each judge $J_i$ checks each answer for $k_i \ge 1$ times, and each time outputs a vote: 1 (correct) or 0 (incorrect). The final result is:
 
 * **correct** if more than half of all votes are 1;
 * **incorrect** if more than half of all votes are 0;
@@ -224,7 +224,7 @@ After [running your agent on DAB with Harbor](#run-the-benchmark), you can submi
    ```
 
    It prints the checks your run passes and fails. Only the check of your submission file's metadata is skipped, because the file does not exist yet.
-2. Publish a full run (104 queries, $\ge 5$ trials each) on the [Harbor Hub](https://hub.harborframework.com):
+2. Publish a full run (104 queries, $n \ge 5$ trials each) on the [Harbor Hub](https://hub.harborframework.com):
 
    ```bash
    $ python harbor/upload.py harbor/jobs/<job>

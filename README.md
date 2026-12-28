@@ -49,7 +49,7 @@ Locally, you can evaluate answers in one of two ways:
 
 - **LLM as a judge.** You can set up any ensemble of LLM judges (see the [documentation](DOCUMENTATION.md#evaluation)).
 For example,
-to use the leaderboard's ensemble, you need an OpenAI API key, and either a Claude Code subscription or Anthropic API credit. Judging a full run (104 queries, 5 trials each) costs about $0.10 of OpenAI usage and $3 of Claude usage. Set the keys before you run step 3:
+to use the leaderboard's ensemble, you need an OpenAI API key, and either a Claude Code subscription or Anthropic API credit. Judging a full run (104 queries, $n = 5$ trials each) costs about $0.10 of OpenAI usage and $3 of Claude usage. Set the keys before you run step 3:
 
   ```bash
   $ export OPENAI_API_KEY=<your OpenAI key>
@@ -63,7 +63,7 @@ to use the leaderboard's ensemble, you need an OpenAI API key, and either a Clau
 - **Non-LLM evaluation.** If you don't have the API credentials, or want a cheap evaluation while you debug your agent, you can add `--judge non-llm` to the command in step 3 to evaluate answers with code instead of LLMs. This method gives approximate scores.
 
 
-**3. Run** all queries, 5 trials each:
+**3. Run** all queries, $n = 5$ trials each:
 
 First connect your agent to [Harbor](https://docs.harborframework.com/agents), then run:
 
@@ -73,7 +73,7 @@ $ python harbor/run.py --all --description --hints -- -a <agent> -m <provider/mo
 
 ## Submit to the Leaderboard
 
-After a full run (all 104 queries, at least 5 trials each), upload it to the [Harbor Hub](https://hub.harborframework.com):
+After a full run (all 104 queries, $n \ge 5$ trials each), upload it to the [Harbor Hub](https://hub.harborframework.com):
 
 ```bash
 $ python harbor/upload.py harbor/jobs/<job>                 # prints the job's Hub link

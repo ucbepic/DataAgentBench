@@ -164,7 +164,7 @@ def report(path: Path, markdown: bool = False, color: bool | None = None) -> str
     rows.append(["overall pass@1 (average over datasets)", "", "", "", overall])
     styles.append([(BOLD,), (), (), (), (BOLD, GREEN)])
     out.append("")
-    out.append(heading("pass@1 per dataset (average over #queries × k trials)"))
+    out.append(heading("pass@1 per dataset (average over #queries × n trials)"))
     out.append(table(["dataset", "trials", "unsure", "failed", "pass@1"], rows, markdown, paint, styles))
     if unsure:
         out.append("\n" + paint("unsure: counts as 0 here (listed above, to check)", YELLOW))
