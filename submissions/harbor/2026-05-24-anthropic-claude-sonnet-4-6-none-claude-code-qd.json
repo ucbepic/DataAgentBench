@@ -1,0 +1,19 @@
+{
+  "source_jobs": [
+    "https://hub.harborframework.com/jobs/e950b9b3-dbde-5500-8948-c71a1b0a8d18"
+  ],
+  "source_filter": {
+    "agent": "claude-code",
+    "agent_version": "mixed",
+    "model_name": "anthropic/claude-sonnet-4-6",
+    "reasoning_effort": null
+  },
+  "metadata": {
+    "agent": "Claude Code",
+    "team": "EPIC Data Lab",
+    "team_url": "https://epic.berkeley.edu/",
+    "description": "Claude Code baseline by the DAB team, given the query and the database description (no hints). Run in May 2026, before DAB had Harbor tasks.",
+    "date": "2026-12-28"
+  },
+  "metrics": null
+}
