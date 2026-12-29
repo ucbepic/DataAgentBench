@@ -14,7 +14,7 @@ recorded by harbor/run.py), as harbor/digests.py computes it; that commit must
 be on DAB's main branch and not older than the task's entry in
 min_commits.json. Job and trial access lives in hub.py; metrics in metrics.py.
 
-imported_jobs.json lists the DAB team's six baselines that ran before DAB had
+imported_jobs.json lists the DAB team's nine baselines that ran before DAB had
 Harbor tasks. The report says "imported run" in their task digest check, and
 only they may have BadTrial trials (scored 0); any other submission with bad
 trials is rejected.

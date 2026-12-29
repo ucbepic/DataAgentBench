@@ -38,9 +38,33 @@
       "description": "pancancer_atlas q1-q3"
     }
   },
-  "b1d9d0d4-9f36-5870-98dd-d6bf182931d7": {
+  "b0a1e9ca-4c14-5584-b1f8-27c4447c4e6a": {
     "run": "Codex, GPT-5.5, query+description+hints",
     "ran": "2026-05-12 to 2026-05-23",
+    "older_text": {
+      "question": "github_repos q2, imdb q2 and q3",
+      "description": "pancancer_atlas q1-q3",
+      "hints": "patents q1-q3, civic_unstructured q1-q10"
+    }
+  },
+  "d6b8beca-ba43-5270-a73e-134bcdbed1bf": {
+    "run": "Claude Code, Claude Sonnet 4.6, query",
+    "ran": "2026-05-15 to 2026-05-24",
+    "older_text": {
+      "question": "github_repos q2, imdb q2 and q3"
+    }
+  },
+  "e950b9b3-dbde-5500-8948-c71a1b0a8d18": {
+    "run": "Claude Code, Claude Sonnet 4.6, query+description",
+    "ran": "2026-05-16 to 2026-05-24",
+    "older_text": {
+      "question": "github_repos q2, imdb q2 and q3",
+      "description": "pancancer_atlas q1-q3"
+    }
+  },
+  "5fd78bef-77c6-5ad9-9859-d492570667ef": {
+    "run": "Claude Code, Claude Sonnet 4.6, query+description+hints",
+    "ran": "2026-05-14 to 2026-05-24",
     "older_text": {
       "question": "github_repos q2, imdb q2 and q3",
       "description": "pancancer_atlas q1-q3",

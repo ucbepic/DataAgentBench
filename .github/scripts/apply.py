@@ -28,7 +28,8 @@ from submission_prs import pr_title  # noqa: E402
 from text import escape, one_line  # noqa: E402
 
 BOARD = "docs/data/leaderboards.json"
-MODELS = {"google/gemini-3.1-pro-preview": "Gemini 3.1 Pro", "openai/gpt-5.5": "GPT-5.5"}  # names on the website
+MODELS = {"google/gemini-3.1-pro-preview": "Gemini 3.1 Pro", "openai/gpt-5.5": "GPT-5.5",
+          "anthropic/claude-sonnet-4-6": "Claude Sonnet 4.6"}  # names on the website
 MODES = {"query": "q", "description": "d", "hints": "h"}
 OUR_TEAM = "EPIC Data Lab"  # the DAB team's name; its rows have scores per dataset
 MAINTAINERS = ("OWNER", "MEMBER", "COLLABORATOR")
