@@ -1,0 +1,50 @@
+{
+  "047ca872-fe18-5bfa-b6a4-682d3a176bcf": {
+    "run": "ReAct, Gemini 3.1 Pro, query",
+    "ran": "2026-05-13 to 2026-05-24",
+    "older_text": {
+      "question": "github_repos q2, imdb q2 and q3"
+    }
+  },
+  "acb48462-85f3-550d-936b-5112ffe7bf22": {
+    "run": "ReAct, Gemini 3.1 Pro, query+description",
+    "ran": "2026-05-12 to 2026-05-25",
+    "older_text": {
+      "question": "github_repos q2, imdb q2 and q3",
+      "description": "pancancer_atlas q1-q3"
+    }
+  },
+  "2a795872-364a-5b89-8fa4-c013975c41dd": {
+    "run": "ReAct, Gemini 3.1 Pro, query+description+hints",
+    "ran": "2026-05-17 to 2026-05-21",
+    "older_text": {
+      "question": "github_repos q2, imdb q2 and q3",
+      "description": "pancancer_atlas q1-q3",
+      "hints": "patents q1-q3, civic_unstructured q1-q10"
+    }
+  },
+  "edbb5d1c-1562-559c-9efb-2b23c303e6f1": {
+    "run": "Codex, GPT-5.5, query",
+    "ran": "2026-05-19 to 2026-05-24",
+    "older_text": {
+      "question": "github_repos q2, imdb q2 and q3"
+    }
+  },
+  "96d45bc8-8957-520f-bf16-2b7612eba286": {
+    "run": "Codex, GPT-5.5, query+description",
+    "ran": "2026-05-20 to 2026-05-24",
+    "older_text": {
+      "question": "github_repos q2, imdb q2 and q3",
+      "description": "pancancer_atlas q1-q3"
+    }
+  },
+  "b1d9d0d4-9f36-5870-98dd-d6bf182931d7": {
+    "run": "Codex, GPT-5.5, query+description+hints",
+    "ran": "2026-05-12 to 2026-05-23",
+    "older_text": {
+      "question": "github_repos q2, imdb q2 and q3",
+      "description": "pancancer_atlas q1-q3",
+      "hints": "patents q1-q3, civic_unstructured q1-q10"
+    }
+  }
+}

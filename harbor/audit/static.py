@@ -14,6 +14,10 @@ recorded by harbor/run.py), as harbor/digests.py computes it; that commit must
 be on DAB's main branch and not older than the task's entry in
 min_commits.json. Job and trial access lives in hub.py; metrics in metrics.py.
 
+imported_jobs.json lists the DAB team's six baselines that ran before DAB had
+Harbor tasks. The report labels them "Imported run", and only they may have
+BadTrial trials (scored 0); any other submission with bad trials is rejected.
+
 A submission JSON names its jobs (Hub links, or local job folders) and which
 agent and model to count; --jobs checks local job folders without one, so a
 run can be checked before it is uploaded (only an uploaded run counts for the
@@ -49,6 +53,7 @@ from hub import (  # noqa: E402
     dab_commit,
     is_local,
     job_config,
+    job_id,
     local_trial_detail,
     local_trial_rows,
     submission_trials,
@@ -67,6 +72,11 @@ from metrics import (  # noqa: E402
 # Tasks whose trials must come from this commit of main or a newer one, e.g.
 # after a fix that changes results: {"cve-query3": "<commit>"}.
 MIN_COMMITS = json.loads((AUDIT_DIR / "min_commits.json").read_text())
+
+# The only jobs that may be imported runs, by Hub job id. Their config sets
+# DAB_IMPORTED, and their trials scored 0 by hand have the error type BadTrial.
+IMPORTED_JOBS = json.loads((AUDIT_DIR / "imported_jobs.json").read_text())
+BAD_TRIAL = "BadTrial"
 
 # In-flight cap for the in-process per-trial detail fetches (network-bound RPCs).
 TRIAL_CONCURRENCY = 24
@@ -116,6 +126,7 @@ class Result:
     resources: dict = field(default_factory=dict)
     n_trials: int = 0
     errors: Counter = field(default_factory=Counter)
+    imported: dict | None = None  # the job's entry in imported_jobs.json
 
     @property
     def passed(self) -> bool:
@@ -284,6 +295,18 @@ def commit_digests(commits: set[str], ref: str) -> dict[str, dict | str]:
     return out
 
 
+def imported_job(jobs: list[str], configs: dict[str, dict]) -> tuple[dict | None, str]:
+    """(the submission's entry in imported_jobs.json, or None; the rule for
+    imported runs that it breaks, or '')."""
+    entries = [e for link in jobs if (e := IMPORTED_JOBS.get(job_id(link)))]
+    if entries and len(jobs) > 1:
+        return None, "an imported job must be the submission's only job"
+    marked = any(((c.get("verifier") or {}).get("env") or {}).get("DAB_IMPORTED") for c in configs.values())
+    if marked and not entries:
+        return None, "marked DAB_IMPORTED, but not in imported_jobs.json"
+    return (entries[0] if entries else None), ""
+
+
 def _agent_override_msg(agent: dict) -> str:
     return ", ".join(_section_overrides(agent, _AGENT_OVERRIDES))
 
@@ -329,6 +352,10 @@ def run(
         res.checks.append(
             Check("Valid metadata", not missing_md, "missing " + ", ".join(missing_md))
         )
+
+    res.imported, imported_msg = imported_job(jobs, configs)
+    if imported_msg:
+        res.checks.append(Check("Valid imported run", False, imported_msg))
 
     # Each job's DAB commit, and its tasks' digests: the commit must be on main.
     commits = {link: dab_commit(c) for link, c in configs.items()}
@@ -389,6 +416,9 @@ def run(
     for t in trials:
         if t.get("error_type") is not None:
             res.errors[t["error_type"]] += 1
+    if res.errors[BAD_TRIAL] and not res.imported:
+        res.checks.append(Check("No BadTrial trials", False,
+                                f"{res.errors[BAD_TRIAL]} trial(s); only imported runs may have them"))
 
     count_msg = ""
     if not expected_tasks or not by_task:
@@ -421,7 +451,8 @@ def run(
             Check("Valid per-trial records", not cfg_bad, _summarize(cfg_bad, len(trials)))
         )
         res.checks.append(
-            Check("Valid task digests", not dig_bad, _summarize(dig_bad, len(trials)))
+            Check("Imported run (see the note)" if res.imported else "Valid task digests",
+                  not dig_bad, _summarize(dig_bad, len(trials)))
         )
         # Denominator = rewarded trials only (the ones that must be judgeable).
         n_rewarded = sum(1 for t in trials if is_success(t.get("reward")))
@@ -463,6 +494,19 @@ def context() -> dict:
     }
 
 
+def _imported_note(result: Result) -> str:
+    job = result.imported
+    older = "; ".join(f"{part}: {queries}" for part, queries in job["older_text"].items())
+    return (
+        f"**Imported run.** {job['run']}, one of the DAB team's six baselines in "
+        f"`harbor/audit/imported_jobs.json`. It ran from {job['ran']}, before DAB had Harbor tasks, so Harbor "
+        "did not run it. Its task digests name the v2.0 tasks that its answers are scored against, not the "
+        f"tasks that it ran. Queries that had older text in the run ({older}) are scored as usual. "
+        f"{result.errors[BAD_TRIAL]} bad trial(s) are scored 0 by hand (`{BAD_TRIAL}`). "
+        "Any other submission with bad trials is rejected instead.\n"
+    )
+
+
 def render(result: Result, submission: dict, ctx: dict) -> str:
     sf = submission["source_filter"]
     md = submission.get("metadata") or {}
@@ -482,6 +526,9 @@ def render(result: Result, submission: dict, ctx: dict) -> str:
     out.append("| Check | Result |\n| --- | :---: |")
     out += [f"| {c.name} | ✅ |" for c in passing]
     out.append("\n</details>\n")
+
+    if result.imported:
+        out.append(_imported_note(result))
 
     ran = _footer_ran(ctx)
     if result.passed:

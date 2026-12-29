@@ -257,6 +257,8 @@ Each command runs only after the steps above it: `/audit` runs only if the submi
 
 > Note that once a submission passes the static audit, its trials are frozen, and you can no longer change them on the Harbor Hub. To change a submission after its trials are frozen, you have to open a new pull request.
 
+> **Imported runs.** Six baselines by the DAB team ran in May 2026, before DAB had Harbor tasks, and were converted to Harbor's format afterwards. They are listed in [`imported_jobs.json`](harbor/audit/imported_jobs.json), and the static audit labels them "Imported run". Their bad trials (e.g., cheating) are scored 0, and their PRs list them. Both exceptions are only for these six submissions: any other submission with confirmed cheating is rejected.
+
 
 ### Local Audit
 

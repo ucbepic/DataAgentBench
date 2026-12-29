@@ -49,6 +49,14 @@ def job_uuid(link: str) -> str:
     return link.rstrip("/").split("/")[-1]
 
 
+def job_id(link: str) -> str | None:
+    """The job's id: from the Hub link, or from a local job's result.json."""
+    if not is_local(link):
+        return job_uuid(link)
+    result = Path(link) / "result.json"
+    return json.loads(result.read_text()).get("id") if result.is_file() else None
+
+
 def hub_json(cmd_args: list[str]) -> dict:
     """Run `harbor hub <args> --json` and return the parsed response."""
     try:

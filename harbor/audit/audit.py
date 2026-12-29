@@ -82,7 +82,7 @@ def check_tools(ap: argparse.ArgumentParser, submission: dict, llm: bool) -> Non
 
 def static_part(result: static.Result, report: str, started: datetime.datetime) -> dict:
     return {"time": started.isoformat(timespec="seconds"), "passed": result.passed,
-            **dataclasses.asdict(result), "report": report}
+            **dataclasses.asdict(result), "errors": dict(result.errors), "report": report}
 
 
 def llm_part(records: list[dict], model: str, report: str,
