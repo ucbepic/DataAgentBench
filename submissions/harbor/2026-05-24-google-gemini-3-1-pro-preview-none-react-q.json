@@ -1,0 +1,19 @@
+{
+  "source_jobs": [
+    "https://hub.harborframework.com/jobs/047ca872-fe18-5bfa-b6a4-682d3a176bcf"
+  ],
+  "source_filter": {
+    "agent": "react",
+    "agent_version": "2026-05",
+    "model_name": "google/gemini-3.1-pro-preview",
+    "reasoning_effort": null
+  },
+  "metadata": {
+    "agent": "ReAct",
+    "team": "EPIC Data Lab",
+    "team_url": "https://epic.berkeley.edu/",
+    "description": "ReAct baseline by the DAB team, given only the query (no database description, no hints). Run in May 2026, before DAB had Harbor tasks.",
+    "date": "2026-12-28"
+  },
+  "metrics": null
+}
