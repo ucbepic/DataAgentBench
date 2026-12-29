@@ -58,7 +58,7 @@ OPENROUTER_URL = "https://openrouter.ai/api/v1"
 CLAUDE_CODE = "claude -p"
 CLAUDE_SYSTEM_PROMPT = "You grade answers. Follow the user's instructions exactly."
 QUESTION_ID = "correct"
-THRESHOLD = 0.7  # a decision trial says yes only when P(yes) > THRESHOLD (TypeSafe suggests 0.7)
+THRESHOLD = 0.7  # a Jev trial says yes only when P(yes) > THRESHOLD (TypeSafe suggests 0.7)
 WORKERS = 10  # parallel calls per judge model; all models run at once
 ANSWER_WINDOW = 200  # characters of an answer judged beyond its ground truth's length (see cut_answer)
 
@@ -104,14 +104,8 @@ def build_request(qid, agent_answer, judge="decision", model=MODEL):
     All three layouts carry the same text: the question, the agent answer,
     and the instructions and true/false criteria filled in from templates.py.
       decision, Jev (typesafe/*): one noul question with true/false criteria.
-      decision, OpenAI (gpt-6-luna): one predicate question, whose
-          probability is that of a single statement: the instructions end
-          with the true criterion as the statement to judge. (With both
-          criteria labeled, the model judged the last one, the false
-          criterion, and its probability came out inverted.) For the empty
-          group, one choice question between "1" and "0" described by the
-          true and false criteria instead: as a predicate, gpt-6-luna gave a
-          correct "nothing qualifies" answer P(yes) 0.5, however worded.
+      decision, OpenAI (gpt-6-luna): one choice question between "1" and
+          "0", described by the true and false criteria.
       generation: one chat message, ending with REPLY_RULE.
     """
     question, entry = load_case(qid)
@@ -147,13 +141,13 @@ def build_request(qid, agent_answer, judge="decision", model=MODEL):
         }
 
     if model in OPENAI_DECISION_MODELS:
-        if entry["group"] == "empty":
-            question_spec = {"type": "choice", "name": QUESTION_ID, "instructions": q["instructions"],
-                             "choices": [{"value": "1", "description": q["true"]},
-                                         {"value": "0", "description": q["false"]}]}
-        else:
-            question_spec = {"type": "predicate", "name": QUESTION_ID,
-                             "instructions": q["instructions"] + "\n\nThe statement to judge: " + q["true"]}
+        question_spec = {"type": "choice", "name": QUESTION_ID, "instructions": q["instructions"],
+                         "choices": [{"value": "1", "description": q["true"]},
+                                     {"value": "0", "description": q["false"]}]}
+        # Predicate mode: every group but "empty" used it before. It refused many
+        # correct answers, such as a bare "141" where the ground truth is 141.
+        # question_spec = {"type": "predicate", "name": QUESTION_ID,
+        #                  "instructions": q["instructions"] + "\n\nThe statement to judge: " + q["true"]}
         return {
             "model": model,
             "input": [{"role": "user", "content": [{"type": "input_json", "data": state}]}],
@@ -174,8 +168,9 @@ def parse_response(response, judge="decision", model=MODEL):
     model and the reply text for a generation model.
       decision, Jev (typesafe/*): {"answers": {"correct": {"type": "noul",
           "noul": P(yes)}}}; the vote is yes when P(yes) is above THRESHOLD.
-      decision, OpenAI (gpt-6-luna): {"answers": [{"type": "predicate",
-          "name": "correct", "probability": P(yes)}]}; the same rule.
+      decision, OpenAI (gpt-6-luna): {"answers": [{"type": "choice",
+          "name": "correct", "probabilities": [{"value": "1", "probability":
+          P(yes)}, ...]}]}; the vote is the more likely choice.
       generation: the reply text must be 1 or 0 (small decoration such as
           "0." or "**1**" is ignored). If it is not, its first and last
           non-empty lines are checked; a bare 1 or 0 there is the vote, unless
@@ -213,15 +208,15 @@ def parse_response(response, judge="decision", model=MODEL):
                 continue
             if answer.get("type") == "refusal":
                 raise RuntimeError(f"the decision model refused: {json.dumps(answer)[:500]}")
-            if answer.get("type") == "predicate":
-                p = float(answer["probability"])
-            elif answer.get("type") == "choice":  # the empty group: P("1")
-                p = {c["value"]: float(c["probability"]) for c in answer.get("probabilities", [])}.get("1")
-                if p is None:
-                    raise ValueError(f"no probability for choice 1: {json.dumps(answer)[:500]}")
-            else:
-                raise ValueError(f"expected a predicate or choice answer, got: {json.dumps(answer)[:500]}")
-            return int(p > THRESHOLD), p
+            # if answer.get("type") == "predicate":  # predicate mode (see build_request)
+            #     p = float(answer["probability"])
+            #     return int(p > THRESHOLD), p
+            if answer.get("type") != "choice":
+                raise ValueError(f"expected a choice answer, got: {json.dumps(answer)[:500]}")
+            p = {c["value"]: float(c["probability"]) for c in answer.get("probabilities", [])}.get("1")
+            if p is None:
+                raise ValueError(f"no probability for choice 1: {json.dumps(answer)[:500]}")
+            return int(p > 0.5), p
         raise ValueError(f"cannot find answer '{QUESTION_ID}' in response: {json.dumps(response)[:500]}")
 
     raise ValueError(f"unknown decision model {model!r}: use typesafe/jev-* or one of {OPENAI_DECISION_MODELS}")

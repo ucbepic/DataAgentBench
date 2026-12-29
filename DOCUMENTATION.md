@@ -127,7 +127,7 @@ An ensemble consists of one or more LLM judges $J_1, \ldots, J_m$ ($m \ge 1$). E
 
 DAB supports two types of LLM judges:
 
-* **decision** models (e.g., `gpt-6-luna` and `typesafe/jev-1.13`) return the probability that the answer is correct. A check votes 1 when this probability is above 0.7.
+* **decision** models (e.g., `gpt-6-luna` and `typesafe/jev-1.13`) return the probability that the answer is correct.
 * **generation** models (e.g., `claude-sonnet-5-5`, OpenAI `gpt-*` models, and any model on OpenRouter) are chat models that reply 1 (correct) or 0 (wrong).
 
 
