@@ -16,6 +16,43 @@
         "team": "EPIC Data Lab",
         "mode": [
           "q",
+          "d",
+          "h"
+        ],
+        "n": 5,
+        "passAt1": 0.5861,
+        "passAt1PerDataset": {
+          "agnews": 0.25,
+          "bookreview": 0.8667,
+          "civic_unstructured": 0.3,
+          "crmarenapro": 0.6,
+          "cve": 0.18,
+          "deps_dev_v1": 0.8,
+          "github_repos": 0.25,
+          "googlelocal": 1.0,
+          "imdb": 0.64,
+          "krama": 0.74,
+          "music_brainz_20k": 1.0,
+          "pancancer_atlas": 0.6667,
+          "patents": 0.0,
+          "stockindex": 0.8667,
+          "stockmarket": 0.76,
+          "usaspending": 0.5,
+          "yelp": 0.5429
+        },
+        "date": "2026-12-28",
+        "pr": 200,
+        "note": "Codex baseline by the DAB team, given the query, the database description and hints. Run in May 2026, before DAB had Harbor tasks."
+      },
+      {
+        "rank": 2,
+        "models": [
+          "GPT-5.5"
+        ],
+        "agent": "Codex",
+        "team": "EPIC Data Lab",
+        "mode": [
+          "q",
           "d"
         ],
         "n": 5,
@@ -44,7 +81,7 @@
         "note": "Codex baseline by the DAB team, given the query and the database description (no hints). Run in May 2026, before DAB had Harbor tasks."
       },
       {
-        "rank": 2,
+        "rank": 3,
         "models": [
           "Claude Sonnet 4.6"
         ],
@@ -80,7 +117,7 @@
         "note": "Claude Code baseline by the DAB team, given the query and the database description (no hints). Run in May 2026, before DAB had Harbor tasks."
       },
       {
-        "rank": 3,
+        "rank": 4,
         "models": [
           "Claude Sonnet 4.6"
         ],
@@ -117,7 +154,7 @@
         "note": "Claude Code baseline by the DAB team, given the query, the database description and hints. Run in May 2026, before DAB had Harbor tasks."
       },
       {
-        "rank": 4,
+        "rank": 5,
         "models": [
           "Gemini 3.1 Pro"
         ],
@@ -154,7 +191,7 @@
         "note": "ReAct baseline by the DAB team, given the query, the database description and hints. Run in May 2026, before DAB had Harbor tasks."
       },
       {
-        "rank": 5,
+        "rank": 6,
         "models": [
           "Gemini 3.1 Pro"
         ],
@@ -191,7 +228,7 @@
         "note": "Run by the DAB team in May 2026, before DAB had Harbor tasks, and converted to Harbor's format. Its bad trials are scored 0; PR #192 lists them."
       },
       {
-        "rank": 6,
+        "rank": 7,
         "models": [
           "Gemini 3.1 Pro"
         ],
@@ -227,7 +264,7 @@
         "note": "ReAct baseline by the DAB team, given the query and the database description (no hints). Run in May 2026, before DAB had Harbor tasks."
       },
       {
-        "rank": 7,
+        "rank": 8,
         "models": [
           "Claude Sonnet 4.6"
         ],
