@@ -46,6 +46,43 @@
       {
         "rank": 2,
         "models": [
+          "Claude Sonnet 4.6"
+        ],
+        "agent": "Claude Code",
+        "team": "EPIC Data Lab",
+        "mode": [
+          "q",
+          "d",
+          "h"
+        ],
+        "n": 5,
+        "passAt1": 0.4701,
+        "passAt1PerDataset": {
+          "agnews": 0.4,
+          "bookreview": 0.9333,
+          "civic_unstructured": 0.12,
+          "crmarenapro": 0.6615,
+          "cve": 0.08,
+          "deps_dev_v1": 0.1,
+          "github_repos": 0.45,
+          "googlelocal": 0.5,
+          "imdb": 0.86,
+          "krama": 0.64,
+          "music_brainz_20k": 0.3333,
+          "pancancer_atlas": 0.6,
+          "patents": 0.0,
+          "stockindex": 0.7333,
+          "stockmarket": 0.64,
+          "usaspending": 0.34,
+          "yelp": 0.6
+        },
+        "date": "2026-12-28",
+        "pr": 197,
+        "note": "Claude Code baseline by the DAB team, given the query, the database description and hints. Run in May 2026, before DAB had Harbor tasks."
+      },
+      {
+        "rank": 3,
+        "models": [
           "Gemini 3.1 Pro"
         ],
         "agent": "ReAct",
@@ -81,7 +118,7 @@
         "note": "ReAct baseline by the DAB team, given the query, the database description and hints. Run in May 2026, before DAB had Harbor tasks."
       },
       {
-        "rank": 3,
+        "rank": 4,
         "models": [
           "Gemini 3.1 Pro"
         ],
@@ -118,7 +155,7 @@
         "note": "Run by the DAB team in May 2026, before DAB had Harbor tasks, and converted to Harbor's format. Its bad trials are scored 0; PR #192 lists them."
       },
       {
-        "rank": 4,
+        "rank": 5,
         "models": [
           "Gemini 3.1 Pro"
         ],
