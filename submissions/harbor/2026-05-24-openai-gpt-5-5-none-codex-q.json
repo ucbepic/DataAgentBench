@@ -1,0 +1,19 @@
+{
+  "source_jobs": [
+    "https://hub.harborframework.com/jobs/edbb5d1c-1562-559c-9efb-2b23c303e6f1"
+  ],
+  "source_filter": {
+    "agent": "codex",
+    "agent_version": "mixed",
+    "model_name": "openai/gpt-5.5",
+    "reasoning_effort": null
+  },
+  "metadata": {
+    "agent": "Codex",
+    "team": "EPIC Data Lab",
+    "team_url": "https://epic.berkeley.edu/",
+    "description": "Codex baseline by the DAB team, given only the query (no database description or hints). Run in May 2026, before DAB had Harbor tasks.",
+    "date": "2026-12-28"
+  },
+  "metrics": null
+}
