@@ -52,6 +52,42 @@
         "team": "EPIC Data Lab",
         "mode": [
           "q",
+          "d"
+        ],
+        "n": 5,
+        "passAt1": 0.4839,
+        "passAt1PerDataset": {
+          "agnews": 0.3,
+          "bookreview": 0.8,
+          "civic_unstructured": 0.1,
+          "crmarenapro": 0.6923,
+          "cve": 0.0,
+          "deps_dev_v1": 0.3,
+          "github_repos": 0.45,
+          "googlelocal": 0.7,
+          "imdb": 0.68,
+          "krama": 0.56,
+          "music_brainz_20k": 0.3333,
+          "pancancer_atlas": 0.6667,
+          "patents": 0.0,
+          "stockindex": 0.8667,
+          "stockmarket": 0.72,
+          "usaspending": 0.4,
+          "yelp": 0.6571
+        },
+        "date": "2026-12-28",
+        "pr": 198,
+        "note": "Claude Code baseline by the DAB team, given the query and the database description (no hints). Run in May 2026, before DAB had Harbor tasks."
+      },
+      {
+        "rank": 3,
+        "models": [
+          "Claude Sonnet 4.6"
+        ],
+        "agent": "Claude Code",
+        "team": "EPIC Data Lab",
+        "mode": [
+          "q",
           "d",
           "h"
         ],
@@ -81,7 +117,7 @@
         "note": "Claude Code baseline by the DAB team, given the query, the database description and hints. Run in May 2026, before DAB had Harbor tasks."
       },
       {
-        "rank": 3,
+        "rank": 4,
         "models": [
           "Gemini 3.1 Pro"
         ],
@@ -118,7 +154,7 @@
         "note": "ReAct baseline by the DAB team, given the query, the database description and hints. Run in May 2026, before DAB had Harbor tasks."
       },
       {
-        "rank": 4,
+        "rank": 5,
         "models": [
           "Gemini 3.1 Pro"
         ],
@@ -155,7 +191,7 @@
         "note": "Run by the DAB team in May 2026, before DAB had Harbor tasks, and converted to Harbor's format. Its bad trials are scored 0; PR #192 lists them."
       },
       {
-        "rank": 5,
+        "rank": 6,
         "models": [
           "Gemini 3.1 Pro"
         ],
