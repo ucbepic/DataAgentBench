@@ -223,8 +223,7 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 td.models-cell { white-space: normal; min-width: 128px; }
 td.agent-cell { white-space: normal; min-width: 118px; max-width: 280px; }
 td.team-cell { white-space: normal; max-width: 120px; }
-#overall-table td.empty-cell, .empty-note { padding: 1.6rem; text-align: center; color: var(--muted); }
-.empty-note { margin: 0; font-size: 0.84rem; }
+#overall-table td.empty-cell { padding: 1.6rem; text-align: center; color: var(--muted); }
 
 .mode {
   display: inline-block;

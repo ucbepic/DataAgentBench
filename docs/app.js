@@ -40,7 +40,7 @@ const DATASET_METADATA = {
   usaspending: { dbCount: 4, dbms: "DuckDB, MongoDB, PostgreSQL, SQLite", tableCount: 7, queryCount: 10 },
   yelp: { dbCount: 2, dbms: "DuckDB, MongoDB", tableCount: 5, queryCount: 7 }
 };
-// The 12 DAB v1.0 datasets: the leaderboard and per-dataset scores cover these only.
+// The 12 DAB v1.0 datasets: the v1.0 leaderboard and per-dataset scores cover these only.
 const V1_DATASETS = [
   "agnews", "bookreview", "crmarenapro", "deps_dev_v1", "github_repos", "googlelocal",
   "music_brainz_20k", "pancancer_atlas", "patents", "stockindex", "stockmarket", "yelp"
@@ -55,7 +55,8 @@ const state = {
   leaderboards: null,
   queries: [],
   selectedDataset: "all",
-  agentMatrix: null,
+  agentMatrices: null,
+  matrixVersion: "v2.0",
   dbPreviewCache: {},
   leaderboardVersion: "v2.0",
   showTunedPrompts: false
@@ -148,7 +149,7 @@ function normalizeDatasetName(dataset) {
   return dataset;
 }
 
-function buildAgentMatrix(leaderboards) {
+function buildV1Matrix(leaderboards) {
   const columns = [
     { key: "promptql_opus46", label: "PromptQL Opus 4.6" },
     { key: "promptql_gemini31pro", label: "PromptQL Gemini 3.1 Pro" },
@@ -200,7 +201,26 @@ function buildAgentMatrix(leaderboards) {
   return {
     columns,
     rows: Object.values(rowsByDataset),
-    overall
+    overall,
+    defaultSort: "promptql_gemini31pro"
+  };
+}
+
+function buildV2Matrix(submissions) {
+  const columns = submissions.map((row) => ({
+    key: `pr${row.pr}`,
+    label: `${row.models.join(" + ")} ${row.agent} (${row.mode.join(" ")})`
+  }));
+  const makeRow = (dataset, getScore) => ({
+    dataset,
+    ...Object.fromEntries(submissions.map((row) => [`pr${row.pr}`, getScore(row) * 100]))
+  });
+  return {
+    columns,
+    rows: Object.keys(DATASET_METADATA).map((dataset) =>
+      makeRow(dataset, (row) => row.passAt1PerDataset[dataset])),
+    overall: makeRow("Overall", (row) => row.passAt1),
+    defaultSort: columns[0].key
   };
 }
 
@@ -237,12 +257,7 @@ function renderOverallLeaderboard() {
       tunedTd.textContent = "—";
       tunedTd.classList.add("muted");
     }
-    const teamTd = createElement("td", "team-cell");
-    const teamLink = createElement("a", "", row.team);
-    teamLink.href = row.teamUrl;
-    teamLink.target = "_blank";
-    teamLink.rel = "noopener noreferrer";
-    teamTd.appendChild(teamLink);
+    const teamTd = createElement("td", "team-cell", row.team);
     const modeTd = document.createElement("td");
     row.mode.forEach((letter) => {
       const box = createElement("span", `mode mode-${letter}`, letter);
@@ -294,6 +309,10 @@ function setupVersionTabs() {
       if (card.id === "leaderboard-card") {
         state.leaderboardVersion = btn.dataset.version;
         renderOverallLeaderboard();
+      } else {
+        state.matrixVersion = btn.dataset.version;
+        resetAgentControls();
+        renderAgentTable();
       }
     });
   });
@@ -325,7 +344,7 @@ function renderMatrixTable(options) {
   thead.appendChild(headerTr);
 
   function makeCells(row) {
-    const maxVal = getRowMax(row, options.columns);
+    const maxVal = options.columns.length > 1 ? getRowMax(row, options.columns) : null;
     return options.columns.map((col) => {
       const v = getNumericValue(row[col.key]);
       const td = createElement("td", "num", v === null ? "—" : options.formatValue(v));
@@ -392,20 +411,26 @@ function getSortedRowsByAgent(rows, selectedAgent, order) {
 function renderAgentTable() {
   const selectedAgent = document.getElementById("agent-selector").value;
   const sortOrder = document.getElementById("agent-order").value;
-  const sortedRows = getSortedRowsByAgent(state.agentMatrix.rows, selectedAgent, sortOrder);
+  const matrix = state.agentMatrices[state.matrixVersion];
+  const sortedRows = getSortedRowsByAgent(matrix.rows, selectedAgent, sortOrder);
   renderMatrixTable({
     tableId: "agent-table",
-    columns: state.agentMatrix.columns,
+    columns: matrix.columns,
     rows: sortedRows,
-    overall: state.agentMatrix.overall,
+    overall: matrix.overall,
     formatValue: formatPercent
   });
 }
 
-function setupAgentControls() {
-  populateAgentSelector(state.agentMatrix.columns);
-  document.getElementById("agent-selector").value = "promptql_gemini31pro";
+function resetAgentControls() {
+  const matrix = state.agentMatrices[state.matrixVersion];
+  populateAgentSelector(matrix.columns);
+  document.getElementById("agent-selector").value = matrix.defaultSort;
   document.getElementById("agent-order").value = "desc";
+}
+
+function setupAgentControls() {
+  resetAgentControls();
   document.getElementById("agent-selector").addEventListener("change", renderAgentTable);
   document.getElementById("agent-order").addEventListener("change", renderAgentTable);
 }
@@ -625,12 +650,15 @@ function setUpdatedAtText(updatedAt) {
 async function init() {
   try {
     const [leaderboards, queries] = await Promise.all([
-      loadJson("./data/leaderboards.json?v=10"),
+      loadJson("./data/leaderboards.json?v=11"),
       loadJson("./data/queries.json")
     ]);
     state.leaderboards = leaderboards;
     state.queries = queries;
-    state.agentMatrix = buildAgentMatrix(leaderboards);
+    state.agentMatrices = {
+      "v2.0": buildV2Matrix(leaderboards.overallLeaderboard["v2.0"]),
+      "v1.0": buildV1Matrix(leaderboards)
+    };
     setupVersionTabs();
     setupTunedPromptToggle();
     renderOverallLeaderboard();

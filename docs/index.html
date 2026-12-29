@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=10" />
+    <link rel="stylesheet" href="./styles.css?v=11" />
   </head>
   <body>
     <header class="page-header">
@@ -176,29 +176,26 @@
                   <button type="button" class="tab-btn" data-version="v1.0" aria-pressed="false">v1.0</button>
                 </div>
               </div>
-              <p class="empty-note" data-only-version="v2.0">No submissions yet.</p>
-              <div data-only-version="v1.0" hidden>
-                <p class="muted">Sort by agent to compare dataset difficulty.</p>
-                <div class="table-controls">
-                  <label for="agent-selector">Sort by agent</label>
-                  <div class="sel">
-                    <select id="agent-selector"></select>
-                  </div>
-                  <label for="agent-order">Order</label>
-                  <div class="sel">
-                    <select id="agent-order">
-                      <option value="desc">High to low</option>
-                      <option value="asc">Low to high</option>
-                    </select>
-                  </div>
+              <p class="muted">Sort by agent to compare dataset difficulty.</p>
+              <div class="table-controls">
+                <label for="agent-selector">Sort by agent</label>
+                <div class="sel">
+                  <select id="agent-selector"></select>
                 </div>
-                <div class="table-wrap">
-                  <table id="agent-table">
-                    <thead></thead>
-                    <tbody></tbody>
-                    <tfoot></tfoot>
-                  </table>
+                <label for="agent-order">Order</label>
+                <div class="sel">
+                  <select id="agent-order">
+                    <option value="desc">High to low</option>
+                    <option value="asc">Low to high</option>
+                  </select>
                 </div>
+              </div>
+              <div class="table-wrap">
+                <table id="agent-table">
+                  <thead></thead>
+                  <tbody></tbody>
+                  <tfoot></tfoot>
+                </table>
               </div>
             </section>
           </div>
@@ -233,6 +230,6 @@
       <p id="updated-at"></p>
     </footer>
 
-    <script src="./app.js?v=10" defer></script>
+    <script src="./app.js?v=11" defer></script>
   </body>
 </html>

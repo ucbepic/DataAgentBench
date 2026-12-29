@@ -1,12 +1,50 @@
 {
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-28",
   "sources": [
     "DEPS_DEV_V1 query 1 re-scored 2026-08-18 by re-running its validate.py under a revised validator (accepting any of the 95 packages tied at fifth place on 57779 stars rather than the single tied package recorded in ground_truth.csv, see issue #86), from the same submission JSONs, with no other query changed",
     "All Pass@1 scores recomputed 2026-06-12 by re-running each query's validate.py under the current validators (including the regenerated PATENTS ground truths), from the submission JSONs in this repository or in the corresponding submission PR branches",
     "PromptQL and baseline stratified tables: re-scored 2026-06-12 from the stored submission JSONs"
   ],
   "overallLeaderboard": {
-    "v2.0": [],
+    "v2.0": [
+      {
+        "rank": 1,
+        "models": [
+          "Gemini 3.1 Pro"
+        ],
+        "agent": "ReAct",
+        "team": "EPIC Data Lab",
+        "teamUrl": "https://epic.berkeley.edu/",
+        "mode": [
+          "q"
+        ],
+        "n": 5,
+        "passAt1": 0.4128,
+        "passAt1PerDataset": {
+          "agnews": 0.3,
+          "bookreview": 0.9333,
+          "civic_unstructured": 0.1,
+          "crmarenapro": 0.7846,
+          "cve": 0.12,
+          "deps_dev_v1": 0.4,
+          "github_repos": 0.4,
+          "googlelocal": 0.75,
+          "imdb": 0.42,
+          "krama": 0.14,
+          "music_brainz_20k": 0.5333,
+          "pancancer_atlas": 0.4,
+          "patents": 0.0,
+          "stockindex": 0.4,
+          "stockmarket": 0.56,
+          "usaspending": 0.32,
+          "yelp": 0.4571
+        },
+        "date": "2026-12-28",
+        "pr": 192,
+        "promptGroup": "general-purpose",
+        "note": "Run by the DAB team in May 2026, before DAB had Harbor tasks, and converted to Harbor's format. Its bad trials are scored 0; PR #192 lists them."
+      }
+    ],
     "v1.0": [
       {
         "rank": 1,
