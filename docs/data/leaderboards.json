@@ -10,6 +10,42 @@
       {
         "rank": 1,
         "models": [
+          "GPT-5.5"
+        ],
+        "agent": "Codex",
+        "team": "EPIC Data Lab",
+        "mode": [
+          "q",
+          "d"
+        ],
+        "n": 5,
+        "passAt1": 0.5793,
+        "passAt1PerDataset": {
+          "agnews": 0.45,
+          "bookreview": 0.8667,
+          "civic_unstructured": 0.2,
+          "crmarenapro": 0.7077,
+          "cve": 0.18,
+          "deps_dev_v1": 0.8,
+          "github_repos": 0.35,
+          "googlelocal": 1.0,
+          "imdb": 0.58,
+          "krama": 0.74,
+          "music_brainz_20k": 0.4667,
+          "pancancer_atlas": 0.6,
+          "patents": 0.0,
+          "stockindex": 0.7333,
+          "stockmarket": 0.88,
+          "usaspending": 0.38,
+          "yelp": 0.9143
+        },
+        "date": "2026-12-28",
+        "pr": 196,
+        "note": "Codex baseline by the DAB team, given the query and the database description (no hints). Run in May 2026, before DAB had Harbor tasks."
+      },
+      {
+        "rank": 2,
+        "models": [
           "Gemini 3.1 Pro"
         ],
         "agent": "ReAct",
@@ -45,7 +81,7 @@
         "note": "ReAct baseline by the DAB team, given the query, the database description and hints. Run in May 2026, before DAB had Harbor tasks."
       },
       {
-        "rank": 2,
+        "rank": 3,
         "models": [
           "Gemini 3.1 Pro"
         ],
@@ -82,7 +118,7 @@
         "note": "Run by the DAB team in May 2026, before DAB had Harbor tasks, and converted to Harbor's format. Its bad trials are scored 0; PR #192 lists them."
       },
       {
-        "rank": 3,
+        "rank": 4,
         "models": [
           "Gemini 3.1 Pro"
         ],
