@@ -10,8 +10,8 @@ commits a single file, each PR's diff is exactly that one submission.json --
 so the PRs are independent and merge in any order. A `/check` comment on the PR
 then starts the review with the static audit.
 
-The PR body is a plain table of the submission's fields. No other files are
-included.
+The PR body is a plain table of the submission's fields and its prompt mode. No
+other files are included.
 """
 
 from __future__ import annotations
@@ -70,17 +70,18 @@ def require_complete_metadata(subs: list[tuple]) -> None:
         )
 
 
-def pr_title(sub: dict) -> str:
+def mode_name(mode: str) -> str:
+    return mode.replace("+", " + ") or "-"
+
+
+def pr_title(sub: dict, mode: str) -> str:
+    """`mode`: the submission's prompt mode (static.prompt_mode)."""
     md = sub.get("metadata", {})
     sf = sub.get("source_filter", {})
-    model = sf.get("model_name")
-    effort = sf.get("reasoning_effort")
-    model_part = f"{model} ({effort})" if effort else model
-    agent = md.get("agent") or sf.get("agent")
-    return f"Leaderboard Submission: {model_part} + {agent}"
+    return f"{md.get('agent') or sf.get('agent')}, {sf.get('model_name')}, {md.get('team')}, {mode_name(mode)}"
 
 
-def pr_body(sub: dict) -> str:
+def pr_body(sub: dict, mode: str) -> str:
     md = sub.get("metadata", {})
 
     def g(key: str) -> str:
@@ -94,10 +95,10 @@ def pr_body(sub: dict) -> str:
         or "-"
     )
     return (
-        "| Model | Effort | Agent [team] | Date | Source jobs |\n"
-        "| --- | --- | --- | --- | --- |\n"
-        f"| {sub['source_filter'].get('model_name')} | {sub['source_filter'].get('reasoning_effort')} "
-        f"| {g('agent')} [{team}] | {g('date')} | {jobs} |\n\n"
+        "| Model | Agent | Team | Mode | Date | Trajectories |\n"
+        "| --- | --- | --- | --- | --- | --- |\n"
+        f"| {sub['source_filter'].get('model_name')} | {g('agent')} | {team} "
+        f"| {mode_name(mode)} | {g('date')} | {jobs} |\n\n"
         f"{g('description')}"
     )
 
@@ -126,13 +127,14 @@ def open_submission_prs(paths: list[Path], base: str = "main") -> tuple[list[str
                 continue
 
             sub = json.loads(content)
+            mode = static.prompt_mode(sub)
             r = run(["git", "switch", "-c", branch, base])
             if r.returncode != 0:
                 sys.exit(f"git switch failed for {branch}:\n{r.stderr.strip()}")
 
             path.write_text(content)  # ensure the file is present on this branch
             run(["git", "add", "--", str(path)])
-            run(["git", "commit", "-m", pr_title(sub)])
+            run(["git", "commit", "-m", pr_title(sub, mode)])
             push = run(["git", "push", "-u", "origin", branch])
             if push.returncode != 0:
                 sys.exit(f"git push failed for {branch}:\n{push.stderr.strip()}")
@@ -149,9 +151,9 @@ def open_submission_prs(paths: list[Path], base: str = "main") -> tuple[list[str
                     "--head",
                     f"{owner}:{branch}",
                     "--title",
-                    pr_title(sub),
+                    pr_title(sub, mode),
                     "--body",
-                    pr_body(sub),
+                    pr_body(sub, mode),
                 ]
             )
             if pr.returncode != 0:

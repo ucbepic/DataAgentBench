@@ -197,8 +197,9 @@ def run_apply(pr: str, report: Report) -> None:
         check = reports["check"]
         apply.add_results(sub, evaluation, correct, check.state["frozen"], {s: r.url for s, r in reports.items()})
         write_submission_results(sub)
-        row = apply.website_row(sub, evaluation, check.state["mode"], pull)
-        commit = apply.publish(pull, path, sub, row, f"{datetime.datetime.now(datetime.timezone.utc):%Y-%m-%d}")
+        mode = check.state["mode"]
+        row = apply.website_row(sub, evaluation, mode, pull)
+        commit = apply.publish(pull, path, sub, row, mode, f"{datetime.datetime.now(datetime.timezone.utc):%Y-%m-%d}")
     # A push made with the workflow's token starts no other workflow.
     gh(f"repos/{repo()}/actions/workflows/deploy-docs-pages.yml/dispatches", "POST", ref="main")
     report.write("pass", apply_report(json.loads(git("show", f"{commit}:{path}"))))

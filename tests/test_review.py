@@ -10,6 +10,8 @@ Run:
     python -m unittest tests.test_review -v
 """
 
+import contextlib
+import io
 import json
 import os
 import subprocess
@@ -28,6 +30,7 @@ import judge  # noqa: E402
 import pr  # noqa: E402
 import review  # noqa: E402
 import static  # noqa: E402
+import submission_prs  # noqa: E402
 import text  # noqa: E402
 
 RUN_URL = "https://github.com/o/r/actions/runs/1"
@@ -265,9 +268,24 @@ class EvalReportTest(unittest.TestCase):
             "that is correct. An answer whose box is not checked counts as incorrect.\n\n<table>\n"
             "<tr><th>Trial</th><th width=\"45%\">Agent's answer</th><th width=\"30%\">Ground-truth answer</th>"
             f"<th>Correct</th></tr>\n<tr>\n<td><a href=\"{trial_url('t1')}\">agnews/query2</a></td>\n"
-            f"<td><code>16/111</code></td>\n<td><code>{truth}</code></td>\n<td>\n\n- [ ] correct\n\n</td>\n</tr>\n</table>\n\n"
+            f"<td><code>16/111</code></td>\n<td><code>{truth}</code></td>\n<td>\n\n- [ ] &nbsp;\n\n</td>\n</tr>\n</table>\n\n"
             "Next: `/apply`\n\n<sub>Spot check passed (100 answers)</sub>"))
         self.assertNotIn("Unsure answers", evaluate.render(records[:3]))
+
+    def test_ground_truth_layouts(self):
+        def cell(truth, shown=None):
+            return evaluate._truth_cell(truth, shown).replace("<code>", "").replace("</code>", "")
+        self.assertEqual(cell("4\n"), "4")
+        self.assertEqual(cell("PA,3.48"), "PA<br>3.48")
+        self.assertEqual(cell('writer,movie\n"Agnew, Jim",<b>'), "writer: Agnew, Jim<br>movie: &lt;b&gt;")
+        self.assertEqual(cell("num_messages\n1077"), "num_messages: 1077")
+        self.assertEqual(cell("Restaurants\nFood"), "<ol><li>Restaurants</li><li>Food</li></ol>")
+        self.assertEqual(cell("cpc_group\nA22B\nA23J"), "cpc_group<ol><li>A22B</li><li>A23J</li></ol>")
+        self.assertEqual(cell("MFA Financial, Inc\nDTE"), "<ol><li>MFA Financial, Inc</li><li>DTE</li></ol>")
+        self.assertEqual(cell("Name,Version\na,1\nb,2"), "<table><tr><th>Name</th><th>Version</th></tr>"
+                         "<tr><td>a</td><td>1</td></tr><tr><td>b</td><td>2</td></tr></table>")
+        self.assertEqual(cell("City Textile,4.5\nDang,4.2\nNova,3.3", 20), "<table><tr><td>City Textile</td><td>4.5</td></tr>"
+                         "</table>… and 2 more")
 
     def test_rows_are_sorted_by_dataset_and_query(self):
         tasks = ("yelp-query2", "cve-query10", "cve-query2")
@@ -281,9 +299,10 @@ class EvalReportTest(unittest.TestCase):
                                   self.unsure("t2", "agnews-query2", "2\u2028- [x] correct"),
                                   self.unsure("t3", "PATENTS-query1".lower(), "3")])
         self.assertEqual(evaluate.checked(report), ({"t1", "t2", "t3"}, set()))
-        first, second, third = report.split("- [ ] correct")[:3]
-        edited = f"{first}- [ ] correct{second}- [x] correct{third}- [X] correct".replace("\n", "\r\n")
-        self.assertEqual(evaluate.checked(edited), ({"t1", "t2", "t3"}, {"t2", "t3"}))
+        first, second, third, rest = report.split("- [ ] &nbsp;")
+        for label in (" &nbsp;", " correct", ""):  # the reports of PRs up to #193 say "correct"
+            edited = f"{first}- [ ]{label}{second}- [x]{label}{third}- [X]{label}{rest}".replace("\n", "\r\n")
+            self.assertEqual(evaluate.checked(edited), ({"t1", "t2", "t3"}, {"t2", "t3"}))
 
     def test_long_answers_are_shortened_until_the_report_fits(self):
         records = [self.unsure(f"t{i}", "agnews-query2", "<" * 200) for i in range(100)]
@@ -311,6 +330,49 @@ def make_pull(number=7, association="CONTRIBUTOR", head="h"):
 
 
 TRIALS = {"trials": [{"task_name": task} for task in ("a-query1",) * 6 + ("a-query2",) * 5]}
+
+
+class OpenPrTest(unittest.TestCase):
+    def test_title_and_table(self):
+        self.assertEqual(submission_prs.pr_title(make_submission(), "query+hints"),
+                         "ReAct, openai/gpt-5.5, EPIC Data Lab, query + hints")
+        self.assertEqual(submission_prs.pr_body(make_submission(), "query+hints").split("\n")[:3], [
+            "| Model | Agent | Team | Mode | Date | Trajectories |", "| --- | --- | --- | --- | --- | --- |",
+            f"| openai/gpt-5.5 | ReAct | [EPIC Data Lab](https://example.org/a_b) | query + hints | 2026-12-28 | [job 1]({JOB}) |"])
+        self.assertIn(" | - | 2026-12-28 |", submission_prs.pr_body(make_submission(), ""))
+
+
+class DownloadTest(unittest.TestCase):
+    """/eval's download of the trials, with a fake of Harbor's downloader."""
+
+    GOOD, LOST, SWAPPED = (f"00000000-0000-0000-0000-00000000000{n}" for n in (1, 2, 3))
+
+    def read_answers(self, *trial_ids):
+        test = self
+
+        class Downloader:
+            async def download_trial(self, trial_id, folder):
+                if str(trial_id) == test.LOST:
+                    raise RuntimeError("not found")
+                trial = folder / "agnews-query1__x"
+                (trial / "verifier").mkdir(parents=True)
+                (trial / "result.json").write_text(json.dumps(
+                    {"id": test.GOOD if str(trial_id) == test.SWAPPED else str(trial_id)}))
+                (trial / "verifier" / "result.json").write_text(json.dumps({"answer": "42"}))
+
+        modules = {"harbor": mock.Mock(), "harbor.download": mock.Mock(),
+                   "harbor.download.downloader": mock.Mock(Downloader=Downloader)}
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(sys.modules, modules), \
+                contextlib.redirect_stderr(io.StringIO()):
+            return evaluate._read_answers([{"id": trial_id} for trial_id in trial_ids], Path(tmp))
+
+    def test_answers(self):
+        self.assertEqual(self.read_answers(self.GOOD), {self.GOOD: "42"})
+
+    def test_a_lost_or_swapped_trial_stops_the_step(self):
+        for bad in (self.LOST, self.SWAPPED):
+            with self.assertRaisesRegex(SystemExit, f"1 trial.*{bad}"):
+                self.read_answers(self.GOOD, bad)
 
 
 class ApplyTest(unittest.TestCase):
@@ -391,7 +453,7 @@ class PublishTest(unittest.TestCase):
 
     def publish(self):
         row = {"pr": 7, "passAt1": 0.5}
-        return apply.publish(make_pull(head=self.head), self.PATH, make_submission(), row, "2026-12-29")
+        return apply.publish(make_pull(head=self.head), self.PATH, make_submission(), row, "query+hints", "2026-12-29")
 
     def origin(self, *args):
         return self.git(*args, cwd=self.root / "origin")
@@ -406,7 +468,7 @@ class PublishTest(unittest.TestCase):
         rows = json.loads(self.origin("show", f"main:{apply.BOARD}"))["overallLeaderboard"]["v2.0"]
         self.assertEqual([(r["rank"], r["pr"]) for r in rows], [(1, 7), (2, 1)])
         self.assertEqual(self.origin("log", "-1", "--format=%an%n%B", "main"), (
-            "github-actions[bot]\nLeaderboard Submission: openai/gpt-5.5 (high) + ReAct (#7)\n\nApplied from #7.\n\n"
+            "github-actions[bot]\nReAct, openai/gpt-5.5, EPIC Data Lab, query + hints (#7)\n\nApplied from #7.\n\n"
             "Co-authored-by: dev <3+dev@users.noreply.github.com>"))
 
     def test_a_second_run_changes_nothing(self):

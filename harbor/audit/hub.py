@@ -19,11 +19,13 @@ job's files, so that a run can be checked before it is uploaded.
 
 from __future__ import annotations
 
+import asyncio
 import json
 import re
 import subprocess
 import sys
 from pathlib import Path
+from uuid import UUID
 
 _ANSI = re.compile(r"\x1b\[[0-9;]*m")
 
@@ -40,6 +42,9 @@ HUB_URL = "https://hub.harborframework.com"
 
 # A job on the Hub: its link, or its bare UUID.
 HUB_JOB = re.compile(rf"({re.escape(HUB_URL)}/jobs/)?[0-9a-f]{{8}}(-[0-9a-f]{{4}}){{3}}-[0-9a-f]{{12}}")
+
+
+DOWNLOADS = 8  # trials that download_trials downloads at once
 
 
 def is_local(link: str) -> bool:
@@ -128,9 +133,39 @@ def download_trial(trial_id: str, into: Path) -> Path | None:
     into.mkdir(parents=True, exist_ok=True)
     done = subprocess.run(["harbor", "hub", "trial", "download", trial_id, "-o", str(into)],
                           capture_output=True, text=True)
-    found = [p for p in into.iterdir() if (p / "result.json").exists()
-             and json.loads((p / "result.json").read_text()).get("id") == trial_id]
-    return found[0] if done.returncode == 0 and found else None
+    return _trial_folder(trial_id, into) if done.returncode == 0 else None
+
+
+def _trial_folder(trial_id: str, into: Path) -> Path | None:
+    """The folder under `into` that holds this trial, or None."""
+    return next((p for p in into.iterdir() if (p / "result.json").exists()
+                 and json.loads((p / "result.json").read_text()).get("id") == trial_id), None)
+
+
+def download_trials(trial_ids: list[str], into: Path) -> dict[str, Path | None]:
+    """Download many Hub trials; each one's folder, under `into`/<its id>, or
+    None if its download failed. It uses Harbor's own downloader in this
+    process: download_trial starts `harbor` for each trial, which takes longer
+    than the download."""
+    from harbor.download.downloader import Downloader
+
+    async def download_all() -> list[Path | None]:
+        downloader, limit = Downloader(), asyncio.Semaphore(DOWNLOADS)
+
+        async def one(trial_id: str) -> Path | None:
+            folder = into / trial_id
+            folder.mkdir(parents=True, exist_ok=True)
+            async with limit:
+                try:
+                    await downloader.download_trial(UUID(trial_id), folder)
+                except Exception as exc:  # noqa: BLE001 -- the caller decides what a lost trial means
+                    print(f"could not download trial {trial_id}: {type(exc).__name__}", file=sys.stderr)
+                    return None
+            return _trial_folder(trial_id, folder)
+
+        return await asyncio.gather(*map(one, trial_ids))
+
+    return dict(zip(trial_ids, asyncio.run(download_all())))
 
 
 def dab_commit(config: dict) -> str | None:

@@ -21,7 +21,8 @@ An answer the ensemble is unsure about is listed in the report with a checkbox:
 a maintainer checks the box of each answer that is correct, and /apply counts
 the others as incorrect.
 
-Usage (from the repo root):
+Usage (from the repo root; Hub links need the `harbor` package, as in
+harbor/audit/static.py):
     python .github/scripts/evaluate.py submission.json --output eval.json > eval.md
     python .github/scripts/evaluate.py --jobs harbor/jobs/<job>   # local jobs
 """
@@ -29,6 +30,7 @@ Usage (from the repo root):
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime
 import json
 import random
@@ -38,7 +40,6 @@ import sys
 import tempfile
 from collections import Counter
 from collections.abc import Callable
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -46,20 +47,21 @@ sys.path.insert(0, str(REPO / "harbor" / "audit"))  # the audit's modules: hub, 
 sys.path.insert(0, str(REPO))
 
 from eval.eval import ENSEMBLE, cut_answer, evaluate  # noqa: E402
-from hub import download_trial, is_local, job_config, submission_trials  # noqa: E402
+from hub import download_trials, is_local, job_config, submission_trials  # noqa: E402
 from judge import _trial_url, trial_kind  # noqa: E402
 from metrics import compute_metrics, task_dataset, task_label  # noqa: E402
 from static import local_submission, uses_default_judge  # noqa: E402
 from text import escape_html, one_line, shorten  # noqa: E402
 
 SPOT_CHECK = 100  # answers of group 1 that are re-judged
-DOWNLOADS = 8  # trials downloaded at once
 # A GitHub comment holds 65,536 characters. The rest is for what review.py
 # adds to the report, and for the boxes a maintainer checks.
 MAX_REPORT = 64_000
 SHOWN = (None, 1000, 500, 250, 120, 60)  # characters shown of each text, until the report fits
 TRIAL_LINK = re.compile(r'<td><a href="[^"]*/trials/([^"/]+)">')  # a row's first cell
-BOX = re.compile(r"- \[([ xX])\] correct")
+BOX = re.compile(r"- \[([ xX])\]")
+COLUMN_NAME = re.compile(r"[A-Za-z]\w*")
+NUMBER = re.compile(r"-?\d+(\.\d+)?")
 
 
 def _spelling() -> dict[str, str]:
@@ -81,19 +83,14 @@ def _qid(task_name: str, spelling: dict[str, str]) -> str:
 def _read_answers(trials: list[dict], download_dir: Path) -> dict[str, str | None]:
     """Each trial's saved answer (None if it has none), downloading Hub trials.
     Exits if a download fails: a missing download is not a missing answer."""
-    def one(t: dict) -> Path | None:
-        return Path(t["_dir"]) if t.get("_dir") else download_trial(t["id"], download_dir / t["id"])
-    answers, lost = {}, []
-    with ThreadPoolExecutor(DOWNLOADS) as pool:
-        reading = {pool.submit(one, t): t["id"] for t in trials}
-        for future in as_completed(reading):
-            if future.result() is None:
-                lost.append(reading[future])
-            else:
-                answers[reading[future]] = _answer(future.result())
+    folders = {t["id"]: Path(t["_dir"]) for t in trials if t.get("_dir")}
+    hub_ids = [t["id"] for t in trials if not t.get("_dir")]
+    if hub_ids:
+        folders |= download_trials(hub_ids, download_dir)
+    lost = [trial_id for trial_id, folder in folders.items() if folder is None]
     if lost:
         sys.exit(f"Could not download {len(lost)} trial(s), e.g. {lost[0]}.")
-    return answers
+    return {trial_id: _answer(folder) for trial_id, folder in folders.items()}
 
 
 def run(submission: dict, download_dir: Path, workers: int = 10, rejudge_all: bool = False,
@@ -179,11 +176,46 @@ def spot_phrase(spot: dict) -> str:
     return f"Spot check passed ({len(spot['trials'])} answers)" if spot["passed"] else ""
 
 
+def _has_header(rows: list[list[str]]) -> bool:
+    """True if a ground-truth file's first row names its columns; some files
+    have no header. A lone word above other words is an item of a list."""
+    first, rest = rows[0], rows[1:]
+    return bool(rest) and all(map(COLUMN_NAME.fullmatch, first)) and (
+        len(first) > 1 or "_" in first[0] or bool(NUMBER.fullmatch(rest[0][0])))
+
+
+def _truth_cell(truth: str, shown: int | None) -> str:
+    """A ground-truth file (CSV) as HTML that is easy to read: a value, the
+    fields of one record, a numbered list, or a table. Of a long file, the first
+    rows, about `shown` characters. One line, for checked()."""
+    lines = truth.strip().splitlines()
+    rows = list(csv.reader(lines))
+    header = rows.pop(0) if _has_header(rows) else []
+    if len({len(row) for row in rows}) > 1:  # names with unquoted commas: not columns
+        rows, header = [[line] for line in lines], []
+    kept, size = [], 0
+    for row in rows:
+        size += sum(map(len, row))
+        if kept and shown is not None and size > shown:
+            break
+        kept.append([f"<code>{escape_html(shorten(value, shown))}</code>" for value in row])
+    names = [escape_html(name) for name in header]
+    if len(rows) == 1:
+        return "<br>".join([f"{name}: {value}" for name, value in zip(names, kept[0])] or kept[0])
+    if len(rows[0]) == 1:
+        cell = f"{''.join(names)}<ol>{''.join(f'<li>{value}</li>' for value, in kept)}</ol>"
+    else:
+        head = f"<tr>{''.join(f'<th>{name}</th>' for name in names)}</tr>" if names else ""
+        body = "".join(f"<tr>{''.join(f'<td>{value}</td>' for value in row)}</tr>" for row in kept)
+        cell = f"<table>{head}{body}</table>"
+    return cell + (f"… and {len(rows) - len(kept)} more" if len(kept) < len(rows) else "")
+
+
 def _unsure_rows(unsure: list[dict], shown: int | None) -> list[str]:
     """A table row for each unsure answer: its trial, the answer as the judges
     saw it, the ground truth and a checkbox; `shown` characters of each text.
     The table is HTML with blank lines around the box, because GitHub shows no
-    checkbox in a Markdown table."""
+    checkbox in a Markdown table, nor one with nothing after it (so &nbsp;)."""
     spelling, rows = _spelling(), []
     for r in unsure:
         qid = _qid(r["task_name"], spelling)
@@ -195,8 +227,8 @@ def _unsure_rows(unsure: list[dict], shown: int | None) -> list[str]:
         trial = f'<a href="{_trial_url(r["job_id"], r["trial_id"])}">{label}</a>' if r.get("hub") \
             else f"{label} {escape_html(r['trial_id'])}"
         rows.append(f"<tr>\n<td>{trial}</td>\n<td><code>{escape_html(shorten(answer, shown))}</code></td>\n"
-                    f"<td><code>{'<br>'.join(map(escape_html, shorten(truth.strip(), shown).splitlines()))}</code></td>\n"
-                    "<td>\n\n- [ ] correct\n\n</td>\n</tr>")
+                    f"<td>{_truth_cell(truth, shown)}</td>\n"
+                    "<td>\n\n- [ ] &nbsp;\n\n</td>\n</tr>")
     return rows
 
 
@@ -248,7 +280,7 @@ def checked(report: str) -> tuple[set[str], set[str]]:
         if link := TRIAL_LINK.match(line):
             trial = link[1]
             listed.add(trial)
-        elif (box := BOX.fullmatch(line)) and box[1] != " ":
+        elif (box := BOX.match(line)) and box[1] != " ":
             correct.add(trial)
     return listed, correct
 

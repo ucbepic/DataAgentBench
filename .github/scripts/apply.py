@@ -140,11 +140,11 @@ def _merge_commit(files: dict[str, str], head: str, message: list[str]) -> str:
                *(arg for part in message for arg in ("-m", part)), env=BOT_ID)
 
 
-def publish(pull: dict, path: str, submission: dict, row: dict, today: str) -> str:
+def publish(pull: dict, path: str, submission: dict, row: dict, mode: str, today: str) -> str:
     """Put the submission and its website row on main, in a commit that merges
     the PR; the commit. If the PR is already merged, change nothing."""
     pr, head, author = str(pull["number"]), pull["head"]["sha"], pull["user"]
-    message = [f"{one_line(pr_title(submission))} (#{pr})", f"Applied from #{pr}.",
+    message = [f"{one_line(pr_title(submission, mode))} (#{pr})", f"Applied from #{pr}.",
                f"Co-authored-by: {author['login']} <{author['id']}+{author['login']}@users.noreply.github.com>"]
     for tries_left in reversed(range(PUSH_TRIES)):
         fetch(pr, head)

@@ -282,6 +282,14 @@ def commit_digests(commits: set[str], ref: str) -> dict[str, dict | str]:
     return out
 
 
+def prompt_mode(submission: dict, ref: str = "origin/main") -> str:
+    """The prompt mode of the submission's first trial, such as query+hints
+    ('' if its task digest matches none). run checks that every trial has it."""
+    trials = submission_trials(submission)[:1]
+    commits = {dab_commit(job_config(link)) for link in submission["source_jobs"]} - {None}
+    return asyncio.run(_check_trials(trials, commit_digests(commits, ref)))[0][3] if trials else ""
+
+
 def imported_job(jobs: list[str], configs: dict[str, dict]) -> tuple[dict | None, str]:
     """(the submission's entry in imported_jobs.json, or None; the rule for
     imported runs that it breaks, or '')."""
