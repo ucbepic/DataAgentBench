@@ -14,6 +14,43 @@
         ],
         "agent": "ReAct",
         "team": "EPIC Data Lab",
+        "mode": [
+          "q",
+          "d",
+          "h"
+        ],
+        "n": 5,
+        "passAt1": 0.4622,
+        "passAt1PerDataset": {
+          "agnews": 0.25,
+          "bookreview": 0.9333,
+          "civic_unstructured": 0.1,
+          "crmarenapro": 0.6923,
+          "cve": 0.12,
+          "deps_dev_v1": 0.5,
+          "github_repos": 0.4,
+          "googlelocal": 1.0,
+          "imdb": 0.36,
+          "krama": 0.28,
+          "music_brainz_20k": 0.8,
+          "pancancer_atlas": 0.4,
+          "patents": 0.0,
+          "stockindex": 0.4667,
+          "stockmarket": 0.64,
+          "usaspending": 0.4,
+          "yelp": 0.5143
+        },
+        "date": "2026-12-28",
+        "pr": 194,
+        "note": "ReAct baseline by the DAB team, given the query, the database description and hints. Run in May 2026, before DAB had Harbor tasks."
+      },
+      {
+        "rank": 2,
+        "models": [
+          "Gemini 3.1 Pro"
+        ],
+        "agent": "ReAct",
+        "team": "EPIC Data Lab",
         "teamUrl": "https://epic.berkeley.edu/",
         "mode": [
           "q"
@@ -45,7 +82,7 @@
         "note": "Run by the DAB team in May 2026, before DAB had Harbor tasks, and converted to Harbor's format. Its bad trials are scored 0; PR #192 lists them."
       },
       {
-        "rank": 2,
+        "rank": 3,
         "models": [
           "Gemini 3.1 Pro"
         ],
