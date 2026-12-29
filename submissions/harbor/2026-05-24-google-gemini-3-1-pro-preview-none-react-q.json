@@ -16,8 +16,8 @@
     "date": "2026-12-28"
   },
   "metrics": {
-    "pass_at_1": 0.4128,
-    "display_pass_at_1": "**41.3%**",
+    "pass_at_1": 0.4162,
+    "display_pass_at_1": "**41.6%**",
     "pass_at_1_per_dataset": {
       "agnews": 0.3,
       "bookreview": 0.9333,
@@ -35,10 +35,10 @@
       "stockindex": 0.4,
       "stockmarket": 0.56,
       "usaspending": 0.32,
-      "yelp": 0.4571
+      "yelp": 0.5143
     },
     "n_trials": 520,
-    "successes": 203,
+    "successes": 205,
     "uncached_input_tokens": 611850876,
     "cached_input_tokens": 0,
     "output_tokens": 8566947,
@@ -75,6 +75,7 @@
       "4ce70f64-90c9-5617-b394-7321d47753ea",
       "4e9f46ef-43b7-5f1a-b935-439851b8dd22",
       "615ff37a-844f-536f-8493-62dadfc1cd6a",
+      "6c4ff59d-2da7-58f4-8ad0-3a4ade816465",
       "764e7423-aa8b-5754-89f4-c8d39656696d",
       "76e4f8fa-ceff-5e49-a1c9-534783c48e1a",
       "7970a232-32b1-5150-8a12-d3f03a4fa5fd",
@@ -83,6 +84,7 @@
       "95efd39d-80fe-5053-9663-2571ae994722",
       "9684f36e-18cc-58f6-8cbf-509b11e78e84",
       "a1e130c6-844e-53ba-9d82-6fd15239eb7c",
+      "a41d336f-6b2f-53bd-91d8-660fe6e6dc98",
       "b6733715-a06d-59ad-8a94-05ffdaafd566",
       "baadb24b-0976-5005-b89c-2e4faae3652a",
       "c5bb2f15-87c6-5242-93e4-5fc522499ac2",
@@ -376,7 +378,7 @@
       "71c56dcd-508f-5cb5-b3c9-50e63a999724": 0,
       "4ce70f64-90c9-5617-b394-7321d47753ea": 1,
       "b6733715-a06d-59ad-8a94-05ffdaafd566": 1,
-      "6c4ff59d-2da7-58f4-8ad0-3a4ade816465": 0,
+      "6c4ff59d-2da7-58f4-8ad0-3a4ade816465": 1,
       "d6d1561f-2a66-5359-8458-ea557876d16b": 0,
       "99f86416-76ea-533c-bac9-e71b6fb94e52": 1,
       "729f5d22-9caf-57a5-8d52-d75d5015e5d5": 0,
@@ -397,7 +399,7 @@
       "7f1b7e0d-7928-51e1-a439-589fa6e8631b": 0,
       "95efd39d-80fe-5053-9663-2571ae994722": 1,
       "e9c0179f-deb5-5601-91cd-124d952781d7": 0,
-      "a41d336f-6b2f-53bd-91d8-660fe6e6dc98": 0,
+      "a41d336f-6b2f-53bd-91d8-660fe6e6dc98": 1,
       "cdc6ed72-f422-539f-9a63-83e291d96504": 0,
       "b6bd0332-d054-5c3b-aaf1-6b6fac671c33": 1,
       "7e17aa67-25b2-5369-958b-adf6b04ffd06": 1,

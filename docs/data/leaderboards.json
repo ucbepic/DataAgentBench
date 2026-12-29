@@ -19,7 +19,7 @@
           "q"
         ],
         "n": 5,
-        "passAt1": 0.4128,
+        "passAt1": 0.4162,
         "passAt1PerDataset": {
           "agnews": 0.3,
           "bookreview": 0.9333,
@@ -37,7 +37,7 @@
           "stockindex": 0.4,
           "stockmarket": 0.56,
           "usaspending": 0.32,
-          "yelp": 0.4571
+          "yelp": 0.5143
         },
         "date": "2026-12-28",
         "pr": 192,
