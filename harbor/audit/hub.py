@@ -38,6 +38,9 @@ TASK_NAME = re.compile(r"[a-z0-9_]+-query[0-9]+")
 # Supabase URL.
 HUB_URL = "https://hub.harborframework.com"
 
+# A job on the Hub: its link, or its bare UUID.
+HUB_JOB = re.compile(rf"({re.escape(HUB_URL)}/jobs/)?[0-9a-f]{{8}}(-[0-9a-f]{{4}}){{3}}-[0-9a-f]{{12}}")
+
 
 def is_local(link: str) -> bool:
     """True for the path of a local job folder, False for a Hub link or UUID."""

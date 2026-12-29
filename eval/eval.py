@@ -25,7 +25,8 @@ import argparse
 import datetime
 import json
 import threading
-from concurrent.futures import ThreadPoolExecutor
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import os
 import random
 import subprocess
@@ -363,14 +364,14 @@ def make_trial(judge, model, temperature=None, retries=5):
     return trial
 
 
-def evaluate(records, ensemble=ENSEMBLE, workers=WORKERS, temperature=None):
+def evaluate(records, ensemble=ENSEMBLE, workers=WORKERS, temperature=None, on_scored=None):
     """Score answers with an ensemble of judge models.
 
     records: dicts with "dataset", "query", and "answer" (any other keys, such
     as "run", are kept). ensemble: "judge/model:trials,..." (see
     parse_ensemble). Each judge model has its own pool of `workers` calls,
     and all the models run at once, so up to `workers` x models calls are in
-    flight.
+    flight. on_scored(done, total) is called when an answer has all its votes.
 
     Returns the records in input order, each with:
       verdict: "correct" if more than half of all the ensemble's trials vote
@@ -396,6 +397,12 @@ def evaluate(records, ensemble=ENSEMBLE, workers=WORKERS, temperature=None):
              for r, ok in zip(records, non_empty)]
             for pool, trial, (_, _, n) in zip(pools, trials, members)
         ]
+        answer_of = {f: i for per_record in futures for i, calls in enumerate(per_record) for f in calls or ()}
+        left = Counter(answer_of.values())  # each answer's calls still to come
+        for f in as_completed(answer_of):
+            left[answer_of[f]] -= 1
+            if on_scored and not left[answer_of[f]]:
+                on_scored(len(records) - sum(1 for n in left.values() if n), len(records))
         scored = []
         for i, rec in enumerate(records):
             if not non_empty[i]:

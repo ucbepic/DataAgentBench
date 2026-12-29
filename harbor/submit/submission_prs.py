@@ -7,8 +7,8 @@ For each submission path, creates a branch off main containing only that one
 submission file, pushes it to `origin` (the submitter's fork, or DAB itself)
 and opens a PR into DAB (via `gh`). Because every branch is based on main and
 commits a single file, each PR's diff is exactly that one submission.json --
-so the PRs are independent and merge in any order. Opening the PR starts the
-leaderboard workflow, whose static audit checks it.
+so the PRs are independent and merge in any order. A `/check` comment on the PR
+then starts the review with the static audit.
 
 The PR body is a plain table of the submission's fields. No other files are
 included.
@@ -156,7 +156,10 @@ def open_submission_prs(paths: list[Path], base: str = "main") -> tuple[list[str
             )
             if pr.returncode != 0:
                 sys.exit(f"gh pr create failed for {branch}:\n{pr.stderr.strip()}")
-            print(f"  opened PR for {path.name}: {pr.stdout.strip()}", file=sys.stderr)
+            url = pr.stdout.strip()
+            print(f"  opened PR for {path.name}: {url}", file=sys.stderr)
+            if run(["gh", "pr", "comment", url, "--body", "/check"]).returncode != 0:
+                print("  could not start the review: comment `/check` on the PR yourself", file=sys.stderr)
             opened.append(path.name)
     finally:
         run(["git", "switch", origin_branch])

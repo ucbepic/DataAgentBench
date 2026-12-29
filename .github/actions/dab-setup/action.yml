@@ -1,5 +1,5 @@
 name: DAB leaderboard setup
-description: Python, Harbor 0.20.0 and (optionally) Claude Code, to run harbor/audit/ from main.
+description: Python, Harbor 0.20.0 and (optionally) Claude Code, to run the review scripts from main.
 inputs:
   claude:
     description: Install Claude Code too.
@@ -10,13 +10,9 @@ runs:
     - uses: actions/setup-python@v6
       with:
         python-version: "3.12"
-    - uses: astral-sh/setup-uv@v10.2.0
     - name: Install Harbor and PyYAML
       shell: bash
-      run: |
-        uv tool install harbor==0.20.0
-        echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-        python -m pip install --quiet pyyaml harbor==0.20.0
+      run: python -m pip install --quiet pyyaml harbor==0.20.0
     - name: Install Claude Code
       if: inputs.claude == 'true'
       shell: bash

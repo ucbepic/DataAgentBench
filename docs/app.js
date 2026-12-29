@@ -206,7 +206,8 @@ function buildV1Matrix(leaderboards) {
   };
 }
 
-function buildV2Matrix(submissions) {
+function buildV2Matrix(rows) {
+  const submissions = rows.filter((row) => row.passAt1PerDataset);
   const columns = submissions.map((row) => ({
     key: `pr${row.pr}`,
     label: `${row.models.join(" + ")} ${row.agent} (${row.mode.join(" ")})`
@@ -650,7 +651,7 @@ function setUpdatedAtText(updatedAt) {
 async function init() {
   try {
     const [leaderboards, queries] = await Promise.all([
-      loadJson("./data/leaderboards.json?v=11"),
+      loadJson("./data/leaderboards.json?v=12"),
       loadJson("./data/queries.json")
     ]);
     state.leaderboards = leaderboards;

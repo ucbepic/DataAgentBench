@@ -1,19 +1,22 @@
 name: Answers
 
-# Maintainer comments `/eval` on a submission PR. Gives every answered trial
-# its final verdict (.github/scripts/evaluate.py): a trial judged by the default
-# LLM judge ensemble keeps its verdict, if a spot check of 100 such answers
-# gets the same verdicts (else every answer is re-judged); every other answer
-# is re-judged with that ensemble (OpenAI and Claude). The report lists the unsure answers, each
-# with a correct and an incorrect box: the maintainer checks one for each
-# before `/apply`. Gated to write-access commenters; runs only after a passing
-# /check and an /audit with no trial left checked, and while the trials match the ones the static audit froze.
+# `/eval` on a submission PR, by a maintainer, after a passing /audit: every
+# answer gets its final verdict (.github/scripts/evaluate.py). Answers that the
+# submitter judged with the default LLM judge ensemble keep their verdicts, if
+# 100 of them get the same verdicts again; every other answer is judged here
+# (OpenAI and Claude). The report lists the answers the judges are unsure
+# about: a maintainer checks the box of each correct one before `/apply`.
 on:
   issue_comment:
     types: [created]
 
+# A comment that is not this command gets a group of its own (see
+# leaderboard-check.yml, also for the maintainers' account ids).
 concurrency:
-  group: eval-${{ github.event.issue.number }}
+  group: >-
+    ${{ github.event.issue.pull_request && startsWith(github.event.comment.body, '/eval') &&
+    contains(fromJSON('[124950605, 6224969]'), github.event.comment.user.id) &&
+    format('eval-{0}', github.event.issue.number) || github.run_id }}
   cancel-in-progress: true
 
 permissions:
@@ -27,70 +30,47 @@ jobs:
     if: >
       github.event.issue.pull_request &&
       startsWith(github.event.comment.body, '/eval') &&
-      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+      contains(fromJSON('[124950605, 6224969]'), github.event.comment.user.id)
     runs-on: ubuntu-latest
     timeout-minutes: 300
     env:
       GH_TOKEN: ${{ github.token }}
-      HARBOR_API_KEY: ${{ secrets.HARBOR_API_KEY }}
       PR: ${{ github.event.issue.number }}
     steps:
       - name: Acknowledge (👀)
-        run: |
-          gh api -X POST "repos/${{ github.repository }}/issues/comments/${{ github.event.comment.id }}/reactions" \
-            -f content=eyes
+        env:
+          COMMENT_ID: ${{ github.event.comment.id }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/issues/comments/$COMMENT_ID/reactions" -f content=eyes
 
-      # main = trusted scripts.
+      # main's own scripts, with the history to check the PR's commits.
       - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Start the report
+        run: python3 .github/scripts/review.py start eval "$PR"
 
       - uses: ./.github/actions/dab-setup
         with:
           claude: "true"
 
-      - name: Fetch the submission and check the freeze
-        run: |
-          mkdir -p /tmp/sub
-          python .github/scripts/pr.py submission "$PR" /tmp/sub/submission.json
-          if ! python .github/scripts/pr.py unchanged "$PR" /tmp/sub/submission.json 2> /tmp/err; then
-            gh pr comment "$PR" --body "❌ \`/eval\`: $(cat /tmp/err)"
-            exit 1
-          fi
-          # The steps run in order: /check passed, then /audit.
-          if ! python .github/scripts/pr.py require "$PR" check audit 2> /tmp/err; then
-            gh pr comment "$PR" --body "❌ \`/eval\`: $(cat /tmp/err)"
-            exit 1
-          fi
-
       - name: Evaluate the answers
         env:
+          HARBOR_API_KEY: ${{ secrets.HARBOR_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-        run: |
-          # A failed spot check sticks: its report carries a marker, and every
-          # later /eval re-judges all answers.
-          extra=""
-          if python .github/scripts/pr.py report "$PR" dab-eval /tmp/prev.md > /dev/null \
-              && grep -q 'dab-spot-check: failed' /tmp/prev.md; then
-            extra="--rejudge-all"
-          fi
-          # shellcheck disable=SC2086  # extra is empty or one fixed flag
-          python .github/scripts/evaluate.py /tmp/sub/submission.json --output /tmp/sub/eval.json $extra > /tmp/report.md
-          { cat /tmp/report.md; echo
-            echo "<sub><a href=\"${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\">Ran</a>. Then run \`/apply\`.</sub>"
-            echo "<!-- dab-eval-run: ${{ github.run_id }} -->"
-          } > /tmp/comment.md
+        run: python .github/scripts/review.py eval "$PR"
 
-      # /apply reads the records from this run's artifact.
+      # /apply reads the verdicts from this run's artifact.
       - name: Save the verdicts
         uses: actions/upload-artifact@v4
         with:
           name: dab-eval
-          path: /tmp/sub/eval.json
+          path: ${{ runner.temp }}/eval.json
           retention-days: 90
 
-      - name: Post the report
-        uses: marocchino/sticky-pull-request-comment@v3.0.5
-        with:
-          number: ${{ github.event.issue.number }}
-          header: dab-eval
-          path: /tmp/comment.md
+      - name: Say in the report that the run stopped
+        if: failure() || cancelled()
+        run: python3 .github/scripts/review.py stopped eval "$PR"

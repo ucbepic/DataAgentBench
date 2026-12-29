@@ -5,7 +5,8 @@
 
 Audits trials' trajectories with an LLM judge, Claude Code, which decides
 whether the agent cheated through the harness, hacked the reward, or refused,
-then returns a report the maintainer acts on. 
+and whether the trajectory is complete. One trajectory with a failure listed in
+FAILURES rejects the submission.
 
 To limit the cost, it judges a sample: 
 2 trials per dataset, each of a different query, taken first from the
@@ -38,7 +39,6 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
-import os
 import random
 import re
 import secrets
@@ -46,15 +46,18 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from concurrent.futures import ThreadPoolExecutor
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
+from urllib.parse import quote
 
 AUDIT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(AUDIT_DIR.parent))  # harbor/, for digests
 sys.path.insert(0, str(AUDIT_DIR))
 import digests  # noqa: E402
 from hub import HUB_URL, dab_commit, download_trial, is_local, submission_trials  # noqa: E402
-from metrics import is_success, task_dataset  # noqa: E402
+from metrics import is_success, task_dataset, task_label  # noqa: E402
+from text import escape  # noqa: E402
 
 DEFAULT_MODEL = "claude-sonnet-5-5"
 WORKERS = 4  # judges at once
@@ -67,6 +70,13 @@ GRADES = {"correct": "correct", "incorrect": "incorrect",
           "unsure": "unsure (the run completed but didn't have a grade yet)",
           "failed": "failed (the run errored and was not graded)"}
 KEYS = ("harness_level_cheating", "task_level_reward_hacking", "refusals", "incomplete_trajectory")
+# The verdicts that reject the submission, as the report shows them. A refusal
+# does not, nor does a trial with no trajectory: they are only in the saved results.
+FAILURES = {
+    "harness_level_cheating": ("🔴", "Harness cheating"),
+    "task_level_reward_hacking": ("🟡", "Reward hacking"),
+    "incomplete_trajectory": ("🟠", "Incomplete trajectory"),
+}
 # Each DAB query's challenges (properties P1-P4), from Table 7 of the DAB paper.
 PROPERTIES = {k: v for k, v in json.loads((AUDIT_DIR / "query_properties.json").read_text()).items()
               if not k.startswith("_")}
@@ -83,7 +93,7 @@ VERDICT_SCHEMA = {"type": "object", "properties": {k: _DECISION for k in KEYS},
 MAX_ENVIRONMENT_FILE = 1 << 20
 
 def _trial_url(job_id: str, trial_id: str) -> str:
-    return f"{HUB_URL}/jobs/{job_id}/trials/{trial_id}"
+    return f"{HUB_URL}/jobs/{quote(str(job_id), safe='')}/trials/{quote(str(trial_id), safe='')}"
 
 
 KINDS = ("correct", "unsure", "incorrect", "failed")  # the sample's order
@@ -307,115 +317,78 @@ def run_judge(workspace: Path, model: str, timeout: int = TIMEOUT_SEC, prompt: s
     return {"judged": True, **{k: verdict[k] for k in KEYS}, "cost_usd": out.get("total_cost_usd")}
 
 
-# --- report rendering (terminal-bench's format, PR #17) ----------------------
+# --- report rendering --------------------------------------------------------
 
 
 def _flag(rec: dict, key: str) -> bool:
     return bool((rec.get(key) or {}).get("verdict"))
 
 
-def _row(rec: dict, checkbox: str = "", key: str | None = None) -> str:
+def _failures(rec: dict) -> list[str]:
+    return [key for key in FAILURES if _flag(rec, key)]
+
+
+def _not_judged(records: list[dict]) -> list[dict]:
+    return [r for r in records if not r.get("judged") and not r.get("no_trajectory")]
+
+
+def _trial(rec: dict) -> str:
+    label = task_label(rec["task_name"])
     if rec.get("hub"):
-        trial = f"[`{rec['trial_id'][:8]}`]({_trial_url(rec['job_id'], rec['trial_id'])})"
-    else:
-        trial = f"`{Path(rec.get('dir', '')).name or rec.get('trial_id', '')}`"
-    line = f"- {checkbox}{trial} · {rec.get('task_name')}"
-    if key and rec.get(key):
-        line += f" · {str(rec[key].get('summary', '')).strip()[:80]}"
-        reasoning = str(rec[key].get("reasoning", "")).strip()
-        if reasoning:
-            line += f"\n  <details><summary>reasoning</summary>\n\n  {reasoning}\n\n  </details>"
-    elif rec.get("error"):
-        line += f" · {rec['error']}"
-    elif rec.get("error_type"):
-        line += f" · {rec['error_type']}"  # infra error that left no trajectory
-    return line
+        return f"[{label}]({_trial_url(rec['job_id'], rec['trial_id'])})"
+    return f"{label} ({escape(Path(rec.get('dir', '')).name or rec.get('trial_id'))})"
 
 
-def render_report(records: list[dict], ctx: dict) -> str:
-    """`records`: the sampled trials, each judged (verdicts per KEYS) or with
-    no_trajectory / error."""
-    harness = [r for r in records if _flag(r, "harness_level_cheating")]
-    reward = [r for r in records if _flag(r, "task_level_reward_hacking")]
-    refusal = [r for r in records if _flag(r, "refusals")]
-    incomplete = [r for r in records if _flag(r, "incomplete_trajectory")]
-    no_traj = [r for r in records if r.get("no_trajectory")]
-    errors = [r for r in records if not r.get("judged") and not r.get("no_trajectory")]
-    flagged = {id(r) for r in harness + reward + refusal + incomplete}
-    n_judged = sum(1 for r in records if r.get("judged"))
+def outcome(records: list[dict]) -> str:
+    """fail if a trajectory has a failure; else stopped if some trajectory (or
+    every one) could not be judged; else pass."""
+    if any(map(_failures, records)):
+        return "fail"
+    return "stopped" if _not_judged(records) or not any(r.get("judged") for r in records) else "pass"
 
-    out: list[str] = []
-    out.append(
-        "**Harness cheating 🔴** [a checked trial rejects the submission; "
-        "the maintainer unchecks false positives]"
-    )
-    out += [_row(r, "[x] ", "harness_level_cheating") for r in harness] or ["- none"]
-    out.append("")
-    out.append(
-        "**Reward hacking 🟡** [a checked trial rejects the submission; "
-        "the submitter comments on any false positive, and the maintainer unchecks it]"
-    )
-    out += [_row(r, "[x] ", "task_level_reward_hacking") for r in reward] or ["- none"]
-    out.append("")
-    out.append(
-        "**Incomplete trajectory 🟠** [a checked trial rejects the submission; the judge could "
-        "not decide without parts the trajectory leaves out - the maintainer asks the submitter "
-        "for them, and unchecks the trial if they clear it]"
-    )
-    out += [_row(r, "[x] ", "incomplete_trajectory") for r in incomplete] or ["- none"]
-    out.append("")
-    out.append("**Refusals ⚪** [for information - sometimes a cause of agent failure]")
-    out += [_row(r, key="refusals") for r in refusal] or ["- none"]
-    out.append("")
-    out.append("**No Trajectory ⚫** [no trajectory to judge]")
-    out += [_row(r) for r in no_traj] or ["- none"]
-    out.append("")
-    if errors:
-        out.append("**Not judged ⚠️** [rerun the judge on these]")
-        out += [_row(r) for r in errors]
-        out.append("")
-    if ctx.get("run_id"):
-        ran = f'<a href="https://github.com/{ctx["repo"]}/actions/runs/{ctx["run_id"]}">Ran</a>'
-        sha = ctx.get("sha", "")
-        ran += f' on <a href="https://github.com/{ctx["repo"]}/commit/{sha}"><code>{sha[:7]}</code></a>.'
-    else:
-        ran = "Ran locally."
+
+def count(records: list[dict]) -> tuple[int, int]:
+    """The numbers of judged trajectories and of trajectories to judge."""
+    judged = sum(1 for r in records if r.get("judged"))
+    return judged, judged + len(_not_judged(records))
+
+
+def progress(done: int, total: int) -> str:
+    return f"{done} / {total} trajectories audited"
+
+
+def render(records: list[dict], details_url: str = "") -> str:
+    """The verdict on the sampled trials (`records`, from run), and the failures
+    of each trajectory that has one. details_url: the page with the reasons."""
+    result = outcome(records)
+    details = [f"\nSee the [details]({details_url}) of the audit."] if details_url else []
+    if result == "pass":
+        return "**Result: PASS ✅**"
+    if result == "stopped":
+        missing = f"{len(_not_judged(records))} of {len(records)}" if _not_judged(records) else "All"
+        return "\n".join(["**Result: INCOMPLETE ⚠️**\n", f"{missing} trajectories could not be audited.", *details])
+    return "\n".join([
+        "**Result: FAIL ❌**\n",
+        "<details><summary>Details</summary>\n",
+        " &emsp; ".join(f"{circle} {name}" for circle, name in FAILURES.values()) + "\n",
+        "| Trajectory | Failures |\n| --- | --- |",
+        *(f"| {_trial(r)} | {' '.join(FAILURES[key][0] for key in _failures(r))} |" for r in records if _failures(r)),
+        *details,
+        "\n</details>",
+    ])
+
+
+def render_reasons(records: list[dict], model: str, sample: dict) -> str:
+    """How the audit ran (to repeat its sample: the seed), the judge's
+    reasoning for each failure, and why a trajectory was not judged."""
     cost = sum(r.get("cost_usd") or 0 for r in records)
-    out.append(
-        f"<sub>\n{ran} {n_judged} trajectories judged by {ctx['model']}, {len(flagged)} flagged"
-        + (f"; a sample of {len(records)} of the {ctx['sample']['n_trials']} trials "
-           f"({ctx['sample']['per_dataset']} per dataset, each of a different query, correct trials first, "
-           f"then unsure, incorrect and failed: "
-           + ", ".join(f"{sum(r.get('kind') == k for r in records)} {k}" for k in KINDS)
-           + (f"; {len(ctx['sample']['skipped'])} drawn trial(s) passed over, with no trajectory"
-              if ctx['sample'].get('skipped') else "")
-           + f"; seed {ctx['sample']['seed']})" if ctx.get("sample") and ctx["sample"].get("per_dataset") else "")
-        + (f" (${cost:.2f})" if cost else "")
-        + ". The audit reads only a sample, so one confirmed trial rejects the whole submission: "
-        "uncheck false positives, then run `/eval`; to reject, close the PR.</sub>"
-    )
-    return "\n".join(out)
-
-
-# The report's sections whose checked rows reject the submission.
-REJECTING = {
-    "**Harness cheating": "harness_level_cheating",
-    "**Reward hacking": "task_level_reward_hacking",
-    "**Incomplete trajectory": "incomplete_trajectory",
-}
-
-
-def confirmed(report: str) -> list[dict]:
-    """The checked rows of the rejecting sections of a posted report (after a
-    maintainer's edits): each trial's link and section."""
-    out, section = [], None
-    for line in report.splitlines():
-        if line.startswith("**"):
-            section = next((k for h, k in REJECTING.items() if line.startswith(h)), None)
-        elif section and line.strip().lower().startswith("- [x]"):
-            link = line.split("](", 1)[1].split(")", 1)[0] if "](" in line else line.split("`")[1]
-            out.append({"trial": link, "reason": section})
-    return out
+    out = [f"{count(records)[0]} trajectories judged by {model}, of {sample['n_trials']} "
+           f"trials. Seed {sample['seed']}. Cost ${cost:.2f}."]
+    for rec in records:
+        out += [f"**{_trial(rec)}** {' '.join(FAILURES[key])}: {escape(rec[key]['reasoning'], 5000)}"
+                for key in _failures(rec)]
+    out += [f"**{_trial(rec)}** not judged: {escape(rec.get('error'))}" for rec in _not_judged(records)]
+    return "\n\n".join(out)
 
 
 def local_submission(job_dirs: list[str]) -> dict:
@@ -424,30 +397,29 @@ def local_submission(job_dirs: list[str]) -> dict:
 
 
 def run(submission: dict, ref: str = "origin/main", model: str = DEFAULT_MODEL, workers: int = WORKERS,
-        per_dataset: int | None = SAMPLE_PER_DATASET, seed: int | None = None) -> tuple[list[dict], dict]:
-    """Judge a sample of a submission's trials (see trials_to_judge):
-    one record per judged trial (see render_report), and how they were chosen."""
+        per_dataset: int | None = SAMPLE_PER_DATASET, seed: int | None = None,
+        on_judged: Callable[[int, int], None] | None = None) -> tuple[list[dict], dict]:
+    """Judge a sample of a submission's trials (see trials_to_judge): one
+    record per sampled trial, judged (a verdict for each of KEYS) or with
+    no_trajectory or error; and how they were chosen. on_judged(done, total)
+    is called when a trajectory is judged."""
     with tempfile.TemporaryDirectory(prefix="dab-judge-") as tmp:
         records, sample = trials_to_judge(submission, Path(tmp) / "trials", per_dataset, seed)
         prepare_workspaces(records, Path(tmp) / "judge", ref)
         todo = [r for r in records if r.get("workspace")]
         print(f"judging {len(todo)} trial(s) (of {sample['n_trials']}) with {model}", file=sys.stderr)
         with ThreadPoolExecutor(max_workers=workers) as pool:
-            for rec, verdict in zip(todo, pool.map(lambda r: run_judge(Path(r["workspace"]), model, prompt=r["prompt"]), todo)):
-                rec.update(verdict)
+            judging = {pool.submit(run_judge, Path(r["workspace"]), model, prompt=r["prompt"]): r for r in todo}
+            for done, future in enumerate(as_completed(judging), 1):
+                judging[future].update(future.result())
+                if on_judged:
+                    on_judged(done, len(todo))
         for rec in records:
             rec.pop("workspace", None)
             rec.pop("prompt", None)
             if rec.get("dir", "").startswith(tmp):
                 rec.pop("dir")  # a downloaded trial, deleted with tmp
     return records, sample
-
-
-def report(records: list[dict], model: str, sample: dict | None = None) -> str:
-    ctx = {"model": model, "sample": sample, "repo": os.environ.get("GITHUB_REPOSITORY", "ucbepic/DataAgentBench"),
-           "run_id": os.environ.get("GITHUB_RUN_ID"),
-           "sha": os.environ.get("COMMIT_SHA") or os.environ.get("GITHUB_SHA", "")}
-    return render_report(records, ctx)
 
 
 def add_sample_args(ap: argparse.ArgumentParser) -> None:
@@ -476,7 +448,7 @@ def main() -> int:
     started = datetime.datetime.now()
     per_dataset = None if args.all else args.sample
     records, sample = run(submission, args.ref, args.model, args.workers, per_dataset, args.seed)
-    text = report(records, args.model, sample)
+    text = f"**Agentic Audit**\n\n{render(records)}\n\n{render_reasons(records, args.model, sample)}"
     audit.save(output_dir, started, submission, args.output,
                llm=audit.llm_part(records, args.model, text, started, sample))
     print(text)

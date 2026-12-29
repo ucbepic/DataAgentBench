@@ -3,7 +3,7 @@
 Runs the two parts of the audit and saves both results in one file:
 
     static   static.py: the jobs' settings, the trial count, and each trial's
-             config, task digest and trajectory; and pass@1
+             config, task digest and trajectory
     llm      judge.py: an LLM judge (Claude Code) reads the trajectories of a
              sample of the trials (2 per dataset, each of a different query,
              correct trials first, then unsure, incorrect and failed ones;
@@ -19,8 +19,8 @@ The results go to audit_<time>.json, in the (first) job folder with --jobs, or
 next to the submission JSON (or --output); each audit makes a new file, so
 earlier ones are kept. It holds the submission's jobs and filter, the DAB
 commit the audit ran from, and one section per part with its time, results and
-report (Markdown, as printed). The exit status is 1 if the static audit failed
-or the LLM audit flagged a trial.
+report (Markdown, as printed). The exit status is 1 if the static audit failed,
+or if the LLM audit ran and did not pass.
 
 Usage (from the repo root):
     python harbor/audit/audit.py submission.json
@@ -82,7 +82,7 @@ def check_tools(ap: argparse.ArgumentParser, submission: dict, llm: bool) -> Non
 
 def static_part(result: static.Result, report: str, started: datetime.datetime) -> dict:
     return {"time": started.isoformat(timespec="seconds"), "passed": result.passed,
-            **dataclasses.asdict(result), "errors": dict(result.errors), "report": report}
+            **dataclasses.asdict(result), "report": report}
 
 
 def llm_part(records: list[dict], model: str, report: str,
@@ -129,7 +129,7 @@ def main() -> int:
 
     started = datetime.datetime.now()
     result = static.run(submission, per_trial=not args.no_per_trial, ref=args.ref)
-    static_report = static.render(result, submission, static.context())
+    static_report = f"**Static Audit**\n\n{static.render(result)}"
     parts = {"static": static_part(result, static_report, started)}
     print(static_report)
 
@@ -137,19 +137,18 @@ def main() -> int:
         llm_started = datetime.datetime.now()
         per_dataset = None if args.all else args.sample
         records, sample = judge.run(submission, args.ref, args.model, args.workers, per_dataset, args.seed)
-        llm_report = judge.report(records, args.model, sample)
+        llm_report = f"**Agentic Audit**\n\n{judge.render(records)}\n\n{judge.render_reasons(records, args.model, sample)}"
         parts["llm"] = llm_part(records, args.model, llm_report, llm_started, sample)
-        print("\n**LLM Audit**\n")
-        print(llm_report)
-        flagged = any(parts["llm"]["flagged"].values())
+        print(f"\n{llm_report}")
+        llm_passed = judge.outcome(records) == "pass"
     else:
         reason = "--llm never" if args.llm == "never" else "the static audit failed"
         parts["llm"] = {"skipped": reason}
-        print(f"\n**LLM Audit**: skipped ({reason}).")
-        flagged = False
+        print(f"\n**Agentic Audit** skipped ({reason}).")
+        llm_passed = True
 
     save(output_dir, started, submission, args.output, **parts)
-    return 0 if result.passed and not flagged else 1
+    return 0 if result.passed and llm_passed else 1
 
 
 if __name__ == "__main__":

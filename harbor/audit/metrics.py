@@ -29,6 +29,11 @@ def task_dataset(task_name: str) -> str:
     return task_name.rsplit("-query", 1)[0]
 
 
+def task_label(task_name: str) -> str:
+    """How the reports name a DAB task: agnews-query1 -> agnews/query1."""
+    return task_name.replace("-query", "/query")
+
+
 def compute_metrics(by_task: dict[str, list]) -> tuple[float, dict[str, float]]:
     """Return (pass@1, {dataset: pass@1}), as fractions.
 
@@ -60,13 +65,6 @@ def submission_by_task(trials: list[dict], submission: dict) -> dict[str, list]:
     return by_task
 
 
-# Comment-table headers for the resource totals, shared by every renderer
-# (static analysis, /apply, merge submit) so the tables can't drift apart.
-RESOURCE_HEADERS = ("Tokens", "Cost")
-
-_TOKEN_KEYS = ("uncached_input_tokens", "output_tokens")
-
-
 def link_label(value) -> str:
     """Display label for a metadata cell that may be a {url, label} link
     object (the leaderboard's link column type) or a plain string."""
@@ -81,20 +79,6 @@ def link_md(value) -> str:
     if isinstance(value, dict) and value.get("url"):
         return f"[{value.get('label') or value['url']}]({value['url']})"
     return value or "—"
-
-
-def format_resource_cells(metrics: dict) -> tuple[str, str]:
-    """Display cells for the resource totals, in RESOURCE_HEADERS order;
-    Tokens = input + output, em-dash when the metrics dict carries no
-    telemetry."""
-    tokens = metrics.get("total_tokens")
-    if tokens is None:
-        tokens = sum(metrics.get(k) or 0 for k in _TOKEN_KEYS)
-    cost = metrics.get("total_cost_usd")
-    return (
-        metrics.get("display_total_tokens") or human_count(tokens),
-        metrics.get("display_cost") or (f"${cost:,.2f}" if cost else "—"),
-    )
 
 
 def human_count(n: int | float | None) -> str:
@@ -169,9 +153,7 @@ def write_submission_results(submission: dict) -> None:
     """Write the derived results into the submission (mutates it): `metrics`,
     and -- if the submission lists them -- the `trials` id
     list, refreshed from the same live trial set so the two can't diverge
-    (e.g. a hub-side fix changing which attempt is "latest" updates both).
-    Shared by /check and /apply -- every step that rewrites results
-    writes them the same way."""
+    (e.g. a hub-side fix changing which attempt is "latest" updates both)."""
     submission["metrics"] = compute_submission_metrics(submission)
     if submission.get("trials") is not None:
         submission["trials"] = sorted(t["id"] for t in submission_trials(submission))

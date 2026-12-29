@@ -5,6 +5,11 @@ on:
     paths:
       - "query_*/**/validate.py"
       - "tests/**"
+      - ".github/scripts/**"
+      - "harbor/audit/**"
+      - "harbor/submit/submission_prs.py"
+      - "eval/**"
+      - "docs/data/leaderboards.json"
       - ".github/workflows/validators.yml"
   push:
     branches:
@@ -12,6 +17,11 @@ on:
     paths:
       - "query_*/**/validate.py"
       - "tests/**"
+      - ".github/scripts/**"
+      - "harbor/audit/**"
+      - "harbor/submit/submission_prs.py"
+      - "eval/**"
+      - "docs/data/leaderboards.json"
       - ".github/workflows/validators.yml"
   workflow_dispatch:
 
@@ -27,6 +37,6 @@ jobs:
         with:
           python-version: "3.12"
 
-      # The test uses only the standard library, so there is nothing to install.
-      - name: Assert every validator rejects a refusal
+      # The tests use only the standard library, so there is nothing to install.
+      - name: Test the validators and the leaderboard review scripts
         run: python -m unittest discover -s tests -v

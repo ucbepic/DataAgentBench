@@ -248,16 +248,15 @@ After the PR is created, the review takes the following steps, in order:
 
 | Step | Command | Triggered By | What Happens |
 | --- | --- | --- | --- |
-| Static audit | `/check` | Automatic, when the PR is created or updated | Checks the jobs' settings, tasks, and trials, and posts the result. Once the submission passes the static audit for the first time, its trials are frozen: from then on, the trials this PR points to on the Hub must not change; otherwise, the later steps cannot run. |
-| LLM-based audit | `/audit` | A maintainer | Claude Code (with `claude-sonnet-5-5`) reads a sample of the trajectories (2 trials per dataset) and flags cheating. The command posts a report that lists the flagged trials, each checked; the maintainer unchecks the false positives. Any trial that stays checked is confirmed cheating, which rejects the whole submission. |
+| Static audit | `/check` | Automatic, when the PR is created; a maintainer, when the PR is updated | Checks the jobs' settings, tasks, and trials, and posts the result. Once the submission passes the static audit for the first time, its trials are frozen: from then on, the trials this PR points to on the Hub must not change; otherwise, the later steps cannot run. |
+| LLM-based audit | `/audit` | A maintainer | Claude Code (with `claude-sonnet-5-5`) reads a sample of the trajectories (2 trials per dataset) and flags cheating. The command posts a report that lists the flagged trials. Any flagged trial rejects the whole submission, and the PR is closed. |
 | Evaluation | `/eval` | A maintainer | Every answer gets its final evaluation from the leaderboard, using the default [LLM judge ensemble](#llm-judge-ensemble) (`gpt-6-luna` and `claude-sonnet-5-5`). If your run already used this ensemble, the command re-evaluates 100 randomly sampled answers: if all the results match, the leaderboard uses your evaluation results; otherwise, it re-evaluates all answers. For each [unsure answer](#llm-judge-ensemble), the maintainer decides whether it is correct or incorrect. |
-| Commit to the leaderboard | `/apply` | A maintainer | Commits the submission file, with its results, to the leaderboard, and closes the PR. |
+| Commit to the leaderboard | `/apply` | A maintainer | Commits the submission file, with its results, to the leaderboard, and merges the PR. |
 
 Each command runs only after the steps above it: `/audit` runs only if the submission passes the static audit; `/eval` runs only if `/audit` has run and found no confirmed cheating; and `/apply` runs only if every unsure answer has been decided.
 
 > Note that once a submission passes the static audit, its trials are frozen, and you can no longer change them on the Harbor Hub. To change a submission after its trials are frozen, you have to open a new pull request.
 
-> **Imported runs.** Six baselines by the DAB team ran in May 2026, before DAB had Harbor tasks, and were converted to Harbor's format afterwards. They are listed in [`imported_jobs.json`](harbor/audit/imported_jobs.json), and the static audit labels them "Imported run". Their bad trials (e.g., cheating) are scored 0, and their PRs list them. Both exceptions are only for these six submissions: any other submission with confirmed cheating is rejected.
 
 
 ### Local Audit

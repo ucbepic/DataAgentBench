@@ -12,14 +12,14 @@ Each trial gets one of four verdicts: failed, incorrect, unsure, correct.
    with the default ensemble (eval/eval.py, which needs OPENAI_API_KEY and
    Claude Code). If any verdict differs from the submitter's -- or a trial
    with no answer was submitted as correct or unsure -- all of group 1 is
-   re-judged and our verdicts are used. A failed spot check sticks: the report
-   records it, and the workflow then passes --rejudge-all on every later
-   /eval of the PR.
+   re-judged and our verdicts are used. A failed spot check sticks: the /eval
+   report records it, and every later /eval of the PR re-judges every answer
+   (--rejudge-all).
 3. Group 2 is re-judged.
 
-An answer the ensemble is unsure about is listed in the report with two
-checkboxes, correct and incorrect: a maintainer reads it and checks one.
-/apply runs only when every unsure answer has exactly one checked.
+An answer the ensemble is unsure about is listed in the report with a checkbox:
+a maintainer checks the box of each answer that is correct, and /apply counts
+the others as incorrect.
 
 Usage (from the repo root):
     python .github/scripts/evaluate.py submission.json --output eval.json > eval.md
@@ -32,27 +32,34 @@ import argparse
 import datetime
 import json
 import random
+import re
 import secrets
 import sys
 import tempfile
-from concurrent.futures import ThreadPoolExecutor
+from collections import Counter
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[1]
-sys.path.insert(0, str(HERE.parents[1] / "harbor" / "audit"))  # the audit's shared modules: hub, static, judge, metrics
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "harbor" / "audit"))  # the audit's modules: hub, static, judge, metrics, text
 sys.path.insert(0, str(REPO))
 
 from eval.eval import ENSEMBLE, cut_answer, evaluate  # noqa: E402
 from hub import download_trial, is_local, job_config, submission_trials  # noqa: E402
 from judge import _trial_url, trial_kind  # noqa: E402
+from metrics import compute_metrics, task_dataset, task_label  # noqa: E402
 from static import local_submission, uses_default_judge  # noqa: E402
+from text import escape_html, one_line, shorten  # noqa: E402
 
-MARKER = "dab-eval"  # the heading /apply finds the unsure checkboxes under
-SPOT_FAILED = "<!-- dab-spot-check: failed -->"  # in the report once a spot check fails
 SPOT_CHECK = 100  # answers of group 1 that are re-judged
 DOWNLOADS = 8  # trials downloaded at once
-ANSWER_SHOWN = 300  # characters of an unsure answer shown in the report
+# A GitHub comment holds 65,536 characters. The rest is for what review.py
+# adds to the report, and for the boxes a maintainer checks.
+MAX_REPORT = 64_000
+SHOWN = (None, 1000, 500, 250, 120, 60)  # characters shown of each text, until the report fits
+TRIAL_LINK = re.compile(r'<td><a href="[^"]*/trials/([^"/]+)">')  # a row's first cell
+BOX = re.compile(r"- \[([ xX])\] correct")
 
 
 def _spelling() -> dict[str, str]:
@@ -65,61 +72,74 @@ def _answer(trial_dir: Path) -> str | None:
     return json.loads(saved.read_text()).get("answer") if saved.exists() else None
 
 
+def _qid(task_name: str, spelling: dict[str, str]) -> str:
+    """A task's query, as eval/ names it: patents-query1 -> PATENTS/1."""
+    dataset, _, query = task_name.rpartition("-query")
+    return f"{spelling.get(dataset, dataset)}/{query}"
+
+
 def _read_answers(trials: list[dict], download_dir: Path) -> dict[str, str | None]:
     """Each trial's saved answer (None if it has none), downloading Hub trials.
     Exits if a download fails: a missing download is not a missing answer."""
-    def one(t: dict) -> tuple[str, Path | None]:
-        if t.get("_dir"):
-            return t["id"], Path(t["_dir"])
-        return t["id"], download_trial(t["id"], download_dir / t["id"])
+    def one(t: dict) -> Path | None:
+        return Path(t["_dir"]) if t.get("_dir") else download_trial(t["id"], download_dir / t["id"])
+    answers, lost = {}, []
     with ThreadPoolExecutor(DOWNLOADS) as pool:
-        dirs = dict(pool.map(one, trials))
-    lost = [tid for tid, d in dirs.items() if d is None]
+        reading = {pool.submit(one, t): t["id"] for t in trials}
+        for future in as_completed(reading):
+            if future.result() is None:
+                lost.append(reading[future])
+            else:
+                answers[reading[future]] = _answer(future.result())
     if lost:
-        sys.exit(f"could not download {len(lost)} trial(s), e.g. {lost[0]}; run /eval again")
-    return {tid: _answer(d) for tid, d in dirs.items()}
+        sys.exit(f"Could not download {len(lost)} trial(s), e.g. {lost[0]}.")
+    return answers
 
 
 def run(submission: dict, download_dir: Path, workers: int = 10, rejudge_all: bool = False,
-        seed: int | None = None) -> tuple[list[dict], dict]:
+        seed: int | None = None, progress: Callable[[str], None] = lambda text: None) -> tuple[list[dict], dict]:
     """One record per trial: trial_id, job_id, task_name, group (none, 1, 2),
     submitted (the submitter's verdict), source (no answer, verifier or
     rejudged), verdict and answer. Also the spot check: seed, the sampled
     trials with both verdicts, the trials with no answer submitted as correct
-    or unsure, and whether it passed (None if it did not run)."""
+    or unsure, and whether it passed (None if it did not run). progress(text)
+    is called as the answers are judged."""
     spelling = _spelling()
     records, group1, group2 = [], [], []
-    for link in submission["source_jobs"]:
-        default = uses_default_judge(job_config(link))
-        trials = submission_trials({**submission, "source_jobs": [link]})
-        print(f"reading {len(trials)} trial(s) of {link}", file=sys.stderr)
-        answers = _read_answers(trials, download_dir)
-        for t in trials:
-            answer = answers[t["id"]]
-            rec = {"trial_id": t.get("id"), "job_id": t.get("job_id"), "task_name": t.get("task_name"),
-                   "hub": not is_local(link), "submitted": trial_kind(t), "answer": answer}
-            records.append(rec)
-            if not (answer or "").strip():
-                rec.update(group=None, source="no answer", verdict="failed")
-            elif default and rec["submitted"] != "failed":
-                rec.update(group=1, source="verifier", verdict=rec["submitted"])
-                group1.append(rec)
-            else:
-                rec.update(group=2)
-                group2.append(rec)
+    trials = [(link, uses_default_judge(job_config(link)), t) for link in submission["source_jobs"]
+              for t in submission_trials({**submission, "source_jobs": [link]})]
+    progress(judge_progress(0, len(trials)))
+    answers = _read_answers([t for _, _, t in trials], download_dir)
+    for link, default, t in trials:
+        answer = answers[t["id"]]
+        rec = {"trial_id": t.get("id"), "job_id": t.get("job_id"), "task_name": t.get("task_name"),
+               "hub": not is_local(link), "submitted": trial_kind(t), "answer": answer}
+        records.append(rec)
+        if not (answer or "").strip():
+            rec.update(group=None, source="no answer", verdict="failed")
+        elif default and rec["submitted"] != "failed":
+            rec.update(group=1, source="verifier", verdict=rec["submitted"])
+            group1.append(rec)
+        else:
+            rec.update(group=2)
+            group2.append(rec)
+    evaluated = len(records) - len(group1) - len(group2)  # the failed trials need no judge
 
     def judge(recs: list[dict]) -> None:
+        nonlocal evaluated
         if not recs:
             return
         print(f"re-judging {len(recs)} answer(s) with {ENSEMBLE}", file=sys.stderr)
         cases = []
         for rec in recs:
-            dataset, _, query = rec["task_name"].rpartition("-query")
-            dataset = spelling.get(dataset, dataset)
-            cases.append({"dataset": dataset, "query": query,
-                          "answer": cut_answer(f"{dataset}/{query}", rec["answer"])[0]})
-        for rec, scored in zip(recs, evaluate(cases, workers=workers)):
+            qid = _qid(rec["task_name"], spelling)
+            dataset, query = qid.split("/")
+            cases.append({"dataset": dataset, "query": query, "answer": cut_answer(qid, rec["answer"])[0]})
+        done = evaluate(cases, workers=workers,
+                        on_scored=lambda n, _: progress(judge_progress(evaluated + n, len(records))))
+        for rec, scored in zip(recs, done):
             rec.update(source="rejudged", verdict=scored["verdict"], votes=scored["votes"])
+        evaluated += len(recs)
 
     seed = secrets.randbits(32) if seed is None else seed
     claimed = [{"trial_id": r["trial_id"], "task_name": r["task_name"], "submitted": r["submitted"], "ours": "failed"}
@@ -134,92 +154,110 @@ def run(submission: dict, download_dir: Path, workers: int = 10, rejudge_all: bo
         spot["trials"] = [{"trial_id": r["trial_id"], "task_name": r["task_name"], "submitted": r["submitted"],
                            "ours": r["verdict"]} for r in sample]
         spot["passed"] = not claimed and all(x["submitted"] == x["ours"] for x in spot["trials"])
-        if not spot["passed"]:  # the sample keeps our verdicts; now the rest of group 1
-            judge([r for r in group1 if r["source"] == "verifier"])
+        rest = [r for r in group1 if r["source"] == "verifier"]
+        if spot["passed"]:
+            evaluated += len(rest)
+        else:  # the sample keeps our verdicts; now the rest of group 1
+            judge(rest)
     judge(group2)
     return records, spot
 
 
-def _link(rec: dict) -> str:
-    if rec.get("hub"):
-        return f"[`{rec['trial_id'][:8]}`]({_trial_url(rec['job_id'], rec['trial_id'])})"
-    return f"`{rec['trial_id']}`"
+def judge_progress(done: int, total: int) -> str:
+    return f"{done} / {total} answers evaluated"
 
 
-def _spot_line(spot: dict) -> str:
-    if spot["forced"]:
-        return f"❌ **Spot check** failed in an earlier `/eval`: every answer was re-judged. {SPOT_FAILED}\n"
-    if spot["passed"] is None:
-        return "**Spot check**: no answer was judged by the default ensemble, so there was nothing to check.\n"
-    n = len(spot["trials"])
-    if spot["passed"]:
-        return (f"✅ **Spot check**: {n} answer(s) judged by the submitter's default ensemble were re-judged; "
-                f"all verdicts matched, so the submitter's verdicts are used. <sub>Seed {spot['seed']}.</sub>\n")
-    bad = [x for x in spot["trials"] if x["submitted"] != x["ours"]]
-    why = [f"{len(bad)} of {n} re-judged answer(s) got a different verdict"] if bad else []
-    if spot["no_answer"]:
-        why.append(f"{len(spot['no_answer'])} trial(s) with no answer were submitted as correct or unsure")
-    rows = "\n".join(f"| {x['task_name']} | {x['submitted']} | {x['ours']} |" for x in bad + spot["no_answer"])
-    return (f"❌ **Spot check**: {'; '.join(why)}, so every answer judged by the default ensemble was "
-            f"re-judged and our verdicts are used. <sub>Seed {spot['seed']}.</sub> {SPOT_FAILED}\n\n"
-            f"| Task | Submitted | Ours |\n| --- | --- | --- |\n{rows}\n")
+def spot_failed(spot: dict) -> bool:
+    """True if this spot check failed, or an earlier one did."""
+    return spot["forced"] or spot["passed"] is False
 
 
-def render(records: list[dict], spot: dict) -> str:
-    counts = {v: sum(1 for r in records if r["verdict"] == v) for v in ("correct", "incorrect", "unsure", "failed")}
-    rejudged = sum(1 for r in records if r["source"] == "rejudged")
-    unsure = [r for r in records if r["verdict"] == "unsure"]
-    out = ["**Answer Evaluation**\n",
-           "| Verdict | Trials |\n| --- | ---: |",
-           *(f"| {v} | {n} |" for v, n in counts.items()),
-           f"| **Total** | **{len(records)}** |\n",
-           _spot_line(spot)]
-    if unsure:
-        out.append(f"**Unsure answers** <!-- {MARKER} -->\n")
-        out.append("The judges could not agree on these answers. For each one, check **correct** or "
-                   "**incorrect**; `/apply` runs only when every answer has exactly one checked.\n")
-        for r in sorted(unsure, key=lambda r: r["task_name"]):
-            answer = " ".join((r.get("answer") or "").split()).replace("`", "'").replace("<!--", "< !--")
-            if len(answer) > ANSWER_SHOWN:
-                answer = answer[:ANSWER_SHOWN] + "…"
-            line = f"- {_link(r)} · {r['task_name']}"
-            out.append(line + (f" · `{answer}`" if answer else " · (answer on the Hub)"))
-            out += ["  - [ ] correct", "  - [ ] incorrect"]
-        out.append("")
-    kept = sum(1 for r in records if r["source"] == "verifier")
-    no_answer = sum(1 for r in records if r["source"] == "no answer")
-    out.append(f"<sub>{no_answer} trial(s) had no answer (failed); {kept} verdict(s) came from the submitter's "
-               f"default judge ensemble; {rejudged} answer(s) were re-judged with it (`{ENSEMBLE}`).</sub>")
-    return "\n".join(out)
+def spot_phrase(spot: dict) -> str:
+    """The spot check's result in a few words ('' if it had nothing to check)."""
+    if spot_failed(spot):
+        return "Spot check failed, so every answer was judged again"
+    return f"Spot check passed ({len(spot['trials'])} answers)" if spot["passed"] else ""
 
 
-def decisions(comment: str) -> dict[str, set[str]]:
-    """Each unsure answer's checked boxes ("correct", "incorrect"), by trial
-    id (the full id, from the trial link; for a local trial, the id itself)."""
-    out: dict[str, set[str]] = {}
-    current, inside = None, False
-    for line in comment.splitlines():
-        if f"<!-- {MARKER} -->" in line:
-            inside = True
-        elif inside and line.startswith("**"):
-            inside = False
-        elif inside and line.startswith("- "):  # an answer
-            if "/trials/" in line:
-                current = line.split("/trials/", 1)[1].split(")", 1)[0]
-            elif "`" in line:
-                current = line.split("`")[1]
-            else:
-                current = None
-            if current:
-                out[current] = set()
-        elif inside and current and line.strip().lower().startswith("- [x]"):  # its boxes
-            out[current].add(line.strip()[5:].strip().lower())
-    return out
+def _unsure_rows(unsure: list[dict], shown: int | None) -> list[str]:
+    """A table row for each unsure answer: its trial, the answer as the judges
+    saw it, the ground truth and a checkbox; `shown` characters of each text.
+    The table is HTML with blank lines around the box, because GitHub shows no
+    checkbox in a Markdown table."""
+    spelling, rows = _spelling(), []
+    for r in unsure:
+        qid = _qid(r["task_name"], spelling)
+        dataset, query = qid.split("/")
+        answer, limit = cut_answer(qid, r["answer"])
+        answer = one_line(answer) + ("…" if limit else "")
+        truth = (REPO / f"query_{dataset}" / f"query{query}" / "ground_truth.csv").read_text(encoding="utf-8-sig")
+        label = task_label(r["task_name"])
+        trial = f'<a href="{_trial_url(r["job_id"], r["trial_id"])}">{label}</a>' if r.get("hub") \
+            else f"{label} {escape_html(r['trial_id'])}"
+        rows.append(f"<tr>\n<td>{trial}</td>\n<td><code>{escape_html(shorten(answer, shown))}</code></td>\n"
+                    f"<td><code>{'<br>'.join(map(escape_html, shorten(truth.strip(), shown).splitlines()))}</code></td>\n"
+                    "<td>\n\n- [ ] correct\n\n</td>\n</tr>")
+    return rows
 
 
-def undecided(comment: str) -> list[str]:
-    """The unsure answers without exactly one box checked."""
-    return [t for t, boxes in decisions(comment).items() if boxes not in ({"correct"}, {"incorrect"})]
+def render(records: list[dict]) -> str:
+    """The number of trials with each verdict, pass@1, and the unsure answers
+    for a maintainer to decide. Exits if they do not fit in one comment."""
+    counts = Counter(r["verdict"] for r in records)
+    by_task: dict[str, list[int]] = {}
+    for r in records:
+        by_task.setdefault(r["task_name"], []).append(int(r["verdict"] == "correct"))
+    overall, per_dataset = compute_metrics(by_task)
+    head = "\n".join([
+        "**Result**\n",
+        "| # Trials | Correct | Incorrect | Unsure | Failed |\n| ---: | ---: | ---: | ---: | ---: |",
+        f"| {len(records)} | {counts['correct']} | {counts['incorrect']} | {counts['unsure']} | {counts['failed']} |\n",
+        "<details><summary>Details</summary>\n",
+        "| Dataset | Average Pass@1 (tentative) |\n| --- | ---: |",
+        *(f"| {dataset} | {score:.1%} |" for dataset, score in per_dataset.items()),
+        f"| **Overall** | **{overall:.1%}** |",
+        "\n</details>",
+    ])
+    unsure = sorted((r for r in records if r["verdict"] == "unsure"),
+                    key=lambda r: (task_dataset(r["task_name"]), int(r["task_name"].rpartition("-query")[2])))
+    if not unsure:
+        return head
+    for shown in SHOWN:
+        report = "\n".join([
+            f"{head}\n",
+            "**Unsure answers**\n",
+            "The judges could not agree on these answers. Check the box of each answer that is correct. "
+            "An answer whose box is not checked counts as incorrect.\n",
+            "<table>",
+            '<tr><th>Trial</th><th width="45%">Agent\'s answer</th><th width="30%">Ground-truth answer</th>'
+            "<th>Correct</th></tr>",
+            *_unsure_rows(unsure, shown),
+            "</table>",
+        ])
+        if len(report) <= MAX_REPORT:
+            return report
+    sys.exit(f"The {len(unsure)} unsure answers do not fit in one GitHub comment.")
+
+
+def checked(report: str) -> tuple[set[str], set[str]]:
+    """The trials of the unsure answers that a report lists, and of those whose
+    box is checked. It reads only lines that render starts: an answer is one
+    line, inside a cell."""
+    listed, correct, trial = set(), set(), None
+    for line in report.replace("\r\n", "\n").split("\n"):
+        if link := TRIAL_LINK.match(line):
+            trial = link[1]
+            listed.add(trial)
+        elif (box := BOX.fullmatch(line)) and box[1] != " ":
+            correct.add(trial)
+    return listed, correct
+
+
+def save(path: Path, started: datetime.datetime, records: list[dict], spot: dict, report: str) -> None:
+    """Write the results to a JSON file, which /apply reads."""
+    path.write_text(json.dumps({"time": started.isoformat(timespec="seconds"), "ensemble": ENSEMBLE,
+                                "spot_check": spot, "trials": records, "report": report},
+                               indent=2, ensure_ascii=False) + "\n")
 
 
 def main() -> int:
@@ -237,11 +275,10 @@ def main() -> int:
     started = datetime.datetime.now()
     with tempfile.TemporaryDirectory(prefix="dab-eval-") as tmp:
         records, spot = run(submission, Path(tmp), args.workers, args.rejudge_all, args.seed)
-    report = render(records, spot)
-    print(report)
+    report = render(records)
+    print(f"**Answer Evaluation**\n\n{report}\n\n{spot_phrase(spot)}")
     if args.output:
-        args.output.write_text(json.dumps({"time": started.isoformat(timespec="seconds"), "ensemble": ENSEMBLE,
-                                           "spot_check": spot, "trials": records, "report": report}, indent=2, ensure_ascii=False) + "\n")
+        save(args.output, started, records, spot, report)
     return 0
 
 

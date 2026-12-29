@@ -15,9 +15,9 @@ or the whole pipeline in one go on exactly the files `filter` writes:
 
 The jobs must already be on the Harbor Hub (python harbor/upload.py <job>
 uploads one and prints its link). The submission files go in
-submissions/harbor/. Opening the PR starts the leaderboard workflow; the
-CI-side steps (/check, /audit, /eval, /apply) live in harbor/audit/ and
-.github/scripts/.
+submissions/harbor/. After opening a PR, the command comments `/check` on it,
+which starts the review; the CI-side steps (/check, /audit, /eval, /apply) live
+in harbor/audit/ and .github/scripts/.
 """
 
 from __future__ import annotations
