@@ -6,7 +6,7 @@
 
 
 [Data Agent Benchmark (DAB)](https://github.com/ucbepic/DataAgentBench) is a benchmark designed to evaluate data agents on diverse, complex, realistic, high-quality data-oriented tasks. 
-DAB welcomes [leaderboard submissions](#submit-to-the-leaderboard), and you can [join our Discord][discord] to get the latest updates.
+DAB welcomes [leaderboard submissions](#submit-to-the-leaderboard).
 
 > **Note:** All new submissions must follow the [v2.0 instructions](#submit-to-the-leaderboard). Questions? Ask on [Discord][discord].
 
