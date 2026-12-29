@@ -225,6 +225,41 @@
         "date": "2026-12-28",
         "pr": 193,
         "note": "ReAct baseline by the DAB team, given the query and the database description (no hints). Run in May 2026, before DAB had Harbor tasks."
+      },
+      {
+        "rank": 7,
+        "models": [
+          "Claude Sonnet 4.6"
+        ],
+        "agent": "Claude Code",
+        "team": "EPIC Data Lab",
+        "mode": [
+          "q"
+        ],
+        "n": 5,
+        "passAt1": 0.4012,
+        "passAt1PerDataset": {
+          "agnews": 0.1,
+          "bookreview": 0.7333,
+          "civic_unstructured": 0.12,
+          "crmarenapro": 0.6154,
+          "cve": 0.06,
+          "deps_dev_v1": 0.2,
+          "github_repos": 0.5,
+          "googlelocal": 0.75,
+          "imdb": 0.4,
+          "krama": 0.16,
+          "music_brainz_20k": 0.4,
+          "pancancer_atlas": 0.6667,
+          "patents": 0.0,
+          "stockindex": 0.6,
+          "stockmarket": 0.8,
+          "usaspending": 0.0,
+          "yelp": 0.7143
+        },
+        "date": "2026-12-28",
+        "pr": 199,
+        "note": "Claude Code baseline by the DAB team, given only the query (no database description, no hints). Run in May 2026, before DAB had Harbor tasks."
       }
     ],
     "v1.0": [
