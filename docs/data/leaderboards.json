@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "sources": [
     "DEPS_DEV_V1 query 1 re-scored 2026-08-18 by re-running its validate.py under a revised validator (accepting any of the 95 packages tied at fifth place on 57779 stars rather than the single tied package recorded in ground_truth.csv, see issue #86), from the same submission JSONs, with no other query changed",
     "All Pass@1 scores recomputed 2026-06-12 by re-running each query's validate.py under the current validators (including the regenerated PATENTS ground truths), from the submission JSONs in this repository or in the corresponding submission PR branches",
@@ -9,6 +9,23 @@
     "v2.0": [
       {
         "rank": 1,
+        "models": [
+          "claude-opus-5-6 (high)"
+        ],
+        "agent": "Phoenix-CLI v2",
+        "team": "Phoenix-CLI",
+        "mode": [
+          "q",
+          "d"
+        ],
+        "n": 5,
+        "passAt1": 0.7549,
+        "date": "2026-12-30",
+        "pr": 202,
+        "note": "Claude Opus 5.6 uses a fresh Claude Code session for each trial, grouped database schemas, read-only SQL and MongoDB queries, and a per-trial SQLite workspace."
+      },
+      {
+        "rank": 2,
         "models": [
           "GPT-5.5"
         ],
@@ -45,7 +62,7 @@
         "note": "Codex baseline by the DAB team, given the query, the database description and hints. Run in May 2026, before DAB had Harbor tasks."
       },
       {
-        "rank": 2,
+        "rank": 3,
         "models": [
           "GPT-5.5"
         ],
@@ -81,7 +98,7 @@
         "note": "Codex baseline by the DAB team, given the query and the database description (no hints). Run in May 2026, before DAB had Harbor tasks."
       },
       {
-        "rank": 3,
+        "rank": 4,
         "models": [
           "Claude Sonnet 4.6"
         ],
@@ -117,7 +134,7 @@
         "note": "Claude Code baseline by the DAB team, given the query and the database description (no hints). Run in May 2026, before DAB had Harbor tasks."
       },
       {
-        "rank": 4,
+        "rank": 5,
         "models": [
           "Claude Sonnet 4.6"
         ],
@@ -154,7 +171,7 @@
         "note": "Claude Code baseline by the DAB team, given the query, the database description and hints. Run in May 2026, before DAB had Harbor tasks."
       },
       {
-        "rank": 5,
+        "rank": 6,
         "models": [
           "Gemini 3.1 Pro"
         ],
@@ -191,7 +208,7 @@
         "note": "ReAct baseline by the DAB team, given the query, the database description and hints. Run in May 2026, before DAB had Harbor tasks."
       },
       {
-        "rank": 6,
+        "rank": 7,
         "models": [
           "Gemini 3.1 Pro"
         ],
@@ -228,7 +245,7 @@
         "note": "Run by the DAB team in May 2026, before DAB had Harbor tasks, and converted to Harbor's format. Its bad trials are scored 0; PR #192 lists them."
       },
       {
-        "rank": 7,
+        "rank": 8,
         "models": [
           "Gemini 3.1 Pro"
         ],
@@ -264,7 +281,7 @@
         "note": "ReAct baseline by the DAB team, given the query and the database description (no hints). Run in May 2026, before DAB had Harbor tasks."
       },
       {
-        "rank": 8,
+        "rank": 9,
         "models": [
           "Claude Sonnet 4.6"
         ],
