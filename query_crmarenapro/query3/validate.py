@@ -16,13 +16,13 @@ def validate(llm_output: str):
     llm_output_clean = llm_output.strip()
 
     # Check for exact stage match (case insensitive)
-    if expected.lower() in llm_output_clean.lower():
+    if re.search(r'\b' + re.escape(expected) + r'\b', llm_output_clean, re.IGNORECASE):
         return True, f"Found expected agent ID: {expected}"
 
     # Check if any valid stage is mentioned
     found_stages = []
     for stage in valid_stages:
-        if stage.lower() in llm_output_clean.lower():
+        if re.search(r'\b' + re.escape(stage) + r'\b', llm_output_clean, re.IGNORECASE):
             found_stages.append(stage)
 
     if found_stages:
