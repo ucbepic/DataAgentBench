@@ -36,13 +36,13 @@ def read_trials(job_dir: Path) -> list[dict]:
     """One dict per trial: dataset, query, run, trial, reward, unsure, answer (None if it failed)."""
     trials = []
     for trial_dir in sorted(p for p in job_dir.iterdir() if (p / "result.json").exists()):
-        name = json.loads((trial_dir / "result.json").read_text())["task_name"]  # e.g. agnews-query2
+        name = json.loads((trial_dir / "result.json").read_bytes())["task_name"]  # e.g. agnews-query2
         task, _, number = name.rpartition("-query")
         dataset = next((d.name.removeprefix("query_") for d in REPO_ROOT.glob("query_*")
                         if d.name.removeprefix("query_").lower() == task), task)
         verifier = trial_dir / "verifier"
-        reward = json.loads((verifier / "reward.json").read_text()) if (verifier / "reward.json").exists() else None
-        result = json.loads((verifier / "result.json").read_text()) if (verifier / "result.json").exists() else {}
+        reward = json.loads((verifier / "reward.json").read_bytes()) if (verifier / "reward.json").exists() else None
+        result = json.loads((verifier / "result.json").read_bytes()) if (verifier / "result.json").exists() else {}
         trials.append({"dataset": dataset, "query": number, "run": trial_dir.name.rpartition("__")[2],
                        "trial": trial_dir.name, "reward": reward, "answer": result.get("answer")})
     return trials
@@ -59,7 +59,7 @@ def read_scores(scores_file: Path) -> tuple[list[dict], str]:
     trials (then only that trial is reported). A trial it skipped (no saved
     answer) counts as failed, as in the run.
     """
-    data = json.loads(scores_file.read_text())
+    data = json.loads(scores_file.read_bytes())
     judged = scores_file.parent
     job_dir = judged.parent if is_trial(judged) else judged
     verdicts = {(a["dataset"], a["query"], a["run"]): a for a in data["answers"]}
@@ -134,7 +134,7 @@ def report(path: Path, markdown: bool = False, color: bool | None = None) -> str
     width = shutil.get_terminal_size((80, 24)).columns
     for i, t in enumerate(unsure, 1):
         qdir = REPO_ROOT / f"query_{t['dataset']}" / f"query{t['query']}"
-        fields = [("question", json.loads((qdir / "query.json").read_text())),
+        fields = [("question", json.loads((qdir / "query.json").read_bytes())),
                   ("ground truth", (qdir / "ground_truth.csv").read_text(encoding="utf-8-sig", errors="replace")),
                   ("agent answer", t["answer"])]
         run_id = f"{t['dataset']}/{t['query']}/{t['run']}"

@@ -73,7 +73,7 @@ def render_ground_truth(query_dir):
     ``2023,64171000`` reads as one fused number to validators that strip thousands
     separators before parsing.
     """
-    text = (query_dir / "ground_truth.csv").read_text(errors="ignore").strip()
+    text = (query_dir / "ground_truth.csv").read_text(encoding="utf-8-sig", errors="ignore").strip()
     cells = [
         cell.strip()
         for row in csv.reader(io.StringIO(text))
