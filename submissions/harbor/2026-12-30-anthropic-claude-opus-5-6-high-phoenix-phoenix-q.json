@@ -1,0 +1,20 @@
+{
+  "source_jobs": [
+    "https://hub.harborframework.com/jobs/c9cd96a1-0789-41a9-8fa9-783ca09593e8",
+    "https://hub.harborframework.com/jobs/24b037f1-5fe8-4551-8169-c2d3b62729e3"
+  ],
+  "source_filter": {
+    "agent": "phoenix:Phoenix",
+    "agent_version": "2.0.0+5a1ba76aaee2",
+    "model_name": "anthropic/claude-opus-5-6",
+    "reasoning_effort": "high"
+  },
+  "metadata": {
+    "agent": "Phoenix-CLI v2",
+    "team": "Phoenix-CLI",
+    "team_url": null,
+    "description": "Claude Opus 5.6 uses a fresh Claude Code session for each trial, grouped database schemas, read-only SQL and MongoDB queries, and a per-trial SQLite workspace.",
+    "date": "2026-12-30"
+  },
+  "metrics": null
+}
