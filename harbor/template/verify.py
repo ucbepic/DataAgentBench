@@ -10,6 +10,9 @@ two judges, both copied next to this file, chosen by harbor/run.py --judge
                    default ensemble)
     non-llm        the query's original validate.py, with its ground truth
 
+Queries declaring CSV answers use their deterministic validator on the full
+submission so extra rows cannot disappear through answer truncation.
+
 and writes:
 
     /logs/verifier/reward.json   {"reward": 1 or 0, "unsure": 1 or 0}
@@ -62,12 +65,14 @@ def main() -> None:
     # Drop trailing whitespace only, such as the newline `echo` adds.
     answer = ANSWER_PATH.read_text(encoding="utf-8", errors="replace").rstrip() if ANSWER_PATH.exists() else ""
 
-    from eval.eval import cut_answer
+    from eval.eval import CRITERIA, cut_answer
 
-    judged, limit = cut_answer(f"{dataset}/{query}", answer)
+    qid = f"{dataset}/{query}"
+    csv_answer = CRITERIA.get(qid, {}).get("answer_format") == "csv"
+    judged, limit = (answer, None) if csv_answer else cut_answer(qid, answer)
     if answer == "":  # no answer to judge
         result = {"verdict": "incorrect"}
-    elif os.environ.get("DAB_JUDGE", "llm") == "non-llm":
+    elif csv_answer or os.environ.get("DAB_JUDGE", "llm") == "non-llm":
         result = judge_validator(judged)
     else:
         result = judge_llm(dataset, query, judged)
