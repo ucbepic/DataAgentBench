@@ -322,10 +322,19 @@
     }
   },
   "crmarenapro/13": {
-    "group": "single_entity",
+    "answer_format": "csv",
+    "group": "table",
     "holes": {
-      "entity_type": "agent ID",
-      "gt_value": "005Wt000003NIXCIA4"
+      "fields": {
+        "agent_id": {},
+        "total_sales_usd": {}
+      },
+      "items": [
+        [
+          "005Wt000003NIXCIA4",
+          "46919.15"
+        ]
+      ]
     }
   },
   "GITHUB_REPOS/2": {
