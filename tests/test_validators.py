@@ -25,10 +25,12 @@ Run:
 import csv
 import importlib.util
 import io
+import json
 import unittest
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+CRITERIA = json.loads((REPO_ROOT / "eval" / "criteria.json").read_text(encoding="utf-8"))
 
 # Refusals a real agent emits when it gives up. Deliberately free of digits and of any
 # entity name, so no validator should legitimately accept one.
@@ -69,11 +71,17 @@ def is_accepted(result):
 def render_ground_truth(query_dir):
     """Render ground_truth.csv as an answer-like string: field values, space separated.
 
+    Preserve the CSV header and rows for queries that ask for a CSV answer.
+
     Fields are split rather than passed as a raw CSV line because a bare line such as
     ``2023,64171000`` reads as one fused number to validators that strip thousands
     separators before parsing.
     """
     text = (query_dir / "ground_truth.csv").read_text(errors="ignore").strip()
+    dataset = query_dir.parent.name.removeprefix("query_")
+    number = query_dir.name.removeprefix("query")
+    if CRITERIA.get(f"{dataset}/{number}", {}).get("answer_format") == "csv":
+        return text
     cells = [
         cell.strip()
         for row in csv.reader(io.StringIO(text))
@@ -113,6 +121,18 @@ class TestValidators(unittest.TestCase):
                     f"{query_id} rejected its own ground truth, so the query cannot be "
                     f"passed by reporting the recorded answer. Input was: {answer!r}",
                 )
+
+    def test_case_transfer_csv_requires_every_tied_agent_once(self):
+        query = REPO_ROOT / "query_crmarenapro" / "query8"
+        validate = load_validate("crmarenapro/query8", query / "validate.py")
+        header, *rows = render_ground_truth(query).splitlines()
+        self.assertEqual(len(rows), 31)
+        self.assertTrue(is_accepted(validate("\n".join([header, *reversed(rows)]))))
+        self.assertFalse(is_accepted(validate("\n".join([header, *rows[:-1]]))))
+        self.assertFalse(is_accepted(validate("\n".join([header, *rows, rows[0]]))))
+        self.assertFalse(is_accepted(validate("\n".join([
+            header, *rows, "005Wt000003NIliIAG,1"
+        ]))))
 
 
 if __name__ == "__main__":
